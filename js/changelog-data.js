@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.29.5',
+    version: '2026.11.29.6',
     title: { ja: '創作物管理ツールを見やすく・使いやすく、エモート所持率管理を見やすく', en: 'A clearer, easier Creation Manager and a clearer Emote tracker' },
     date: '2026-11-29',
     items: [
@@ -21,6 +21,7 @@ export const CHANGELOG = [
       { type: 'new', ja: '創作物管理ツールに便利な機能を足しました。カードの「複製」で、メモ・ジャンル・エリア・写真を引き継いで今日の設置日で追加できます。直前に直したエリア・ジャンルのまま追加する「前回と同じ（草原・メモリー）で追加」も出ます。現在の状態には「次の消滅: 12/1（火）・あと2日・1件」を出し、押すとその場所へ移ります。消滅カレンダーは、同じ日に2件以上消える日に件数を出します。', en: 'New in Creation Manager: "Duplicate" adds a copy (memo, genre, area, photo) placed today, and "Add with the same …" reuses the area and genre you just edited. The status card shows the next expiry date and count (tap to jump there), and the calendar shows a count on days when two or more expire.', route: 'share' },
       { type: 'improve', ja: 'エモート所持率管理を見やすくしました。全体の達成率に進捗バーと「コンプリートまで あと◯レベル（未所持◯種）」「次の称号まで」を出し、案内人エモートは同じカードの細い1行にしました。絞り込みは「絞り込み」ボタンで開く形にして一覧を上へ寄せ、同じ意味だった「種別」は「入手方法」にまとめました（Xで共有・入手履歴などのボタンは一覧の下へ移しました）。1レベルでも持っているエモートはアイコンをカラーで出し、グリッドには「3/4」のように所持数を出します。「絞り込み結果を全部所持にする」は確認してから実行し、個別の「全部所持」「所持解除」とあわせて8秒間「元に戻す」が出ます。保存しているデータはそのままです。', en: 'The Emote tracker is clearer: a progress bar with "levels to go" and the next title, a slim Guide row, filters folded behind a "Filters" button (Type merged into Source; share and log buttons moved below the list), color icons once you own any level, a "3/4" count on grid tiles, and a confirmation plus 8-second Undo for "mark filtered as owned" and per-emote "Own all"/"Clear". Your saved data is unchanged.', route: 'emote' },
       { type: 'new', ja: 'エモート所持率管理に「積み上げ入力」を足しました（一覧の上のスイッチ。既定はオフ）。オンにすると、まだ持っていないLvを押した時にLv1からそのLvまでをまとめて所持にします（持っているLvを押した時は、これまでどおりそのLvだけを外します）。並び替えに「最近入手した順」、所持状態の絞り込みに「最近入手（3日以内）」を足しました。全体の達成率の下には「達成率の推移」を出し、開くとグラフで見られます（記録が2日分たまると出ます）。', en: 'Emote tracker: a "Fill up" switch above the list (off by default) marks Lv1 up to the level you tap as owned; tapping an owned level still clears just that level. New "Most recently acquired" sort and "Recently acquired (3 days)" filter, and a "Completion trend" graph under your overall rate once there are two days of records.', route: 'emote' },
+      { type: 'new', ja: 'エモート所持率管理のリスト表示に「ツリーで見る」を付けました。押すと精霊ツリー管理でそのエモートの精霊のツリーが開きます（案内人とデフォルトのエモートには付きません）。表示の切り替えに「エリア別」を足し、エリアごとに件数と、そのエリアのレベルの所持数・達成率を出します。', en: 'Emote tracker: list cards now have "View tree", which opens that spirit in the Spirit Tree Catalog (not shown for Guide or default emotes). A new "By area" view groups emotes by area with each area’s count, owned levels and completion rate.', route: 'emote' },
     ],
   },
   {

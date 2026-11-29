@@ -180,6 +180,9 @@ const landingPoint = currentY + project(v);
   図鑑は`#/sky-mbti/types`、詳細は`#/sky-mbti/type-XXXX`。保存は最後の結果だけ（`skyMbtiResult_v1`＝`{ type, scores, at }`、データ引継ぎの対象）。
   **今は公開前**（ルートは`hidden: true`、関連ツール一覧・紹介ページ・更新履歴に載せない。URLを知っている人だけが開ける）。公開する時は、`router-registry.js`の`hidden`を外し、
   `site-links.js`のコメントにしてある1行を戻し、`tools/build-tool-pages.py`の`TOOLS`に足して実行し、データ引継ぎの`hidden`を外し、更新履歴に書く。
+- **エモート所持率管理→精霊ツリー管理の「ツリーで見る」**: 対応表`features/emote/data/emote-spirit-map.js`は`node tools/build-emote-spirit-map.mjs`で作る（手で直さない）。
+  結ぶのは「その精霊のツリーにそのエモートのノードがあり、精霊の名前も一致する」ものだけ（案内人・デフォルトは結ばない）。エモートや精霊ツリーのデータを足したら作り直す。
+  表示モード（`emoteViewMode_v1`、端末ごと）は`'list'`・`'grid'`・`'area'`（エリア別）で、知らない値はリスト。積み上げ入力の設定は`emoteInputPrefs_v1`（端末ごと）。
 - **まとめてさがす**（`js/chrome/search-modal.js`。関連ツール一覧の先頭・キー`/`）: データは開いた時に読み込む（精霊ツリーのデータは大きいので起動時には読まない）。
 - **デイリーチェックシート**（`#/daily-check`。2026-11-22に正式なツールにした）: `features/today/today-view.js`が今日の要点・おみくじを出し、
   その下にチェックシート（`features/daily-check/`）を`mount(el, { embedded: true, labLinks: true })`で埋め込む。週替わりビンゴ（`features/bingo/`）も

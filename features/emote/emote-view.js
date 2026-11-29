@@ -44,6 +44,7 @@ import {
   getViewMode, setViewMode, getGridCols, setGridCols,
 } from './emote-state.js';
 import * as Share from './emote-share.js';
+import { EMOTE_SPIRIT_GUID } from './data/emote-spirit-map.js';
 
 function t(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 function tpl(str, vars) { return str.replace(/\{(\w+)\}/g, (_, k) => (vars && k in vars) ? vars[k] : ''); }
@@ -290,6 +291,7 @@ function buildShell() {
           <div class="em-view-toggle">
             <button type="button" class="em-view-toggle-btn" id="emViewGridBtn" onclick="window.__emoteSetViewMode('grid')">${t('グリッド', 'Grid')}</button>
             <button type="button" class="em-view-toggle-btn" id="emViewListBtn" onclick="window.__emoteSetViewMode('list')">${t('リスト', 'List')}</button>
+            <button type="button" class="em-view-toggle-btn" id="emViewAreaBtn" onclick="window.__emoteSetViewMode('area')">${t('エリア別', 'By area')}</button>
           </div>
         </div>
 
@@ -408,8 +410,11 @@ function handleClearFilters() {
 /* ================================================================
    表示モード（グリッド／リスト）・グリッド列数
    ================================================================ */
+// 表示モード: 'list'・'grid'・'area'（エリア別。2026-11-29に追加）。知らない値は'list'として扱う
+const VIEW_MODES = ['list', 'grid', 'area'];
+function currentViewMode() { const m = getViewMode(); return VIEW_MODES.includes(m) ? m : 'list'; }
 function handleSetViewMode(mode) {
-  if (mode !== 'grid' && mode !== 'list') return;
+  if (!VIEW_MODES.includes(mode)) return;
   setViewMode(mode);
   renderList();
 }
@@ -566,11 +571,18 @@ function renderEmoteCardHtml(e, data, recentAcquireMap) {
         <a href="${emoteSearchUrl(e)}" target="_blank" rel="noopener noreferrer" class="em-name" onclick="event.stopPropagation()">${escapeHtml(emoteName(e))}</a>
         <div class="em-name-en">${escapeHtml(emoteNameSecondary(e))} ／ ${escapeHtml(locationDisplay(e))}</div>
         <div class="em-sub">${isComplete ? emoteCompleteLabelHtml() : tpl(levelCountTemplate(), { owned: ownedCount, total: e.maxLevel })}</div>
-        ${guideBadge}${recentBadge}
+        ${guideBadge}${recentBadge}${treeLinkHtml(e)}
       </div>
       ${ownAllBtn}
       <div class="em-lv-row">${levelBtns.join('')}</div>
     </div>`;
+}
+
+// 精霊ツリー管理のその精霊を開く（対応表 data/emote-spirit-map.js にあるものだけ。案内人・デフォルトなどには出さない）
+function treeLinkHtml(e) {
+  const guid = EMOTE_SPIRIT_GUID[e.id];
+  if (!guid) return '';
+  return `<a class="em-tree-link" href="#/spirit-catalog/${encodeURIComponent(guid)}" title="${escapeHtml(t('精霊ツリー管理でこの精霊のツリーを開きます（所持は自動で連動しています）', 'Open this spirit in the Spirit Tree Catalog (ownership stays in sync)'))}"><svg class="inline-icon" width="12" height="12"><use href="#i-tree"/></svg>${t('ツリーで見る', 'View tree')}</a>`;
 }
 
 function renderEmoteTileHtml(e, data, recentAcquireMap) {
@@ -608,11 +620,36 @@ function renderEmoteTileHtml(e, data, recentAcquireMap) {
     </div>`;
 }
 
+// エリア別: エリアの並びはデータに出てくる順、エリアの中は今の並び（既定の順番なら既定の順）。
+// 見出しの達成率は、絞り込みに関係なくそのエリアの全エモートで数える（絞り込むと0%に見えてしまうため）
+function renderAreaGroupsHtml(filtered, data, recentAcquireMap) {
+  const groups = new Map();
+  filtered.forEach(e => { if (!groups.has(e.location)) groups.set(e.location, []); groups.get(e.location).push(e); });
+  const order = [];
+  EMOTES.forEach(e => { if (groups.has(e.location) && !order.includes(e.location)) order.push(e.location); });
+  return order.map(loc => {
+    const items = groups.get(loc);
+    const all = EMOTES.filter(e => e.location === loc);
+    const total = all.reduce((a, e) => a + e.maxLevel, 0);
+    const owned = all.reduce((a, e) => a + (data[e.id] || []).length, 0);
+    const pct = total ? (owned / total) * 100 : 0;
+    return `<section class="em-area-group">
+      <div class="em-area-head">
+        <span class="em-area-name">${escapeHtml(locationDisplay(items[0]))}</span>
+        <span class="em-area-count">${tpl(t('{n}件', '{n}'), { n: items.length })}</span>
+        <span class="em-area-stat">${tpl(t('{owned}/{total}レベル', '{owned}/{total} levels'), { owned, total })} <b>${formatPctHtml(pct)}</b></span>
+      </div>
+      <div class="em-area-bar" aria-hidden="true"><i style="width:${Math.min(100, pct)}%"></i></div>
+      <div class="em-area-items">${items.map(e => renderEmoteCardHtml(e, data, recentAcquireMap)).join('')}</div>
+    </section>`;
+  }).join('');
+}
+
 function renderList() {
   const focusInfo = captureFocusedControl();
   const data = loadOwned();
   const sortOrder = containerEl.querySelector('#emSortOrder').value;
-  const viewMode = getViewMode();
+  const viewMode = currentViewMode();
   const filtered = getFilteredEmotesFromDom(data);
   const recentAcquireMap = buildLatestAcquireMap();
 
@@ -641,14 +678,20 @@ function renderList() {
   if (viewMode === 'list') {
     listEl.innerHTML = filtered.map(e => renderEmoteCardHtml(e, data, recentAcquireMap)).join('') || emptyHtml;
     gridEl.innerHTML = '';
+  } else if (viewMode === 'area') {
+    listEl.innerHTML = renderAreaGroupsHtml(filtered, data, recentAcquireMap) || emptyHtml;
+    gridEl.innerHTML = '';
   } else {
     gridEl.innerHTML = filtered.map(e => renderEmoteTileHtml(e, data, recentAcquireMap)).join('') || emptyHtml;
     listEl.innerHTML = '';
   }
-  listEl.style.display = viewMode === 'list' ? 'flex' : 'none';
+  listEl.style.display = viewMode !== 'grid' ? 'flex' : 'none';
   gridEl.style.display = viewMode === 'grid' ? 'grid' : 'none';
   containerEl.querySelector('#emViewListBtn').classList.toggle('active', viewMode === 'list');
   containerEl.querySelector('#emViewGridBtn').classList.toggle('active', viewMode === 'grid');
+  containerEl.querySelector('#emViewAreaBtn').classList.toggle('active', viewMode === 'area');
+  const colsSel = containerEl.querySelector('#emGridColsSelect');
+  if (colsSel) colsSel.hidden = viewMode !== 'grid'; // 列数はグリッドの時だけ
 
   containerEl.querySelector('#emListCountLabel').innerHTML = tpl(
     t('<b class="em-stat-num">{n}</b> / <b class="em-stat-num">{total}</b>件', '<b class="em-stat-num">{n}</b> / <b class="em-stat-num">{total}</b>'),
@@ -1172,6 +1215,25 @@ function injectStyles() {
 .em-log-empty { font-size: 12.5px; color: var(--hub-text-2); padding: 10px 2px; line-height: 1.6; }
 .em-log-count { text-align: right; font-size: 11.5px; color: var(--hub-text-2); margin-top: 10px; }
 .em-log-count .em-stat-num { color: var(--hub-text); font-weight: 700; }
+
+/* 精霊ツリー管理へのリンク */
+.emote-view .em-tree-link { display: inline-flex; align-items: center; gap: 3px; margin-top: 4px; padding: 2px 0; font-size: 12px; font-weight: 600; color: var(--blue); text-decoration: none; letter-spacing: 0.02em; }
+.emote-view .em-guide-badge + .em-tree-link, .emote-view .em-recent-badge + .em-tree-link { margin-left: 8px; }
+.emote-view .em-tree-link .inline-icon { stroke: var(--blue); color: var(--blue); vertical-align: 0; }
+.emote-view .em-tree-link:hover { text-decoration: underline; }
+.emote-view .em-tree-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+/* エリア別 */
+.emote-view .em-area-group { display: flex; flex-direction: column; gap: 8px; }
+.emote-view .em-area-group + .em-area-group { margin-top: 14px; }
+.emote-view .em-area-head { display: flex; align-items: baseline; gap: 8px; padding: 0 4px; }
+.emote-view .em-area-name { font-size: 15px; font-weight: 800; color: var(--text); }
+.emote-view .em-area-count { font-size: 12px; color: var(--text-2); }
+.emote-view .em-area-stat { margin-left: auto; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.emote-view .em-area-stat b { color: var(--orange); font-weight: 800; }
+.emote-view .em-area-bar { height: 4px; margin: 0 4px 2px; border-radius: 2px; background: var(--sep); overflow: hidden; }
+.emote-view .em-area-bar i { display: block; height: 100%; background: var(--orange); border-radius: 2px; }
+.emote-view .em-area-items { display: flex; flex-direction: column; gap: 8px; }
+.emote-view .em-grid-cols-select[hidden] { display: none; }
 
 /* 積み上げ入力のスイッチ */
 .emote-view .em-list-header-row-controls { flex-wrap: wrap; }
