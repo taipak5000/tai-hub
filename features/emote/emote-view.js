@@ -39,7 +39,7 @@ import {
   loadOwned, saveOwned, toggleLevel, toggleAllLevels, bulkOwnFiltered,
   loadAcquireLog, saveAcquireLog, loadTitles, removeEmoteAcquireRecord, buildLatestAcquireMap, isRecentlyAcquired,
   getStats, formatPctHtml, checkTitles,
-  recordCompletionSnapshotIfNeeded,
+  recordCompletionSnapshotIfNeeded, loadCompletionHistory,
   isOneYearAgoBannerDismissedToday, findOneYearAgoAcquisition, dismissOneYearAgoBanner,
   getViewMode, setViewMode, getGridCols, setGridCols,
 } from './emote-state.js';
@@ -129,6 +129,7 @@ export function mount(container) {
   window.__emoteToggleAllLevels = handleToggleAllLevels;
   window.__emoteFilterAndRender = handleFilterChange;
   window.__emoteToggleFilters = handleToggleFilters;
+  window.__emoteSetFillMode = handleSetFillMode;
   window.__emoteBulkConfirm = handleBulkConfirm;
   window.__emoteBulkCancel = handleBulkCancel;
   window.__emoteUndo = handleUndo;
@@ -144,8 +145,10 @@ export function mount(container) {
 
   populateLocationFilter();
   applyGridColsToDom();
+  containerEl.querySelector('#emFillMode').checked = getFillMode();
   buildAcquireLogModal();
   recordCompletionSnapshotIfNeeded();
+  renderHistoryChart();
   renderList();
   initOneYearAgoBanner();
 }
@@ -159,6 +162,7 @@ export function unmount() {
   delete window.__emoteToggleAllLevels;
   delete window.__emoteFilterAndRender;
   delete window.__emoteToggleFilters;
+  delete window.__emoteSetFillMode;
   delete window.__emoteBulkConfirm;
   delete window.__emoteBulkCancel;
   delete window.__emoteUndo;
@@ -209,6 +213,7 @@ function buildShell() {
 
         <p class="em-empty-guide" id="emEmptyGuide" hidden>${t('持っているエモートのレベルをチェックすると、所持率がここに表示されます。下の一覧の数字（1〜4）を押してください。', 'Check the emote levels you own and your completion rate shows up here. Tap the level numbers in the list below.')}</p>
 
+        <div id="emHistorySlot"></div>
         ${titlesSlotHtml('emote', 'in-emote')}
 
         <div class="em-control-panel">
@@ -230,6 +235,7 @@ function buildShell() {
                 <option value="complete">${t('コンプリート済みのみ', 'Complete only')}</option>
                 <option value="partial">${t('一部所持のみ', 'Partially owned only')}</option>
                 <option value="none">${t('未所持のみ', 'Unowned only')}</option>
+                <option value="recent">${t('最近入手（3日以内）', 'Recently acquired (3 days)')}</option>
               </select>
             </div>
             <div class="em-control-row">
@@ -253,6 +259,7 @@ function buildShell() {
                 <option value="default">${t('既定の順番', 'Default order')}</option>
                 <option value="pctDesc">${t('所持率が高い順', 'Highest completion first')}</option>
                 <option value="pctAsc">${t('所持率が低い順', 'Lowest completion first')}</option>
+                <option value="recentDesc">${t('最近入手した順', 'Most recently acquired')}</option>
               </select>
             </div>
             <div class="em-control-row em-control-reset-row">
@@ -267,6 +274,11 @@ function buildShell() {
           <span class="em-sec-label" id="emListCountLabel"></span>
         </div>
         <div class="em-list-header-row em-list-header-row-controls">
+          <label class="em-fill-switch" title="${escapeHtml(t('オンにすると、未所持のLvを押した時にLv1からそのLvまでをまとめて所持にします。所持済みのLvを押した時は、そのLvだけを外します（通常と同じ）。', 'When on, tapping an unowned level marks Lv1 up to that level as owned. Tapping an owned level clears just that level, as usual.'))}">
+            <input type="checkbox" id="emFillMode" onchange="window.__emoteSetFillMode(this.checked)">
+            <span class="em-fill-track" aria-hidden="true"></span>
+            <span class="em-fill-text">${t('積み上げ入力', 'Fill up')}</span>
+          </label>
           <select class="em-grid-cols-select" id="emGridColsSelect" onchange="window.__emoteSetGridCols(this.value)" aria-label="${escapeHtml(t('グリッドの列数', 'Grid columns'))}" title="${escapeHtml(t('グリッドの列数', 'Grid columns'))}">
             <option value="auto">${t('列数: 自動', 'Columns: Auto')}</option>
             <option value="2">${t('2列', '2 columns')}</option>
@@ -342,6 +354,7 @@ function getFilteredEmotesFromDom(data) {
   const filter = containerEl.querySelector('#emFilterStatus').value;
   const location = containerEl.querySelector('#emFilterLocation').value;
   const source = containerEl.querySelector('#emFilterSource').value;
+  const recentMap = filter === 'recent' ? buildLatestAcquireMap() : null;
   return EMOTES.filter(e => {
     if (search) {
       const haystack = [e.name, e.nameEn, e.spirit, e.spiritEn, e.location, e.locationEn].filter(Boolean).join(' ').toLowerCase();
@@ -355,6 +368,7 @@ function getFilteredEmotesFromDom(data) {
     if (filter === 'complete' && ownedCount !== e.maxLevel) return false;
     if (filter === 'partial' && (ownedCount === 0 || ownedCount === e.maxLevel)) return false;
     if (filter === 'none' && ownedCount !== 0) return false;
+    if (filter === 'recent' && !isRecentlyAcquired(recentMap, e.id)) return false;
     return true;
   });
 }
@@ -414,9 +428,33 @@ function applyGridColsToDom() {
 /* ================================================================
    所持トグル
    ================================================================ */
+// ⬆️ 積み上げ入力（端末ごとの操作の設定 emoteInputPrefs_v1。既定オフ）。
+// オンの時、未所持のLvNを押すとLv1〜Nのうち持っていないものをまとめて所持にする（既存の toggleLevel を1つずつ通す＝入手履歴も残る）。
+// 所持済みのLvを押した時は通常と同じくそのLvだけを外す。押したエモートのLv1〜N以外は触らない（疎な所持はそのまま）
+const INPUT_PREFS_KEY = 'emoteInputPrefs_v1';
+function getFillMode() {
+  try { const v = JSON.parse(localStorage.getItem(INPUT_PREFS_KEY)); return !!(v && v.fillMode); } catch (_) { return false; }
+}
+function handleSetFillMode(on) {
+  try { localStorage.setItem(INPUT_PREFS_KEY, JSON.stringify({ fillMode: !!on })); } catch (_) { /* 操作の設定なので保存できなくても続ける */ }
+}
 function handleToggleLevel(emoteId, level) {
-  toggleLevel(emoteId, level);
+  const owned = new Set(loadOwned()[emoteId] || []);
+  if (!getFillMode() || owned.has(level)) {
+    toggleLevel(emoteId, level);
+    renderList();
+    return;
+  }
+  const snap = takeSnapshot();
+  const added = [];
+  for (let lv = 1; lv <= level; lv++) {
+    if (!owned.has(lv)) { toggleLevel(emoteId, lv); added.push(lv); }
+  }
   renderList();
+  if (added.length > 1) {
+    const e = EMOTES.find(x => x.id === emoteId);
+    showUndoSnack(tpl(t('「{name}」をLv{n}まで所持にしました', 'Marked “{name}” up to Lv{n}'), { name: e ? emoteName(e) : emoteId, n: level }), snap);
+  }
 }
 // ↩️ 取り消し: 実行の直前に所持（emoteOwned_v1）と入手履歴（emoteAcquireLog_v1）を両方控え、戻す時は両方を一緒に戻す
 // （片方だけ戻って食い違うことがないように）。控えはメモリ上だけ
@@ -578,7 +616,17 @@ function renderList() {
   const filtered = getFilteredEmotesFromDom(data);
   const recentAcquireMap = buildLatestAcquireMap();
 
-  if (sortOrder === 'pctDesc' || sortOrder === 'pctAsc') {
+  if (sortOrder === 'recentDesc') {
+    const order = new Map(EMOTES.map((e, i) => [e.id, i]));
+    const at = id => (recentAcquireMap[id] ? new Date(recentAcquireMap[id]).getTime() : NaN);
+    filtered.sort((a, b) => {
+      const ta = at(a.id), tb = at(b.id);
+      const ha = !isNaN(ta), hb = !isNaN(tb);
+      if (ha && hb && ta !== tb) return tb - ta;
+      if (ha !== hb) return ha ? -1 : 1;
+      return order.get(a.id) - order.get(b.id);
+    });
+  } else if (sortOrder === 'pctDesc' || sortOrder === 'pctAsc') {
     const pctOf = e => e.maxLevel > 0 ? (data[e.id] || []).length / e.maxLevel : 0;
     filtered.sort((a, b) => {
       const diff = pctOf(a) - pctOf(b);
@@ -689,6 +737,55 @@ function renderHeaderProgress(stats) {
   });
   titleEl.hidden = !best;
   if (best) titleEl.innerHTML = `${best.title.icon} ${tpl(t('次の称号「{name}」まで {gap}', 'Next title “{name}”: {gap}'), { name: escapeHtml(L(best.title)), gap: best.g.text(best.g.left) })}`;
+}
+
+/* ================================================================
+   📈 達成率の推移（emoteCompletionHistory_v1。記録は mount 時に1日1件のまま、ここでは読むだけ）
+   features/item/history-chart.js と同じく自前のSVGで描く。記録が2件未満の時は枠ごと出さない。
+   ================================================================ */
+function historyChartSvg(points) {
+  const W = 320, H = 120, L = 34, R = 8, T = 8, B = 20;
+  const t0 = Date.parse(points[0].date), t1 = Date.parse(points[points.length - 1].date);
+  const span = Math.max(1, t1 - t0);
+  const vals = points.map(p => p.v);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = Math.max(1, (hi - lo) * 0.2);
+  lo = Math.max(0, Math.floor(lo - pad)); hi = Math.min(100, Math.ceil(hi + pad));
+  if (hi - lo < 2) { hi = Math.min(100, lo + 2); lo = Math.max(0, hi - 2); }
+  const x = d => L + ((Date.parse(d) - t0) / span) * (W - L - R);
+  const y = v => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const pts = points.map(p => [x(p.date), y(p.v)]);
+  const line = pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a.toFixed(1)},${b.toFixed(1)}`).join('');
+  const area = `${line}L${pts[pts.length - 1][0].toFixed(1)},${H - B}L${pts[0][0].toFixed(1)},${H - B}Z`;
+  const ticks = [lo, (lo + hi) / 2, hi];
+  const dots = points.length <= 40 ? pts.map(([a, b]) => `<circle class="em-hc-dot" cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2.6"/>`).join('') : '';
+  return `<svg class="em-hc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-hidden="true">
+    ${ticks.map(v => `<line class="em-hc-grid" x1="${L}" x2="${W - R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="em-hc-axis" x="${L - 5}" y="${(y(v) + 3).toFixed(1)}" text-anchor="end">${Math.round(v)}%</text>`).join('')}
+    <path class="em-hc-area" d="${area}"/>
+    <path class="em-hc-line" d="${line}"/>
+    ${dots}
+    <text class="em-hc-axis" x="${L}" y="${H - 5}">${histMd(points[0].date)}</text>
+    <text class="em-hc-axis" x="${W - R}" y="${H - 5}" text-anchor="end">${histMd(points[points.length - 1].date)}</text>
+  </svg>`;
+}
+function histMd(date) { const [, m, d] = String(date).split('-').map(Number); return `${m}/${d}`; }
+function renderHistoryChart() {
+  const slot = containerEl && containerEl.querySelector('#emHistorySlot');
+  if (!slot) return;
+  const points = loadCompletionHistory()
+    .filter(r => r && typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && typeof r.pct === 'number')
+    .map(r => ({ date: r.date, v: r.pct }));
+  if (points.length < 2) { slot.innerHTML = ''; return; }
+  const first = points[0], last = points[points.length - 1];
+  const diff = Math.round((last.v - first.v) * 10) / 10;
+  const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
+  const summary = tpl(t('{d1} {v1}% → {d2} {v2}%（{sign}{diff}ポイント）', '{d1} {v1}% → {d2} {v2}% ({sign}{diff} pts)'), { d1: histMd(first.date), v1: f1(first.v), d2: histMd(last.date), v2: f1(last.v), sign: diff >= 0 ? '+' : '', diff: f1(diff) });
+  slot.innerHTML = `
+    <details class="em-history">
+      <summary><svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg><span class="em-history-title">${t('達成率の推移', 'Completion trend')}</span><span class="em-history-sum">${escapeHtml(summary)}</span></summary>
+      ${historyChartSvg(points)}
+      <p class="em-history-note">${tpl(t('開いた日ごとに1件記録しています（{n}日分）', 'Recorded once per day you open this page ({n} days)'), { n: points.length })}</p>
+    </details>`;
 }
 
 /* 折りたたんでいても、有効な絞り込みの件数と［クリア］を見せる */
@@ -1075,6 +1172,31 @@ function injectStyles() {
 .em-log-empty { font-size: 12.5px; color: var(--hub-text-2); padding: 10px 2px; line-height: 1.6; }
 .em-log-count { text-align: right; font-size: 11.5px; color: var(--hub-text-2); margin-top: 10px; }
 .em-log-count .em-stat-num { color: var(--hub-text); font-weight: 700; }
+
+/* 積み上げ入力のスイッチ */
+.emote-view .em-list-header-row-controls { flex-wrap: wrap; }
+.emote-view .em-fill-switch { display: inline-flex; align-items: center; gap: 7px; margin-right: auto; min-height: 36px; cursor: pointer; font-size: 12.5px; font-weight: 700; color: var(--text); letter-spacing: 0.02em; }
+.emote-view .em-fill-switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.emote-view .em-fill-track { position: relative; width: 38px; height: 22px; border-radius: 11px; background: var(--text-3); flex-shrink: 0; transition: background 0.15s; }
+.emote-view .em-fill-track::after { content: ''; position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25); transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.emote-view .em-fill-switch input:checked + .em-fill-track { background: var(--green); }
+.emote-view .em-fill-switch input:checked + .em-fill-track::after { transform: translateX(16px); }
+.emote-view .em-fill-switch input:focus-visible + .em-fill-track { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* 達成率の推移（折りたたみ） */
+.emote-view .em-history { margin-top: 12px; background: var(--card); border-radius: var(--r); padding: 12px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); }
+.emote-view .em-history summary { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 28px; cursor: pointer; list-style: none; }
+.emote-view .em-history summary::-webkit-details-marker { display: none; }
+.emote-view .em-history-title { font-size: 14px; font-weight: 700; color: var(--text); }
+.emote-view .em-history-sum { margin-left: auto; font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.emote-view .em-history[open] .em-hc-svg { animation: emOpen 0.22s cubic-bezier(0.25, 1, 0.5, 1); }
+.emote-view .em-hc-svg { display: block; width: 100%; height: auto; margin-top: 10px; overflow: visible; }
+.emote-view .em-hc-grid { stroke: var(--sep); stroke-width: 1; }
+.emote-view .em-hc-axis { fill: var(--text-2); font-size: 10px; font-variant-numeric: tabular-nums; }
+.emote-view .em-hc-area { fill: var(--orange); opacity: 0.12; }
+.emote-view .em-hc-line { fill: none; stroke: var(--orange); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.emote-view .em-hc-dot { fill: var(--card); stroke: var(--orange); stroke-width: 2; }
+.emote-view .em-history-note { margin-top: 6px; font-size: 12px; color: var(--text-2); letter-spacing: 0.02em; }
 
 .emote-view .em-snack-slot { position: fixed; left: 0; right: 0; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 2000; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
 .emote-view .em-snack {

@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.29.4',
+    version: '2026.11.29.5',
     title: { ja: '創作物管理ツールを見やすく・使いやすく、エモート所持率管理を見やすく', en: 'A clearer, easier Creation Manager and a clearer Emote tracker' },
     date: '2026-11-29',
     items: [
@@ -20,6 +20,7 @@ export const CHANGELOG = [
       { type: 'improve', ja: '創作物管理ツールの使い勝手を見直しました。検索・エリア・ジャンルの絞り込みと並び順（期限が近い順・設置日が新しい順・エリア順・メモ順）を一覧の先頭の1か所にまとめ、「◯件表示／全◯件」を出します。消滅カレンダーも一覧のエリアの絞り込みに合わせて表示します。「新しい設置物を追加」は一覧の下に常に出し、押すと追加したカードへ移ってメモ欄が開きます。保留中のものには「保留を解除」（設置日はそのまま）を付けました。今日再設置・保留・保留を解除・削除と一括操作の後には、8秒間「元に戻す」が出ます。編集は自動で保存され、「保存しました」と出ます。保存できなかった時はお知らせします。写真は押すと大きく表示します。', en: 'Creation Manager is easier to use: search, area, genre and sort (soonest expiry, newest, area, memo) are in one place at the top of the list with a "shown / total" count, and the expiry calendar follows the list’s area filter. "Add New Placement" stays at the bottom of the list and jumps to the new card with its memo field open. Suspended items have "Unsuspend" (keeps the placed date). Re-place, suspend, unsuspend, delete and bulk actions show "Undo" for 8 seconds. Edits save automatically with a "Saved" note, and you are told if saving fails. Tap a photo to view it larger.', route: 'share' },
       { type: 'new', ja: '創作物管理ツールに便利な機能を足しました。カードの「複製」で、メモ・ジャンル・エリア・写真を引き継いで今日の設置日で追加できます。直前に直したエリア・ジャンルのまま追加する「前回と同じ（草原・メモリー）で追加」も出ます。現在の状態には「次の消滅: 12/1（火）・あと2日・1件」を出し、押すとその場所へ移ります。消滅カレンダーは、同じ日に2件以上消える日に件数を出します。', en: 'New in Creation Manager: "Duplicate" adds a copy (memo, genre, area, photo) placed today, and "Add with the same …" reuses the area and genre you just edited. The status card shows the next expiry date and count (tap to jump there), and the calendar shows a count on days when two or more expire.', route: 'share' },
       { type: 'improve', ja: 'エモート所持率管理を見やすくしました。全体の達成率に進捗バーと「コンプリートまで あと◯レベル（未所持◯種）」「次の称号まで」を出し、案内人エモートは同じカードの細い1行にしました。絞り込みは「絞り込み」ボタンで開く形にして一覧を上へ寄せ、同じ意味だった「種別」は「入手方法」にまとめました（Xで共有・入手履歴などのボタンは一覧の下へ移しました）。1レベルでも持っているエモートはアイコンをカラーで出し、グリッドには「3/4」のように所持数を出します。「絞り込み結果を全部所持にする」は確認してから実行し、個別の「全部所持」「所持解除」とあわせて8秒間「元に戻す」が出ます。保存しているデータはそのままです。', en: 'The Emote tracker is clearer: a progress bar with "levels to go" and the next title, a slim Guide row, filters folded behind a "Filters" button (Type merged into Source; share and log buttons moved below the list), color icons once you own any level, a "3/4" count on grid tiles, and a confirmation plus 8-second Undo for "mark filtered as owned" and per-emote "Own all"/"Clear". Your saved data is unchanged.', route: 'emote' },
+      { type: 'new', ja: 'エモート所持率管理に「積み上げ入力」を足しました（一覧の上のスイッチ。既定はオフ）。オンにすると、まだ持っていないLvを押した時にLv1からそのLvまでをまとめて所持にします（持っているLvを押した時は、これまでどおりそのLvだけを外します）。並び替えに「最近入手した順」、所持状態の絞り込みに「最近入手（3日以内）」を足しました。全体の達成率の下には「達成率の推移」を出し、開くとグラフで見られます（記録が2日分たまると出ます）。', en: 'Emote tracker: a "Fill up" switch above the list (off by default) marks Lv1 up to the level you tap as owned; tapping an owned level still clears just that level. New "Most recently acquired" sort and "Recently acquired (3 days)" filter, and a "Completion trend" graph under your overall rate once there are two days of records.', route: 'emote' },
     ],
   },
   {
