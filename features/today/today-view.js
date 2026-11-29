@@ -69,7 +69,7 @@ export function mount(container, sub) {
     brief = ed.getTodayBrief;
     emotes = em.EMOTES || [];
     dc = dcMod;
-    dc.mount(root().querySelector('.td-sheet'), { embedded: true, labLinks: true });
+    dc.mount(root().querySelector('.td-sheet'), { embedded: true, labLinks: true, onChange: updateSummary });
     render();
     root().querySelector('.td-top').addEventListener('click', onClick);
     root().querySelector('.td-after').addEventListener('click', onClick);
@@ -125,6 +125,7 @@ function render() {
       <h1 class="fun-h1"><svg class="inline-icon" width="22" height="22" aria-hidden="true"><use href="#i-sparkle"/></svg>${t('デイリーチェックシート', 'Daily Checklist')}</h1>
       <p class="fun-lead">${t(`ゲームの日付で${p.month}月${p.day}日。デイリーリセットまで`, `Game day ${p.month}/${p.day}. Daily reset in`)} <b class="td-reset" data-cd="reset">${cd(b.nextReset)}</b></p>
     </header>
+    <button type="button" class="td-summary" data-act="to-sheet" aria-label="${t('チェックシートへ移動', 'Go to the checklist')}"></button>
 
     <section class="td-grid">
       <div class="td-tile"><span class="td-tile-label">${t('大キャンドル', 'Big candle')}</span><span class="td-tile-value">${escapeHtml(L(b.grand))}</span></div>
@@ -141,7 +142,30 @@ function render() {
     ${omikujiHtml()}
     ${omikujiBookHtml(gameDayKey())}`;
   r.querySelector('.td-after').innerHTML = extrasHtml() + '<div class="td-ago-host"></div>';
+  if (dc && dc.getSummary) updateSummary(dc.getSummary());
   renderOneYearAgo();
+}
+
+/* 見出しの下の要約（今のシートの今日の進み具合と連続記録）。チェックシート側が変わるたびに呼ばれる。
+   ここは要約だけ。詳しい進み具合のバーと連続記録・記録カレンダーはシートのツールバーの中にある */
+function updateSummary(sum) {
+  const el = root() && root().querySelector('.td-summary');
+  if (!el || !sum) return;
+  const fire = '<svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-flame"/></svg>';
+  const main = sum.complete
+    ? `<span class="td-sum-main is-done">✓ ${t('今日は完了', 'Done for today')}</span>`
+    : sum.goals.total
+      ? `<span class="td-sum-main">${t('今日の目標', "Today's goals")} <b>${sum.goals.done}</b>/${sum.goals.total}</span>`
+      : `<span class="td-sum-main">${t('チェックした行', 'Rows checked')} <b>${sum.rows.done}</b>/${sum.rows.total}</span>`;
+  const streak = sum.streak > 0
+    ? `<span class="td-sum-streak${sum.recordedToday ? '' : ' is-pending'}">${fire}${t(`${sum.streak}日連続`, `${sum.streak}-day streak`)}</span>` : '';
+  el.innerHTML = `<span class="td-sum-title">${escapeHtml(sum.title)}</span>${main}${streak}<span class="td-sum-go">${t('シートへ', 'Open')}<svg class="inline-icon" width="13" height="13" aria-hidden="true"><use href="#i-chevron-right"/></svg></span>`;
+}
+function scrollToSheet() {
+  const sec = root() && root().querySelector('.td-sheet-sec');
+  if (!sec) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sec.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
 }
 
 // 「1年前の今日」（features/today/today-memories.js）。記録が無い日は何も出さない
@@ -248,6 +272,7 @@ function onClick(e) {
   const btn = e.target.closest('[data-act]');
   if (!btn) return;
   const act = btn.dataset.act;
+  if (act === 'to-sheet') { scrollToSheet(); return; }
   if (act === 'draw') {
     drawOmikuji(emotes, getActiveProfileId());
     render();

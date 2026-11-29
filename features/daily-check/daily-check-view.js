@@ -138,10 +138,12 @@ let onAfterPrint = null;
 // opts.labLinks: 埋め込んだ時も「試作中の機能」への入口を出す（#/daily-check の画面で使う）
 let embedded = false;
 let showLabLinks = false;
+let onSummaryChange = null; // 埋め込み先（今日の要点の画面）へ「進み具合が変わった」を知らせる
 export function mount(container, opts) {
   injectStylesheet();
   containerEl = container;
   embedded = !!(opts && typeof opts === 'object' && opts.embedded);
+  onSummaryChange = (opts && typeof opts.onChange === 'function') ? opts.onChange : null;
   showLabLinks = !embedded || !!(opts && opts.labLinks);
   editing = false;
   styling = false;
@@ -159,6 +161,7 @@ export function mount(container, opts) {
 }
 
 export function unmount() {
+  onSummaryChange = null;
   clearInterval(tickTimer); tickTimer = null;
   flushSave();
   if (onAfterPrint) { window.removeEventListener('afterprint', onAfterPrint); onAfterPrint = null; }
@@ -377,11 +380,16 @@ function onTick() {
   else updateResetInfo();
 }
 function two(n) { return String(n).padStart(2, '0'); }
+// 残り時間の常時表示は、埋め込み先（今日の要点の画面）の見出しの1か所だけ。ここは日時だけにする
+// （単独で開いた時は見出しに残り時間が無いので、従来どおり残り時間も出す）
 function resetInfoText() {
+  const sheet = doc && activeSheet();
+  if (sheet && !sheet.autoReset) return t('このシートは自動リセットしません', 'Auto reset is off for this sheet');
   const next = nextReset();
+  const at = `${next.getMonth() + 1}/${next.getDate()} ${two(next.getHours())}:${two(next.getMinutes())}`;
+  if (embedded) return t(`次の自動リセット ${at}`, `Next reset ${at}`);
   const ms = Math.max(0, next - Date.now());
   const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
-  const at = `${next.getMonth() + 1}/${next.getDate()} ${two(next.getHours())}:${two(next.getMinutes())}`;
   return t(`次の自動リセット ${at}（あと${h}時間${m}分）`, `Next reset ${at} (in ${h}h ${m}m)`);
 }
 function updateResetInfo() {
@@ -437,6 +445,40 @@ function sheetComplete(sheet) {
   return secs.length > 0 && secs.every(sec => sectionDone(sheet, sec));
 }
 
+// 目標が無いシート用: 1つでもチェックした行の数／チェックのある全行の数（目標の数とは別物）
+function rowsChecked(sheet) {
+  let done = 0, total = 0;
+  sheet.sections.forEach(sec => sec.rows.forEach(r => {
+    if (!r.opts.length) return;
+    total++;
+    const c = rowChecks(sheet, r.id, false);
+    if (r.opts.some((o, i) => c[i])) done++;
+  }));
+  return { done, total };
+}
+/** 今のシートの今日の進み具合と連続記録（表示用にその場で計算する。保存はしない） */
+export function getSummary() {
+  if (!doc || !chk) return null;
+  const sheet = activeSheet();
+  const g = progress(sheet);
+  const rows = rowsChecked(sheet);
+  const log = loadLog();
+  return {
+    title: sheet.title || t('無題のシート', 'Untitled'),
+    goals: g, rows, complete: sheetComplete(sheet),
+    streak: currentStreak(log), recordedToday: !!log.days[dayKeyNow()],
+  };
+}
+function notifySummary() { if (onSummaryChange) { try { onSummaryChange(getSummary()); } catch (e) { /* 表示だけなので無視 */ } } }
+// タブに出す今日の状態: 済んだら✓、一部だけなら「済み／全体」（目標があれば目標の数、無ければ行の数）
+function tabBadgeHtml(s) {
+  if (sheetComplete(s)) return `<span class="dc-tab-badge is-done" aria-label="${escapeHtml(t('今日は完了', 'Done today'))}">✓</span>`;
+  const g = progress(s);
+  const c = g.total ? g : rowsChecked(s);
+  if (!c.done) return '';
+  return `<span class="dc-tab-badge" aria-label="${escapeHtml(t(`${c.done}/${c.total} 済み`, `${c.done}/${c.total} done`))}">${c.done}/${c.total}</span>`;
+}
+
 function sheetVars(style) {
   const c = COLORS[style.color];
   return `--dc-accent:${c.accent};--dc-soft:${c.soft};--dc-paper:${c.paper};--dc-ink:${c.ink};--dc-line:${c.line};`;
@@ -468,6 +510,7 @@ function render() {
       </footer>`}
     </div>
     <div class="dc-print-area" aria-hidden="true"></div>`;
+  notifySummary();
 }
 
 // 🧪 試作中の機能への入口（非公開の機能はここからだけ開ける。「今日やること」に埋め込んだ時は出さない）
@@ -480,7 +523,7 @@ function labLinksHtml() {
 }
 
 function tabsHtml(sheet) {
-  const tabs = doc.sheets.map(s => `<button type="button" class="dc-tab${s.id === sheet.id ? ' on' : ''}" data-act="tab" data-id="${escapeHtml(s.id)}" aria-pressed="${s.id === sheet.id}">${escapeHtml(s.title || t('無題のシート', 'Untitled'))}</button>`).join('');
+  const tabs = doc.sheets.map(s => `<button type="button" class="dc-tab${s.id === sheet.id ? ' on' : ''}" data-act="tab" data-id="${escapeHtml(s.id)}" aria-pressed="${s.id === sheet.id}"><span class="dc-tab-name">${escapeHtml(s.title || t('無題のシート', 'Untitled'))}</span>${tabBadgeHtml(s)}</button>`).join('');
   return `<nav class="dc-tabs" aria-label="${escapeHtml(t('シート', 'Sheets'))}">${tabs}<button type="button" class="dc-tab dc-tab-add" data-act="add-sheet">＋ ${escapeHtml(t('新しいシート', 'New sheet'))}</button></nav>`;
 }
 
@@ -509,16 +552,19 @@ function toolbarHtml(sheet) {
           <button type="button" class="dc-btn${editing ? ' on' : ''}" data-act="toggle-edit" aria-pressed="${editing}">${btnIcon('edit')}${escapeHtml(editing ? t('編集を終える', 'Done editing') : t('項目を編集', 'Edit items'))}</button>
           <button type="button" class="dc-btn${styling ? ' on' : ''}" data-act="toggle-style" aria-pressed="${styling}">${btnIcon('palette')}${escapeHtml(t('着せ替え・印刷設定', 'Style & print'))}</button>
         </div>
-        <div class="dc-act-group" role="group" aria-label="${escapeHtml(t('書き出す', 'Export'))}">
-          <button type="button" class="dc-btn primary" data-act="print">${PRINT_ICON}${escapeHtml(t('印刷する', 'Print'))}</button>
-          <button type="button" class="dc-btn" data-act="pdf">${PDF_ICON}${escapeHtml(t('PDFで保存', 'Save as PDF'))}</button>
-          <button type="button" class="dc-btn" data-act="share">${btnIcon('image')}${escapeHtml(t('画像で保存・共有', 'Save / share image'))}</button>
+        <div class="dc-act-group dc-act-export" role="group" aria-label="${escapeHtml(t('書き出す', 'Export'))}">
+          <span class="dc-act-label">${escapeHtml(t('書き出す', 'Export'))}</span>
+          <button type="button" class="dc-btn dc-btn-sm" data-act="print">${PRINT_ICON}${escapeHtml(t('印刷する', 'Print'))}</button>
+          <button type="button" class="dc-btn dc-btn-sm" data-act="pdf">${PDF_ICON}${escapeHtml(t('PDFで保存', 'Save as PDF'))}</button>
+          <button type="button" class="dc-btn dc-btn-sm" data-act="share">${btnIcon('image')}${escapeHtml(t('画像で保存・共有', 'Save / share image'))}</button>
+        </div>
+        <div class="dc-act-group dc-act-danger">
           <button type="button" class="dc-btn danger dc-btn-quiet" data-act="sheet-del">${btnIcon('trash')}${escapeHtml(t('このシートを削除', 'Delete sheet'))}</button>
         </div>
       </div>${goalHint}
       ${streakHtml()}
       <div class="dc-reset">
-        <span class="dc-reset-next">${escapeHtml(resetInfoText())}</span>
+        ${sheet.autoReset ? `<span class="dc-reset-next">${escapeHtml(resetInfoText())}</span>` : ''}
         <span class="dc-reset-note">${escapeHtml(sheet.autoReset
     ? t('毎日 日本時間16時（サマータイム中）・17時（それ以外）にチェックが外れます', 'Checks clear daily at the in-game reset (4 pm JST in daylight time, 5 pm otherwise)')
     : t('このシートは自動リセットしません', 'Auto reset is off for this sheet'))}</span>
@@ -1079,7 +1125,7 @@ function onInput(ev) {
   }
   if (kind === 'sheet-title') {
     sheet.title = el.value;
-    const tab = viewRoot().querySelector('.dc-tab.on');
+    const tab = viewRoot().querySelector('.dc-tab.on .dc-tab-name');
     if (tab) tab.textContent = el.value || t('無題のシート', 'Untitled');
   } else if (kind === 'sec-title') {
     const sec = sheet.sections.find(s => s.id === el.dataset.s);
@@ -1163,7 +1209,14 @@ function burst(anchor, count = 6) {
 
 function refreshProgress() {
   const root = viewRoot();
-  const p = progress(activeSheet());
+  const sheet = activeSheet();
+  const tabOn = root.querySelector('.dc-tab.on');
+  if (tabOn) {
+    tabOn.querySelector('.dc-tab-badge')?.remove();
+    tabOn.insertAdjacentHTML('beforeend', tabBadgeHtml(sheet));
+  }
+  notifySummary();
+  const p = progress(sheet);
   if (!p.total) return;
   const numEl = root.querySelector('.dc-progress-num b');
   if (numEl) numEl.textContent = p.done;

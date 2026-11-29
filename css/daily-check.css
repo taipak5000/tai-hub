@@ -30,6 +30,16 @@
 }
 .daily-check-view .dc-tab.on { background: var(--hub-accent); border-color: var(--hub-accent); color: #fff; }
 .daily-check-view .dc-tab-add { color: var(--hub-accent); border-style: dashed; }
+/* タブの今日の状態（済んだら✓、一部なら 済み/全体） */
+.daily-check-view .dc-tab { display: inline-flex; align-items: center; gap: 6px; }
+.daily-check-view .dc-tab-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.daily-check-view .dc-tab-badge {
+  flex-shrink: 0; min-width: 18px; padding: 1px 6px; border-radius: 999px; background: var(--hub-accent-bg); color: var(--hub-accent-ink);
+  font-size: 11px; font-weight: 800; line-height: 1.5; text-align: center; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+}
+.daily-check-view .dc-tab-badge.is-done { background: #34C759; color: #fff; }
+.daily-check-view .dc-tab.on .dc-tab-badge { background: rgba(255,255,255,0.28); color: #fff; }
+.daily-check-view .dc-tab.on .dc-tab-badge.is-done { background: #fff; color: #1C7332; }
 .daily-check-view .dc-tab:active, .daily-check-view .dc-btn:active, .daily-check-view .dc-chip:active, .daily-check-view .dc-mini:active { transform: scale(0.97); }
 
 /* ── 進捗・ボタン・リセット表示 ── */
@@ -62,6 +72,12 @@
 /* 「整える」と「書き出す」の2つのまとまり。まとまりの間は細い線で区切る */
 .daily-check-view .dc-act-group { display: flex; flex-wrap: wrap; gap: 6px; }
 .daily-check-view .dc-act-group + .dc-act-group { padding-top: 8px; border-top: 0.5px solid var(--hub-sep); }
+/* 書き出し（印刷・PDF・画像）は毎日は使わないので一段小さく。削除は末尾に一番弱く */
+.daily-check-view .dc-act-export { align-items: center; }
+.daily-check-view .dc-act-label { width: 100%; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--hub-text-2); }
+.daily-check-view .dc-btn.dc-btn-sm { min-height: 32px; padding: 6px 12px 6px 10px; font-size: 12.5px; font-weight: 600; }
+.daily-check-view .dc-act-danger { justify-content: flex-end; }
+.daily-check-view .dc-act-group.dc-act-danger { border-top: 0; padding-top: 0; }
 /* ボタンは枠線なしの、ころんとした塗りのピル */
 .daily-check-view .dc-btn {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
