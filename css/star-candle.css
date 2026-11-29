@@ -464,3 +464,9 @@
   .star-candle-view .sc-goal-bar, .sc-goal-card .pf-icon-btn { border: 1px solid var(--cream); }
   .sc-goal-row-summary, .sc-goal-hint { color: var(--cream); }
 }
+
+/* ── ページ上部のサマリー行（2026-11-29）: 既存の .sc-card と .sc-stat-line をそのまま使い、余白だけ詰める ── */
+.star-candle-view .sc-summary-card { padding: 11px 18px; cursor: pointer; }
+.star-candle-view .sc-summary-card .sc-stat-line { margin: 0; font-size: 13px; color: var(--cream); font-weight: 700; line-height: 1.6; }
+.star-candle-view .sc-summary-card:active { transform: scale(0.99); }
+.star-candle-view .sc-summary-card:has(.sc-stat-line:empty) { display: none; }

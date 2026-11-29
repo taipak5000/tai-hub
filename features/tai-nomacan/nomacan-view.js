@@ -231,6 +231,8 @@ function renderShell() {
 
         <div class="one-year-ago-banner" id="oneYearAgoBanner" role="status" aria-live="polite"></div>
 
+        <div class="card nm-summary-card" id="nmSummary" role="button" tabindex="0" aria-label="${escapeHtml(tt('結果へ移動', 'Jump to the result'))}"><p class="stat-line" id="nmSummaryText"></p></div>
+
         <section class="card">
           <h2>${t('goal.heading')}</h2>
           <div class="goal-switch-bar" id="goalSwitchBar"></div>
@@ -418,6 +420,8 @@ function cacheEls() {
     finishTodayBtn: q('nmFinishTodayBtn'),
     candleFill: q('nmCandleFill'),
     resultContent: q('nmResultContent'),
+    summary: q('nmSummary'),
+    summaryText: q('nmSummaryText'),
     goalPaceOverrideCheckbox: q('nmGoalPaceOverrideCheckbox'),
     goalPaceOverrideInput: q('nmGoalPaceOverrideInput'),
     goalPaceOverrideInputWrap: q('nmGoalPaceOverrideInputWrap'),
@@ -549,6 +553,15 @@ function wireEvents() {
       els.dailyRate.dispatchEvent(new Event('input', { bubbles: true }));
     });
   }
+  // ページ上部のサマリー行: 押すと結果カードへ移る
+  const jumpToResult = () => {
+    const card = els.resultContent.closest('section') || els.resultContent;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.style.scrollMarginTop = 'calc(12px + var(--update-bar-h, 0px))'; // 上端の「新しいバージョン」の帯に隠れないように
+    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  els.summary.addEventListener('click', jumpToResult);
+  els.summary.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); jumpToResult(); } });
   els.resultContent.addEventListener('click', (ev) => {
     const btn = ev.target.closest ? ev.target.closest('#nmApplyRequiredPaceBtn') : null;
     if (!btn) return;
@@ -1036,6 +1049,12 @@ function update() {
   const remaining = effectiveTarget - current;
   const usageNote = plannedUsage > 0 ? t(S.isOnePlural(plannedUsage) ? 'result.usageNoteOne' : 'result.usageNote', { amount: S.fmt(plannedUsage) }) : '';
   let html = '';
+  // ページ上部のサマリー行（結果カードと同じ値を使う。別の式は作らない）
+  let summary = '';
+  const daysAndDate = (days, date) => !isNaN(date.getTime())
+    ? tt(`今のペースで約${S.fmt(days)}日（${S.jpDateShort(date)}ごろ）`, `about ${S.fmt(days)} day${days === 1 ? '' : 's'} at this pace (around ${S.jpDateShort(date)})`)
+    : tt('今のペースではかなり先になります', 'a long way off at this pace');
+  const remainingText = () => tt(`目標まで あと${S.fmt(remaining)}本`, `${S.fmt(remaining)} to go`);
   const dailyLine = t(S.isOnePlural(totalDaily) ? 'result.dailyLineTemplateOne' : 'result.dailyLineTemplate', { n: S.fmt(totalDaily) }) +
     (heartCost > 0 ? t('result.dailyLineDetailTemplate', { gained: S.fmt(dailyRate), cost: S.fmt(heartCost), gainedUnit: t(dailyRate === 1 ? 'goal.unitOne' : 'goal.unit'), costUnit: t(S.isOnePlural(heartCost) ? 'goal.unitOne' : 'goal.unit') }) : '');
 
@@ -1057,6 +1076,7 @@ function update() {
   if (target <= 0) {
     // 目標本数が未入力でも、1日の集めペースが設定されていれば「このペースなら何日後にどれくらい貯まるか」の
     // 見込みだけは示す。ペース自体が0（ハート消費で相殺されている場合を含む）の時だけ従来の案内に留める
+    summary = tt('目標本数を入れると、達成までの日数が出ます', 'Enter a target to see how many days are left');
     if (totalDaily > 0) {
       const weekTotal = current + totalDaily * 7;
       const monthTotal = current + totalDaily * 30;
@@ -1070,6 +1090,7 @@ function update() {
       html = '<p class="state-message">' + t('result.enterTarget') + '</p>';
     }
   } else if (remaining <= 0) {
+    summary = tt('目標本数を達成しています', 'Goal reached');
     html =
       '<p class="state-message achieved">' + t('result.achieved') + '</p>' +
       '<p class="breakdown">' + t('result.achievedBreakdown', { current: S.fmt(current), target: S.fmt(effectiveTarget), usageNote, currentUnit: t(S.isOnePlural(current) ? 'goal.unitOne' : 'goal.unit'), targetUnit: t(S.isOnePlural(effectiveTarget) ? 'goal.unitOne' : 'goal.unit') }) + '</p>';
@@ -1088,8 +1109,10 @@ function update() {
     // 反映した直後に「目標日より1日遅れる」と並ぶことがある。その表示でも間に合う所まで0.5ずつ上げる
     while (neededPaceClamped < 25 && neededPaceClamped - heartCost > 0 && etaDiffDays(neededPaceClamped - heartCost).diffDays > 0) neededPaceClamped += 0.5;
     let etaLine = '';
+    if (!(totalDaily > 0)) summary = remainingText() + tt('・今のペースでは増えません', ' · not growing at this pace');
     if (totalDaily > 0) {
       const { etaDate, diffDays } = etaDiffDays(totalDaily);
+      summary = remainingText() + tt('・', ' · ') + daysAndDate(Math.ceil(remaining / totalDaily), etaDate) + (isOnPace ? '' : tt('・目標日に足りない見込み', ' · short of the target date'));
       etaLine = '<p class="stat-line">' + t('result.etaAtCurrentPaceTemplate', { date: S.jpDateShort(etaDate) }) +
         (diffDays < 0 ? t(Math.abs(diffDays) === 1 ? 'result.etaEarlyTemplateOne' : 'result.etaEarlyTemplate', { n: Math.abs(diffDays) })
           : diffDays > 0 ? t(diffDays === 1 ? 'result.etaLateTemplateOne' : 'result.etaLateTemplate', { n: diffDays })
@@ -1111,6 +1134,7 @@ function update() {
       '<p class="breakdown">' + dailyLine + '<br>' + t('result.progressLineTemplate', { pct: Math.round(progressPct) }) + '</p>' +
       '<p class="note">' + t('result.footnoteTargetDate') + '</p>';
   } else if (totalDaily <= 0) {
+    if (!summary) summary = remainingText() + tt('・今のペースでは増えません', ' · not growing at this pace');
     const warnMsg = heartCost > 0 ? t('result.warnHeart') : t('result.warnZero');
     html =
       '<p class="state-message warning">' + warnMsg + '</p>' +
@@ -1121,6 +1145,7 @@ function update() {
     const estDate = new Date(Date.now() + daysNeeded * 86400000);
     const estDateValid = !isNaN(estDate.getTime());
     const goalDateLineHtml = estDateValid ? t('result.goalDateLineTemplate', { date: S.jpDate(estDate) }) : t('result.goalDateTooFarTemplate');
+    summary = remainingText() + tt('・', ' · ') + daysAndDate(daysNeeded, estDate);
     html =
       '<div class="hero-stat">' + t(daysNeeded === 1 ? 'result.heroDaysTemplateOne' : 'result.heroDaysTemplate', { n: S.fmt(daysNeeded) }) + '</div>' +
       (weeksNeeded > 0 ? '<p class="stat-line">' + t(weeksNeeded === 1 ? 'result.aboutWeeksTemplateOne' : 'result.aboutWeeksTemplate', { n: S.fmt(weeksNeeded) }) + '</p>' : '') +
@@ -1132,6 +1157,7 @@ function update() {
   }
 
   els.resultContent.innerHTML = html;
+  els.summaryText.textContent = summary;
   History.renderTrendChart();
   renderPaceSuggestion();
 }

@@ -243,6 +243,8 @@ function renderShell() {
           <button type="button" class="sc-one-year-ago-close" id="scOneYearAgoCloseBtn" aria-label="${t('oneYearAgo.closeAriaLabel')}"><svg class="inline-icon" width="16" height="16"><use href="#i-close"/></svg></button>
         </div>
 
+        <div class="sc-card sc-summary-card" id="scSummary" role="button" tabindex="0" aria-label="${tt('結果へ移動', 'Jump to the result')}"><p class="sc-stat-line" id="scSummaryText"></p></div>
+
         <section class="sc-card">
           <h2>${t('goal.heading')}</h2>
           <div class="sc-goal-bar" id="scGoalBar"></div>
@@ -415,6 +417,8 @@ function cacheEls() {
     candleFill: q('scCandleFill'),
     resultContent: q('scResultContent'),
     goalBar: q('scGoalBar'),
+    summary: q('scSummary'),
+    summaryText: q('scSummaryText'),
   };
 }
 
@@ -568,6 +572,10 @@ function scMilestonesHtml(current, target, totalWeekly) {
   return '<div class="sc-milestone-box"><div class="sc-milestone-heading">' + t('result.milestonesHeading') + '</div>' + rows + '</div>';
 }
 
+function shortDate(d) {
+  return CURRENT_LANG === 'en' ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : `${d.getMonth() + 1}月${d.getDate()}日`;
+}
+
 function update() {
   const target = Math.max(0, parseFloat(els.target.value) || 0);
   const current = Math.max(0, parseFloat(els.current.value) || 0);
@@ -590,6 +598,9 @@ function update() {
 
   const remaining = target - current;
   let html = '';
+  // ページ上部のサマリー行（下の結果カードと同じ値を使う。別の式は作らない）
+  let summary = '';
+  const remainingText = () => tt(`目標まで あと${fmt(remaining)}本`, `${fmt(remaining)} to go`);
   let actualPaceInline = '';
   try {
     const recentDailyPace = Forecast.computeRecentDailyPace();
@@ -629,23 +640,28 @@ function update() {
 
   // 赤闇をすべて回収すると仮定した場合の達成予定日。
   let shardEstimateInfo = '';
+  let shardSummary = '';
   if (remaining > 0) {
     try {
       const shardResult = Forecast.estimateGoalDateAllShards(current, target, totalWeekly);
       if (shardResult) {
+        shardSummary = tt(`赤闇を全部取ると ${shortDate(shardResult.date)}ごろ`, `with every shard: around ${shortDate(shardResult.date)}`);
         shardEstimateInfo = `<div class="sc-shard-estimate-box">${t('result.shardEstimate', { date: jpDate(shardResult.date) })}</div>`;
       }
     } catch (err) { /* no-op */ }
   }
 
   if (target <= 0) {
+    summary = tt('目標本数を入れると、達成までの週数が出ます', 'Enter a target to see how many weeks are left');
     html = `<p class="sc-state-message">${t('result.enterTarget')}</p>`;
   } else if (remaining <= 0) {
+    summary = tt('目標本数を達成しています', 'Goal reached');
     html =
       `<p class="sc-state-message achieved">${t('result.achieved')}</p>` +
       `<p class="sc-breakdown">${t('result.achievedBreakdown', { current: fmt(current), target: fmt(target) })}</p>`;
   } else if (totalWeekly <= 0) {
     const warnMsg = drinkWeekly > 0 ? t('result.warnDrink') : t('result.warnZero');
+    summary = remainingText() + tt('・羽だけでは増えません', ' · not growing from feathers alone') + (shardSummary ? tt('／', ' / ') + shardSummary : '');
     html =
       `<p class="sc-state-message warning">${warnMsg}</p>` +
       `<p class="sc-breakdown">${t('result.remainingBreakdown', { remaining: fmt(remaining), weeklyLine })}</p>` +
@@ -657,6 +673,10 @@ function update() {
     // 目標本数が桁外れに大きいと、Date計算がミリ秒の有効範囲を超えてInvalid Dateになり得る。
     const estDateValid = !isNaN(estDate.getTime());
     const goalDateLineHtml = estDateValid ? t('result.goalDateLine', { date: jpDate(estDate) }) : t('result.goalDateTooFar');
+    summary = remainingText() + tt('・', ' · ') +
+      (estDateValid ? tt(`今のペースで約${fmt(weeksNeeded)}週間（${shortDate(estDate)}ごろ）`, `about ${fmt(weeksNeeded)} week${weeksNeeded === 1 ? '' : 's'} at this pace (around ${shortDate(estDate)})`)
+        : tt('今のペースではかなり先になります', 'a long way off at this pace')) +
+      (shardSummary ? tt('／', ' / ') + shardSummary : '');
     html =
       `<div class="sc-hero-stat">${t('result.heroPrefix')}${fmt(weeksNeeded)}<span class="sc-unit-small">${t('result.heroSuffix')}</span></div>` +
       `<p class="sc-stat-line">${goalDateLineHtml}</p>` +
@@ -668,6 +688,7 @@ function update() {
   }
 
   els.resultContent.innerHTML = html;
+  els.summaryText.textContent = summary;
 
   // 目標本数・現在本数の変更(=グラフの目標ラインや基準点)にも追従させるため、
   // 結果再計算のたびに推移グラフも再描画する。
@@ -720,6 +741,16 @@ function wireEvents() {
   });
 
   wireDatePicker();
+
+  // ページ上部のサマリー行: 押すと結果カードへ移る
+  const jumpToResult = () => {
+    const card = els.resultContent.closest('section') || els.resultContent;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    card.style.scrollMarginTop = 'calc(12px + var(--update-bar-h, 0px))'; // 上端の「新しいバージョン」の帯に隠れないように
+    card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  els.summary.addEventListener('click', jumpToResult);
+  els.summary.addEventListener('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); jumpToResult(); } });
 
   els.goalBar.addEventListener('click', (ev) => {
     if (ev.target.closest && ev.target.closest('[data-goal-open]')) openGoalModal();

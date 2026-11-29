@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.29.12',
+    version: '2026.11.29.13',
     title: { ja: '創作物管理ツール・エモート所持率管理・デイリーチェックシートを見やすく、星のキャンドル計算機に複数の目標', en: 'Clearer Creation Manager, Emote tracker and Daily Checklist; multiple Star Candle goals' },
     date: '2026-11-29',
     items: [
@@ -30,6 +30,7 @@ export const CHANGELOG = [
       { type: 'improve', ja: '星のキャンドル計算機の赤闇の予測で、実際に獲得した本数（0.5本刻み・最高報酬まで）を選んでから「獲得済み」を付けられるようにしました。外す時と履歴の「取り消す」は、記録した本数で戻します。目標日の候補に「再訪精霊の来訪終了日」を足し、羽の「＋◯本を加算」を押した時は「羽40枚分 ＋10本 → 今 50本」のように内訳を出します。', en: 'Star Candle Calculator: pick the amount you actually got (0.5 steps up to the maximum) before checking a Red Shard as collected; unchecking and Undo use the recorded amount. Target date shortcuts now include the traveling spirit’s departure, and adding feathers shows a breakdown.', route: 'star-candle' },
       { type: 'improve', ja: 'ノマキャン計算機の1日の集めペースを0.5本刻みにしました（スライダー・目標ごとのペース・「実際のペースを当てはめる」）。目標日に必要なペースを反映するボタンは、0.5本刻みで切り上げ、「今のペースだと達成は◯日頃」でも目標日に間に合う値にします。これまでの整数のペースはそのまま使えます。', en: 'The Nomacan Calculator daily pace now moves in 0.5 steps (slider, per-goal pace and “use my actual pace”). The “apply required pace” button rounds up to the next 0.5 so the estimate also lands on time. Existing whole-number paces carry over as they are.', route: 'tai-nomacan' },
       { type: 'new', ja: '星のキャンドル計算機で目標を複数持てるようにしました。目標カードの先頭の「目標:」のバーから、切り替え・追加・名前の変更・複製・並べ替え・削除ができ、目標ごとに「残り◯本・◯%・今の週ペースであと約◯週」が出ます。目標ごとに持つのは目標本数と目標日だけで、所持本数・羽・獲得履歴・赤闇のチェック・称号は共通です。今の目標はそのまま1つ目の目標になります。精霊ツリー管理から残りの本数を受け取った時は、今の目標を書き換えずに「精霊ツリーの残り」という目標に入れます。', en: 'The Star Candle Calculator can now keep several goals. Use the “Goal:” bar at the top of the goal card to switch, add, rename, duplicate, reorder or delete them; each shows what is left, the percentage and about how many weeks at your weekly pace. Each goal keeps only its target and date — your candles, feathers, history, shard checks and titles are shared. Your current goal becomes the first one. Amounts sent from the Spirit Tree tracker now go into a separate “Spirit trees left” goal instead of replacing your goal.', route: 'star-candle' },
+      { type: 'improve', ja: 'ノマキャン計算機と星のキャンドル計算機のページの先頭に、「目標まで あと180本・今のペースで約24日（12月23日ごろ）」のような1行の要約を出しました。星のキャンドル計算機では「赤闇を全部取ると◯月◯日ごろ」も並べます。押すと結果のカードへ移ります。', en: 'The Nomacan and Star Candle calculators now show a one-line summary at the top, such as “180 to go · about 24 days at this pace (around Dec 23)”; the Star Candle one adds the date if you collect every shard. Tap it to jump to the result card.', route: 'tai-nomacan' },
     ],
   },
   {
