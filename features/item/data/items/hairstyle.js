@@ -193,6 +193,6 @@ export const ITEMS = [
   { id: 'hairstyle_185', img: 'https://static.wikia.nocookie.net/sky-children-of-the-light/images/c/c2/Showy-Merchant-Hair-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Showy Merchant Hair", name: '見せびらかしの商人　ヘアスタイル', event: '遥かなる真珠の季節', cost: 'free', dye: false, noReprint: false },
   { id: 'hairstyle_186', img: 'https://static.wikia.nocookie.net/sky-children-of-the-light/images/d/dc/Wrestling-Sailor-Hair-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Wrestling Sailor Hair", name: '腕っぷし自慢の船乗り　ヘアスタイル', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false },
   { id: 'hairstyle_187', img: 'https://static.wikia.nocookie.net/sky-children-of-the-light/images/5/55/Cuddly-Rolling-Child-Hair-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Cuddly Rolling Child Hair", name: '転げまわる幼子　ヘアスタイル', event: '遥かなる真珠の季節', cost: 'free', dye: false, noReprint: false },
-  { id: 'hairstyle_188', img: '', nameEn: "Style Curtained Hair", name: 'お洒落カーテンヘア', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
-  { id: 'hairstyle_189', img: '', nameEn: "Style Butterfly Clips", name: 'お洒落バタフライクリップ', event: 'お洒落な日々', cost: 'premium', dye: true, noReprint: false },
+  { id: 'hairstyle_188', img: 'images/hairstyle/hairstyle_188.png', nameEn: "Style Curtained Hair", name: 'お洒落カーテンヘア', event: 'お洒落な日々', cost: 'free', dye: false, noReprint: false },
+  { id: 'hairstyle_189', img: 'images/hairstyle/hairstyle_189.png', nameEn: "Style Butterfly Clips", name: 'お洒落バタフライクリップ', event: 'お洒落な日々', cost: 'premium', dye: true, noReprint: false },
 ];
