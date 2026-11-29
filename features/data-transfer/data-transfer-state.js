@@ -93,6 +93,9 @@ export const SITE_CATALOG = [
     'emoteAcquireLog_v1', 'emoteTitles_v1',
     // 🩹 2026-11-05に追加: 達成率の推移（羽トラッカーと共有していた completionHistory_v1 から分けた。旧キーも引き継ぐ）
     'emoteCompletionHistory_v1', 'emoteCompletion_v1', 'emoteCompletion_history_v1', 'completionHistory_v1',
+    // 🩹 2026-11-29に追加: グリッドの列数・積み上げ入力の設定。どちらも端末ごとのキー（プロフィールの印が付かない）で、
+    // 表示モード（emoteViewMode_v1）と同じく、書き出したキー名のまま取り込み先に書き戻される
+    'emoteGridCols_v1', 'emoteInputPrefs_v1',
   ] },
   // 🩹 2026-11-05に追加: デイリーチェックシート（まだ一般公開していないため hidden:true。データは常に引き継ぐ）
   { id: 'bingo', label: '週替わりビンゴ', labelEn: 'Weekly Bingo', namespaced: true, keys: ['weeklyBingo_v1'] },

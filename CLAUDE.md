@@ -183,6 +183,7 @@ const landingPoint = currentY + project(v);
 - **エモート所持率管理→精霊ツリー管理の「ツリーで見る」**: 対応表`features/emote/data/emote-spirit-map.js`は`node tools/build-emote-spirit-map.mjs`で作る（手で直さない）。
   結ぶのは「その精霊のツリーにそのエモートのノードがあり、精霊の名前も一致する」ものだけ（案内人・デフォルトは結ばない）。エモートや精霊ツリーのデータを足したら作り直す。
   表示モード（`emoteViewMode_v1`、端末ごと）は`'list'`・`'grid'`・`'area'`（エリア別）で、知らない値はリスト。積み上げ入力の設定は`emoteInputPrefs_v1`（端末ごと）。
+  この3つと列数（`emoteGridCols_v1`）は端末ごとのキーだが、データ引継ぎ（`SITE_CATALOG`のemote）に入れてある。引継ぎはキー名をそのまま書き戻すので、プロフィール付きの名前にはならない。
 - **まとめてさがす**（`js/chrome/search-modal.js`。関連ツール一覧の先頭・キー`/`）: データは開いた時に読み込む（精霊ツリーのデータは大きいので起動時には読まない）。
 - **デイリーチェックシート**（`#/daily-check`。2026-11-22に正式なツールにした）: `features/today/today-view.js`が今日の要点・おみくじを出し、
   その下にチェックシート（`features/daily-check/`）を`mount(el, { embedded: true, labLinks: true })`で埋め込む。週替わりビンゴ（`features/bingo/`）も
