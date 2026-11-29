@@ -37,7 +37,7 @@ function safeFilename(str) { return String(str).replace(/[\\/:*?"<>|]/g, '_').tr
  * root: .daily-check-view（シートのスタイルが効く場所）。paperHtml: 配布用（空欄）のシートのHTML。
  * title: シート名（ファイル名と投稿文に使う）。onToast: (msg) => void（null でお知らせを消す）
  */
-export async function shareSheetImage(root, paperHtml, title, onToast) {
+export async function shareSheetImage(root, paperHtml, title, onToast, opts = {}) {
   onToast(t('画像を作っています…', 'Creating the image…'));
   const stage = document.createElement('div');
   stage.className = 'dc-share-stage';
@@ -47,8 +47,11 @@ export async function shareSheetImage(root, paperHtml, title, onToast) {
     await ensureHtml2Canvas();
     const card = stage.querySelector('.dc-share-card');
     const canvas = await window.html2canvas(card, { backgroundColor: '#ffffff', scale: 2, useCORS: true });
-    const filename = `${safeFilename(title)}.png`;
-    const text = t(`チェックシート「${title}」を作りました\n${HUB_BASE_URL}`, `My checklist "${title}"\n${HUB_BASE_URL}`);
+    // opts.record: 今日の記録（チェック入りの紙面）。ファイル名と投稿文だけ変える（2026-11-29）
+    const filename = `${safeFilename(title)}${opts.record ? '_' + safeFilename(opts.record) : ''}.png`;
+    const text = opts.record
+      ? t(`「${title}」の今日の記録\n${HUB_BASE_URL}`, `Today's log: "${title}"\n${HUB_BASE_URL}`)
+      : t(`チェックシート「${title}」を作りました\n${HUB_BASE_URL}`, `My checklist "${title}"\n${HUB_BASE_URL}`);
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
     if (blob && isMobileDevice() && navigator.share && navigator.canShare) {
       const file = new File([blob], filename, { type: 'image/png' });

@@ -127,6 +127,7 @@ let chk = null;    // 今日のチェック（STATE_KEY）
 let editing = false;
 let styling = false;
 let goaling = false; // 「目標を決める」中（行をタップして目標に入れる/外す）
+let hideDone = false; // 「済んだ行を隠す」（メモリ上だけ。保存しない）
 let tickTimer = null;
 let saveTimer = null;
 let onAfterPrint = null;
@@ -148,6 +149,7 @@ export function mount(container, opts) {
   editing = false;
   styling = false;
   goaling = false;
+  hideDone = false;
   doc = loadDoc();
   chk = loadChecks();
   rollOverIfNeeded();
@@ -479,9 +481,16 @@ function tabBadgeHtml(s) {
   return `<span class="dc-tab-badge" aria-label="${escapeHtml(t(`${c.done}/${c.total} 済み`, `${c.done}/${c.total} done`))}">${c.done}/${c.total}</span>`;
 }
 
+// 2色をsRGBで混ぜる（CSSの color-mix(in srgb, a p%, b) と同じ計算）
+function mixHex(a, b, p) {
+  const ch = (h, i) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
+  return '#' + [0, 1, 2].map(i => Math.round(ch(a, i) * p + ch(b, i) * (1 - p)).toString(16).padStart(2, '0')).join('');
+}
 function sheetVars(style) {
   const c = COLORS[style.color];
-  return `--dc-accent:${c.accent};--dc-soft:${c.soft};--dc-paper:${c.paper};--dc-ink:${c.ink};--dc-line:${c.line};`;
+  // 🩹 2026-11-29: 文字用のアクセント（--dc-accent-ink）は、CSSの color-mix() だと新しいブラウザで color(srgb …) という値になり、
+  // 画像で保存（html2canvas 1.4.1）がその色を読めずに失敗していた。ここで同じ割合を計算した16進数を渡す（見た目は同じ）
+  return `--dc-accent:${c.accent};--dc-soft:${c.soft};--dc-paper:${c.paper};--dc-ink:${c.ink};--dc-line:${c.line};--dc-accent-ink:${mixHex(c.accent, c.ink, 0.68)};`;
 }
 
 /* ================================================================
@@ -498,6 +507,7 @@ function render() {
         <p class="dc-lead">${escapeHtml(t('印刷して紙でも使えます。', 'A checklist for your daily routine. You can also print it and keep a paper log.'))}</p>
       </header>`}
       ${tabsHtml(sheet)}
+      ${editing ? '' : hideBarHtml()}
       ${toolbarHtml(sheet)}
       ${styling ? stylePanelHtml(sheet) : ''}
       ${paperHtml(sheet, { mode: editing ? 'edit' : 'screen' })}
@@ -510,6 +520,7 @@ function render() {
       </footer>`}
     </div>
     <div class="dc-print-area" aria-hidden="true"></div>`;
+  applyHideDone();
   notifySummary();
 }
 
@@ -522,6 +533,48 @@ function labLinksHtml() {
   </section>`;
 }
 
+// 済んだ行を隠す（編集中は出さない）。オンの間は「◯行 済み（表示中 ◯行）」と［全部出す］
+function hideBarHtml() {
+  return `<div class="dc-hide-bar">
+    <label class="dc-hide-switch"><input type="checkbox" data-hide-done${hideDone ? ' checked' : ''}><span class="dc-hide-track" aria-hidden="true"></span><span>${escapeHtml(t('済んだ行を隠す', 'Hide finished rows'))}</span></label>
+    <span class="dc-hide-sum" aria-live="polite"></span>
+  </div>`;
+}
+// 隠す判定はトグルを押した時と、チェックが変わった直後だけ（数の入力中は呼ばない＝入力欄が消えない）
+let hideTimer = null;
+function applyHideDone({ delay = 0 } = {}) {
+  clearTimeout(hideTimer);
+  const run = () => {
+    const root = viewRoot();
+    if (!root) return;
+    const sheet = activeSheet();
+    const on = hideDone && !editing;
+    let doneCount = 0, shown = 0;
+    root.querySelectorAll('.dc-wrap .dc-paper .dc-section').forEach(secEl => {
+      const sec = sheet.sections.find(x => x.id === secEl.dataset.s);
+      if (!sec) return;
+      let visible = 0;
+      secEl.querySelectorAll('.dc-row').forEach(rowEl => {
+        const rid = rowEl.querySelector('[data-r]')?.dataset.r;
+        const r = rid && sec.rows.find(x => x.id === rid);
+        const done = !!(r && rowDone(sheet, r));
+        if (done) doneCount++;
+        const hide = on && done;
+        rowEl.classList.toggle('dc-is-hidden', hide);
+        if (!hide && r && r.opts.length) { visible++; shown++; }
+      });
+      secEl.classList.toggle('dc-is-hidden', on && visible === 0 && sec.rows.some(x => x.opts.length));
+    });
+    const sumEl = root.querySelector('.dc-hide-sum');
+    if (sumEl) {
+      sumEl.innerHTML = on
+        ? `${escapeHtml(t(`${doneCount}行 済み（表示中 ${shown}行）`, `${doneCount} done (${shown} shown)`))}<button type="button" class="dc-link" data-act="show-all">${escapeHtml(t('全部出す', 'Show all'))}</button>`
+        : '';
+    }
+  };
+  if (delay) hideTimer = setTimeout(run, delay); else run();
+}
+
 function tabsHtml(sheet) {
   const tabs = doc.sheets.map(s => `<button type="button" class="dc-tab${s.id === sheet.id ? ' on' : ''}" data-act="tab" data-id="${escapeHtml(s.id)}" aria-pressed="${s.id === sheet.id}"><span class="dc-tab-name">${escapeHtml(s.title || t('無題のシート', 'Untitled'))}</span>${tabBadgeHtml(s)}</button>`).join('');
   return `<nav class="dc-tabs" aria-label="${escapeHtml(t('シート', 'Sheets'))}">${tabs}<button type="button" class="dc-tab dc-tab-add" data-act="add-sheet">＋ ${escapeHtml(t('新しいシート', 'New sheet'))}</button></nav>`;
@@ -530,11 +583,17 @@ function tabsHtml(sheet) {
 function toolbarHtml(sheet) {
   const p = progress(sheet);
   const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
+  // 目標を一度も使っていない（どのシートにも目標の行が無い）間だけ、目標の案内を1行出す。新しい印は保存しない
+  const anyGoal = doc.sheets.some(s => s.sections.some(sec => sec.rows.some(r => r.goal)));
   const progressHtml = p.total ? `
       <div class="dc-progress">
         <span class="dc-progress-num">${escapeHtml(t('今日の目標', "Today's goals"))} <b>${p.done}</b> / ${p.total}</span>
         <span class="dc-progress-track" aria-hidden="true"><span style="width:${pct}%"></span></span>
-      </div>` : '';
+      </div>` : (!anyGoal && !goaling && !editing ? `
+      <div class="dc-goal-nudge">
+        <span>${escapeHtml(t('目標を決めると、ここに進み具合が出ます', 'Set goals to see your progress here'))}</span>
+        <button type="button" class="dc-btn dc-btn-sm" data-act="toggle-goal">${btnIcon('star')}${escapeHtml(t('目標を決める', 'Set goals'))}</button>
+      </div>` : '');
   // 操作ボタン・連続記録・リセットの案内は折りたためる（端末に覚える）。目標決め・編集・着せ替えの最中は、終えるボタンが要るので開いておく
   const open = barOpen() || goaling || editing || styling;
   const goalHint = goaling ? `<p class="dc-goal-hint">${escapeHtml(t('達成したい項目の「目標」をタップしてください。選んだ項目のうち、チェックした数が上に出ます。', 'Tap "Goal" on the items you want to finish. The count of checked goals appears above.'))}</p>` : '';
@@ -556,7 +615,8 @@ function toolbarHtml(sheet) {
           <span class="dc-act-label">${escapeHtml(t('書き出す', 'Export'))}</span>
           <button type="button" class="dc-btn dc-btn-sm" data-act="print">${PRINT_ICON}${escapeHtml(t('印刷する', 'Print'))}</button>
           <button type="button" class="dc-btn dc-btn-sm" data-act="pdf">${PDF_ICON}${escapeHtml(t('PDFで保存', 'Save as PDF'))}</button>
-          <button type="button" class="dc-btn dc-btn-sm" data-act="share">${btnIcon('image')}${escapeHtml(t('画像で保存・共有', 'Save / share image'))}</button>
+          <button type="button" class="dc-btn dc-btn-sm" data-act="share-record">${btnIcon('image')}${escapeHtml(t('今日の記録を画像に', "Today's log as image"))}</button>
+          <button type="button" class="dc-btn dc-btn-sm" data-act="share">${btnIcon('image')}${escapeHtml(t('空欄のシートを画像に', 'Blank sheet as image'))}</button>
         </div>
         <div class="dc-act-group dc-act-danger">
           <button type="button" class="dc-btn danger dc-btn-quiet" data-act="sheet-del">${btnIcon('trash')}${escapeHtml(t('このシートを削除', 'Delete sheet'))}</button>
@@ -972,8 +1032,10 @@ function onClick(ev) {
     btn.classList.remove('pop'); void btn.offsetWidth; if (on) btn.classList.add('pop');
     refreshDoneStates(btn);
     refreshProgress();
+    if (hideDone) applyHideDone({ delay: 600 });
     return;
   }
+  if (act === 'show-all') { hideDone = false; render(); return; }
   if (act === 'tab') { flushSave(); doc.activeId = btn.dataset.id; saveDoc(); render(); return; }
   if (act === 'add-sheet') {
     const s = templateSheet(t(`チェックシート${doc.sheets.length + 1}`, `Checklist ${doc.sheets.length + 1}`));
@@ -995,6 +1057,15 @@ function onClick(ev) {
     notifySkipped(skipped);
     const name = [...new Set(printed.map(s => s.title || t('チェックシート', 'Checklist')))].join('_');
     savePrintPdf(area, { landscape: two, marginMm: PRINT_MARGIN_MM, filename: name, onToast: showToast })
+      .finally(() => { delete btn.dataset.busy; });
+    return;
+  }
+  if (act === 'share-record') {
+    flushSave();
+    if (btn.dataset.busy) return; // 作っている間の連打を防ぐ
+    btn.dataset.busy = '1';
+    // 画面に出している紙面（チェック・はんこ入り）をそのまま画像にする。隠している行も含める
+    shareSheetImage(viewRoot(), paperHtml(sheet, { mode: 'screen' }), sheet.title || t('チェックシート', 'Checklist'), showToast, { record: todayLabel(true) })
       .finally(() => { delete btn.dataset.busy; });
     return;
   }
@@ -1149,6 +1220,7 @@ function onChange(ev) {
     saveDoc();
     return;
   }
+  if (el.hasAttribute && el.hasAttribute('data-hide-done')) { hideDone = el.checked; applyHideDone(); return; }
   const k = el.dataset && el.dataset.styleCheck;
   if (!k) return;
   const sheet = activeSheet();

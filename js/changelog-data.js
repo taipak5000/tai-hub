@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.29.8',
+    version: '2026.11.29.9',
     title: { ja: '創作物管理ツール・エモート所持率管理・デイリーチェックシートを見やすく', en: 'Clearer Creation Manager, Emote tracker and Daily Checklist' },
     date: '2026-11-29',
     items: [
@@ -23,6 +23,8 @@ export const CHANGELOG = [
       { type: 'new', ja: 'エモート所持率管理に「積み上げ入力」を足しました（一覧の上のスイッチ。既定はオフ）。オンにすると、まだ持っていないLvを押した時にLv1からそのLvまでをまとめて所持にします（持っているLvを押した時は、これまでどおりそのLvだけを外します）。並び替えに「最近入手した順」、所持状態の絞り込みに「最近入手（3日以内）」を足しました。全体の達成率の下には「達成率の推移」を出し、開くとグラフで見られます（記録が2日分たまると出ます）。グリッドの列数と積み上げ入力の設定は、データ引継ぎでほかの端末にも移るようにしました。', en: 'Emote tracker: a "Fill up" switch above the list (off by default) marks Lv1 up to the level you tap as owned; tapping an owned level still clears just that level. New "Most recently acquired" sort and "Recently acquired (3 days)" filter, and a "Completion trend" graph under your overall rate once there are two days of records. Grid columns and the Fill up setting now move with Data Transfer.', route: 'emote' },
       { type: 'new', ja: 'エモート所持率管理のリスト表示に「ツリーで見る」を付けました。押すと精霊ツリー管理でそのエモートの精霊のツリーが開きます（案内人とデフォルトのエモートには付きません）。表示の切り替えに「エリア別」を足し、エリアごとに件数と、そのエリアのレベルの所持数・達成率を出します。', en: 'Emote tracker: list cards now have "View tree", which opens that spirit in the Spirit Tree Catalog (not shown for Guide or default emotes). A new "By area" view groups emotes by area with each area’s count, owned levels and completion rate.', route: 'emote' },
       { type: 'improve', ja: 'デイリーチェックシートの見出しの下に、今のシートの今日の進み具合（目標を決めていれば「今日の目標 2/3」、無ければ「チェックした行 3/15」）と連続記録を出し、押すとシートへ移るようにしました。シートのタブにも、今日済んだら✓、途中なら「2/3」のように出します。大キャンドルなどの要点のタイルは縦を詰め、ウニ焼きなどの4つのカウントダウンは1段に並べました。リセットまでの残り時間は見出しの1か所だけにし、シートのツールバーには次のリセットの日時を出します。印刷・PDF・画像は「書き出す」にまとめて一段小さくしました。保存しているデータはそのままです。', en: 'Daily Checklist: under the title you now see today’s progress for the current sheet ("Today’s goals 2/3", or "Rows checked 3/15" without goals) and your streak; tap it to jump to the sheet. Sheet tabs show ✓ when done today or "2/3" in between. The info tiles are more compact, the four countdowns sit on one line, the time left to reset appears only under the title (the toolbar shows the reset date), and Print / PDF / Image are grouped under a smaller "Export". Your saved data is unchanged.', route: 'daily-check' },
+      { type: 'new', ja: 'デイリーチェックシートのタブの下に「済んだ行を隠す」を足しました。オンにすると全部チェックした行（見出しごと済んだ時は見出しも）を隠して、「2行 済み（表示中 13行）」と［全部出す］を出します。チェックしてから少しおいて隠れるので、押し間違えても戻せます（数の入力中は隠れません）。目標をまだ決めていない時は、ツールバーに「目標を決めると、ここに進み具合が出ます［目標を決める］」を出します。「書き出す」には「今日の記録を画像に」を足し、今日チェックした状態のシートを画像で保存・共有できるようにしました（これまでの空欄のシートの画像は「空欄のシートを画像に」）。', en: 'Daily Checklist: "Hide finished rows" under the tabs hides fully checked rows (and finished headings) and shows "2 done (13 shown)" with Show all; rows hide a moment after you check them, and never while you type a count. Sheets without goals show a one-line prompt to set them. "Export" now has "Today’s log as image" for the checked sheet, alongside "Blank sheet as image".', route: 'daily-check' },
+      { type: 'fix', ja: 'デイリーチェックシートの「画像で保存・共有」と「PDFで保存」が、新しいブラウザでは「作れませんでした」になって失敗していたのを直しました（紙面の色の書き方を、画像にする部品が読める形にしました。見た目は変わりません）。', en: 'Daily Checklist: fixed "Save as image" and "Save as PDF" failing in newer browsers (a color format the image tool could not read; the look is unchanged).', route: 'daily-check' },
     ],
   },
   {
