@@ -243,8 +243,9 @@
 
         @media (max-width: 849px) {.companion-view .mobile-candle-bar{
                 display: flex;
+                flex-wrap: wrap; /* 幅320pxほどの画面では、+1・今日の分のボタンを次の行の右へ回す（横にはみ出さないため） */
                 align-items: center;
-                gap: 8px;
+                gap: 6px 8px;
                 position: sticky;
                 top: 8px;
                 z-index: 30;

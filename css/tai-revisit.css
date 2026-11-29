@@ -213,7 +213,7 @@
 .tai-revisit-view .tr-tree { margin-top: 8px; min-height: 32px; }
 .tai-revisit-view .tr-tree-loading { display: block; font-size: 11px; line-height: 32px; color: var(--text-2); }
 .tai-revisit-view .tr-tree-btn {
-  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 6px 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; width: 100%; min-height: 32px; padding: 6px 10px; box-sizing: border-box;
   border: 0; border-radius: 8px; background: var(--bg); color: var(--text);
   font: inherit; font-size: 11.5px; line-height: 1.3; text-align: left; cursor: pointer;
   -webkit-tap-highlight-color: transparent; transition: transform 0.12s ease;
@@ -223,7 +223,7 @@
 .tai-revisit-view .tr-tree-bar { flex: 1; min-width: 36px; height: 6px; border-radius: 3px; background: var(--sep); overflow: hidden; }
 .tai-revisit-view .tr-tree-bar > span { display: block; height: 100%; border-radius: inherit; background: var(--green); }
 .tai-revisit-view .tr-tree-num { flex-shrink: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
-.tai-revisit-view .tr-tree-manage { flex-shrink: 0; display: inline-flex; align-items: center; gap: 1px; font-weight: 600; color: var(--cyan-d); }
+.tai-revisit-view .tr-tree-manage { flex-shrink: 0; margin-left: auto; display: inline-flex; align-items: center; gap: 1px; font-weight: 600; color: var(--cyan-d); }
 .tai-revisit-view .tr-tree-manage .inline-icon { stroke: currentColor; vertical-align: 0; }
 @media (prefers-reduced-motion: reduce) {
   .tai-revisit-view .tr-tree-btn { transition: none; }

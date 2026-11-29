@@ -1860,7 +1860,7 @@ function injectStyles() {
 .item-view .cost-group-head[aria-expanded="false"] .cost-group-chev { transform: none; }
 .item-view .cost-season-group-count { flex-shrink: 0; font-size: 12px; color: var(--cost-sub); font-weight: 600; letter-spacing: 0.02em; }
 .item-view .cost-group-sub { display: flex; flex-wrap: wrap; gap: 2px 12px; padding-left: 17px; font-size: 12px; color: var(--cost-sub); font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
-.item-view .cost-sub-set { display: inline-flex; align-items: center; gap: 7px; }
+.item-view .cost-sub-set { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 7px; max-width: 100%; }
 .item-view .cost-sub-set > span { display: inline-flex; align-items: center; gap: 2px; }
 .item-view .cost-sub-lbl { font-weight: 700; color: var(--text); }
 .item-view .cost-group-sub .is-money { color: var(--cost-money); font-weight: 700; }
