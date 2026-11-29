@@ -253,7 +253,7 @@ const TRANSLATIONS = {
     info_3: '・各アイテムのキャンドルコストは目安です。',
 
     footer_disclaimer: 'このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。',
-    footer_credit_pre: '作成・ご意見:', footer_sources: '参考データ・画像引用元:',
+    footer_credit_pre: '作成・ご意見:', footer_marshmallow: 'マシュマロ', footer_sources: '参考データ・画像引用元:',
     footer_source_season_spirit: '季節精霊 (Sky Wiki 日本語)',
     footer_source_van_gogh_ja: '親愛なるファン・ゴッホへ (Sky Wiki 日本語)',
     footer_source_van_gogh_en: 'Dear Van Gogh (Sky Wiki 英語)',
@@ -399,7 +399,7 @@ const TRANSLATIONS = {
     info_3: "・Each item's candle cost is an estimate.",
 
     footer_disclaimer: 'This site is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.',
-    footer_credit_pre: 'Made by / feedback:', footer_sources: 'Reference data & image sources:',
+    footer_credit_pre: 'Made by / feedback:', footer_marshmallow: 'Marshmallow', footer_sources: 'Reference data & image sources:',
     footer_source_season_spirit: 'Season Spirits (Sky Wiki Japanese)',
     footer_source_van_gogh_ja: 'Dear Van Gogh (Sky Wiki Japanese)',
     footer_source_van_gogh_en: 'Dear Van Gogh (Sky Wiki English)',
@@ -1217,7 +1217,7 @@ const TEMPLATE = `
 
   <footer style="text-align: center; padding: 24px 16px; color: var(--text-gray); font-size: 13px; line-height: 1.6; border-top: 1px solid var(--border-color); margin-top: 40px;">
     {{ t('footer_disclaimer') }}<br>
-    {{ t('footer_credit_pre') }} <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue); text-decoration: underline; font-weight: bold;">@Skyzztai</a>
+    {{ t('footer_credit_pre') }} <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue); text-decoration: underline; font-weight: bold;">@Skyzztai</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue); text-decoration: underline; font-weight: bold;">{{ t('footer_marshmallow') }}</a>
     <span style="color: var(--text-gray); font-size: 12px; margin-top: 4px; display: inline-block;">
       {{ t('footer_sources') }}
       <a href="https://sky-children-of-the-light.fandom.com/ja/wiki/%E5%AD%A3%E7%AF%80%E7%B2%BE%E9%9C%8A#%E7%B2%BE%E9%9C%8A%E5%8F%8B%E6%83%85%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">{{ t('footer_source_season_spirit') }}</a>・<a href="https://sky-children-of-the-light.fandom.com/ja/wiki/Dear_Van_Gogh_%E8%A6%AA%E6%84%9B%E3%81%AA%E3%82%8B%E3%83%95%E3%82%A1%E3%83%B3%E3%83%BB%E3%82%B4%E3%83%83%E3%83%9B%E3%81%B8" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">{{ t('footer_source_van_gogh_ja') }}</a>・<a href="https://sky-children-of-the-light.fandom.com/wiki/Dear_Van_Gogh" target="_blank" rel="noopener noreferrer" style="color: var(--accent-blue);">{{ t('footer_source_van_gogh_en') }}</a>

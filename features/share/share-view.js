@@ -92,6 +92,7 @@ const TRANSLATIONS = {
     'header.title': '創作物期限管理 (14日間)',
     'footer.disclaimer': 'このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。',
     'footer.createdBy': '作成・ご意見:',
+    'footer.marshmallow': 'マシュマロ',
     'footer.settingsLink': '設定・クレジット・プライバシーポリシー',
     'stats.header': '現在の状態',
     'stats.headerTotal': '現在の状態（全{n}件）',
@@ -228,6 +229,7 @@ const TRANSLATIONS = {
     'header.title': 'Creation Expiry Manager (14-Day)',
     'footer.disclaimer': 'This is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.',
     'footer.createdBy': 'Created by / feedback:',
+    'footer.marshmallow': 'Marshmallow',
     'footer.settingsLink': "Settings / Credits / Privacy Policy",
     'stats.header': 'Current Status',
     'stats.headerTotal': 'Current Status ({n} total)',
@@ -720,7 +722,7 @@ const TEMPLATE = `
 
   <footer class="sv-footer">
     {{ t('footer.disclaimer') }}<br>
-    {{ t('footer.createdBy') }} <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" class="sv-footer-credit-link">@Skyzztai</a><br>
+    {{ t('footer.createdBy') }} <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" class="sv-footer-credit-link">@Skyzztai</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer" class="sv-footer-credit-link">{{ t('footer.marshmallow') }}</a><br>
     <span class="sv-footer-sub">
       <a href="#/tai-info">{{ t('footer.settingsLink') }}</a>
     </span>

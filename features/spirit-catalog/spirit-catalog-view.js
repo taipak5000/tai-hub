@@ -272,7 +272,7 @@ function renderShell() {
             'This is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.',
           ))}</span><br>
           <span>${escapeHtml(tt('作成・ご意見:', 'Created by / feedback:'))}</span> <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer">@Skyzztai</a>　／
-          <a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escapeHtml(tt('リクエストフォーム', 'Request form'))}</a><br>
+          <a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escapeHtml(tt('リクエストフォーム', 'Request form'))}</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer">${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a><br>
           <span style="font-size:12px; margin-top:4px; display:inline-block;">
             <span>${escapeHtml(tt('参考・データ/画像引用元:', 'References / data & image sources:'))}</span>
             <a href="https://github.com/Silverfeelin/SkyGame-Data" target="_blank" rel="noopener noreferrer">${escapeHtml(tt('精霊ツリーデータ (SkyGame-Data)', 'Spirit Tree Data (SkyGame-Data)'))}</a>

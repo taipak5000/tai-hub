@@ -543,7 +543,7 @@ function renderShell() {
       </div>
       <footer class="nmp-footer">
         <span>${escHtml(t('footer.disclaimer'))}</span><br>
-        <span>${escHtml(t('footer.creditLabel'))}</span> <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer">@Skyzztai</a>　／　<a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escHtml(t('footer.requestForm'))}</a><br>
+        <span>${escHtml(t('footer.creditLabel'))}</span> <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer">@Skyzztai</a>　／　<a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escHtml(t('footer.requestForm'))}</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer">${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a><br>
         <span class="nmp-footer-sub">
           ${escHtml(t('footer.referencesLabel'))}
           <a href="https://sky-children-of-the-light.fandom.com/wiki/Pieces_of_Light" target="_blank" rel="noopener noreferrer">Pieces of Light (Sky Wiki)</a> |

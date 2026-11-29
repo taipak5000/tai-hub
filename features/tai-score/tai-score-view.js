@@ -264,7 +264,7 @@ function renderShell() {
       <span>${escapeHtml(t('footerAudioDisclaimer'))}</span><br>
       <span>${t('footerFormatCredit')}</span><br>
       <span>${escapeHtml(t('footerCreditLabel'))}</span> <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer">@Skyzztai</a>　／
-      <a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escapeHtml(t('footerRequestForm'))}</a><br>
+      <a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escapeHtml(t('footerRequestForm'))}</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer">${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a><br>
       <span style="font-size:12px; margin-top:4px; display:inline-block;">
         <a href="#/tai-info">${escapeHtml(t('footerInfoLink'))}</a>
       </span>

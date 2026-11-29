@@ -373,7 +373,7 @@ function renderShell() {
 
       <footer>
         <p>${escapeHtml(t('footerDisclaimer'))}</p>
-        <p style="margin-top:10px;"><span>${escapeHtml(t('footerCreditLabel'))}</span><a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" style="font-weight:bold;">@Skyzztai</a>　／　<a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer" style="font-weight:bold;">${escapeHtml(t('footerRequestForm'))}</a></p>
+        <p style="margin-top:10px;"><span>${escapeHtml(t('footerCreditLabel'))}</span><a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" style="font-weight:bold;">@Skyzztai</a>　／　<a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer" style="font-weight:bold;">${escapeHtml(t('footerRequestForm'))}</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer" style="font-weight:bold;">${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a></p>
         <p style="margin-top:10px;"><a href="#/tai-info">${escapeHtml(t('footerInfoLink'))}</a></p>
       </footer>
     </div>
