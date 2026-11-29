@@ -378,3 +378,89 @@
   .sv-item-card { border: 1px solid var(--text-2); }
   .sv-sum-meta, .sv-sum-expiry, .sv-stats-note { color: var(--text); }
 }
+
+/* ── Phase 2（2026-11-29）: 絞り込みの一元化・固定の追加ボタン・知らせ・写真の拡大・保存表示 ── */
+.sv-card-header-row .sv-saved {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em;
+  color: var(--badge-green-text); animation: svSavedIn 2.2s ease forwards;
+}
+.sv-saved .inline-icon { vertical-align: 0; }
+@keyframes svSavedIn { 0% { opacity: 0; transform: translateY(2px); } 12% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+.sv-filter-block { background: var(--bg2); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.sv-filter-block .sv-search-input { background: var(--card); }
+.sv-filter-block .sv-area-select { background: var(--card); }
+.sv-filter-block .sv-filter-row { margin-bottom: 10px; }
+.sv-filter-block .sv-area-row-label { min-width: 4.5em; }
+.sv-filter-summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  font-size: 12.5px; font-weight: 600; color: var(--text-2); letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
+}
+.sv-cal-filter-note { display: flex; align-items: center; gap: 5px; margin: 0 0 10px; font-size: 12px; line-height: 1.5; color: var(--text-2); letter-spacing: 0.02em; }
+.sv-cal-filter-note .inline-icon { vertical-align: 0; flex-shrink: 0; }
+
+/* 追加ボタンは一覧の下に固定（サイトドックの上） */
+.sv-add-sticky {
+  position: sticky; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 5;
+  margin: 4px -16px -16px; padding: 10px 16px 16px; border-radius: 0 0 var(--r) var(--r);
+  background: linear-gradient(to bottom, transparent, var(--card) 14px);
+}
+.sv-add-sticky .sv-btn-cta { margin-top: 0; box-shadow: 0 6px 18px rgba(0, 113, 236, 0.25); }
+.sv-add-sticky .sv-btn-cta .inline-icon, .sv-btn-primary .inline-icon, .sv-btn-danger .inline-icon { stroke: #fff; color: #fff; }
+
+.sv-action-unsusp { background: rgba(52, 199, 89, 0.14); color: var(--badge-green-text); }
+.sv-action-unsusp .inline-icon { stroke: var(--badge-green-text); color: var(--badge-green-text); }
+
+/* 写真: 押すと拡大 */
+.sv-sum-thumb-btn { flex-shrink: 0; border: 0; padding: 0; background: none; border-radius: var(--r-sm); cursor: zoom-in; line-height: 0; }
+.sv-sum-thumb { width: 56px; height: 56px; }
+.sv-sum-thumb-btn:active { transform: scale(0.95); }
+.sv-photo-overlay {
+  position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(0, 0, 0, 0.78); animation: iosFade 0.24s ease;
+}
+.sv-photo-overlay.is-closing { animation: svFadeOut 0.18s ease forwards; }
+@keyframes svFadeOut { from { opacity: 1; } to { opacity: 0; } }
+.sv-photo-frame { position: relative; width: min(100%, 640px); animation: svPhotoIn 0.28s cubic-bezier(0.25, 1, 0.5, 1); }
+.sv-photo-overlay.is-closing .sv-photo-frame { animation: svPhotoOut 0.18s ease forwards; }
+@keyframes svPhotoIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes svPhotoOut { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(0.96); } }
+.sv-photo-frame img { display: block; width: 100%; height: auto; max-height: calc(100vh - 96px); object-fit: contain; border-radius: 14px; background: #000; }
+.sv-photo-close {
+  position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  background: rgba(0, 0, 0, 0.55); color: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.sv-photo-close .inline-icon { stroke: #fff; color: #fff; }
+.sv-photo-close:active { transform: scale(0.92); }
+
+/* 画面の下に出す知らせ（「元に戻す」付き）。並行して見える知らせなのでスクリムなし＋半透明 */
+.sv-snack-wrap {
+  position: fixed; left: 0; right: 0; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 2000;
+  display: flex; justify-content: center; padding: 0 16px; pointer-events: none;
+}
+.sv-snack {
+  pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: 440px; width: max-content;
+  padding: 10px 10px 10px 16px; border-radius: 14px; background: var(--glass-bg); color: var(--text);
+  -webkit-backdrop-filter: blur(25px) saturate(180%); backdrop-filter: blur(25px) saturate(180%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18); font-size: 14px; font-weight: 600; animation: svSnackIn 0.26s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.sv-snack.is-error { color: var(--badge-red-text); }
+.sv-snack-text { line-height: 1.5; }
+.sv-snack-btn {
+  flex-shrink: 0; min-height: 36px; padding: 6px 12px; border: 0; border-radius: 10px; background: var(--blue-solid); color: #fff;
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.sv-snack-btn:active { transform: scale(0.96); }
+@keyframes svSnackIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-snack, .sv-photo-frame, .sv-photo-overlay { animation: iosFade 200ms ease; }
+  .sv-saved { animation: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sv-snack { background: var(--card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .sv-snack { background: var(--card); border: 1px solid var(--text-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .sv-filter-summary, .sv-cal-filter-note { color: var(--text); }
+}

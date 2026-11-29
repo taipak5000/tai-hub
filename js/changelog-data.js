@@ -12,11 +12,12 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.29',
-    title: { ja: '創作物管理ツールの一覧を見やすく', en: 'A clearer list in the Creation Manager' },
+    version: '2026.11.29.2',
+    title: { ja: '創作物管理ツールを見やすく・使いやすく', en: 'A clearer, easier Creation Manager' },
     date: '2026-11-29',
     items: [
       { type: 'improve', ja: '創作物管理ツールの一覧を、メモ・残り日数・消滅日・ジャンル・エリアだけの1行の表示にしました。行を押すと、これまでどおりの編集欄が開きます。一覧は「期限切れ」「あと3日以内」「掲示中」「保留中」に分けて件数を出し、残り日数を大きく、期限切れと期限間近の行には左端に色の帯を付けました。現在の状態には全件数を出し、4つの箱のどれを押してもその状態だけを一覧に表示します。消滅カレンダーは一覧の下へ移しました。補助の文字を少し濃くして読みやすくしています。保存しているデータはそのままです。', en: 'The Creation Manager list now shows one compact row per creation (memo, days left, expiry date, genre, area); tap a row to open the usual editor. Rows are grouped into Expired, Within 3 days, Active and Suspended with counts, days left are larger, and expired or expiring rows have a colored edge. The status card shows the total, and any of its four boxes filters the list to that status. The expiry calendar moved below the list, and secondary text is darker. Your saved data is unchanged.', route: 'share' },
+      { type: 'improve', ja: '創作物管理ツールの使い勝手を見直しました。検索・エリア・ジャンルの絞り込みと並び順（期限が近い順・設置日が新しい順・エリア順・メモ順）を一覧の先頭の1か所にまとめ、「◯件表示／全◯件」を出します。消滅カレンダーも一覧のエリアの絞り込みに合わせて表示します。「新しい設置物を追加」は一覧の下に常に出し、押すと追加したカードへ移ってメモ欄が開きます。保留中のものには「保留を解除」（設置日はそのまま）を付けました。今日再設置・保留・保留を解除・削除と一括操作の後には、8秒間「元に戻す」が出ます。編集は自動で保存され、「保存しました」と出ます。保存できなかった時はお知らせします。写真は押すと大きく表示します。', en: 'Creation Manager is easier to use: search, area, genre and sort (soonest expiry, newest, area, memo) are in one place at the top of the list with a "shown / total" count, and the expiry calendar follows the list’s area filter. "Add New Placement" stays at the bottom of the list and jumps to the new card with its memo field open. Suspended items have "Unsuspend" (keeps the placed date). Re-place, suspend, unsuspend, delete and bulk actions show "Undo" for 8 seconds. Edits save automatically with a "Saved" note, and you are told if saving fails. Tap a photo to view it larger.', route: 'share' },
     ],
   },
   {

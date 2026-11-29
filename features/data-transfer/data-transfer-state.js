@@ -85,6 +85,8 @@ export const SITE_CATALOG = [
   { id: 'share', label: '創作物管理ツール', labelEn: 'Creation Manager', namespaced: true, keys: [
     'sky_tracker_storage',
     'shareTitles_v1',
+    // 🩹 2026-11-29に追加: 一覧の並び順（表示だけの設定）
+    'shareViewPrefs_v1',
   ] },
   { id: 'emote', label: 'エモート所持率管理', labelEn: 'Emote Collection', namespaced: true, keys: [
     'emoteOwned_v1', 'emoteShareCustomize_v1', 'emoteViewMode_v1',

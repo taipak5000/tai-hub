@@ -175,6 +175,33 @@ const TRANSLATIONS = {
     'item.edit': '編集',
     'item.closeEdit': '編集を閉じる',
     'item.until': '{date}まで',
+    'filter.summary': '{shown}件表示／全{total}件',
+    'filter.activeCount': '絞り込み{n}件',
+    'filter.sortLabel': '並び順',
+    'sort.daysLeft': '期限が近い順',
+    'sort.newest': '設置日が新しい順',
+    'sort.area': 'エリア順',
+    'sort.memo': 'メモ順',
+    'calendar.filterNote': '一覧のエリアの絞り込み（{area}）がカレンダーにも効いています',
+    'actions.unsuspend': '保留を解除',
+    'actions.unsuspendTitle': '設置日はそのままで、掲示中に戻します',
+    'actions.replaceTitle': '設置日を今日にして、期限を14日後まで延ばします（保留も外れます）',
+    'bulk.unsuspendSelected': '選択項目の保留を解除',
+    'toast.added': '追加しました',
+    'toast.replaced': '今日再設置しました',
+    'toast.suspended': '保留にしました',
+    'toast.unsuspended': '保留を解除しました',
+    'toast.deleted': '削除しました',
+    'toast.bulkReplaced': '{n}件を今日再設置しました',
+    'toast.bulkSuspended': '{n}件を保留にしました',
+    'toast.bulkUnsuspended': '{n}件の保留を解除しました',
+    'toast.bulkDeleted': '{n}件を削除しました',
+    'toast.undo': '元に戻す',
+    'toast.undone': '元に戻しました',
+    'toast.saveFailed': '保存できませんでした。端末の保存容量が足りない可能性があります',
+    'saved': '保存しました',
+    'photo.close': '閉じる',
+    'photo.open': '写真を大きく見る',
     'calendar.header': '消滅カレンダー',
     'calendar.collapse': 'カレンダーを折りたたむ',
     'calendar.expand': 'カレンダーを開く',
@@ -276,6 +303,33 @@ const TRANSLATIONS = {
     'item.edit': 'Edit',
     'item.closeEdit': 'Close editor',
     'item.until': 'until {date}',
+    'filter.summary': '{shown} shown / {total} total',
+    'filter.activeCount': '{n} filter(s) on',
+    'filter.sortLabel': 'Sort',
+    'sort.daysLeft': 'Expiring soonest',
+    'sort.newest': 'Newest placed',
+    'sort.area': 'By area',
+    'sort.memo': 'By memo',
+    'calendar.filterNote': 'The list’s area filter ({area}) also applies here',
+    'actions.unsuspend': 'Unsuspend',
+    'actions.unsuspendTitle': 'Back to active, keeping the placed date',
+    'actions.replaceTitle': 'Set the placed date to today and extend the expiry by 14 days (also unsuspends)',
+    'bulk.unsuspendSelected': 'Unsuspend selected',
+    'toast.added': 'Added',
+    'toast.replaced': 'Re-placed today',
+    'toast.suspended': 'Suspended',
+    'toast.unsuspended': 'Unsuspended',
+    'toast.deleted': 'Deleted',
+    'toast.bulkReplaced': 'Re-placed {n} today',
+    'toast.bulkSuspended': 'Suspended {n}',
+    'toast.bulkUnsuspended': 'Unsuspended {n}',
+    'toast.bulkDeleted': 'Deleted {n}',
+    'toast.undo': 'Undo',
+    'toast.undone': 'Undone',
+    'toast.saveFailed': 'Could not save. Your device storage may be full',
+    'saved': 'Saved',
+    'photo.close': 'Close',
+    'photo.open': 'View photo larger',
     'calendar.header': 'Expiry Calendar',
     'calendar.collapse': 'Collapse calendar',
     'calendar.expand': 'Expand calendar',
@@ -364,6 +418,8 @@ const SV_SPRITE_HTML = `
 <symbol id="sv-i-box" viewBox="0 0 24 24"><path d="M4 8.5L12 4l8 4.5v8L12 21l-8-4.5Z"/><path d="M4 8.5L12 12.5l8-4"/><path d="M12 12.5V21"/></symbol>
 <symbol id="sv-i-leaf" viewBox="0 0 24 24"><path d="M12 3c-5 2-8 6-8 11a8 8 0 0 0 8 7c5-2 8-6 8-11a8 8 0 0 0-8-7Z"/><path d="M12 21V9"/></symbol>
 <symbol id="sv-i-hammer" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.389) translate(-11.5 -12.1)"><path d="M14.8 6.2l3 3-2.1 2.1-3-3Z"/><path d="M12.7 8.3l-7.5 7.5v2.2h2.2l7.5-7.5Z"/></g></symbol>
+<symbol id="sv-i-sort" viewBox="0 0 24 24"><path d="M8 5v14M4.5 15.5 8 19l3.5-3.5"/><path d="M16 19V5M12.5 8.5 16 5l3.5 3.5"/></symbol>
+<symbol id="sv-i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5Z"/></symbol>
 <symbol id="sv-i-lock" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.094) translate(-12 -12)"><path d="M6.5 11h11a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1Z"/><path d="M8 11V8a4 4 0 1 1 8 0v3"/></g></symbol>
 </defs></svg>`;
 function injectLocalIconSprite() {
@@ -428,12 +484,45 @@ const TEMPLATE = `
   </div>
 
   <div class="sv-card" ref="listSectionRef">
-    <div class="sv-card-header">{{ t('list.header') }}</div>
+    <div class="sv-card-header sv-card-header-row">
+      <span>{{ t('list.header') }}</span>
+      <span v-if="savedFlash" :key="savedFlash" class="sv-saved" role="status"><svg class="inline-icon ok" width="13" height="13"><use href="#i-check"/></svg>{{ t('saved') }}</span>
+    </div>
 
     <div class="sv-list-toolbar">
       <button type="button" class="sv-btn sv-btn-outline" @click="exportListText">{{ t('export.btn') }}</button>
       <button type="button" class="sv-btn sv-btn-outline" :disabled="activeItemsForIcs.length === 0" @click="exportAllIcs">{{ t('actions.exportAllIcs') }}</button>
       <button type="button" class="sv-btn sv-btn-outline" :class="{ active: bulkMode }" :aria-pressed="bulkMode" @click="toggleBulkMode">{{ bulkMode ? t('bulk.exit') : t('bulk.enter') }}</button>
+    </div>
+
+    <div class="sv-filter-block">
+      <input type="text" v-model="searchQuery" class="sv-search-input" :placeholder="t('list.searchPlaceholder')" :aria-label="t('list.searchPlaceholder')">
+      <div class="sv-area-row">
+        <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
+        <select class="sv-area-select" v-model="listAreaFilter">
+          <option value="all">{{ t('list.areaFilterAll') }}</option>
+          <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
+        </select>
+      </div>
+      <div class="sv-filter-row">
+        <button v-for="f in filterOptions" :key="f.value" type="button" class="sv-pill sv-filter-pill"
+                :class="{ active: isGenreFilterActive(f.value) }"
+                :style="isGenreFilterActive(f.value) ? { background: f.color } : {}"
+                :aria-pressed="isGenreFilterActive(f.value)"
+                @click="toggleGenreFilter(f.value)">
+          {{ optLabel(f) }}
+        </button>
+      </div>
+      <div class="sv-area-row">
+        <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-sort"/></svg> {{ t('filter.sortLabel') }}</span>
+        <select class="sv-area-select" v-model="sortMode">
+          <option v-for="o in sortOptions" :key="o" :value="o">{{ t('sort.' + o) }}</option>
+        </select>
+      </div>
+      <div class="sv-filter-summary">
+        <span>{{ t('filter.summary', { shown: sortedPlacedItems.length, total: placedItems.length }) }}<template v-if="activeFilterCount">・{{ t('filter.activeCount', { n: activeFilterCount }) }}</template></span>
+        <button type="button" class="sv-btn sv-btn-outline" :disabled="!hasActiveFilters" @click="clearAllFilters">{{ t('list.clearFilters') }}</button>
+      </div>
     </div>
 
     <div v-if="statusFilter" class="sv-bulk-bar sv-quick-filter" :class="'is-' + statusFilter">
@@ -454,29 +543,9 @@ const TEMPLATE = `
         <button type="button" class="sv-btn sv-btn-fill" @click="selectAllVisible">{{ allVisibleSelected ? t('bulk.deselectAll') : t('bulk.selectAll') }}</button>
         <button type="button" class="sv-btn sv-btn-primary" :disabled="selectedIds.length === 0" @click="bulkRePlace"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('bulk.rePlaceSelected') }}</button>
         <button type="button" class="sv-btn sv-btn-fill" :disabled="selectedIds.length === 0" @click="bulkSuspend"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-box"/></svg> {{ t('bulk.suspendSelected') }}</button>
+        <button type="button" class="sv-btn sv-btn-fill" :disabled="!selectedIds.some(isSuspendedId)" @click="bulkUnsuspend"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-play"/></svg> {{ t('bulk.unsuspendSelected') }}</button>
         <button type="button" class="sv-btn sv-btn-danger" :disabled="selectedIds.length === 0" @click="confirmBulkDelete = true"><svg class="inline-icon" width="15" height="15"><use href="#i-trash"/></svg> {{ t('bulk.deleteSelected') }}</button>
       </div>
-    </div>
-
-    <input type="text" v-model="searchQuery" class="sv-search-input" :placeholder="t('list.searchPlaceholder')" :aria-label="t('list.searchPlaceholder')">
-
-    <div class="sv-area-row">
-      <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
-      <select class="sv-area-select" v-model="listAreaFilter">
-        <option value="all">{{ t('list.areaFilterAll') }}</option>
-        <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
-      </select>
-    </div>
-
-    <div class="sv-filter-row">
-      <button v-for="f in filterOptions" :key="f.value" class="sv-pill sv-filter-pill"
-              :class="{ active: isGenreFilterActive(f.value) }"
-              :style="isGenreFilterActive(f.value) ? { background: f.color } : {}"
-              :aria-pressed="isGenreFilterActive(f.value)"
-              @click="toggleGenreFilter(f.value)">
-        {{ optLabel(f) }}
-      </button>
-      <button type="button" class="sv-btn sv-btn-outline" :disabled="!hasActiveFilters" @click="clearAllFilters">{{ t('list.clearFilters') }}</button>
     </div>
 
     <div v-if="placedItems.length === 0" class="sv-empty" v-html="t('list.emptyAll')"></div>
@@ -490,7 +559,7 @@ const TEMPLATE = `
            class="sv-item-card" :class="['is-' + statusOf(item), { 'is-highlighted': highlightedItemId === item.id, 'is-open': isExpanded(item.id), 'is-selected': bulkMode && isSelected(item.id) }]">
         <div class="sv-sum" @click="onSummaryClick(item.id)">
           <input v-if="bulkMode" type="checkbox" class="sv-bulk-checkbox" :checked="isSelected(item.id)" :aria-label="t('bulk.selectItem')" @click.stop @change="toggleSelected(item.id)">
-          <img v-if="item.thumbnail" :src="item.thumbnail" class="sv-sum-thumb" :alt="t('item.thumbnailAlt')">
+          <button v-if="item.thumbnail" type="button" class="sv-sum-thumb-btn" :aria-label="t('photo.open')" @click.stop="openPhoto(item)"><img :src="item.thumbnail" class="sv-sum-thumb" :alt="t('item.thumbnailAlt')"></button>
           <div class="sv-sum-body">
             <div class="sv-sum-memo" :class="{ 'is-empty': !(item.memo && item.memo.trim()) }">{{ item.memo && item.memo.trim() ? item.memo.trim() : t('item.noMemo') }}</div>
             <div v-if="(item.genres && item.genres.length) || item.area" class="sv-sum-meta">
@@ -512,7 +581,7 @@ const TEMPLATE = `
           <input type="text" v-model="item.memo" :placeholder="t('item.memoPlaceholder')" class="sv-edit-memo">
 
           <div v-if="item.thumbnail" class="sv-thumb-row">
-            <img :src="item.thumbnail" class="sv-thumb" :alt="t('item.thumbnailAlt')">
+            <button type="button" class="sv-sum-thumb-btn" :aria-label="t('photo.open')" @click="openPhoto(item)"><img :src="item.thumbnail" class="sv-thumb" :alt="t('item.thumbnailAlt')"></button>
             <button type="button" class="sv-thumb-remove" :aria-label="t('actions.removePhoto')" @click="removePhoto(item.id)"><svg class="inline-icon" width="13" height="13"><use href="#i-close"/></svg></button>
           </div>
 
@@ -547,7 +616,7 @@ const TEMPLATE = `
           <div class="sv-action-links">
             <template v-if="confirmDeleteId === item.id">
               <span class="sv-confirm-text">{{ t('actions.deleteConfirm') }}</span>
-              <button class="sv-action-btn sv-action-del" @click="removeItem(item.id)">{{ t('actions.delete') }}</button>
+              <button class="sv-action-btn sv-action-del" @click="deleteItem(item.id)">{{ t('actions.delete') }}</button>
               <button class="sv-action-btn sv-action-susp" @click="confirmDeleteId = null">{{ t('actions.cancel') }}</button>
             </template>
             <template v-else>
@@ -556,8 +625,9 @@ const TEMPLATE = `
                 <input type="file" accept="image/*" style="display:none" @change="handlePhotoFile($event, item.id)">
               </label>
               <button class="sv-action-btn sv-action-ics" @click="exportItemIcs(item)"><svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg> {{ t('actions.exportIcs') }}</button>
-              <button class="sv-action-btn sv-action-renew" @click="rePlaceItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('actions.replace') }}</button>
+              <button class="sv-action-btn sv-action-renew" :title="t('actions.replaceTitle')" @click="rePlaceItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('actions.replace') }}</button>
               <button v-if="!item.isSuspended" class="sv-action-btn sv-action-susp" @click="suspendItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-box"/></svg> {{ t('actions.suspend') }}</button>
+              <button v-else class="sv-action-btn sv-action-unsusp" :title="t('actions.unsuspendTitle')" @click="unsuspendItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-play"/></svg> {{ t('actions.unsuspend') }}</button>
               <button class="sv-action-btn sv-action-del" @click="confirmDeleteId = item.id"><svg class="inline-icon" width="15" height="15"><use href="#i-trash"/></svg> {{ t('actions.delete') }}</button>
             </template>
           </div>
@@ -565,7 +635,9 @@ const TEMPLATE = `
       </div>
     </template>
 
-    <button type="button" class="sv-btn-cta" @click="addItem"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-plus"/></svg> {{ t('actions.addNew') }}</button>
+    <div class="sv-add-sticky">
+      <button type="button" class="sv-btn-cta" @click="addItem"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-plus"/></svg> {{ t('actions.addNew') }}</button>
+    </div>
   </div>
 
   <div class="sv-card">
@@ -586,13 +658,7 @@ const TEMPLATE = `
         <div class="sv-cal-today-row">
           <button type="button" class="sv-btn sv-btn-outline" :disabled="isCurrentMonthShown" @click="goToCurrentMonth">{{ t('calendar.today') }}</button>
         </div>
-        <div class="sv-area-row">
-          <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
-          <select class="sv-area-select" v-model="calendarAreaFilter">
-            <option value="all">{{ t('calendar.areaFilterAll') }}</option>
-            <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
-          </select>
-        </div>
+        <p v-if="listAreaFilter !== 'all'" class="sv-cal-filter-note"><svg class="inline-icon" width="13" height="13"><use href="#sv-i-map"/></svg>{{ t('calendar.filterNote', { area: areaLabel(listAreaFilter) }) }}</p>
         <div class="sv-cal-grid">
           <div v-for="wd in calendarWeekdayLabels" :key="wd" class="sv-cal-weekday">{{ wd }}</div>
           <template v-for="(cell, idx) in calendarCells" :key="idx">
@@ -635,6 +701,20 @@ const TEMPLATE = `
       <a href="#/tai-info">{{ t('footer.settingsLink') }}</a>
     </span>
   </footer>
+
+  <div class="sv-snack-wrap" aria-live="polite">
+    <div v-if="snack" :key="snack.seq" class="sv-snack" :class="{ 'is-error': snack.error }">
+      <span class="sv-snack-text">{{ snack.text }}</span>
+      <button v-if="snack.undo" type="button" class="sv-snack-btn" @click="runUndo">{{ t('toast.undo') }}</button>
+    </div>
+  </div>
+
+  <div v-if="photoView" class="sv-photo-overlay" :class="{ 'is-closing': photoClosing }" @click.self="closePhoto" @animationend="onPhotoAnimEnd">
+    <div class="sv-photo-frame" role="dialog" aria-modal="true" :aria-label="photoView.alt">
+      <img :src="photoView.src" :alt="photoView.alt">
+      <button type="button" class="sv-photo-close" :aria-label="t('photo.close')" @click="closePhoto"><svg class="inline-icon" width="18" height="18"><use href="#i-close"/></svg></button>
+    </div>
+  </div>
 </div>
 `;
 
@@ -644,7 +724,7 @@ const TEMPLATE = `
    前述の理由によりここでは扱わない。
    ================================================================ */
 function buildSetup(Vue, opts = {}) {
-  const { ref, computed, onMounted, watch, nextTick } = Vue;
+  const { ref, computed, onMounted, onUnmounted, watch, nextTick } = Vue;
 
   return function setup() {
     const placedItems = ref([]);
@@ -690,8 +770,40 @@ function buildSetup(Vue, opts = {}) {
         try { currentData = JSON.parse(saved); } catch (e) { currentData = {}; }
       }
       currentData.placedItems = placedItems.value;
-      localStorage.setItem(nsKey('sky_tracker_storage'), JSON.stringify(currentData));
+      try {
+        localStorage.setItem(nsKey('sky_tracker_storage'), JSON.stringify(currentData));
+      } catch (e) {
+        showSnack(t('toast.saveFailed'), { error: true, ms: 6000 });
+        return false;
+      }
       notifyChanged(); // お知らせの「期限が近い創作物」とドックの件数を数え直す
+      return true;
+    };
+
+    // 🔔 画面の下に出す知らせ（「元に戻す」付きにもできる）。称号の獲得トーストとは別
+    const snack = ref(null);
+    let snackSeq = 0;
+    let snackTimer = null;
+    let undoSnapshot = null; // 取り消し用（メモリ上だけ）
+    const showSnack = (text, { undo = null, error = false, ms = 2600 } = {}) => {
+      undoSnapshot = undo;
+      snack.value = { seq: ++snackSeq, text, undo: !!undo, error };
+      clearTimeout(snackTimer);
+      snackTimer = setTimeout(() => { snack.value = null; undoSnapshot = null; }, ms);
+    };
+
+    // 💾 保存表示（自動保存の後、入力が落ち着いてから控えめに出す。開いた直後の読み込みでは出さない）
+    const savedFlash = ref(0);
+    let saveReady = false;
+    let savedTimer = null;
+    let savedHideTimer = null;
+    const flashSaved = () => {
+      clearTimeout(savedTimer);
+      savedTimer = setTimeout(() => {
+        savedFlash.value += 1;
+        clearTimeout(savedHideTimer);
+        savedHideTimer = setTimeout(() => { savedFlash.value = 0; }, 2200);
+      }, 800);
     };
 
     const getDaysLeft = (placedDate) => {
@@ -716,6 +828,15 @@ function buildSetup(Vue, opts = {}) {
     };
 
     const listAreaFilter = ref('all');
+
+    // 並び順（表示だけの設定。shareViewPrefs_v1。保存データの並びは変えない）
+    const SORT_OPTIONS = ['daysLeft', 'newest', 'area', 'memo'];
+    const PREFS_KEY = 'shareViewPrefs_v1';
+    const loadPrefs = () => { try { const v = JSON.parse(localStorage.getItem(nsKey(PREFS_KEY))); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } };
+    const sortMode = ref(SORT_OPTIONS.includes(loadPrefs().sort) ? loadPrefs().sort : 'daysLeft');
+    watch(sortMode, (v) => {
+      try { localStorage.setItem(nsKey(PREFS_KEY), JSON.stringify({ ...loadPrefs(), sort: v })); } catch (e) { /* 表示の設定なので保存できなくても続ける */ }
+    });
     const searchQuery = ref('');
 
     const isGenreActive = (item, value) => {
@@ -762,7 +883,8 @@ function buildSetup(Vue, opts = {}) {
       return list;
     });
 
-    const hasActiveFilters = computed(() => activeGenres.value.size > 0 || listAreaFilter.value !== 'all' || searchQuery.value.trim() !== '' || !!statusFilter.value);
+    const activeFilterCount = computed(() => (activeGenres.value.size > 0 ? 1 : 0) + (listAreaFilter.value !== 'all' ? 1 : 0) + (searchQuery.value.trim() !== '' ? 1 : 0) + (statusFilter.value ? 1 : 0));
+    const hasActiveFilters = computed(() => activeFilterCount.value > 0);
     const clearAllFilters = () => {
       activeGenres.value.clear();
       listAreaFilter.value = 'all';
@@ -775,9 +897,24 @@ function buildSetup(Vue, opts = {}) {
     const groupedItems = computed(() => {
       const buckets = { expired: [], warning: [], active: [], pending: [] };
       filteredPlacedItems.value.forEach((item) => { buckets[statusOf(item)].push(item); });
+      const areaIdx = (it) => { const i = AREA_OPTIONS.findIndex((o) => o.value && o.value === it.area); return i === -1 ? 99 : i; };
+      const memoOf = (it) => (it.memo || '').trim();
+      const byDays = (a, b) => getDaysLeft(a.placedDate) - getDaysLeft(b.placedDate);
+      const byNewest = (a, b) => new Date(b.placedDate) - new Date(a.placedDate);
+      const cmp = {
+        daysLeft: null, // 既定: 残り日数の少ない順（保留中は設置日の新しい順）
+        newest: byNewest,
+        area: (a, b) => (areaIdx(a) - areaIdx(b)) || byDays(a, b),
+        memo: (a, b) => {
+          const ma = memoOf(a), mb = memoOf(b);
+          if (!ma !== !mb) return ma ? -1 : 1; // メモの無いものは最後
+          return ma.localeCompare(mb, CURRENT_LANG === 'en' ? 'en' : 'ja') || byDays(a, b);
+        },
+      }[sortMode.value];
       STATUS_KEYS.forEach((k) => {
-        if (k === 'pending') buckets[k].sort((a, b) => new Date(b.placedDate) - new Date(a.placedDate));
-        else buckets[k].sort((a, b) => getDaysLeft(a.placedDate) - getDaysLeft(b.placedDate));
+        if (cmp) buckets[k].sort(cmp);
+        else if (k === 'pending') buckets[k].sort(byNewest);
+        else buckets[k].sort(byDays);
       });
       return STATUS_KEYS.filter((k) => buckets[k].length).map((k) => ({ key: k, items: buckets[k] }));
     });
@@ -915,6 +1052,38 @@ function buildSetup(Vue, opts = {}) {
       placedItems.value.push({ id, memo: '', placedDate: new Date(), isSuspended: false, genres: [], area: '', thumbnail: null });
       expand(id); // 追加した直後のカードは編集を開いておく
       bumpLifetimeCreated();
+      // 絞り込みで新しいカードが隠れないように外してから、そのカードへ移ってメモ欄にフォーカスする
+      if (hasActiveFilters.value) clearAllFilters();
+      showSnack(t('toast.added'));
+      nextTick(() => {
+        const el = document.getElementById('share-item-card-' + id);
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        const input = el.querySelector('.sv-edit-memo');
+        if (input) input.focus({ preventScroll: true });
+        highlightedItemId.value = id;
+        if (highlightTimer) clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(() => { highlightedItemId.value = null; }, 2000);
+      });
+    };
+
+    // ↩️ 取り消し: 実行の直前に対象のアイテムを丸ごと控える（メモリ上だけ）。戻す時は設置日・保留・存在を元に戻す
+    const snapshotOf = (ids) => ids.map((id) => {
+      const index = placedItems.value.findIndex((i) => i.id === id);
+      if (index === -1) return null;
+      const it = placedItems.value[index];
+      return { index, item: { ...it, placedDate: new Date(it.placedDate), genres: [...(it.genres || [])] } };
+    }).filter(Boolean);
+    const runUndo = () => {
+      const snap = undoSnapshot;
+      if (!snap) return;
+      undoSnapshot = null;
+      [...snap].sort((a, b) => a.index - b.index).forEach(({ index, item }) => {
+        const cur = placedItems.value.find((i) => i.id === item.id);
+        if (cur) { cur.placedDate = new Date(item.placedDate); cur.isSuspended = item.isSuspended; }
+        else placedItems.value.splice(Math.min(index, placedItems.value.length), 0, { ...item, placedDate: new Date(item.placedDate), genres: [...item.genres] });
+      });
+      showSnack(t('toast.undone'));
     };
 
     const confirmDeleteId = ref(null);
@@ -926,8 +1095,28 @@ function buildSetup(Vue, opts = {}) {
       if (selIdx !== -1) selectedIds.value.splice(selIdx, 1);
     };
 
-    const rePlaceItem = (id) => { const item = placedItems.value.find((i) => i.id === id); if (item) { item.placedDate = new Date(); item.isSuspended = false; } };
-    const suspendItem = (id) => { const item = placedItems.value.find((i) => i.id === id); if (item) item.isSuspended = true; };
+    const deleteItem = (id) => {
+      const snap = snapshotOf([id]);
+      removeItem(id);
+      showSnack(t('toast.deleted'), { undo: snap, ms: 8000 });
+    };
+    const rePlaceItem = (id) => {
+      const snap = snapshotOf([id]);
+      const item = placedItems.value.find((i) => i.id === id);
+      if (item) { item.placedDate = new Date(); item.isSuspended = false; showSnack(t('toast.replaced'), { undo: snap, ms: 8000 }); }
+    };
+    const suspendItem = (id, { quiet = false } = {}) => {
+      const snap = quiet ? null : snapshotOf([id]);
+      const item = placedItems.value.find((i) => i.id === id);
+      if (item) { item.isSuspended = true; if (!quiet) showSnack(t('toast.suspended'), { undo: snap, ms: 8000 }); }
+    };
+    // 保留を解除（設置日はそのまま）
+    const unsuspendItem = (id) => {
+      const snap = snapshotOf([id]);
+      const item = placedItems.value.find((i) => i.id === id);
+      if (item) { item.isSuspended = false; showSnack(t('toast.unsuspended'), { undo: snap, ms: 8000 }); }
+    };
+    const isSuspendedId = (id) => { const it = placedItems.value.find((i) => i.id === id); return !!(it && it.isSuspended); };
 
     // 📷 写真サムネイル添付：FileReaderで読み込み→<canvas>に縮小して描画→
     // toDataURL('image/png')でdata URI化（最大辺MAX_THUMB_DIMに縮小）
@@ -974,6 +1163,8 @@ function buildSetup(Vue, opts = {}) {
       selectedIds.value = allVisibleSelected.value ? [] : visibleIds.slice();
     };
     const bulkRePlace = () => {
+      const snap = snapshotOf(selectedIds.value);
+      const n = snap.length;
       selectedIds.value.forEach((id) => {
         const item = placedItems.value.find((i) => i.id === id);
         if (item) { item.placedDate = new Date(); item.isSuspended = false; }
@@ -981,21 +1172,35 @@ function buildSetup(Vue, opts = {}) {
       selectedIds.value = [];
       bulkMode.value = false;
       expiringSoonOnly.value = false;
+      showSnack(t('toast.bulkReplaced', { n }), { undo: snap, ms: 8000 });
     };
 
     const confirmBulkDelete = ref(false);
     const bulkSuspend = () => {
-      selectedIds.value.forEach((id) => suspendItem(id));
+      const snap = snapshotOf(selectedIds.value);
+      selectedIds.value.forEach((id) => suspendItem(id, { quiet: true }));
       selectedIds.value = [];
       bulkMode.value = false;
       expiringSoonOnly.value = false;
+      showSnack(t('toast.bulkSuspended', { n: snap.length }), { undo: snap, ms: 8000 });
+    };
+    const bulkUnsuspend = () => {
+      const targets = selectedIds.value.filter(isSuspendedId);
+      const snap = snapshotOf(targets);
+      targets.forEach((id) => { const it = placedItems.value.find((i) => i.id === id); if (it) it.isSuspended = false; });
+      selectedIds.value = [];
+      bulkMode.value = false;
+      expiringSoonOnly.value = false;
+      showSnack(t('toast.bulkUnsuspended', { n: snap.length }), { undo: snap, ms: 8000 });
     };
     const bulkDelete = () => {
+      const snap = snapshotOf(selectedIds.value);
       [...selectedIds.value].forEach((id) => removeItem(id));
       selectedIds.value = [];
       bulkMode.value = false;
       confirmBulkDelete.value = false;
       expiringSoonOnly.value = false;
+      showSnack(t('toast.bulkDeleted', { n: snap.length }), { undo: snap, ms: 8000 });
     };
 
     const listSectionRef = ref(null);
@@ -1096,13 +1301,13 @@ function buildSetup(Vue, opts = {}) {
     const dateKeyOf = (d) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     const parseDateKey = (key) => { const [y, m, d] = key.split('-').map(Number); return new Date(y, m - 1, d); };
 
-    const calendarAreaFilter = ref('all');
+    // カレンダーのエリアは一覧の絞り込み（listAreaFilter）と共通（2026-11-29に一元化）
 
     const expiryByDate = computed(() => {
       const map = {};
       placedItems.value.forEach((item) => {
         if (item.isSuspended) return;
-        if (calendarAreaFilter.value !== 'all' && (item.area || '') !== calendarAreaFilter.value) return;
+        if (listAreaFilter.value !== 'all' && (item.area || '') !== listAreaFilter.value) return;
         const expiry = new Date(item.placedDate);
         expiry.setDate(expiry.getDate() + 14);
         expiry.setHours(0, 0, 0, 0);
@@ -1184,7 +1389,25 @@ function buildSetup(Vue, opts = {}) {
       return parseDateKey(selectedCalendarDate.value).toLocaleDateString(CURRENT_LANG === 'en' ? 'en-US' : 'ja-JP', { year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' });
     });
     // エリアで絞り込むと選択中の日付に該当項目が無くなり得るため、月移動時と同様にリセットする
-    watch(calendarAreaFilter, () => { selectedCalendarDate.value = null; });
+    watch(listAreaFilter, () => { selectedCalendarDate.value = null; });
+
+    // 🖼️ 写真の拡大表示（保存している写真そのもの＝最大辺200pxを画面いっぱいに出す）
+    const photoView = ref(null);
+    const photoClosing = ref(false);
+    const onPhotoKey = (e) => { if (e.key === 'Escape') closePhoto(); };
+    const openPhoto = (item) => {
+      if (!item.thumbnail) return;
+      photoClosing.value = false;
+      photoView.value = { src: item.thumbnail, alt: (item.memo && item.memo.trim()) || t('item.thumbnailAlt') };
+      document.addEventListener('keydown', onPhotoKey);
+    };
+    const closePhoto = () => {
+      if (!photoView.value) return;
+      document.removeEventListener('keydown', onPhotoKey);
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { photoView.value = null; return; }
+      photoClosing.value = true; // 閉じるアニメーションの後に消す（onPhotoAnimEnd）
+    };
+    const onPhotoAnimEnd = () => { if (photoClosing.value) { photoView.value = null; photoClosing.value = false; } };
 
     // 📅➡📍 カレンダー日別詳細の「一覧で見る」
     const highlightedItemId = ref(null);
@@ -1213,9 +1436,14 @@ function buildSetup(Vue, opts = {}) {
       saveTitles();
       // お知らせから開いた時（#/share/soon）は、期限間近の項目だけを選んだ状態にする
       if (opts.sub === 'soon') focusExpiringSoon();
+      nextTick(() => { saveReady = true; }); // 読み込みで走る最初の保存では「保存しました」を出さない
+    });
+    onUnmounted(() => {
+      clearTimeout(snackTimer); clearTimeout(savedTimer); clearTimeout(savedHideTimer);
+      document.removeEventListener('keydown', onPhotoKey);
     });
 
-    watch(placedItems, () => { save(); }, { deep: true });
+    watch(placedItems, () => { if (save() && saveReady) flashSaved(); }, { deep: true });
 
     return {
       t, optLabel,
@@ -1228,7 +1456,9 @@ function buildSetup(Vue, opts = {}) {
       confirmBulkDelete, bulkSuspend, bulkDelete,
       expiringSoonOnly, focusExpiringSoon, listSectionRef,
       statusFilter, statusOf, groupedItems, statBoxes: STAT_BOXES, statLabelOf, toggleStatusFilter,
-      isExpanded, toggleExpanded, onSummaryClick, genreColor, genreLabel, badgeClass, badgeText, shortExpiry,
+      isExpanded, toggleExpanded, onSummaryClick,
+      sortMode, sortOptions: SORT_OPTIONS, activeFilterCount, snack, runUndo, savedFlash,
+      unsuspendItem, isSuspendedId, bulkUnsuspend, deleteItem, photoView, photoClosing, openPhoto, closePhoto, onPhotoAnimEnd, genreColor, genreLabel, badgeClass, badgeText, shortExpiry,
       exportItemIcs, exportListText, exportAllIcs, activeItemsForIcs,
       handlePhotoFile, removePhoto,
       earnedTitleList, titleChipList, titleToasts, titlesLinkMarkup,
@@ -1236,7 +1466,7 @@ function buildSetup(Vue, opts = {}) {
       isCurrentMonthShown, goToPrevMonth, goToNextMonth, goToCurrentMonth,
       selectedCalendarDate, selectCalendarDay, selectedDayItems, selectedCalendarDateLabel,
       calendarCollapsed, toggleCalendarCollapsed,
-      calendarAreaFilter, highlightedItemId, jumpToListItem,
+      highlightedItemId, jumpToListItem,
     };
   };
 }
