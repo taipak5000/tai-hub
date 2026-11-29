@@ -202,6 +202,14 @@ const TRANSLATIONS = {
     'saved': '保存しました',
     'photo.close': '閉じる',
     'photo.open': '写真を大きく見る',
+    'actions.duplicate': '複製',
+    'actions.duplicateTitle': 'メモ・ジャンル・エリア・写真を引き継いで、今日の設置日で追加します',
+    'actions.addSame': '前回と同じ（{label}）で追加',
+    'toast.duplicated': '複製しました',
+    'stats.nextExpiry': '次の消滅: {date}・{days}・{n}件',
+    'stats.nextToday': '今日',
+    'stats.nextDays': 'あと{n}日',
+    'calendar.countTitle': 'この日に{n}件消えます',
     'calendar.header': '消滅カレンダー',
     'calendar.collapse': 'カレンダーを折りたたむ',
     'calendar.expand': 'カレンダーを開く',
@@ -330,6 +338,14 @@ const TRANSLATIONS = {
     'saved': 'Saved',
     'photo.close': 'Close',
     'photo.open': 'View photo larger',
+    'actions.duplicate': 'Duplicate',
+    'actions.duplicateTitle': 'Add a copy with the same memo, genre, area and photo, placed today',
+    'actions.addSame': 'Add with the same {label}',
+    'toast.duplicated': 'Duplicated',
+    'stats.nextExpiry': 'Next expiry: {date} · {days} · {n}',
+    'stats.nextToday': 'today',
+    'stats.nextDays': '{n} days left',
+    'calendar.countTitle': '{n} expire on this day',
     'calendar.header': 'Expiry Calendar',
     'calendar.collapse': 'Collapse calendar',
     'calendar.expand': 'Expand calendar',
@@ -481,6 +497,11 @@ const TEMPLATE = `
       <button type="button" class="sv-btn sv-btn-fill" @click="statusFilter = null">{{ t('stats.clearFilter') }}</button>
     </div>
     <p v-else class="sv-stats-note">{{ t('stats.breakdown') }}</p>
+    <button v-if="nextExpiry" type="button" class="sv-next-expiry" :class="'is-' + nextExpiry.group" @click="jumpToGroup(nextExpiry.group)">
+      <svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg>
+      <span>{{ t('stats.nextExpiry', { date: nextExpiry.date, days: nextExpiry.days === 0 ? t('stats.nextToday') : t('stats.nextDays', { n: nextExpiry.days }), n: nextExpiry.count }) }}</span>
+      <svg class="inline-icon" width="13" height="13"><use href="#i-chevron-right"/></svg>
+    </button>
   </div>
 
   <div class="sv-card" ref="listSectionRef">
@@ -552,7 +573,7 @@ const TEMPLATE = `
     <div v-else-if="sortedPlacedItems.length === 0" class="sv-empty">{{ t('list.emptyFiltered') }}</div>
 
     <template v-for="grp in groupedItems" :key="grp.key">
-      <div class="sv-group-head" :class="'is-' + grp.key">
+      <div class="sv-group-head" :class="'is-' + grp.key" :id="'sv-group-' + grp.key">
         <span class="sv-group-dot"></span>{{ t('group.' + grp.key) }}<span class="sv-group-count">{{ t('group.count', { n: grp.items.length }) }}</span>
       </div>
       <div v-for="item in grp.items" :key="item.id" :id="'share-item-card-' + item.id"
@@ -590,14 +611,14 @@ const TEMPLATE = `
                     :class="{ active: isGenreActive(item, g.value) }"
                     :style="isGenreActive(item, g.value) ? { background: g.color } : {}"
                     :aria-pressed="isGenreActive(item, g.value)"
-                    @click="toggleItemGenre(item.id, g.value)">
+                    @click="toggleItemGenre(item.id, g.value); rememberCond(item)">
               {{ optLabel(g) }}
             </button>
           </div>
 
           <div class="sv-area-row">
             <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
-            <select class="sv-area-select" v-model="item.area">
+            <select class="sv-area-select" v-model="item.area" @change="rememberCond(item)">
               <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
             </select>
           </div>
@@ -624,6 +645,7 @@ const TEMPLATE = `
                 <svg class="inline-icon" width="15" height="15"><use href="#sv-i-image"/></svg> {{ item.thumbnail ? t('actions.changePhoto') : t('actions.addPhoto') }}
                 <input type="file" accept="image/*" style="display:none" @change="handlePhotoFile($event, item.id)">
               </label>
+              <button class="sv-action-btn sv-action-dup" :title="t('actions.duplicateTitle')" @click="duplicateItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#i-copy"/></svg> {{ t('actions.duplicate') }}</button>
               <button class="sv-action-btn sv-action-ics" @click="exportItemIcs(item)"><svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg> {{ t('actions.exportIcs') }}</button>
               <button class="sv-action-btn sv-action-renew" :title="t('actions.replaceTitle')" @click="rePlaceItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('actions.replace') }}</button>
               <button v-if="!item.isSuspended" class="sv-action-btn sv-action-susp" @click="suspendItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-box"/></svg> {{ t('actions.suspend') }}</button>
@@ -636,7 +658,8 @@ const TEMPLATE = `
     </template>
 
     <div class="sv-add-sticky">
-      <button type="button" class="sv-btn-cta" @click="addItem"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-plus"/></svg> {{ t('actions.addNew') }}</button>
+      <button v-if="lastCondLabel" type="button" class="sv-add-same" @click="addItem({ same: true })"><svg class="inline-icon" width="14" height="14"><use href="#sv-i-plus"/></svg>{{ t('actions.addSame', { label: lastCondLabel }) }}</button>
+      <button type="button" class="sv-btn-cta" @click="addItem()"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-plus"/></svg> {{ t('actions.addNew') }}</button>
     </div>
   </div>
 
@@ -668,7 +691,8 @@ const TEMPLATE = `
                     :disabled="cell.items.length === 0"
                     @click="selectCalendarDay(cell)">
               <span class="sv-cal-day-num">{{ cell.day }}</span>
-              <span v-if="cell.items.length" class="sv-cal-day-dot" :style="{ background: calendarSeverityColor(cell.severity) }"></span>
+              <span v-if="cell.items.length >= 2" class="sv-cal-day-count" :style="{ background: calendarSeverityColor(cell.severity) }" :title="t('calendar.countTitle', { n: cell.items.length })">{{ cell.items.length }}</span>
+              <span v-else-if="cell.items.length" class="sv-cal-day-dot" :style="{ background: calendarSeverityColor(cell.severity) }"></span>
             </button>
           </template>
         </div>
@@ -936,6 +960,30 @@ function buildSetup(Vue, opts = {}) {
       scrollToList();
     };
 
+    // 次の消滅（保留・期限切れを除いた一番近い日）。日数は getDaysLeft() をそのまま使う
+    const nextExpiry = computed(() => {
+      let min = Infinity; let count = 0; let sample = null;
+      placedItems.value.forEach((item) => {
+        if (item.isSuspended) return;
+        const d = getDaysLeft(item.placedDate);
+        if (d < 0) return;
+        if (d < min) { min = d; count = 1; sample = item; } else if (d === min) count++;
+      });
+      if (!sample) return null;
+      return { days: min, count, date: shortExpiry(sample.placedDate), group: min <= 3 ? 'warning' : 'active' };
+    });
+    const jumpToGroup = (key) => {
+      if (statusFilter.value && statusFilter.value !== key) statusFilter.value = null;
+      nextTick(() => {
+        let el = document.getElementById('sv-group-' + key);
+        if (!el) { clearAllFilters(); }
+        nextTick(() => {
+          el = document.getElementById('sv-group-' + key);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    };
+
     // 要約表示／編集の展開（メモリ上だけ。再読み込みすると全部閉じる）
     const expandedIds = ref([]);
     const isExpanded = (id) => expandedIds.value.includes(id);
@@ -1047,14 +1095,36 @@ function buildSetup(Vue, opts = {}) {
       saveTitles();
     };
 
-    const addItem = () => {
+    // 直前に編集したカードのエリア・ジャンル（メモリ上だけ。保存しない）
+    const lastCond = ref(null);
+    const rememberCond = (item) => { lastCond.value = { area: item.area || '', genres: [...(item.genres || [])] }; };
+    const lastCondLabel = computed(() => {
+      const c = lastCond.value;
+      if (!c || (!c.area && !c.genres.length)) return '';
+      return [c.area ? areaLabel(c.area) : '', ...c.genres.map((g) => genreLabel(g))].filter(Boolean).join('・');
+    });
+
+    const addItem = ({ same = false } = {}) => {
+      const c = same && lastCond.value ? lastCond.value : null;
       const id = uuid();
-      placedItems.value.push({ id, memo: '', placedDate: new Date(), isSuspended: false, genres: [], area: '', thumbnail: null });
-      expand(id); // 追加した直後のカードは編集を開いておく
+      placedItems.value.push({ id, memo: '', placedDate: new Date(), isSuspended: false, genres: c ? [...c.genres] : [], area: c ? c.area : '', thumbnail: null });
       bumpLifetimeCreated();
-      // 絞り込みで新しいカードが隠れないように外してから、そのカードへ移ってメモ欄にフォーカスする
+      revealNew(id, t('toast.added'));
+    };
+    // 複製: メモ・ジャンル・エリア・写真を引き継ぎ、設置日は今日・新しいid（称号の累計にも数える）
+    const duplicateItem = (srcId) => {
+      const src = placedItems.value.find((i) => i.id === srcId);
+      if (!src) return;
+      const id = uuid();
+      placedItems.value.push({ id, memo: src.memo || '', placedDate: new Date(), isSuspended: false, genres: [...(src.genres || [])], area: src.area || '', thumbnail: src.thumbnail || null });
+      bumpLifetimeCreated();
+      revealNew(id, t('toast.duplicated'));
+    };
+    // 追加・複製したカードを開いて、そこへ移ってメモ欄にフォーカスする（絞り込みで隠れないように外してから）
+    const revealNew = (id, msg) => {
+      expand(id);
       if (hasActiveFilters.value) clearAllFilters();
-      showSnack(t('toast.added'));
+      showSnack(msg);
       nextTick(() => {
         const el = document.getElementById('share-item-card-' + id);
         if (!el) return;
@@ -1457,6 +1527,7 @@ function buildSetup(Vue, opts = {}) {
       expiringSoonOnly, focusExpiringSoon, listSectionRef,
       statusFilter, statusOf, groupedItems, statBoxes: STAT_BOXES, statLabelOf, toggleStatusFilter,
       isExpanded, toggleExpanded, onSummaryClick,
+      duplicateItem, rememberCond, lastCondLabel, nextExpiry, jumpToGroup,
       sortMode, sortOptions: SORT_OPTIONS, activeFilterCount, snack, runUndo, savedFlash,
       unsuspendItem, isSuspendedId, bulkUnsuspend, deleteItem, photoView, photoClosing, openPhoto, closePhoto, onPhotoAnimEnd, genreColor, genreLabel, badgeClass, badgeText, shortExpiry,
       exportItemIcs, exportListText, exportAllIcs, activeItemsForIcs,

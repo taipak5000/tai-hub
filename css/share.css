@@ -435,7 +435,7 @@
 
 /* 画面の下に出す知らせ（「元に戻す」付き）。並行して見える知らせなのでスクリムなし＋半透明 */
 .sv-snack-wrap {
-  position: fixed; left: 0; right: 0; bottom: calc(150px + env(safe-area-inset-bottom)); z-index: 2000;
+  position: fixed; left: 0; right: 0; bottom: calc(206px + env(safe-area-inset-bottom)); z-index: 2000; /* 固定の追加ボタン（「前回と同じ」を含む）の上 */
   display: flex; justify-content: center; padding: 0 16px; pointer-events: none;
 }
 .sv-snack {
@@ -464,3 +464,26 @@
   .sv-snack { background: var(--card); border: 1px solid var(--text-2); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .sv-filter-summary, .sv-cal-filter-note { color: var(--text); }
 }
+
+/* ── Phase 3（2026-11-29）: 複製・前回の条件で追加・カレンダーの件数・次の消滅 ── */
+.sv-action-dup { background: var(--fill-2); color: var(--text); }
+.sv-add-same {
+  display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; min-height: 40px; margin-bottom: 8px;
+  padding: 8px 12px; border: 0; border-radius: 12px; background: rgba(0, 122, 255, 0.12); color: var(--blue);
+  font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; letter-spacing: 0.02em;
+}
+.sv-add-same:active { transform: scale(0.98); }
+.sv-cal-day-count {
+  min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; color: #fff;
+  font-size: 10.5px; font-weight: 800; line-height: 16px; text-align: center; font-variant-numeric: tabular-nums;
+}
+.sv-cal-day.is-selected .sv-cal-day-count { background: #fff !important; color: var(--blue-solid); }
+.sv-next-expiry {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; margin-top: 10px; padding: 10px 12px;
+  border: 0; border-radius: 12px; background: rgba(52, 199, 89, 0.12); color: var(--text);
+  font: inherit; font-size: 13.5px; font-weight: 700; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums;
+}
+.sv-next-expiry span { flex: 1; min-width: 0; }
+.sv-next-expiry.is-warning { background: rgba(255, 149, 0, 0.13); }
+.sv-next-expiry .inline-icon { vertical-align: 0; }
+.sv-next-expiry:active { transform: scale(0.98); }
