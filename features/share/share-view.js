@@ -94,7 +94,12 @@ const TRANSLATIONS = {
     'footer.createdBy': '作成・ご意見:',
     'footer.settingsLink': '設定・クレジット・プライバシーポリシー',
     'stats.header': '現在の状態',
-    'stats.active': '設置中',
+    'stats.headerTotal': '現在の状態（全{n}件）',
+    'stats.active': '掲示中（余裕あり）',
+    'stats.breakdown': '余裕あり＝あと4日以上・期限間近＝あと3日以内。4つの合計が全件数です。',
+    'stats.filterHint': 'タップでこの状態だけを一覧に表示',
+    'stats.filtering': '「{label}」だけを表示中',
+    'stats.clearFilter': '解除',
     'stats.warning': '期限間近',
     'stats.pending': '保留中',
     'stats.expired': '期限切れ',
@@ -161,6 +166,15 @@ const TRANSLATIONS = {
     'titles.legend.name': '伝説の創作者',
     'titles.legend.desc': '累計50個の創作物を追加した',
     'quickFilter.expiringSoonNotice': '期限間近の項目だけを表示しています',
+    'group.expired': '期限切れ',
+    'group.warning': 'あと3日以内',
+    'group.active': '掲示中',
+    'group.pending': '保留中',
+    'group.count': '{n}件',
+    'item.noMemo': '（メモなし）',
+    'item.edit': '編集',
+    'item.closeEdit': '編集を閉じる',
+    'item.until': '{date}まで',
     'calendar.header': '消滅カレンダー',
     'calendar.collapse': 'カレンダーを折りたたむ',
     'calendar.expand': 'カレンダーを開く',
@@ -181,7 +195,12 @@ const TRANSLATIONS = {
     'footer.createdBy': 'Created by / feedback:',
     'footer.settingsLink': "Settings / Credits / Privacy Policy",
     'stats.header': 'Current Status',
-    'stats.active': 'Active',
+    'stats.headerTotal': 'Current Status ({n} total)',
+    'stats.active': 'Active (4+ days)',
+    'stats.breakdown': 'Active = 4+ days left, Expiring soon = 3 days or less. The four add up to the total.',
+    'stats.filterHint': 'Tap to show only this status in the list',
+    'stats.filtering': 'Showing only “{label}”',
+    'stats.clearFilter': 'Clear',
     'stats.warning': 'Expiring Soon',
     'stats.pending': 'Suspended',
     'stats.expired': 'Expired',
@@ -248,6 +267,15 @@ const TRANSLATIONS = {
     'titles.legend.name': 'Legendary Creator',
     'titles.legend.desc': '50 creations added (lifetime)',
     'quickFilter.expiringSoonNotice': 'Showing only items expiring soon',
+    'group.expired': 'Expired',
+    'group.warning': 'Within 3 days',
+    'group.active': 'Active',
+    'group.pending': 'Suspended',
+    'group.count': '{n}',
+    'item.noMemo': '(No memo)',
+    'item.edit': 'Edit',
+    'item.closeEdit': 'Close editor',
+    'item.until': 'until {date}',
     'calendar.header': 'Expiry Calendar',
     'calendar.collapse': 'Collapse calendar',
     'calendar.expand': 'Expand calendar',
@@ -381,28 +409,163 @@ const TEMPLATE = `
   <h1 class="sv-page-title">{{ t('header.title') }}</h1>
 
   <div class="sv-card">
-    <div class="sv-card-header">{{ t('stats.header') }}</div>
+    <div class="sv-card-header">{{ t('stats.headerTotal', { n: placedItems.length }) }}</div>
     <div class="sv-stats-grid">
-      <div class="sv-stat-box">
-        <div class="sv-stat-box-label">{{ t('stats.active') }}</div>
-        <div class="sv-stat-val" style="color: var(--green);">{{ stats.active }}</div>
-      </div>
-      <button type="button" class="sv-stat-box" :class="{ 'sv-stat-box-clickable': stats.warning > 0 }"
-              :disabled="stats.warning === 0"
-              :title="stats.warning > 0 ? t('stats.warningHint') : null"
-              @click="focusExpiringSoon">
-        <div class="sv-stat-box-label">{{ t('stats.warning') }}</div>
-        <div class="sv-stat-val" style="color: var(--orange);">{{ stats.warning }}</div>
+      <button v-for="sb in statBoxes" :key="sb.key" type="button" class="sv-stat-box sv-stat-box-clickable"
+              :class="{ 'is-active': statusFilter === sb.key }"
+              :disabled="stats[sb.key] === 0 && statusFilter !== sb.key"
+              :aria-pressed="statusFilter === sb.key" :title="t('stats.filterHint')"
+              @click="toggleStatusFilter(sb.key)">
+        <div class="sv-stat-box-label">{{ t(sb.label) }}</div>
+        <div class="sv-stat-val" :style="{ color: sb.color }">{{ stats[sb.key] }}</div>
       </button>
-      <div class="sv-stat-box">
-        <div class="sv-stat-box-label">{{ t('stats.pending') }}</div>
-        <div class="sv-stat-val" style="color: var(--text-2);">{{ stats.pending }}</div>
-      </div>
-      <div class="sv-stat-box">
-        <div class="sv-stat-box-label">{{ t('stats.expired') }}</div>
-        <div class="sv-stat-val" style="color: var(--red);">{{ stats.expired }}</div>
+    </div>
+    <div v-if="statusFilter" class="sv-stat-filtering">
+      <span>{{ t('stats.filtering', { label: t(statLabelOf(statusFilter)) }) }}</span>
+      <button type="button" class="sv-btn sv-btn-fill" @click="statusFilter = null">{{ t('stats.clearFilter') }}</button>
+    </div>
+    <p v-else class="sv-stats-note">{{ t('stats.breakdown') }}</p>
+  </div>
+
+  <div class="sv-card" ref="listSectionRef">
+    <div class="sv-card-header">{{ t('list.header') }}</div>
+
+    <div class="sv-list-toolbar">
+      <button type="button" class="sv-btn sv-btn-outline" @click="exportListText">{{ t('export.btn') }}</button>
+      <button type="button" class="sv-btn sv-btn-outline" :disabled="activeItemsForIcs.length === 0" @click="exportAllIcs">{{ t('actions.exportAllIcs') }}</button>
+      <button type="button" class="sv-btn sv-btn-outline" :class="{ active: bulkMode }" :aria-pressed="bulkMode" @click="toggleBulkMode">{{ bulkMode ? t('bulk.exit') : t('bulk.enter') }}</button>
+    </div>
+
+    <div v-if="statusFilter" class="sv-bulk-bar sv-quick-filter" :class="'is-' + statusFilter">
+      <span>{{ statusFilter === 'warning' ? t('quickFilter.expiringSoonNotice') : t('stats.filtering', { label: t(statLabelOf(statusFilter)) }) }}</span>
+      <button type="button" class="sv-btn sv-btn-fill" @click="statusFilter = null">{{ t('stats.clearFilter') }}</button>
+    </div>
+
+    <div v-if="bulkMode" class="sv-bulk-bar">
+      <span>{{ t('bulk.selectedCount', { n: selectedIds.length }) }}</span>
+      <template v-if="confirmBulkDelete">
+        <span class="sv-confirm-text">{{ t('bulk.deleteConfirm', { n: selectedIds.length }) }}</span>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="sv-action-btn sv-action-del" @click="bulkDelete">{{ t('actions.delete') }}</button>
+          <button type="button" class="sv-action-btn sv-action-susp" @click="confirmBulkDelete = false">{{ t('actions.cancel') }}</button>
+        </div>
+      </template>
+      <div v-else style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="sv-btn sv-btn-fill" @click="selectAllVisible">{{ allVisibleSelected ? t('bulk.deselectAll') : t('bulk.selectAll') }}</button>
+        <button type="button" class="sv-btn sv-btn-primary" :disabled="selectedIds.length === 0" @click="bulkRePlace"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('bulk.rePlaceSelected') }}</button>
+        <button type="button" class="sv-btn sv-btn-fill" :disabled="selectedIds.length === 0" @click="bulkSuspend"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-box"/></svg> {{ t('bulk.suspendSelected') }}</button>
+        <button type="button" class="sv-btn sv-btn-danger" :disabled="selectedIds.length === 0" @click="confirmBulkDelete = true"><svg class="inline-icon" width="15" height="15"><use href="#i-trash"/></svg> {{ t('bulk.deleteSelected') }}</button>
       </div>
     </div>
+
+    <input type="text" v-model="searchQuery" class="sv-search-input" :placeholder="t('list.searchPlaceholder')" :aria-label="t('list.searchPlaceholder')">
+
+    <div class="sv-area-row">
+      <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
+      <select class="sv-area-select" v-model="listAreaFilter">
+        <option value="all">{{ t('list.areaFilterAll') }}</option>
+        <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
+      </select>
+    </div>
+
+    <div class="sv-filter-row">
+      <button v-for="f in filterOptions" :key="f.value" class="sv-pill sv-filter-pill"
+              :class="{ active: isGenreFilterActive(f.value) }"
+              :style="isGenreFilterActive(f.value) ? { background: f.color } : {}"
+              :aria-pressed="isGenreFilterActive(f.value)"
+              @click="toggleGenreFilter(f.value)">
+        {{ optLabel(f) }}
+      </button>
+      <button type="button" class="sv-btn sv-btn-outline" :disabled="!hasActiveFilters" @click="clearAllFilters">{{ t('list.clearFilters') }}</button>
+    </div>
+
+    <div v-if="placedItems.length === 0" class="sv-empty" v-html="t('list.emptyAll')"></div>
+    <div v-else-if="sortedPlacedItems.length === 0" class="sv-empty">{{ t('list.emptyFiltered') }}</div>
+
+    <template v-for="grp in groupedItems" :key="grp.key">
+      <div class="sv-group-head" :class="'is-' + grp.key">
+        <span class="sv-group-dot"></span>{{ t('group.' + grp.key) }}<span class="sv-group-count">{{ t('group.count', { n: grp.items.length }) }}</span>
+      </div>
+      <div v-for="item in grp.items" :key="item.id" :id="'share-item-card-' + item.id"
+           class="sv-item-card" :class="['is-' + statusOf(item), { 'is-highlighted': highlightedItemId === item.id, 'is-open': isExpanded(item.id), 'is-selected': bulkMode && isSelected(item.id) }]">
+        <div class="sv-sum" @click="onSummaryClick(item.id)">
+          <input v-if="bulkMode" type="checkbox" class="sv-bulk-checkbox" :checked="isSelected(item.id)" :aria-label="t('bulk.selectItem')" @click.stop @change="toggleSelected(item.id)">
+          <img v-if="item.thumbnail" :src="item.thumbnail" class="sv-sum-thumb" :alt="t('item.thumbnailAlt')">
+          <div class="sv-sum-body">
+            <div class="sv-sum-memo" :class="{ 'is-empty': !(item.memo && item.memo.trim()) }">{{ item.memo && item.memo.trim() ? item.memo.trim() : t('item.noMemo') }}</div>
+            <div v-if="(item.genres && item.genres.length) || item.area" class="sv-sum-meta">
+              <span v-for="g in item.genres" :key="g" class="sv-sum-genre"><i :style="{ background: genreColor(g) }"></i>{{ genreLabel(g) }}</span>
+              <span v-if="item.area" class="sv-sum-area"><svg class="inline-icon" width="12" height="12"><use href="#sv-i-map"/></svg>{{ areaLabel(item.area) }}</span>
+            </div>
+          </div>
+          <div class="sv-sum-side">
+            <span v-if="item.isSuspended" class="sv-badge sv-badge-lg sv-badge-gray">{{ t('badge.suspended') }}</span>
+            <span v-else :class="['sv-badge', 'sv-badge-lg', badgeClass(item)]">{{ badgeText(item) }}</span>
+            <span v-if="!item.isSuspended" class="sv-sum-expiry">{{ t('item.until', { date: shortExpiry(item.placedDate) }) }}</span>
+          </div>
+          <button type="button" class="sv-sum-toggle" :aria-expanded="isExpanded(item.id)" :aria-label="isExpanded(item.id) ? t('item.closeEdit') : t('item.edit')" @click.stop="toggleExpanded(item.id)">
+            <svg class="inline-icon" width="16" height="16"><use href="#i-chevron-down"/></svg>
+          </button>
+        </div>
+
+        <div v-if="isExpanded(item.id)" class="sv-edit">
+          <input type="text" v-model="item.memo" :placeholder="t('item.memoPlaceholder')" class="sv-edit-memo">
+
+          <div v-if="item.thumbnail" class="sv-thumb-row">
+            <img :src="item.thumbnail" class="sv-thumb" :alt="t('item.thumbnailAlt')">
+            <button type="button" class="sv-thumb-remove" :aria-label="t('actions.removePhoto')" @click="removePhoto(item.id)"><svg class="inline-icon" width="13" height="13"><use href="#i-close"/></svg></button>
+          </div>
+
+          <div class="sv-genre-selector">
+            <button v-for="g in genreOptions" :key="g.value" class="sv-pill sv-genre-pill"
+                    :class="{ active: isGenreActive(item, g.value) }"
+                    :style="isGenreActive(item, g.value) ? { background: g.color } : {}"
+                    :aria-pressed="isGenreActive(item, g.value)"
+                    @click="toggleItemGenre(item.id, g.value)">
+              {{ optLabel(g) }}
+            </button>
+          </div>
+
+          <div class="sv-area-row">
+            <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
+            <select class="sv-area-select" v-model="item.area">
+              <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
+            </select>
+          </div>
+
+          <div class="sv-date-inputs">
+            <div class="sv-date-box">
+              <span class="sv-date-label">{{ t('item.placedDate') }}</span>
+              <input type="date" :value="formatDateForInput(item.placedDate)" @input="updateItemDate(item.id, $event.target.value)">
+            </div>
+            <div class="sv-date-box sv-date-box-end">
+              <span class="sv-date-label">{{ t('item.expiryDate') }}</span>
+              <div class="sv-date-val">{{ getExpiryDateString(item.placedDate) }}</div>
+            </div>
+          </div>
+
+          <div class="sv-action-links">
+            <template v-if="confirmDeleteId === item.id">
+              <span class="sv-confirm-text">{{ t('actions.deleteConfirm') }}</span>
+              <button class="sv-action-btn sv-action-del" @click="removeItem(item.id)">{{ t('actions.delete') }}</button>
+              <button class="sv-action-btn sv-action-susp" @click="confirmDeleteId = null">{{ t('actions.cancel') }}</button>
+            </template>
+            <template v-else>
+              <label class="sv-action-btn sv-action-photo">
+                <svg class="inline-icon" width="15" height="15"><use href="#sv-i-image"/></svg> {{ item.thumbnail ? t('actions.changePhoto') : t('actions.addPhoto') }}
+                <input type="file" accept="image/*" style="display:none" @change="handlePhotoFile($event, item.id)">
+              </label>
+              <button class="sv-action-btn sv-action-ics" @click="exportItemIcs(item)"><svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg> {{ t('actions.exportIcs') }}</button>
+              <button class="sv-action-btn sv-action-renew" @click="rePlaceItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('actions.replace') }}</button>
+              <button v-if="!item.isSuspended" class="sv-action-btn sv-action-susp" @click="suspendItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-box"/></svg> {{ t('actions.suspend') }}</button>
+              <button class="sv-action-btn sv-action-del" @click="confirmDeleteId = item.id"><svg class="inline-icon" width="15" height="15"><use href="#i-trash"/></svg> {{ t('actions.delete') }}</button>
+            </template>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <button type="button" class="sv-btn-cta" @click="addItem"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-plus"/></svg> {{ t('actions.addNew') }}</button>
   </div>
 
   <div class="sv-card">
@@ -464,128 +627,6 @@ const TEMPLATE = `
 
   <!-- 称号の一覧は称号一覧（#/titles）へ移した（2026-11-06）。ここには獲得数の案内だけを出す -->
   <div class="sv-titles-link" v-html="titlesLinkMarkup"></div>
-
-  <div class="sv-card" ref="listSectionRef">
-    <div class="sv-card-header">{{ t('list.header') }}</div>
-
-    <div class="sv-list-toolbar">
-      <button type="button" class="sv-btn sv-btn-outline" @click="exportListText">{{ t('export.btn') }}</button>
-      <button type="button" class="sv-btn sv-btn-outline" :disabled="activeItemsForIcs.length === 0" @click="exportAllIcs">{{ t('actions.exportAllIcs') }}</button>
-      <button type="button" class="sv-btn sv-btn-outline" :class="{ active: bulkMode }" :aria-pressed="bulkMode" @click="toggleBulkMode">{{ bulkMode ? t('bulk.exit') : t('bulk.enter') }}</button>
-    </div>
-
-    <div v-if="expiringSoonOnly" class="sv-bulk-bar sv-quick-filter">
-      <span>{{ t('quickFilter.expiringSoonNotice') }}</span>
-      <button type="button" class="sv-btn sv-btn-fill" @click="clearAllFilters">{{ t('list.clearFilters') }}</button>
-    </div>
-
-    <div v-if="bulkMode" class="sv-bulk-bar">
-      <span>{{ t('bulk.selectedCount', { n: selectedIds.length }) }}</span>
-      <template v-if="confirmBulkDelete">
-        <span class="sv-confirm-text">{{ t('bulk.deleteConfirm', { n: selectedIds.length }) }}</span>
-        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="sv-action-btn sv-action-del" @click="bulkDelete">{{ t('actions.delete') }}</button>
-          <button type="button" class="sv-action-btn sv-action-susp" @click="confirmBulkDelete = false">{{ t('actions.cancel') }}</button>
-        </div>
-      </template>
-      <div v-else style="display:flex; gap:6px; flex-wrap:wrap;">
-        <button type="button" class="sv-btn sv-btn-fill" @click="selectAllVisible">{{ allVisibleSelected ? t('bulk.deselectAll') : t('bulk.selectAll') }}</button>
-        <button type="button" class="sv-btn sv-btn-primary" :disabled="selectedIds.length === 0" @click="bulkRePlace"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('bulk.rePlaceSelected') }}</button>
-        <button type="button" class="sv-btn sv-btn-fill" :disabled="selectedIds.length === 0" @click="bulkSuspend"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-box"/></svg> {{ t('bulk.suspendSelected') }}</button>
-        <button type="button" class="sv-btn sv-btn-danger" :disabled="selectedIds.length === 0" @click="confirmBulkDelete = true"><svg class="inline-icon" width="15" height="15"><use href="#i-trash"/></svg> {{ t('bulk.deleteSelected') }}</button>
-      </div>
-    </div>
-
-    <input type="text" v-model="searchQuery" class="sv-search-input" :placeholder="t('list.searchPlaceholder')" :aria-label="t('list.searchPlaceholder')">
-
-    <div class="sv-area-row">
-      <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
-      <select class="sv-area-select" v-model="listAreaFilter">
-        <option value="all">{{ t('list.areaFilterAll') }}</option>
-        <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
-      </select>
-    </div>
-
-    <div class="sv-filter-row">
-      <button v-for="f in filterOptions" :key="f.value" class="sv-pill sv-filter-pill"
-              :class="{ active: isGenreFilterActive(f.value) }"
-              :style="isGenreFilterActive(f.value) ? { background: f.color } : {}"
-              :aria-pressed="isGenreFilterActive(f.value)"
-              @click="toggleGenreFilter(f.value)">
-        {{ optLabel(f) }}
-      </button>
-      <button type="button" class="sv-btn sv-btn-outline" :disabled="!hasActiveFilters" @click="clearAllFilters">{{ t('list.clearFilters') }}</button>
-    </div>
-
-    <div v-if="placedItems.length === 0" class="sv-empty" v-html="t('list.emptyAll')"></div>
-    <div v-else-if="sortedPlacedItems.length === 0" class="sv-empty">{{ t('list.emptyFiltered') }}</div>
-
-    <div v-for="item in sortedPlacedItems" :key="item.id" :id="'share-item-card-' + item.id"
-         class="sv-item-card" :class="{ 'is-highlighted': highlightedItemId === item.id }">
-      <div class="sv-row-flex">
-        <input v-if="bulkMode" type="checkbox" class="sv-bulk-checkbox" :checked="isSelected(item.id)" :aria-label="t('bulk.selectItem')" @change="toggleSelected(item.id)">
-        <input type="text" v-model="item.memo" :placeholder="t('item.memoPlaceholder')">
-
-        <span v-if="item.isSuspended" class="sv-badge sv-badge-gray"><svg class="inline-icon" width="13" height="13"><use href="#sv-i-box"/></svg> {{ t('badge.suspended') }}</span>
-        <span v-else :class="['sv-badge', getDaysLeft(item.placedDate) < 0 ? 'sv-badge-red' : (getDaysLeft(item.placedDate) <= 3 ? 'sv-badge-yellow' : 'sv-badge-green')]">
-          {{ getDaysLeft(item.placedDate) < 0 ? t('badge.expired') : (getDaysLeft(item.placedDate) === 0 ? t('badge.dueToday') : t('badge.daysLeft', { n: getDaysLeft(item.placedDate) })) }}
-        </span>
-      </div>
-
-      <div v-if="item.thumbnail" class="sv-thumb-row">
-        <img :src="item.thumbnail" class="sv-thumb" :alt="t('item.thumbnailAlt')">
-        <button type="button" class="sv-thumb-remove" :aria-label="t('actions.removePhoto')" @click="removePhoto(item.id)"><svg class="inline-icon" width="13" height="13"><use href="#i-close"/></svg></button>
-      </div>
-
-      <div class="sv-genre-selector">
-        <button v-for="g in genreOptions" :key="g.value" class="sv-pill sv-genre-pill"
-                :class="{ active: isGenreActive(item, g.value) }"
-                :style="isGenreActive(item, g.value) ? { background: g.color } : {}"
-                :aria-pressed="isGenreActive(item, g.value)"
-                @click="toggleItemGenre(item.id, g.value)">
-          {{ optLabel(g) }}
-        </button>
-      </div>
-
-      <div class="sv-area-row">
-        <span class="sv-area-row-label"><svg class="inline-icon" width="16" height="16"><use href="#sv-i-map"/></svg> {{ t('item.area') }}</span>
-        <select class="sv-area-select" v-model="item.area">
-          <option v-for="a in areaOptions" :key="a.value" :value="a.value">{{ optLabel(a) }}</option>
-        </select>
-      </div>
-
-      <div class="sv-date-inputs">
-        <div class="sv-date-box">
-          <span style="font-size: 11px;">{{ t('item.placedDate') }}</span>
-          <input type="date" :value="formatDateForInput(item.placedDate)" @input="updateItemDate(item.id, $event.target.value)">
-        </div>
-        <div class="sv-date-box sv-date-box-end">
-          <span style="font-size: 11px;">{{ t('item.expiryDate') }}</span>
-          <div class="sv-date-val">{{ getExpiryDateString(item.placedDate) }}</div>
-        </div>
-      </div>
-
-      <div class="sv-action-links">
-        <template v-if="confirmDeleteId === item.id">
-          <span class="sv-confirm-text">{{ t('actions.deleteConfirm') }}</span>
-          <button class="sv-action-btn sv-action-del" @click="removeItem(item.id)">{{ t('actions.delete') }}</button>
-          <button class="sv-action-btn sv-action-susp" @click="confirmDeleteId = null">{{ t('actions.cancel') }}</button>
-        </template>
-        <template v-else>
-          <label class="sv-action-btn sv-action-photo">
-            <svg class="inline-icon" width="15" height="15"><use href="#sv-i-image"/></svg> {{ item.thumbnail ? t('actions.changePhoto') : t('actions.addPhoto') }}
-            <input type="file" accept="image/*" style="display:none" @change="handlePhotoFile($event, item.id)">
-          </label>
-          <button class="sv-action-btn sv-action-ics" @click="exportItemIcs(item)"><svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg> {{ t('actions.exportIcs') }}</button>
-          <button class="sv-action-btn sv-action-renew" @click="rePlaceItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#i-sync"/></svg> {{ t('actions.replace') }}</button>
-          <button v-if="!item.isSuspended" class="sv-action-btn sv-action-susp" @click="suspendItem(item.id)"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-box"/></svg> {{ t('actions.suspend') }}</button>
-          <button class="sv-action-btn sv-action-del" @click="confirmDeleteId = item.id"><svg class="inline-icon" width="15" height="15"><use href="#i-trash"/></svg> {{ t('actions.delete') }}</button>
-        </template>
-      </div>
-    </div>
-
-    <button type="button" class="sv-btn-cta" @click="addItem"><svg class="inline-icon" width="15" height="15"><use href="#sv-i-plus"/></svg> {{ t('actions.addNew') }}</button>
-  </div>
 
   <footer class="sv-footer">
     {{ t('footer.disclaimer') }}<br>
@@ -692,7 +733,21 @@ function buildSetup(Vue, opts = {}) {
       else item.genres.splice(idx, 1);
     };
 
-    const expiringSoonOnly = ref(false);
+    // 状態の絞り込み（統計の4つの箱と一覧のバーで共通の1つの状態）。null＝絞り込みなし
+    const STATUS_KEYS = ['expired', 'warning', 'active', 'pending'];
+    const statusFilter = ref(null);
+    const statusOf = (item) => {
+      if (item.isSuspended) return 'pending';
+      const days = getDaysLeft(item.placedDate);
+      if (days < 0) return 'expired';
+      if (days <= 3) return 'warning';
+      return 'active';
+    };
+    // 旧来の「期限間近だけ表示」は statusFilter==='warning' と同じもの
+    const expiringSoonOnly = computed({
+      get: () => statusFilter.value === 'warning',
+      set: (v) => { statusFilter.value = v ? 'warning' : (statusFilter.value === 'warning' ? null : statusFilter.value); },
+    });
 
     const filteredPlacedItems = computed(() => {
       let list = placedItems.value;
@@ -701,26 +756,73 @@ function buildSetup(Vue, opts = {}) {
         list = list.filter((item) => selected.some((g) => (g === '' ? (!item.genres || item.genres.length === 0) : (item.genres && item.genres.includes(g)))));
       }
       if (listAreaFilter.value !== 'all') list = list.filter((item) => (item.area || '') === listAreaFilter.value);
-      if (expiringSoonOnly.value) list = list.filter((item) => !item.isSuspended && getDaysLeft(item.placedDate) >= 0 && getDaysLeft(item.placedDate) <= 3);
+      if (statusFilter.value) list = list.filter((item) => statusOf(item) === statusFilter.value);
       const q = searchQuery.value.trim().toLowerCase();
       if (q) list = list.filter((item) => (item.memo || '').toLowerCase().includes(q));
       return list;
     });
 
-    const hasActiveFilters = computed(() => activeGenres.value.size > 0 || listAreaFilter.value !== 'all' || searchQuery.value.trim() !== '' || expiringSoonOnly.value);
+    const hasActiveFilters = computed(() => activeGenres.value.size > 0 || listAreaFilter.value !== 'all' || searchQuery.value.trim() !== '' || !!statusFilter.value);
     const clearAllFilters = () => {
       activeGenres.value.clear();
       listAreaFilter.value = 'all';
       searchQuery.value = '';
-      expiringSoonOnly.value = false;
+      statusFilter.value = null;
     };
 
-    const sortedPlacedItems = computed(() => [...filteredPlacedItems.value].sort((a, b) => {
-      if (a.isSuspended && !b.isSuspended) return 1;
-      if (!a.isSuspended && b.isSuspended) return -1;
-      if (a.isSuspended && b.isSuspended) return 0;
-      return getDaysLeft(a.placedDate) - getDaysLeft(b.placedDate);
-    }));
+    // 表示上の並び（保存データの配列順は変えない）。状態ごとのグループに分け、
+    // グループ内は残り日数の少ない順、保留中は設置日の新しい順
+    const groupedItems = computed(() => {
+      const buckets = { expired: [], warning: [], active: [], pending: [] };
+      filteredPlacedItems.value.forEach((item) => { buckets[statusOf(item)].push(item); });
+      STATUS_KEYS.forEach((k) => {
+        if (k === 'pending') buckets[k].sort((a, b) => new Date(b.placedDate) - new Date(a.placedDate));
+        else buckets[k].sort((a, b) => getDaysLeft(a.placedDate) - getDaysLeft(b.placedDate));
+      });
+      return STATUS_KEYS.filter((k) => buckets[k].length).map((k) => ({ key: k, items: buckets[k] }));
+    });
+    const sortedPlacedItems = computed(() => groupedItems.value.flatMap((g) => g.items));
+
+    const STAT_BOXES = [
+      { key: 'active', label: 'stats.active', color: 'var(--green)' },
+      { key: 'warning', label: 'stats.warning', color: 'var(--orange)' },
+      { key: 'pending', label: 'stats.pending', color: 'var(--text-2)' },
+      { key: 'expired', label: 'stats.expired', color: 'var(--red)' },
+    ];
+    const statLabelOf = (key) => (STAT_BOXES.find((b) => b.key === key) || {}).label || '';
+    const scrollToList = () => nextTick(() => {
+      if (listSectionRef.value && listSectionRef.value.scrollIntoView) listSectionRef.value.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    const toggleStatusFilter = (key) => {
+      if (statusFilter.value === key) { statusFilter.value = null; return; }
+      statusFilter.value = key;
+      scrollToList();
+    };
+
+    // 要約表示／編集の展開（メモリ上だけ。再読み込みすると全部閉じる）
+    const expandedIds = ref([]);
+    const isExpanded = (id) => expandedIds.value.includes(id);
+    const expand = (id) => { if (!isExpanded(id)) expandedIds.value.push(id); };
+    const toggleExpanded = (id) => {
+      const idx = expandedIds.value.indexOf(id);
+      if (idx === -1) expandedIds.value.push(id); else expandedIds.value.splice(idx, 1);
+    };
+    // 一括操作の間は、行を押すと選択の切り替え。それ以外は編集の開閉
+    const onSummaryClick = (id) => { if (bulkMode.value) toggleSelected(id); else toggleExpanded(id); };
+
+    const genreColor = (g) => { const o = GENRE_OPTIONS.find((x) => x.value === g); return o ? o.color : '#757579'; };
+    const genreLabel = (g) => { const o = GENRE_OPTIONS.find((x) => x.value === g); return o ? optLabel(o) : g; };
+    const badgeClass = (item) => { const d = getDaysLeft(item.placedDate); return d < 0 ? 'sv-badge-red' : (d <= 3 ? 'sv-badge-yellow' : 'sv-badge-green'); };
+    const badgeText = (item) => {
+      const d = getDaysLeft(item.placedDate);
+      return d < 0 ? t('badge.expired') : (d === 0 ? t('badge.dueToday') : t('badge.daysLeft', { n: d }));
+    };
+    // 要約に出す短い消滅日（例: 12/9（水））
+    const shortExpiry = (placedDate) => {
+      const e = new Date(placedDate); e.setDate(e.getDate() + 14);
+      if (CURRENT_LANG === 'en') return e.toLocaleDateString('en-US', { month: 'short', day: 'numeric', weekday: 'short' });
+      return (e.getMonth() + 1) + '/' + e.getDate() + '（' + '日月火水木金土'[e.getDay()] + '）';
+    };
 
     const stats = computed(() => {
       let active = 0; let warning = 0; let pending = 0; let expired = 0;
@@ -809,7 +911,9 @@ function buildSetup(Vue, opts = {}) {
     };
 
     const addItem = () => {
-      placedItems.value.push({ id: uuid(), memo: '', placedDate: new Date(), isSuspended: false, genres: [], area: '', thumbnail: null });
+      const id = uuid();
+      placedItems.value.push({ id, memo: '', placedDate: new Date(), isSuspended: false, genres: [], area: '', thumbnail: null });
+      expand(id); // 追加した直後のカードは編集を開いておく
       bumpLifetimeCreated();
     };
 
@@ -903,14 +1007,11 @@ function buildSetup(Vue, opts = {}) {
       activeGenres.value.clear();
       listAreaFilter.value = 'all';
       searchQuery.value = '';
-      expiringSoonOnly.value = true;
+      statusFilter.value = 'warning';
       bulkMode.value = true;
       selectedIds.value = targetIds;
-      nextTick(() => {
-        if (listSectionRef.value && listSectionRef.value.scrollIntoView) {
-          listSectionRef.value.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      });
+      targetIds.forEach(expand);
+      scrollToList();
     };
 
     // 📅 .ics書き出し（RFC5545最低限フィールド＋前日通知のVALARM）
@@ -1090,6 +1191,7 @@ function buildSetup(Vue, opts = {}) {
     let highlightTimer = null;
     const jumpToListItem = (id) => {
       clearAllFilters();
+      expand(id);
       highlightedItemId.value = id;
       if (highlightTimer) clearTimeout(highlightTimer);
       highlightTimer = setTimeout(() => { highlightedItemId.value = null; }, 2500);
@@ -1125,6 +1227,8 @@ function buildSetup(Vue, opts = {}) {
       bulkMode, selectedIds, toggleBulkMode, isSelected, toggleSelected, allVisibleSelected, selectAllVisible, bulkRePlace,
       confirmBulkDelete, bulkSuspend, bulkDelete,
       expiringSoonOnly, focusExpiringSoon, listSectionRef,
+      statusFilter, statusOf, groupedItems, statBoxes: STAT_BOXES, statLabelOf, toggleStatusFilter,
+      isExpanded, toggleExpanded, onSummaryClick, genreColor, genreLabel, badgeClass, badgeText, shortExpiry,
       exportItemIcs, exportListText, exportAllIcs, activeItemsForIcs,
       handlePhotoFile, removePhoto,
       earnedTitleList, titleChipList, titleToasts, titlesLinkMarkup,

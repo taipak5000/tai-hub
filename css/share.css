@@ -38,7 +38,7 @@
   --fill-2: rgba(120, 120, 128, 0.16);
   --sep: #E5E5EA;
   --text: #000000;
-  --text-2: #8E8E93;
+  --text-2: #6B6B73; /* 白・#F2F2F7の上で4.5:1以上（以前の#8E8E93は約3.3:1で薄かった） */
 
   --blue: #007AFF;
   --blue-solid: #0071EC;
@@ -117,8 +117,8 @@
 /* ── カード共通（Inset Grouped List） ── */
 .sv-card { background: var(--card); border-radius: var(--r); padding: 16px; margin-bottom: 18px; }
 .sv-card-header {
-  font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: var(--text-2);
-  margin-bottom: 12px; text-transform: uppercase;
+  font-size: 13px; font-weight: 700; letter-spacing: 0.03em; color: var(--text-2);
+  margin-bottom: 12px;
 }
 .sv-card-header-row { display: flex; align-items: center; justify-content: space-between; }
 
@@ -130,10 +130,17 @@
   font-family: inherit; width: 100%; margin: 0; color: var(--text);
 }
 .sv-stat-box:disabled { cursor: default; opacity: 1; }
-.sv-stat-box-label { font-size: 11px; color: var(--text-2); }
+.sv-stat-box-label { font-size: 12px; line-height: 1.3; color: var(--text-2); letter-spacing: 0.02em; }
 .sv-stat-val { font-size: 22px; font-weight: 700; margin-top: 4px; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.sv-stat-box-clickable { cursor: pointer; transition: background 0.15s ease, transform 0.18s cubic-bezier(0.25, 1, 0.5, 1); }
-.sv-stat-box-clickable:hover { background: var(--fill-2); }
+.sv-stat-box-clickable { cursor: pointer; transition: background 0.15s ease, transform 0.18s cubic-bezier(0.25, 1, 0.5, 1); min-height: 64px; }
+.sv-stat-box-clickable:hover:not(:disabled) { background: var(--fill-2); }
+.sv-stat-box-clickable:disabled { cursor: default; opacity: 0.55; }
+.sv-stat-box.is-active { box-shadow: inset 0 0 0 2px var(--blue); background: var(--card); }
+.sv-stats-note { margin: 10px 2px 0; font-size: 12px; line-height: 1.6; color: var(--text-2); letter-spacing: 0.02em; }
+.sv-stat-filtering {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px;
+  padding: 8px 10px 8px 12px; border-radius: 12px; background: var(--fill); font-size: 13px; font-weight: 600; color: var(--text);
+}
 .sv-stat-box-clickable:active { transform: scale(0.96); }
 
 /* ── 消滅カレンダー ── */
@@ -152,7 +159,7 @@
 .sv-cal-month-label { font-size: 14px; font-weight: 700; color: var(--text); }
 .sv-cal-today-row { text-align: center; margin-bottom: 10px; }
 .sv-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 10px; }
-.sv-cal-weekday { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-2); padding-bottom: 4px; }
+.sv-cal-weekday { text-align: center; font-size: 12px; font-weight: 700; color: var(--text-2); padding-bottom: 4px; }
 .sv-cal-day {
   aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: 2px; background: transparent; border: 2px solid transparent; border-radius: 50%;
@@ -171,7 +178,7 @@
 .sv-cal-day.is-selected .sv-cal-day-dot { background: #fff !important; }
 .sv-cal-day-num { line-height: 1; }
 .sv-cal-day-dot { width: 6px; height: 6px; border-radius: 50%; }
-.sv-cal-legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font-size: 11.5px; color: var(--text-2); margin-bottom: 8px; }
+.sv-cal-legend { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; font-size: 12px; color: var(--text-2); margin-bottom: 8px; }
 .sv-cal-legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
 .sv-cal-hint { text-align: center; font-size: 12px; color: var(--text-2); }
 .sv-cal-detail { background: var(--bg2); border-radius: 12px; padding: 10px 12px; }
@@ -232,6 +239,9 @@
   font-size: 13px; color: var(--text);
 }
 .sv-bulk-bar.sv-quick-filter { background: rgba(255, 149, 0, 0.12); }
+.sv-bulk-bar.sv-quick-filter.is-active { background: rgba(52, 199, 89, 0.12); }
+.sv-bulk-bar.sv-quick-filter.is-expired { background: rgba(255, 59, 48, 0.10); }
+.sv-bulk-bar.sv-quick-filter.is-pending { background: var(--fill); }
 .sv-bulk-checkbox { width: 18px; height: 18px; flex-shrink: 0; cursor: pointer; }
 .sv-confirm-text { flex: 1; font-size: 12.5px; color: var(--text); line-height: 1.4; }
 
@@ -248,7 +258,7 @@
 .sv-pill:not(.active):hover { background: var(--fill-2); }
 .sv-pill.active { border-color: transparent; color: #fff; }
 .sv-filter-pill { padding: 6px 12px; font-size: 12.5px; }
-.sv-genre-pill { padding: 4px 10px; font-size: 11.5px; }
+.sv-genre-pill { padding: 6px 12px; font-size: 12.5px; }
 
 .sv-empty { text-align: center; color: var(--text-2); padding: 30px 0; font-size: 13px; }
 
@@ -266,12 +276,61 @@
 .sv-item-card input[type="text"], .sv-item-card input[type="date"] { background: var(--card); }
 
 /* ── 個別の設置物カード ── */
-.sv-item-card { background: var(--bg2); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+.sv-item-card { position: relative; background: var(--bg2); border-radius: 14px; margin-bottom: 10px; overflow: hidden; }
 .sv-item-card.is-highlighted { box-shadow: 0 0 0 2px var(--blue); }
+.sv-item-card.is-selected { box-shadow: inset 0 0 0 2px var(--blue); }
+/* 期限切れ・期限間近は左端に状態色の帯（スクロール中でも目で追えるように） */
+.sv-item-card.is-expired::before, .sv-item-card.is-warning::before {
+  content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--red);
+}
+.sv-item-card.is-warning::before { background: var(--orange); }
+.sv-item-card.is-pending .sv-sum-memo { color: var(--text-2); }
+
+/* 状態グループの見出し（期限切れ／あと3日以内／掲示中／保留中） */
+.sv-group-head {
+  display: flex; align-items: center; gap: 7px; margin: 16px 2px 8px; font-size: 13px; font-weight: 700;
+  letter-spacing: 0.02em; color: var(--text);
+}
+.sv-group-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+.sv-group-head.is-expired .sv-group-dot { background: var(--red); }
+.sv-group-head.is-warning .sv-group-dot { background: var(--orange); }
+.sv-group-head.is-pending .sv-group-dot { background: var(--text-2); }
+.sv-group-count { font-size: 12px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
+
+/* 要約行（既定の表示）。押すと編集が開く */
+.sv-sum { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 6px 10px 14px; cursor: pointer; }
+.sv-sum .sv-bulk-checkbox { width: 22px; height: 22px; }
+.sv-sum-thumb { width: 52px; height: 52px; flex-shrink: 0; object-fit: cover; border-radius: var(--r-sm); background: var(--input-bg); }
+.sv-sum-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.sv-sum-memo {
+  font-size: 15px; font-weight: 600; line-height: 1.45; color: var(--text); word-break: break-word;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.sv-sum-memo.is-empty { font-weight: 500; color: var(--text-2); }
+.sv-sum-meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px; color: var(--text-2); letter-spacing: 0.02em; }
+.sv-sum-genre, .sv-sum-area { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.sv-sum-genre i { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.sv-sum-area .inline-icon { stroke: var(--text-2); color: var(--text-2); stroke-width: 2; vertical-align: 0; }
+.sv-sum-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+.sv-sum-expiry { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 0.02em; }
+.sv-sum-toggle {
+  flex-shrink: 0; width: 36px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--text-2);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
+}
+.sv-sum-toggle .inline-icon { stroke: var(--text-2); color: var(--text-2); transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.sv-item-card.is-open .sv-sum-toggle .inline-icon { transform: rotate(180deg); }
+.sv-sum-toggle:active { background: var(--fill); }
+
+/* 編集（開いた時だけ。中身は従来の入力部品のまま） */
+.sv-edit { padding: 2px 14px 14px; border-top: 1px solid var(--sep); padding-top: 12px; animation: svEditIn 0.22s cubic-bezier(0.25, 1, 0.5, 1); }
+@keyframes svEditIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.sv-edit-memo { margin-bottom: 10px; }
+.sv-date-label { font-size: 12px; letter-spacing: 0.02em; }
 .sv-row-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .sv-row-flex input[type="text"] { flex: 1; min-width: 0; }
 
-.sv-badge { font-size: 11px; font-weight: 600; padding: 4px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.03em; }
+.sv-badge { font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 6px; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.03em; }
+.sv-badge-lg { font-size: 14px; font-weight: 700; padding: 4px 9px; border-radius: 8px; font-variant-numeric: tabular-nums; letter-spacing: 0.01em; }
 .sv-badge-red { background: rgba(255, 59, 48, 0.15); color: var(--badge-red-text); }
 .sv-badge-yellow { background: rgba(255, 149, 0, 0.15); color: var(--badge-yellow-text); }
 .sv-badge-green { background: rgba(52, 199, 89, 0.15); color: var(--badge-green-text); }
@@ -310,3 +369,12 @@
 .sv-footer-credit-link { color: var(--blue); text-decoration: underline; font-weight: bold; }
 .sv-footer-sub { color: var(--text-2); font-size: 12px; margin-top: 4px; display: inline-block; }
 .sv-footer-sub a { color: var(--blue); }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-edit { animation: iosFade 200ms ease; }
+  .sv-sum-toggle .inline-icon { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .sv-item-card { border: 1px solid var(--text-2); }
+  .sv-sum-meta, .sv-sum-expiry, .sv-stats-note { color: var(--text); }
+}

@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.11.29',
+    title: { ja: '創作物管理ツールの一覧を見やすく', en: 'A clearer list in the Creation Manager' },
+    date: '2026-11-29',
+    items: [
+      { type: 'improve', ja: '創作物管理ツールの一覧を、メモ・残り日数・消滅日・ジャンル・エリアだけの1行の表示にしました。行を押すと、これまでどおりの編集欄が開きます。一覧は「期限切れ」「あと3日以内」「掲示中」「保留中」に分けて件数を出し、残り日数を大きく、期限切れと期限間近の行には左端に色の帯を付けました。現在の状態には全件数を出し、4つの箱のどれを押してもその状態だけを一覧に表示します。消滅カレンダーは一覧の下へ移しました。補助の文字を少し濃くして読みやすくしています。保存しているデータはそのままです。', en: 'The Creation Manager list now shows one compact row per creation (memo, days left, expiry date, genre, area); tap a row to open the usual editor. Rows are grouped into Expired, Within 3 days, Active and Suspended with counts, days left are larger, and expired or expiring rows have a colored edge. The status card shows the total, and any of its four boxes filters the list to that status. The expiry calendar moved below the list, and secondary text is darker. Your saved data is unchanged.', route: 'share' },
+    ],
+  },
+  {
     version: '2026.11.25',
     title: { ja: '聖なる星の日々の開催期間を追加', en: 'Added Days of Feast dates' },
     date: '2026-11-25',
