@@ -427,3 +427,40 @@
     animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important;
   }
 }
+
+/* ── 複数の目標（2026-11-29）: 目標カードの先頭の切替バーと、目標の管理シート ──
+   シートは赤闇カレンダーと同じ .sc-shard-cal-card の夜空の配色に乗せ、行は chrome.css の
+   .pf-row・.pf-icon-btn・.pf-add-row を使う（色だけこのツールのトークンに寄せる） */
+.star-candle-view .sc-goal-bar {
+  display: flex; align-items: center; gap: 10px; margin: -4px 0 16px; padding: 9px 12px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--card-border); border-radius: 12px;
+  font-size: 13px; color: var(--text-dim);
+}
+.star-candle-view .sc-goal-bar b { color: var(--gold-light); font-weight: 700; }
+.star-candle-view .sc-goal-bar-text { flex: 1; min-width: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.star-candle-view .sc-goal-bar-count { margin-left: 2px; font-size: 11.5px; letter-spacing: 0.02em; }
+.star-candle-view .sc-goal-bar-btn {
+  flex-shrink: 0; border: 1px solid var(--card-border); background: rgba(255,255,255,0.06); color: var(--gold-light);
+  border-radius: 8px; padding: 5px 10px; line-height: 1; cursor: pointer;
+}
+.star-candle-view .sc-goal-bar-btn:active { transform: scale(0.94); }
+.sc-goal-card .pf-row { border-bottom-color: rgba(255,255,255,0.1); flex-wrap: nowrap; gap: 6px; }
+.sc-goal-card .pf-row-name { color: var(--cream); cursor: pointer; overflow-wrap: anywhere; }
+.sc-goal-card .pf-row-name.is-active { color: var(--gold-light); }
+.sc-goal-card .pf-icon-btn { background: rgba(255,255,255,0.08); color: var(--cream); }
+.sc-goal-card .pf-icon-btn:disabled { opacity: 0.35; cursor: default; }
+.sc-goal-card .pf-icon-btn.pf-row-btn-ok { background: linear-gradient(160deg, var(--gold-light), var(--gold)); color: var(--indigo); }
+.sc-goal-card .pf-icon-btn.pf-row-btn-danger { background: var(--crimson); color: #fff; }
+.sc-goal-card .pf-row-input, .sc-goal-card .pf-add-row input {
+  background: rgba(255,255,255,0.06); border-color: var(--card-border); color: var(--cream); font-family: inherit;
+}
+.sc-goal-card .sc-goal-mini-btn { padding: 6px 8px; line-height: 1; }
+.sc-goal-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sc-goal-row-summary { font-size: 11.5px; color: var(--text-dim); line-height: 1.5; letter-spacing: 0.02em; }
+.sc-goal-row-summary.is-achieved { color: #34C759; }
+.sc-goal-confirm { flex: 1; font-size: 13px; color: var(--cream); line-height: 1.6; }
+.sc-goal-hint { margin: 12px 0 0; font-size: 11.5px; color: var(--text-dim); line-height: 1.7; letter-spacing: 0.02em; }
+@media (prefers-contrast: more) {
+  .star-candle-view .sc-goal-bar, .sc-goal-card .pf-icon-btn { border: 1px solid var(--cream); }
+  .sc-goal-row-summary, .sc-goal-hint { color: var(--cream); }
+}

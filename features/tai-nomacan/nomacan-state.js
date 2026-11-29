@@ -150,10 +150,18 @@ export function goalGetActive(data) {
   for (const g of data.goals) { if (g.id === data.activeGoalId) return g; }
   return data.goals[0];
 }
+// 1日の集めペースを読む（2026-11-29から0.5本刻み）。0〜25本に収め、0.5刻みにそろえる。
+// 保存形式は従来どおり文字列で、整数の古いデータもそのまま同じ値で読める。
+// 以前は parseInt で読んでいたため、ここを通さずに整数で読む所が残ると、その画面だけペースが切り捨てられて結果が食い違う
+export function parseRate(v) {
+  const n = parseFloat(v);
+  if (!isFinite(n)) return 0;
+  return Math.max(0, Math.min(25, Math.round(n * 2) / 2));
+}
 export function goalEffectiveDailyRate(g, globalRate) {
   if (g && g.dailyRateOverride !== undefined && g.dailyRateOverride !== null && g.dailyRateOverride !== '') {
-    const n = parseInt(g.dailyRateOverride, 10);
-    if (isFinite(n)) return Math.max(0, Math.min(25, n));
+    const n = parseFloat(g.dailyRateOverride);
+    if (isFinite(n)) return parseRate(n);
   }
   return globalRate;
 }
@@ -169,7 +177,7 @@ export function goalComputeSummary(g, current, globalDailyRate, heartsToSend) {
   const remaining = effectiveTarget - current;
   const pct = Math.min(100, Math.round((current / effectiveTarget) * 100));
   if (remaining <= 0) return { hasTarget: true, achieved: true, pct: 100 };
-  const dailyRate = goalEffectiveDailyRate(g, Math.max(0, Math.min(25, globalDailyRate || 0)));
+  const dailyRate = goalEffectiveDailyRate(g, parseRate(globalDailyRate || 0));
   const totalDaily = dailyRate - Math.max(0, heartsToSend || 0) * 3;
   const days = totalDaily > 0 ? Math.ceil(remaining / totalDaily) : null;
   return { hasTarget: true, achieved: false, remaining, pct, days };

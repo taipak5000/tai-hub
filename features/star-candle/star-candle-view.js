@@ -50,6 +50,7 @@ import { fmt, jpDate, weekdayLabel, monthYearLabel, formatDateValue, computeWeek
 import { CURRENT_SEASON, EVENT_SCHEDULE, NEXT_UPDATE, REVISIT_SPIRIT_SCHEDULES, isSeasonStarted } from '../item/data/season-data.js';
 import { cycleIndexAt, cycleBounds } from '../../js/pacific-time.js';
 import * as Forecast from './star-candle-forecast.js';
+import * as Goals from './star-candle-goals.js';
 import { takeCalcHandoff, showHandoffBanner } from '../shared/calc-handoff.js';
 
 // 元のI18N辞書のうち、header/footer等「呼び出し箇所が少ない自前文言」向けの
@@ -115,6 +116,7 @@ export function mount(container) {
   wireEvents();
 
   loadState();
+  renderGoalBar();
   refreshDateTrigger(); // 目標日の表示はloadState()より前に作られるので、読み込んだ値で作り直す
   renderDateQuickPresets();
   update();
@@ -154,17 +156,30 @@ function offerSpiritTreeHandoff() {
   const anchor = containerEl.querySelector('section.sc-card');
   if (!anchor) return;
   const amount = h.amount;
-  const prev = els.target.value;
+  // 受け取った本数は専用の目標「精霊ツリーの残り」に入れる（今の目標は書き換えない）。2回目からはその目標の本数を更新する
+  const existing = Goals.loadGoals().goals.find((g) => g.kind === 'spirit-tree');
+  const prev = existing && existing.target ? existing.target : '';
   showHandoffBanner(anchor, {
-    message: tt(`精霊ツリーの残り 星のキャンドル${amount.toLocaleString()}本を目標にしますか？${prev ? `（今の目標 ${prev}本を置き換えます）` : ''}`,
-      `Set the ${amount.toLocaleString()} star candles left in your spirit trees as your goal?${prev ? ` (Replaces your current goal of ${prev}.)` : ''}`),
-    acceptLabel: tt('目標にする', 'Set goal'),
+    message: existing
+      ? tt(`精霊ツリーの残り 星のキャンドル${amount.toLocaleString()}本で、目標「${Goals.goalDisplayName(existing)}」を更新しますか？${prev ? `（今は ${prev}本）` : ''}ほかの目標はそのままです。`,
+        `Update your “${Goals.goalDisplayName(existing)}” goal to the ${amount.toLocaleString()} star candles left in your spirit trees?${prev ? ` (Now ${prev}.)` : ''} Other goals stay as they are.`)
+      : tt(`精霊ツリーの残り 星のキャンドル${amount.toLocaleString()}本を、新しい目標「精霊ツリーの残り」として追加しますか？今の目標はそのまま残ります。`,
+        `Add the ${amount.toLocaleString()} star candles left in your spirit trees as a new goal, “Spirit trees left”? Your current goal stays as it is.`),
+    acceptLabel: existing ? tt('更新して切り替える', 'Update and switch') : tt('目標を追加する', 'Add goal'),
     dismissLabel: tt('やめる', 'No thanks'),
     onAccept: () => {
-      els.target.value = String(amount);
-      update();
-      saveState();
-      showToast(tt(`目標本数を ${amount.toLocaleString()}本にしました`, `Goal set to ${amount.toLocaleString()}`));
+      saveActiveGoalFields();
+      const data = Goals.loadGoals();
+      let g = data.goals.find((x) => x.kind === 'spirit-tree');
+      if (g) {
+        g.target = String(amount);
+        Goals.saveGoals(data);
+        switchGoal(g.id, null, { skipSaveFields: true });
+      } else {
+        g = { id: Goals.genGoalId(), name: tt('精霊ツリーの残り', 'Spirit trees left'), kind: 'spirit-tree', target: String(amount), targetDate: '' };
+        switchGoal(null, g, { skipSaveFields: true });
+      }
+      showToast(escHtml(tt(`目標「${Goals.goalDisplayName(g)}」を ${amount.toLocaleString()}本にしました`, `“${Goals.goalDisplayName(g)}” set to ${amount.toLocaleString()}`)));
     },
   });
 }
@@ -172,6 +187,7 @@ function offerSpiritTreeHandoff() {
 export function unmount() {
   mountToken++;
   Forecast.unmount();
+  Goals.destroyGoalModal();
 
   if (notifyCheckIntervalId) { clearInterval(notifyCheckIntervalId); notifyCheckIntervalId = null; }
   if (onVisibilityChangeNotify) { document.removeEventListener('visibilitychange', onVisibilityChangeNotify); onVisibilityChangeNotify = null; }
@@ -229,6 +245,7 @@ function renderShell() {
 
         <section class="sc-card">
           <h2>${t('goal.heading')}</h2>
+          <div class="sc-goal-bar" id="scGoalBar"></div>
           <div class="sc-field">
             <label for="scTarget">${t('goal.targetLabel')}</label>
             <div class="sc-input-suffix">
@@ -397,6 +414,7 @@ function cacheEls() {
     buyDrink: q('scBuyDrink'),
     candleFill: q('scCandleFill'),
     resultContent: q('scResultContent'),
+    goalBar: q('scGoalBar'),
   };
 }
 
@@ -421,15 +439,22 @@ function renderStarField() {
    ================================================================ */
 function saveState() {
   try {
+    // 目標本数・目標日は2026-11-29から目標ごと（skyStarCandleGoals_v1）。このキーに前から入っている
+    // target/targetDate は以前の版に戻した時のために残し、ここでは書き換えない
+    let prev = null;
+    try { prev = JSON.parse(window.localStorage.getItem(STORAGE_KEY)); } catch (e) { prev = null; }
     const state = {
-      target: els.target.value,
       current: els.current.value,
-      targetDate: els.targetDate.value,
       feathers: els.feathers.value,
       buyDrink: els.buyDrink.checked,
     };
+    if (prev && typeof prev === 'object') {
+      if (prev.target !== undefined) state.target = prev.target;
+      if (prev.targetDate !== undefined) state.targetDate = prev.targetDate;
+    }
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (err) { /* storage unavailable - ignore */ }
+  saveActiveGoalFields();
   // 所持本数が変わるたびに呼ばれるこの場所で、称号(実績)のハイウォーターマーク更新・
   // 解禁判定もまとめて行う。
   checkAndUnlockTitles();
@@ -439,19 +464,62 @@ function loadState() {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const state = raw ? JSON.parse(raw) : null;
     if (state) {
-      if (state.target !== undefined) els.target.value = state.target;
       if (state.current !== undefined) els.current.value = state.current;
-      if (state.targetDate !== undefined) els.targetDate.value = state.targetDate;
       if (state.feathers !== undefined) els.feathers.value = state.feathers;
       if (state.buyDrink !== undefined) els.buyDrink.checked = !!state.buyDrink;
     }
   } catch (err) { /* no saved data, corrupted data, or storage unavailable - ignore */ }
+  loadActiveGoalIntoFields(Goals.loadGoals());
   // 所持本数(current)はプロフィール共通の所持星のキャンドル数(wishOwnCurrency.starCandle)と
   // 同一の値として扱われる。他サイト/他機能での更新がこのツールの秘密鍵(STORAGE_KEY)を
   // 経由せずに反映されている場合があるため、読み込み時は必ずこちらを正として上書きする。
   try {
     els.current.value = loadSharedCurrentCandle();
   } catch (err) { /* no-op */ }
+}
+
+/* ── 複数の目標（star-candle-goals.js）。入力欄は今の目標の目標本数・目標日を映す ── */
+function loadActiveGoalIntoFields(data) {
+  const g = Goals.activeGoal(data);
+  els.target.value = g.target || '';
+  els.targetDate.value = g.targetDate || '';
+}
+function saveActiveGoalFields() {
+  const data = Goals.loadGoals();
+  const g = Goals.activeGoal(data);
+  if (g.target === els.target.value && g.targetDate === els.targetDate.value) return;
+  g.target = els.target.value;
+  g.targetDate = els.targetDate.value;
+  Goals.saveGoals(data);
+}
+function currentWeekly() {
+  const feathers = Math.max(0, Math.min(63, parseInt(els.feathers.value, 10) || 0));
+  return feathers * 0.25 - (els.buyDrink.checked ? RESIZE_DRINK_COST : 0);
+}
+function renderGoalBar() {
+  if (els.goalBar) els.goalBar.innerHTML = Goals.goalBarHtml(Goals.loadGoals());
+}
+// 目標を切り替える（newGoal を渡すと足してから切り替える）。今の入力は先に今の目標へ書き込む
+function switchGoal(id, newGoal, opts) {
+  if (!(opts && opts.skipSaveFields)) saveActiveGoalFields();
+  const data = Goals.loadGoals();
+  if (newGoal) data.goals.push(newGoal);
+  const nextId = newGoal ? newGoal.id : id;
+  if (!data.goals.some((g) => g.id === nextId)) return;
+  data.activeGoalId = nextId;
+  Goals.saveGoals(data);
+  loadActiveGoalIntoFields(data);
+  refreshDateTrigger();
+  update();
+  renderGoalBar();
+}
+function openGoalModal() {
+  Goals.openGoalModal({
+    getCurrent: () => Math.max(0, parseFloat(els.current.value) || 0),
+    getWeekly: currentWeekly,
+    onSwitch: switchGoal,
+    onChanged: renderGoalBar,
+  });
 }
 
 // 星のキャンドルの共有所持数キー。プロフィールモーダルの通貨編集・他サイト
@@ -652,6 +720,13 @@ function wireEvents() {
   });
 
   wireDatePicker();
+
+  els.goalBar.addEventListener('click', (ev) => {
+    if (ev.target.closest && ev.target.closest('[data-goal-open]')) openGoalModal();
+  });
+  els.goalBar.addEventListener('keydown', (ev) => {
+    if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.closest && ev.target.closest('.sc-goal-bar-text')) { ev.preventDefault(); openGoalModal(); }
+  });
 
   const presetsEl = containerEl.querySelector('#scDateQuickPresets');
   if (presetsEl) {

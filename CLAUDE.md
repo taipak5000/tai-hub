@@ -242,6 +242,10 @@ const landingPoint = currentY + project(v);
   アイテムごとの寄与を記録し、季節の小計はその和（小計の和＝サマリーのアイテム分。プレゼント履歴・キャンドル課金は小計に入らない）。意味色は`--cost-*`（着せ替え中は`TOOL_MAPS`が上書き）。
 - **精霊ツリーの達成率の記録**（`js/spirit-history.js`、`spiritCatalogHistory_v1`）: 精霊ツリー管理の`renderStats()`（`spiritCatalogStats_v1`を保存する所）から
   `scheduleSpiritHistory()`を呼び、1.5秒まとめてその日の分を1件だけ記録する（365日まで）。星紡ぎカードの「入手グラフ」の1本（`trendGraphsDefaults()`の`spiritcatalog`）。
+- **星のキャンドル計算機の複数の目標**（`features/star-candle/star-candle-goals.js`、`skyStarCandleGoals_v1`＝`{ goals:[{id,name,target,targetDate,kind?}], activeGoalId }`）: 目標ごとに持つのは目標本数と目標日だけ。
+  入力欄（`#scTarget`・`#scTargetDate`）は今の目標を映し、`saveState()`が目標へ書き戻す。所持本数・羽・履歴・赤闇のチェック・称号は共通。キーが無い時だけ`skyStarCandleCalc_v1`の
+  target/targetDateから1つ目を作る（Calc側のtarget/targetDateは以前の版のために残し、以後は読み書きしない）。精霊ツリー管理からの受け渡しは`kind:'spirit-tree'`の目標に入れる。
+- **ノマキャン計算機の集めペース**は0.5本刻み（2026-11-29〜）。ペースは必ず`nomacan-state.js`の`parseRate()`で読む（`parseInt`で読むとその画面だけ切り捨てられて食い違う）。
 - **ほしいもの計画→ノマキャン計算機プロ**（`features/shared/wish-handoff.js`、`taiHubWishHandoff_v1`）: 先頭の「キャンドルが足りない」行のボタンで
   `{ kind:'wish-goal', targetTotal, needCandle, itemName, at }`を書いて移る。Proはマウント時に読んで消し、キャンドル管理の先頭に到達予定日を出す（表示だけ・10分で無効）。
   `taiHubCalcHandoff_v1`（calc-handoff.js）とは混ぜない（あちらの受け手は知らない kind を消す）。

@@ -65,7 +65,7 @@ export const SITE_CATALOG = [
     'sky_companion_v4_data', 'sky_companion_records_meta_v1',
   ] },
   { id: 'star-candle', label: '星のキャンドル計算機', labelEn: 'Star Candle Calculator', namespaced: true, keys: [
-    'skyStarCandleCalc_v1', 'skyStarCandleCalc_checkedDays_v1', 'skyStarCandleCalc_history_v1',
+    'skyStarCandleCalc_v1', 'skyStarCandleGoals_v1', 'skyStarCandleCalc_checkedDays_v1', 'skyStarCandleCalc_history_v1',
     'skyStarCandleForecastFilterHigh_v1', 'skyStarCandleNotifyShardOn_v1', 'skyStarCandleNotifyGoalOn_v1',
     'skyStarCandleNotifyShardLast_v1', 'skyStarCandleNotifyGoalLast_v1',
     'skyStarCandleCalc_maxCandle_v1', 'skyStarCandleCalc_checkinLog_v1',

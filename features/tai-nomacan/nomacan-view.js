@@ -297,7 +297,7 @@ function renderShell() {
               <label for="nmDailyRate">${t('pace.dailyRateLabel')}</label>
               <span class="slider-readout" id="nmDailyRateReadout"></span>
             </div>
-            <input type="range" id="nmDailyRate" min="0" max="25" step="1" value="15">
+            <input type="range" id="nmDailyRate" min="0" max="25" step="0.5" value="15">
             <p class="field-hint">${t('pace.dailyRateHint')}</p>
             <button type="button" class="fill-current-btn pace-finish-today-btn" id="nmFinishTodayBtn"></button>
             <div class="pace-suggest" id="nmPaceSuggest" style="display:none;">
@@ -318,7 +318,7 @@ function renderShell() {
               <input type="checkbox" id="nmGoalPaceOverrideCheckbox" style="width:20px; height:20px; accent-color: var(--amber); cursor:pointer; flex-shrink:0;">
             </div>
             <div class="input-suffix" id="nmGoalPaceOverrideInputWrap" style="display:none; margin-top:10px;">
-              <input type="number" id="nmGoalPaceOverrideInput" inputmode="numeric" min="0" max="25" step="1" placeholder="${t('pace.overridePlaceholder')}">
+              <input type="number" id="nmGoalPaceOverrideInput" inputmode="decimal" min="0" max="25" step="0.5" placeholder="${t('pace.overridePlaceholder')}">
               <span class="unit">${t('pace.heartsUnit')}</span>
             </div>
             <p class="field-hint" id="nmGoalPaceOverrideHint" style="display:none;"></p>
@@ -450,6 +450,12 @@ function wireEvents() {
     if (!el) return;
     el.addEventListener('input', () => { update(); saveState(); });
   });
+  // 目標ごとのペースは打っている途中では書き換えず、入力を終えた時にスライダーと同じ0〜25本・0.5本刻みへそろえる
+  els.goalPaceOverrideInput.addEventListener('change', () => {
+    if (els.goalPaceOverrideInput.value === '') return;
+    const n = S.parseRate(els.goalPaceOverrideInput.value);
+    if (String(n) !== els.goalPaceOverrideInput.value) { els.goalPaceOverrideInput.value = n; update(); saveState(); }
+  });
 
   els.current.addEventListener('input', () => {
     update();
@@ -471,7 +477,7 @@ function wireEvents() {
     const before = Math.max(0, parseFloat(els.current.value) || 0);
     // 共有の所持キャンドル数をベースに、「1日の集めペース」（目標ごとの個別ペースがあればそちら）の
     // 分を上乗せして反映する。まだ反映されていない「今日の集め分」も一緒に見込んでおける
-    const globalDailyRate = Math.max(0, Math.min(25, parseInt(els.dailyRate.value, 10) || 0));
+    const globalDailyRate = S.parseRate(els.dailyRate.value);
     const dailyRate = currentEffectiveDailyRate(globalDailyRate);
     const base = Math.max(0, S.readOwnedCandle());
     const newVal = base + dailyRate;
@@ -521,7 +527,7 @@ function wireEvents() {
   els.subtractAmount.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); subtractEnteredAmount(); } });
   els.finishTodayBtn.addEventListener('click', () => {
     if (currentCommitTimer) clearTimeout(currentCommitTimer);
-    const globalDailyRate = Math.max(0, Math.min(25, parseInt(els.dailyRate.value, 10) || 0));
+    const globalDailyRate = S.parseRate(els.dailyRate.value);
     const dailyRate = currentEffectiveDailyRate(globalDailyRate);
     if (dailyRate <= 0) return;
     const current = Math.max(0, parseFloat(els.current.value) || 0);
@@ -538,14 +544,15 @@ function wireEvents() {
     els.paceSuggestBtn.addEventListener('click', () => {
       const rate = S.computeActualDailyRate(S.loadHistory());
       if (rate === null) return;
-      els.dailyRate.value = Math.max(0, Math.min(25, Math.round(rate)));
+      // 実際の平均ペース（小数）を、スライダーの刻みに合わせて0.5本刻みに四捨五入して当てはめる（以前は整数に丸めていた）
+      els.dailyRate.value = S.parseRate(rate);
       els.dailyRate.dispatchEvent(new Event('input', { bubbles: true }));
     });
   }
   els.resultContent.addEventListener('click', (ev) => {
     const btn = ev.target.closest ? ev.target.closest('#nmApplyRequiredPaceBtn') : null;
     if (!btn) return;
-    const n = parseInt(btn.getAttribute('data-pace'), 10);
+    const n = parseFloat(btn.getAttribute('data-pace'));
     if (!isFinite(n)) return;
     if (els.goalPaceOverrideCheckbox && els.goalPaceOverrideCheckbox.checked) {
       els.goalPaceOverrideInput.value = n;
@@ -623,7 +630,7 @@ function saveActiveGoalFields() {
    ================================================================ */
 function currentEffectiveDailyRate(globalRate) {
   if (els.goalPaceOverrideCheckbox && els.goalPaceOverrideCheckbox.checked) {
-    return Math.max(0, Math.min(25, parseInt(els.goalPaceOverrideInput.value, 10) || 0));
+    return S.parseRate(els.goalPaceOverrideInput.value);
   }
   return globalRate;
 }
@@ -642,7 +649,7 @@ function updateGoalPaceOverrideVisibility() {
   if (els.goalPaceOverrideInputWrap) els.goalPaceOverrideInputWrap.style.display = checked ? '' : 'none';
   if (els.goalPaceOverrideHint) {
     if (checked) {
-      const n = Math.max(0, Math.min(25, parseInt(els.goalPaceOverrideInput.value, 10) || 0));
+      const n = S.parseRate(els.goalPaceOverrideInput.value);
       els.goalPaceOverrideHint.textContent = t('pace.overrideActiveHint', { n: S.fmt(n) });
       els.goalPaceOverrideHint.style.display = '';
     } else {
@@ -730,7 +737,7 @@ function goalRenderModalBody() {
   const data = S.goalEnsureInit();
   const activeId = data.activeGoalId;
   const currentVal = Math.max(0, parseFloat(els.current.value) || 0);
-  const globalDailyRate = Math.max(0, Math.min(25, parseInt(els.dailyRate.value, 10) || 0));
+  const globalDailyRate = S.parseRate(els.dailyRate.value);
   const heartsToSend = Math.max(0, parseFloat(els.heartsToSend.value) || 0);
 
   body.innerHTML = data.goals.map((g, idx) => {
@@ -759,7 +766,7 @@ function goalRenderModalBody() {
         (summary.days !== null ? t(summary.days === 1 ? 'goalMulti.summaryDaysTemplateOne' : 'goalMulti.summaryDaysTemplate', { n: summary.days }) : '');
     }
     if (g.dailyRateOverride !== undefined && g.dailyRateOverride !== null && g.dailyRateOverride !== '') {
-      const overrideN = Math.max(0, Math.min(25, parseInt(g.dailyRateOverride, 10) || 0));
+      const overrideN = S.parseRate(g.dailyRateOverride);
       summaryHtml += ' <span class="goal-row-pace-badge">' + t('goalMulti.paceOverrideBadge', { n: S.fmt(overrideN) }) + '</span>';
     }
     return '<div class="pf-row' + (g.id === activeId ? ' active' : '') + '">' +
@@ -1006,7 +1013,7 @@ function update() {
   const target = Math.max(0, parseFloat(els.target.value) || 0);
   const plannedUsage = Math.max(0, parseFloat(els.plannedUsage.value) || 0);
   const current = Math.max(0, parseFloat(els.current.value) || 0);
-  const globalDailyRate = Math.max(0, Math.min(25, parseInt(els.dailyRate.value, 10) || 0));
+  const globalDailyRate = S.parseRate(els.dailyRate.value);
   const dailyRate = currentEffectiveDailyRate(globalDailyRate);
   const heartsToSend = Math.max(0, parseFloat(els.heartsToSend.value) || 0);
 
@@ -1015,10 +1022,10 @@ function update() {
 
   const sliderPct = (globalDailyRate / 25) * 100;
   els.dailyRate.style.setProperty('--fill', sliderPct + '%');
-  els.dailyRateReadout.textContent = t(globalDailyRate === 1 ? 'pace.dailyRateReadoutOne' : 'pace.dailyRateReadout', { n: globalDailyRate }) + (globalDailyRate === 20 ? t('pace.ashRouteNote') : '');
-  els.finishTodayBtn.innerHTML = t(dailyRate === 1 ? 'pace.finishTodayBtnOne' : 'pace.finishTodayBtn', { n: dailyRate });
+  els.dailyRateReadout.textContent = t(globalDailyRate === 1 ? 'pace.dailyRateReadoutOne' : 'pace.dailyRateReadout', { n: S.fmt(globalDailyRate) }) + (globalDailyRate === 20 ? t('pace.ashRouteNote') : '');
+  els.finishTodayBtn.innerHTML = t(dailyRate === 1 ? 'pace.finishTodayBtnOne' : 'pace.finishTodayBtn', { n: S.fmt(dailyRate) });
   // 「一日のペースから反映」ボタンにも、実際に加算される1日の集めペース分を表示する（押す前にどれだけ増えるか分かるように）
-  els.fillCurrentBtn.innerHTML = t(dailyRate === 1 ? 'goal.fillCurrentBtnPaceOne' : 'goal.fillCurrentBtnPace', { n: dailyRate });
+  els.fillCurrentBtn.innerHTML = t(dailyRate === 1 ? 'goal.fillCurrentBtnPaceOne' : 'goal.fillCurrentBtnPace', { n: S.fmt(dailyRate) });
   els.finishTodayBtn.disabled = dailyRate <= 0;
   updateGoalPaceOverrideVisibility();
 
@@ -1070,13 +1077,19 @@ function update() {
     // 判定は必ず実質ペース（集めペース − ハート消費）で行う。消費前のペースで判定すると
     // ハートを送っている場合に「間に合う」と誤って表示されてしまうため。
     const isOnPace = totalDaily >= requiredDailyPace;
-    const neededPaceClamped = Math.max(0, Math.min(25, Math.ceil(requiredGrossPace)));
+    // 必要なペース（小数）は0.5本刻みに「切り上げ」て適用する。切り捨てると目標日にわずかに届かないのに「間に合う」側に倒れるため
+    const startOfDayMs = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const etaDiffDays = (net) => {
+      const etaDate = new Date(Date.now() + Math.ceil(remaining / net) * 86400000);
+      return { etaDate, diffDays: Math.round((startOfDayMs(etaDate) - startOfDayMs(targetDateObj)) / 86400000) };
+    };
+    let neededPaceClamped = Math.max(0, Math.min(25, Math.ceil(requiredGrossPace * 2) / 2));
+    // 下の「今のペースだと達成は◯日頃」は日数を切り上げて出すため、0.5刻みに切り上げただけだと
+    // 反映した直後に「目標日より1日遅れる」と並ぶことがある。その表示でも間に合う所まで0.5ずつ上げる
+    while (neededPaceClamped < 25 && neededPaceClamped - heartCost > 0 && etaDiffDays(neededPaceClamped - heartCost).diffDays > 0) neededPaceClamped += 0.5;
     let etaLine = '';
     if (totalDaily > 0) {
-      const etaDays = Math.ceil(remaining / totalDaily);
-      const etaDate = new Date(Date.now() + etaDays * 86400000);
-      const startOfDayMs = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-      const diffDays = Math.round((startOfDayMs(etaDate) - startOfDayMs(targetDateObj)) / 86400000);
+      const { etaDate, diffDays } = etaDiffDays(totalDaily);
       etaLine = '<p class="stat-line">' + t('result.etaAtCurrentPaceTemplate', { date: S.jpDateShort(etaDate) }) +
         (diffDays < 0 ? t(Math.abs(diffDays) === 1 ? 'result.etaEarlyTemplateOne' : 'result.etaEarlyTemplate', { n: Math.abs(diffDays) })
           : diffDays > 0 ? t(diffDays === 1 ? 'result.etaLateTemplateOne' : 'result.etaLateTemplate', { n: diffDays })
@@ -1092,7 +1105,7 @@ function update() {
         '<span class="' + (isOnPace ? 'pace-ok' : 'pace-warn') + '">' +
         (isOnPace ? t('result.paceOk') : t(S.isOnePlural(requiredDailyPace - totalDaily) ? 'result.paceWarnTemplateOne' : 'result.paceWarnTemplate', { n: S.fmt(requiredDailyPace - totalDaily) })) +
         '</span>' +
-        (isOnPace ? '' : '<br><button type="button" class="apply-required-pace-btn" id="nmApplyRequiredPaceBtn" data-pace="' + neededPaceClamped + '">' + t('result.applyRequiredPaceBtnTemplate', { n: neededPaceClamped }) + '</button>') +
+        (isOnPace ? '' : '<br><button type="button" class="apply-required-pace-btn" id="nmApplyRequiredPaceBtn" data-pace="' + neededPaceClamped + '">' + t('result.applyRequiredPaceBtnTemplate', { n: S.fmt(neededPaceClamped) }) + '</button>') +
       '</div>' +
       milestonesHtml(current, effectiveTarget, totalDaily) +
       '<p class="breakdown">' + dailyLine + '<br>' + t('result.progressLineTemplate', { pct: Math.round(progressPct) }) + '</p>' +

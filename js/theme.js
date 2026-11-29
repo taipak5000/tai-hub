@@ -460,6 +460,7 @@ const BRAND_RULES = p => [
   `.daily-check-view :is(.dc-tab-add,.dc-link){color:${p.accentInk}}`,
   // star-candle: 金のグラデーション面（ボタン・バッジ・選択中の日付）の文字は、背景色ではなく読める濃さの色にする
   `.star-candle-view :is(.sc-add-current-btn,.sc-max-badge,.sc-active-badge,.sc-date-picker-cell.is-selected){color:${p.onGold}}`,
+  `.sc-goal-card .pf-icon-btn.pf-row-btn-ok{color:${p.onGold}}`,
 ];
 
 // 「ガラス」質感でぼかしを掛ける大きな面（小さな部品やタイル・一覧の行には掛けない：数が多く重くなるため）
