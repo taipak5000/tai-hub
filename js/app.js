@@ -3,6 +3,7 @@
    router.start()。
    ================================================================ */
 import { applyThemeToDOM, resolveSkyTheme, getSkyThemeMode, pfDisplayName, ensureProfilesInit, getActiveProfileId, applyProfileTint, ACTIVE_PROFILE_KEY, SKY_THEME_KEY } from './state.js';
+import { initSiteFooter } from './site-footer.js';
 import { injectIconSprite } from './icon-sprite.js';
 import { initRouter, startRouter } from './router.js';
 import { initShortcuts } from './shortcuts.js';
@@ -37,7 +38,8 @@ const activeProfile = ensureProfilesInit().find(p => p.id === getActiveProfileId
 siteDock.refreshProfileLabel(pfDisplayName(activeProfile));
 applyProfileTint(activeProfile && activeProfile.color); // 🎨 起動時、選択中プロフィールのアカウントカラーを反映
 
-initRouter(document.getElementById('app-root'));
+initSiteFooter(document.getElementById('site-footer'), document.getElementById('route-root')); // 全ツール共通のフッター（js/site-footer.js）
+initRouter(document.getElementById('route-root')); // ツールは #route-root に描く（下の #site-footer は描き直しで消えない）
 initBackFloat(document.getElementById('app-root')); // 上端の「← 一覧へ戻る」が見えなくなったら左下に浮かぶボタンを出す
 startRouter();
 

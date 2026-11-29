@@ -314,19 +314,6 @@ function buildShell() {
         </button>
 
 
-        <footer style="text-align:center; padding:24px 16px; color:var(--text-2); font-size:13px; border-top:1px solid var(--sep); margin-top:40px; line-height:1.6;">
-          ${t('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。', 'This site is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.')}<br>
-          ${t('作成・ご意見:', 'Made by / feedback:')} <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" style="color:var(--blue); text-decoration:underline; font-weight:bold;">@Skyzztai</a>　／　<a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer" style="color:var(--blue); text-decoration:underline; font-weight:bold;">${t('リクエストフォーム', 'Request Form')}</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer" style="color:var(--blue); text-decoration:underline; font-weight:bold;">${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a><br>
-          <span style="color:var(--text-2); font-size:12px; margin-top:4px; display:inline-block;">
-            ${t('参考・画像引用元:', 'References & image sources:')}
-            <a href="https://sky-children-of-the-light.fandom.com/ja/wiki/%E6%84%9F%E6%83%85%E8%A1%A8%E7%8F%BE" target="_blank" rel="noopener noreferrer" style="color:var(--blue); text-decoration:underline;">${t('感情表現 (Sky Wiki 日本語)', 'Expressions (Sky Wiki Japanese)')}</a>
-            ／
-            <a href="https://sky-children-of-the-light.fandom.com/wiki/Expressions" target="_blank" rel="noopener noreferrer" style="color:var(--blue); text-decoration:underline;">${t('Expressions (Sky Wiki 英語)', 'Expressions (Sky Wiki English)')}</a>
-          </span><br>
-          <span style="color:var(--text-2); font-size:12px; margin-top:4px; display:inline-block;">
-            <a href="#/tai-info" style="color:var(--blue); text-decoration:underline;">${t('設定・クレジット・プライバシーポリシー', 'Settings, Credits & Privacy Policy')}</a>
-          </span>
-        </footer>
       </div>
     </div>`;
 }

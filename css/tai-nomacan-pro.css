@@ -221,9 +221,6 @@
 .nmp-route-summary { margin-top: 10px; background: var(--npb-input-bg); border-radius: 8px; padding: 8px 10px; }
 .nmp-route-summary-row { display: flex; justify-content: space-between; font-size: 12px; }
 
-.nmp-footer { text-align: center; padding: 24px 16px; margin-top: 40px; font-size: 13px; line-height: 1.6; color: var(--npb-text-2); border-top: 1px solid var(--npb-border); }
-.nmp-footer a { color: var(--npb-blue); text-decoration: underline; font-weight: 500; }
-.nmp-footer-sub { display: inline-block; margin-top: 4px; }
 
 /* ── 今日の精錬状況・キャンドル管理（nomacan-pro-top.js） ── */
 .nmp-card-header-split { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }

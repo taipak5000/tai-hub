@@ -720,13 +720,6 @@ const TEMPLATE = `
   <!-- 称号の一覧は称号一覧（#/titles）へ移した（2026-11-06）。ここには獲得数の案内だけを出す -->
   <div class="sv-titles-link" v-html="titlesLinkMarkup"></div>
 
-  <footer class="sv-footer">
-    {{ t('footer.disclaimer') }}<br>
-    {{ t('footer.createdBy') }} <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer" class="sv-footer-credit-link">@Skyzztai</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer" class="sv-footer-credit-link">{{ t('footer.marshmallow') }}</a><br>
-    <span class="sv-footer-sub">
-      <a href="#/tai-info">{{ t('footer.settingsLink') }}</a>
-    </span>
-  </footer>
 
   <div class="sv-snack-wrap" aria-live="polite">
     <div v-if="snack" :key="snack.seq" class="sv-snack" :class="{ 'is-error': snack.error }">

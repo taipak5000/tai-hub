@@ -450,9 +450,6 @@
 }
 .tc-toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
 
-.tai-card-view footer{ margin-top:44px; padding-top:18px; border-top:1px solid var(--tc-border); color:var(--tc-text-3); font-size:12px; text-align:center; line-height:1.7; }
-.tai-card-view footer p{ margin:0; }
-.tai-card-view footer a{ color:var(--tc-teal-ink); text-decoration:underline; text-underline-offset:2px; }
 
 /* ── 画像保存モーダル（tai-hub共有の .modal-overlay/.modal-card シェルの中身） ── */
 .tc-preview-hint{ display:flex; align-items:flex-start; gap:8px; font-size:12px; color:var(--hub-text-2); background:var(--tc-gold-bg); border:1px solid rgba(201,154,74,0.22); border-radius:var(--tc-r-sm); padding:10px 12px; margin-bottom:12px; line-height:1.6; }

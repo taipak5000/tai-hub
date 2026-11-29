@@ -188,8 +188,6 @@
 .tai-revisit-view .num-value { font-weight: 700; }
 .tai-revisit-view .num-unit { font-weight: 400; opacity: 0.7; }
 
-.tai-revisit-view footer { text-align: center; padding: 24px 16px 4px; color: var(--text-2); font-size: 12px; border-top: 1px solid var(--sep); margin-top: 40px; line-height: 1.7; }
-.tai-revisit-view footer a { color: var(--cyan-d); text-decoration: underline; text-underline-offset: 2px; }
 
 /* 画面右下の「検索」「未再訪」クイックジャンプ（旧サイトの下部ドックにあった2ボタン。
    ハブの共通ドックはプロフィール/ダッシュボード/ツール/設定のため、このページ専用に浮かせて置く） */

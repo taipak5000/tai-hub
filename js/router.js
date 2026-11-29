@@ -10,6 +10,7 @@
 
 import { ROUTES, DEFAULT_ROUTE } from './router-registry.js';
 import { getStartRoute } from './state.js';
+import { updateSiteFooter } from './site-footer.js';
 
 let appRoot = null;
 let currentRoute = null; // { toolKey, sub }
@@ -56,6 +57,7 @@ function applyRoute() {
     currentEntry.unmount();
   }
   appRoot.innerHTML = '';
+  updateSiteFooter(toolKey); // 共通フッターの参考リンクをこのツールのものにする（ページごとに変わるツールはmount後に差し替える）
   entry.mount(appRoot, sub);
   currentEntry = entry;
   currentRoute = { toolKey, sub };

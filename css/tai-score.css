@@ -547,9 +547,6 @@
 .tai-score-view .video-progress-bar { height: 8px; background: var(--bg); border-radius: 999px; overflow: hidden; margin: 12px 0 6px; }
 .tai-score-view .video-progress-fill { height: 100%; background: linear-gradient(90deg, var(--pink), #FF8FB3); width: 0%; transition: width 0.15s; }
 
-.tai-score-view footer { text-align: center; padding: 24px 16px; color: var(--text-2); font-size: 13px; border-top: 1px solid var(--sep); margin-top: 40px; line-height: 1.6; }
-.tai-score-view footer a { color: var(--pink-d); text-decoration: none; }
-.tai-score-view footer a.footer-inline-link { text-decoration: underline; text-underline-offset: 2px; }
 
 /* ── 演奏オーバーレイ（練習／試験／フリー演奏） ── */
 .tai-score-view .perf-overlay {

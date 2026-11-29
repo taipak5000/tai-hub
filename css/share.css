@@ -365,10 +365,6 @@
 .sv-action-jump { background: rgba(0, 122, 255, 0.12); color: var(--blue); }
 
 /* ── フッター（免責文・クレジット・設定サイトへのリンク） ── */
-.sv-footer { text-align: center; padding: 24px 16px; color: var(--text-2); font-size: 13px; line-height: 1.6; border-top: 1px solid var(--sep); margin-top: 40px; }
-.sv-footer-credit-link { color: var(--blue); text-decoration: underline; font-weight: bold; }
-.sv-footer-sub { color: var(--text-2); font-size: 12px; margin-top: 4px; display: inline-block; }
-.sv-footer-sub a { color: var(--blue); }
 
 @media (prefers-reduced-motion: reduce) {
   .sv-edit { animation: iosFade 200ms ease; }

@@ -408,9 +408,6 @@
 .nomacan-view .quest-log-textarea:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(232,133,10,0.16); }
 .nomacan-view .quest-log-text { font-size: 13px; color: var(--text); white-space: pre-wrap; word-break: break-word; line-height: 1.7; }
 
-.nomacan-view footer { text-align: center; font-size: 11px; color: var(--text-dim); margin-top: 24px; line-height: 1.8; }
-.nomacan-view footer a { color: var(--amber-deep); }
-.nomacan-view footer a:hover { color: var(--amber); }
 
 @media (max-width: 360px) { .nomacan-view .nm-wrap { padding: 0 12px; } }
 

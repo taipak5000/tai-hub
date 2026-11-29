@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.29.20',
+    version: '2026.11.29.21',
     title: { ja: '創作物管理ツール・エモート所持率管理・デイリーチェックシートを見やすく、星のキャンドル計算機に複数の目標', en: 'Clearer Creation Manager, Emote tracker and Daily Checklist; multiple Star Candle goals' },
     date: '2026-11-29',
     items: [
+      { type: 'improve', ja: '各ツールの下のフッターを全ツールで同じ形にそろえました。非公式ファンサイトである旨、作成・ご意見（@Skyzztai・リクエストフォーム・マシュマロ）、参考にしたページ、設定・クレジットへのリンクを同じ順で出します。これまでフッターが無かったフレンド記念日・ふりかえり・ほしいもの計画・コーデ日記・称号一覧・デイリーチェックシートにも付けました。', en: 'Every tool now has the same footer: the unofficial-fan-site note, Created by / feedback (@Skyzztai, Request form, Marshmallow), the reference pages, and a link to Settings & Credits, in the same order. Tools that had no footer (Friend Anniversaries, Recap, Wishlist Plan, Outfit Diary, Titles, Daily Checklist) now have one too.' },
       { type: 'improve', ja: '各ツールの下の「作成・ご意見」と、設定・クレジットの制作欄、プロフィールのリンク一覧に「マシュマロ」（匿名で感想や要望を送れるサービス）へのリンクを足しました。', en: 'Added a link to Marshmallow (an anonymous message box) next to the feedback links at the bottom of each tool, in Credits and in the Profile links.' },
       { type: 'new', ja: 'アイテム所持管理に「巣づくり工房の週替わり」を足しました。工房の品を、常設と週ごと（13週で一巡）に分けて並べ、今が第何週か・次の入れ替わりまでの残り時間を出します。週ごとに所持数と、まだ持っていない品の合計（キャンドル・星のキャンドル・ハート）も出し、品を押すと所持を切り替えられます。第6週の「アルルのオイルランプ」を小さい設置アイテムに足しました。総合メニューと、大きい設置アイテム・小さい設置アイテムのページから開けます。', en: 'Item Tracker: new "Nesting Workshop Rotation" page. It lists workshop props as always-available and by week (13-week cycle), shows which week is on sale now and when it changes, and gives owned counts and the remaining cost per week. Tap a prop to mark it owned. The Arles Oil Lamp (week 6) is now in Small Placeables. Open it from the main menu or the Large/Small Placeable pages.', route: 'item', sub: 'nesting' },
       { type: 'new', ja: 'アイテム所持管理に、お洒落な日々2026の新アイテム4つ（お洒落カーテンヘア・お洒落バタフライクリップ・お洒落ハートのフェイスペイントアクセサリー・お洒落ファーコート）を足しました。「現在開催中のみ」の絞り込みにも出ます。月灯りバニーシューズ（初登場時の名前はお洒落バニーシューズ）も、入手できるお洒落な日々のアイテムに直しました。累計消費コスト・実額には、今年の交換・販売の価格と、お洒落キラメキドレス（74本）・お洒落ダークファシネーターハット（47本）の復刻の価格を入れました。', en: 'Item Tracker: added the four new Days of Style 2026 items (Style Curtained Hair, Style Butterfly Clips, Style Blush Accessory, Style Fluffy Coat). They also appear under "Available now". The Bunny Slippers are now listed under Days of Style, where they are sold. Total Spent now has this year’s prices and the re-release prices of the Style Dazzling Dress (74 candles) and Style Darkness Fascinator (47 candles).', route: 'item' },

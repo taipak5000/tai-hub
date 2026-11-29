@@ -21,7 +21,30 @@
    付けて再発を防ぐ。 */
 .inline-icon { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle; flex-shrink: 0; }
 
-#app-root { padding-bottom: 84px; min-height: 100vh; }
+#app-root { padding-bottom: 84px; min-height: 100vh; display: flex; flex-direction: column; }
+/* ツールを描く場所。中身が短い時も共通フッターを画面の下寄りに置くため、残りの高さを占める */
+#route-root { flex: 1 0 auto; min-width: 0; }
+
+/* 全ツール共通のフッター（js/site-footer.js）。並び・文言・大きさは全ツールで同じ。
+   各ツールの一番外側の要素の末尾に置くので、色はツールの文字色を受け継ぐ（濃い背景のツールでも読める）。
+   ツールのCSS（.xxx-view a など）に負けないよう、id で指定する */
+#site-footer {
+  display: block; box-sizing: border-box; clear: both;
+  width: min(960px, calc(100% - 32px)); margin: 40px auto 0; padding: 24px 0 16px;
+  border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+  text-align: center; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans JP", Roboto, sans-serif;
+  font-size: 13px; font-weight: 400; line-height: 1.7; letter-spacing: 0; overflow-wrap: anywhere;
+  color: inherit; background: none; opacity: 1; max-width: none;
+}
+/* 「／ リンク」をひとまとまりにして、区切りだけが行末に残らないようにする */
+#site-footer .sf-nw { white-space: nowrap; }
+#site-footer p { margin: 0; padding: 0; opacity: 0.78; }
+#site-footer .sf-sub { font-size: 12px; margin-top: 6px; letter-spacing: 0.02em; }
+#site-footer a { color: inherit; text-decoration: underline; text-underline-offset: 2px; font-weight: 600; background: none; }
+#site-footer a.sf-strong { font-weight: 700; }
+#site-footer:empty { display: none; }
+@media (prefers-contrast: more) { #site-footer p { opacity: 1; } }
+@media print { #site-footer { display: none !important; } }
 
 /* 🩹 ルート遷移で各ツールのビューモジュールを初回だけ動的import()する
    （router-registry.js参照）ようになったことに伴う、読み込み中の

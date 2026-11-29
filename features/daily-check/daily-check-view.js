@@ -513,11 +513,6 @@ function render() {
       ${paperHtml(sheet, { mode: editing ? 'edit' : 'screen' })}
       ${editing ? sheetAdminHtml() : ''}
       ${showLabLinks ? labLinksHtml() : ''}
-      ${embedded ? '' : `<footer class="dc-footer">
-        <span>${escapeHtml(t('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。', 'This is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.'))}</span><br>
-        <span>${escapeHtml(t('作成・ご意見:', 'Created by / feedback:'))}</span> <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer">@Skyzztai</a>　／　<a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escapeHtml(t('リクエストフォーム', 'Request form'))}</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer">${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a><br>
-        <a class="dc-footer-sub" href="#/tai-info">${escapeHtml(t('設定・クレジット・プライバシーポリシー', 'Settings, Credits & Privacy Policy'))}</a>
-      </footer>`}
     </div>
     <div class="dc-print-area" aria-hidden="true"></div>`;
   applyHideDone();

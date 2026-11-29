@@ -444,9 +444,6 @@ html.dc-measuring .daily-check-view .dc-print-area { display: block; position: f
 }
 
 /* フッター（ほかのツールと同じ文言） */
-.daily-check-view .dc-footer { margin-top: 28px; padding: 20px 8px 8px; border-top: 1px solid var(--hub-sep); text-align: center; font-size: 12.5px; line-height: 1.8; color: var(--hub-text-2); }
-.daily-check-view .dc-footer a { color: var(--hub-accent); font-weight: 700; }
-.daily-check-view .dc-footer .dc-footer-sub { font-weight: 400; font-size: 12px; }
 
 /* 画像で保存・共有: 画面外に組み立てる配布用のカード（daily-check-share.js） */
 .daily-check-view .dc-share-stage { position: fixed; left: -10000px; top: 0; }

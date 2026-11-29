@@ -1,13 +1,13 @@
 /* ================================================================
-   item-footer.js — アイテム所持管理の各ページ共通フッター
-   （非公式ファンサイトの免責・作成/ご意見・参考/画像引用元（ページごとのSky Wikiリンク）・
-   設定/クレジットへのリンク）。
+   item-footer.js — アイテム所持管理のページごとの参考・画像引用元
+   （フッター本体は全ツール共通の js/site-footer.js。ここはページごとに変わる参考リンクだけを持ち、
+   表示したページの分を setSiteFooterRefs() で共通フッターに差し込む）。
 
    item/index.html・各カテゴリHTML・item_cost.html・music_sheet.html のフッターを移植したもの。
    参考・画像引用元のリンクは元のページごとの内容のまま（本ファイルの REFS は元のHTMLから抽出）。
    ハブでは設定/クレジットは同じSPA内のページ（#/tai-info）。
    ================================================================ */
-import { CURRENT_LANG, escapeHtml } from '../../js/i18n.js';
+import { setSiteFooterRefs } from '../../js/site-footer.js';
 
 const REFS = {
   "nesting": {
@@ -272,31 +272,15 @@ const REFS = {
   }
 };
 
-function tt(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
-
-/** key: 'dashboard' | 'all' | 'cost' | 'music_sheet' | <カテゴリkey>。未知のkeyは参考リンク無しで返す */
-export function itemFooterHtml(key) {
+/** key: 'dashboard' | 'all' | 'cost' | 'music_sheet' | 'nesting' | <カテゴリkey> の参考リンクを、全ツール共通のフッター（js/site-footer.js）の形で返す */
+export function itemFooterRefs(key) {
   const ref = REFS[key];
-  const en = CURRENT_LANG === 'en';
-  const A = 'target="_blank" rel="noopener noreferrer"';
-  const refBlock = ref ? `
-    <span class="item-footer-sub">
-      ${escapeHtml(en ? ref.enLabel : ref.jaLabel)}
-      ${ref.links.map(l => `<a href="${en && l.enHref ? l.enHref : l.href}" ${A}>${escapeHtml(en ? l.en : l.ja)}</a>`).join('\n      ／\n      ')}
-    </span><br>` : '';
-  return `
-  <footer class="item-footer">
-    ${escapeHtml(tt('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。',
-      'This is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.'))}<br>
-    ${escapeHtml(tt('作成・ご意見:', 'Created by / feedback:'))} <a class="item-footer-strong" href="https://x.com/Skyzztai" ${A}>@Skyzztai</a>　／　<a class="item-footer-strong" href="https://odaibako.net/u/Skyzztai" ${A}>${escapeHtml(tt('リクエストフォーム', 'Request form'))}</a>　／　<a class="item-footer-strong" href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" ${A}>${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a><br>${refBlock}
-    <span class="item-footer-sub"><a href="#/tai-info">${escapeHtml(tt('設定・クレジット・プライバシーポリシー', 'Settings / Credits / Privacy Policy'))}</a></span>
-  </footer>`;
+  if (!ref) return null;
+  return { label: { ja: ref.jaLabel, en: ref.enLabel }, links: ref.links };
 }
 
-// 描画済みのビュー（.item-view）の末尾にフッターを足す（二重に付けない）
-export function appendItemFooter(rootEl, key) {
-  if (!rootEl) return;
-  const view = rootEl.querySelector('.item-view') || rootEl;
-  if (view.querySelector(':scope > .item-footer')) return;
-  view.insertAdjacentHTML('beforeend', itemFooterHtml(key));
+/* 表示したページの参考リンクを、共通フッターに差し込む。
+   （以前は .item-view の末尾にフッターを描いていた。第1引数は呼び出し側との互換のために残している） */
+export function appendItemFooter(_rootEl, key) {
+  setSiteFooterRefs(itemFooterRefs(key));
 }

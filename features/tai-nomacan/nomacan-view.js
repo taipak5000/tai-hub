@@ -390,11 +390,6 @@ function renderShell() {
           </div>
         </section>
 
-        <footer>
-          <span>${escapeHtml(t('footer.disclaimer'))}</span><br>
-          <span>${escapeHtml(t('footer.creditLabel'))}</span> <a href="https://x.com/Skyzztai" target="_blank" rel="noopener noreferrer">@Skyzztai</a>　／　<a href="https://odaibako.net/u/Skyzztai" target="_blank" rel="noopener noreferrer">${escapeHtml(t('footer.requestForm'))}</a>　／　<a href="https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&amp;utm_medium=url_text&amp;utm_source=promotion" target="_blank" rel="noopener noreferrer">${CURRENT_LANG === 'en' ? 'Marshmallow' : 'マシュマロ'}</a><br>
-          <a href="#/tai-info">${escapeHtml(t('footer.infoLink'))}</a>
-        </footer>
       </div>
       <div class="noma-toast" id="nmNomaToast" role="status" aria-live="polite"></div>
     </div>

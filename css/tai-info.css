@@ -123,7 +123,6 @@
 .tai-info-view .tool-badge-test { font-size: 9px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.3px; }
 
 /* 📖 免責文＋クレジット行はフッターとして中央揃えにする（姉妹サイト全体で統一） */
-.tai-info-view .ti-footer { text-align: center; font-size: 11.5px; color: var(--text-3); padding: 34px 16px 12px; line-height: 1.9; }
 
 .tai-info-view section[data-tab] { display: none; }
 .tai-info-view section[data-tab].show { display: block; }
