@@ -55,7 +55,7 @@ export const NESTING_ROTATIONS = [
     { cat: 'small_placeable', id: 'small_placeable_084', h: 8 }, // Small Classic Rug
   ],
   [
-    // { cat: '?', id: '?', c: 14 }, // Arles Oil Lamp（アイテム所持管理にまだ無い）
+    { cat: 'small_placeable', id: 'small_placeable_137', c: 14 }, // Arles Oil Lamp
     { cat: 'large_placeable', id: 'large_placeable_060', c: 25 }, // Stone Corner Sofa
     { cat: 'large_placeable', id: 'large_placeable_063', h: 23 }, // Stone Square Dining Table
     { cat: 'small_placeable', id: 'small_placeable_081', ac: 8 }, // Stone Wall Sconce
