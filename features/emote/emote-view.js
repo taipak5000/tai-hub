@@ -36,8 +36,8 @@ import { CURRENT_LANG, escapeHtml } from '../../js/i18n.js';
 import { EMOTES } from './data/emotes.js';
 import { TITLES } from './data/titles.js';
 import {
-  loadOwned, toggleLevel, toggleAllLevels, bulkOwnFiltered,
-  loadAcquireLog, removeEmoteAcquireRecord, buildLatestAcquireMap, isRecentlyAcquired,
+  loadOwned, saveOwned, toggleLevel, toggleAllLevels, bulkOwnFiltered,
+  loadAcquireLog, saveAcquireLog, loadTitles, removeEmoteAcquireRecord, buildLatestAcquireMap, isRecentlyAcquired,
   getStats, formatPctHtml, checkTitles,
   recordCompletionSnapshotIfNeeded,
   isOneYearAgoBannerDismissedToday, findOneYearAgoAcquisition, dismissOneYearAgoBanner,
@@ -127,7 +127,11 @@ export function mount(container) {
 
   window.__emoteToggleLevel = handleToggleLevel;
   window.__emoteToggleAllLevels = handleToggleAllLevels;
-  window.__emoteFilterAndRender = renderList;
+  window.__emoteFilterAndRender = handleFilterChange;
+  window.__emoteToggleFilters = handleToggleFilters;
+  window.__emoteBulkConfirm = handleBulkConfirm;
+  window.__emoteBulkCancel = handleBulkCancel;
+  window.__emoteUndo = handleUndo;
   window.__emoteClearFilters = handleClearFilters;
   window.__emoteSetViewMode = handleSetViewMode;
   window.__emoteSetGridCols = handleSetGridCols;
@@ -154,6 +158,11 @@ export function unmount() {
   delete window.__emoteToggleLevel;
   delete window.__emoteToggleAllLevels;
   delete window.__emoteFilterAndRender;
+  delete window.__emoteToggleFilters;
+  delete window.__emoteBulkConfirm;
+  delete window.__emoteBulkCancel;
+  delete window.__emoteUndo;
+  clearTimeout(undoTimer); undoSnapshot = null; bulkConfirming = false; filtersOpen = false;
   delete window.__emoteClearFilters;
   delete window.__emoteSetViewMode;
   delete window.__emoteSetGridCols;
@@ -176,96 +185,82 @@ function buildShell() {
         <header class="tool-nav-head"><h1><svg class="inline-icon" width="19" height="19"><use href="#i-masks"/></svg> ${CURRENT_LANG === 'en' ? 'Emote Collection Tracker' : 'エモート所持率管理'}</h1></header>
         <div id="emOneYearAgoBannerSlot"></div>
 
-        <div class="em-header-card">
-          <div class="em-header-info">
-            <div class="em-header-icon"><svg class="inline-icon" width="24" height="24"><use href="#i-masks"/></svg></div>
-            <div>
-              <div class="em-header-name">${t('エモート全体', 'All Emotes')}</div>
-              <div class="em-header-count" id="emHdrCount">-- / --</div>
+        <div class="em-header-card em-header-card-main">
+          <div class="em-header-top">
+            <div class="em-header-info">
+              <div class="em-header-icon"><svg class="inline-icon" width="24" height="24"><use href="#i-masks"/></svg></div>
+              <div>
+                <div class="em-header-name">${t('エモート全体', 'All Emotes')}</div>
+                <div class="em-header-count" id="emHdrCount">-- / --</div>
+              </div>
             </div>
+            <div class="em-header-pct" id="emHdrPct">--%</div>
           </div>
-          <div class="em-header-pct" id="emHdrPct">--%</div>
+          <div class="em-progress" aria-hidden="true"><i id="emHdrBar"></i></div>
+          <p class="em-next" id="emHdrNext"></p>
+          <p class="em-next em-next-title" id="emHdrNextTitle" hidden></p>
+          <div class="em-guide-row" id="emGuideHeaderCard">
+            <span class="em-guide-row-label">${compassIcon(14)}${t('案内人', 'Guide')}</span>
+            <span class="em-guide-row-count" id="emGuideHdrCount">-- / --</span>
+            <span class="em-guide-row-bar" aria-hidden="true"><i id="emGuideHdrBar"></i></span>
+            <span class="em-guide-row-pct" id="emGuideHdrPct">--%</span>
+          </div>
         </div>
 
         <p class="em-empty-guide" id="emEmptyGuide" hidden>${t('持っているエモートのレベルをチェックすると、所持率がここに表示されます。下の一覧の数字（1〜4）を押してください。', 'Check the emote levels you own and your completion rate shows up here. Tap the level numbers in the list below.')}</p>
-        <div class="em-header-card em-guide-header-card" id="emGuideHeaderCard">
-          <div class="em-header-info">
-            <div class="em-header-icon">${compassIcon(24)}</div>
-            <div>
-              <div class="em-header-name">${t('案内人エモート', 'Guide Emotes')}</div>
-              <div class="em-header-count" id="emGuideHdrCount">-- / --</div>
-            </div>
-          </div>
-          <div class="em-header-pct" id="emGuideHdrPct">--%</div>
-        </div>
 
         ${titlesSlotHtml('emote', 'in-emote')}
 
         <div class="em-control-panel">
-          <div class="em-control-row">
-            <span class="em-control-label">${t('検索', 'Search')}</span>
-            <input type="text" class="em-select-box em-search-input" id="emSearchName" placeholder="${escapeHtml(t('名前・精霊・エリアで絞り込み...', 'Filter by name, spirit, or area...'))}" oninput="window.__emoteFilterAndRender()">
+          <div class="em-control-row em-search-row">
+            <input type="text" class="em-select-box em-search-input" id="emSearchName" placeholder="${escapeHtml(t('名前・精霊・エリアで検索...', 'Search name, spirit, or area...'))}" aria-label="${escapeHtml(t('検索', 'Search'))}" oninput="window.__emoteFilterAndRender()">
+            <button type="button" class="em-filter-toggle" id="emFilterToggle" aria-expanded="false" aria-controls="emFilterBody" onclick="window.__emoteToggleFilters()">
+              <svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>${t('絞り込み', 'Filters')}<span class="em-filter-badge" id="emFilterBadge" hidden></span>
+            </button>
           </div>
-          <div class="em-control-row">
-            <span class="em-control-label">${t('絞り込み', 'Filter')}</span>
-            <select class="em-select-box" id="emFilterStatus" onchange="window.__emoteFilterAndRender()">
-              <option value="all">${t('すべての所持状態', 'All ownership status')}</option>
-              <option value="complete">${t('コンプリート済みのみ', 'Complete only')}</option>
-              <option value="partial">${t('一部所持のみ', 'Partially owned only')}</option>
-              <option value="none">${t('未所持のみ', 'Unowned only')}</option>
-            </select>
+          <div class="em-filter-active-row" id="emFilterActiveRow" hidden>
+            <span id="emFilterActiveText"></span>
+            <button type="button" class="em-clear-filters-btn" onclick="window.__emoteClearFilters()">${t('クリア', 'Clear')}</button>
           </div>
-          <div class="em-control-row">
-            <span class="em-control-label">${t('エリア', 'Area')}</span>
-            <select class="em-select-box" id="emFilterLocation" onchange="window.__emoteFilterAndRender()">
-              <option value="all">${t('すべてのエリア', 'All areas')}</option>
-            </select>
+          <div class="em-filter-body" id="emFilterBody" hidden>
+            <div class="em-control-row">
+              <span class="em-control-label">${t('所持状態', 'Status')}</span>
+              <select class="em-select-box" id="emFilterStatus" onchange="window.__emoteFilterAndRender()">
+                <option value="all">${t('すべての所持状態', 'All ownership status')}</option>
+                <option value="complete">${t('コンプリート済みのみ', 'Complete only')}</option>
+                <option value="partial">${t('一部所持のみ', 'Partially owned only')}</option>
+                <option value="none">${t('未所持のみ', 'Unowned only')}</option>
+              </select>
+            </div>
+            <div class="em-control-row">
+              <span class="em-control-label">${t('エリア', 'Area')}</span>
+              <select class="em-select-box" id="emFilterLocation" onchange="window.__emoteFilterAndRender()">
+                <option value="all">${t('すべてのエリア', 'All areas')}</option>
+              </select>
+            </div>
+            <div class="em-control-row">
+              <span class="em-control-label">${t('入手方法', 'Source')}</span>
+              <select class="em-select-box" id="emFilterSource" onchange="window.__emoteFilterAndRender()">
+                <option value="all">${t('すべての入手方法', 'All acquisition methods')}</option>
+                <option value="spirit">${t('精霊から入手', 'From a Spirit')}</option>
+                <option value="guide">${t('案内人から入手', 'From a Season Guide')}</option>
+                <option value="default">${t('デフォルト所持', 'Default (no spirit)')}</option>
+              </select>
+            </div>
+            <div class="em-control-row">
+              <span class="em-control-label">${t('並び替え', 'Sort')}</span>
+              <select class="em-select-box" id="emSortOrder" onchange="window.__emoteFilterAndRender()">
+                <option value="default">${t('既定の順番', 'Default order')}</option>
+                <option value="pctDesc">${t('所持率が高い順', 'Highest completion first')}</option>
+                <option value="pctAsc">${t('所持率が低い順', 'Lowest completion first')}</option>
+              </select>
+            </div>
+            <div class="em-control-row em-control-reset-row">
+              <button type="button" class="em-clear-filters-btn" id="emClearFiltersBtn" onclick="window.__emoteClearFilters()" title="${escapeHtml(t('名前検索・絞り込み・並び替えをすべて既定の状態に戻します', 'Resets the name search, filters, and sort order back to their defaults'))}">${t('フィルターを全てクリア', 'Clear all filters')}</button>
+            </div>
           </div>
-          <div class="em-control-row">
-            <span class="em-control-label">${t('種別', 'Type')}</span>
-            <select class="em-select-box" id="emFilterGuide" onchange="window.__emoteFilterAndRender()">
-              <option value="all">${t('すべての種別', 'All types')}</option>
-              <option value="guideOnly">${t('案内人のみ', 'Guide only')}</option>
-            </select>
-          </div>
-          <div class="em-control-row">
-            <span class="em-control-label">${t('入手方法', 'Source')}</span>
-            <select class="em-select-box" id="emFilterSource" onchange="window.__emoteFilterAndRender()">
-              <option value="all">${t('すべての入手方法', 'All acquisition methods')}</option>
-              <option value="spirit">${t('精霊から入手', 'From a Spirit')}</option>
-              <option value="guide">${t('案内人から入手', 'From a Season Guide')}</option>
-              <option value="default">${t('デフォルト所持', 'Default (no spirit)')}</option>
-            </select>
-          </div>
-          <div class="em-control-row">
-            <span class="em-control-label">${t('並び替え', 'Sort')}</span>
-            <select class="em-select-box" id="emSortOrder" onchange="window.__emoteFilterAndRender()">
-              <option value="default">${t('既定の順番', 'Default order')}</option>
-              <option value="pctDesc">${t('所持率が高い順', 'Highest completion first')}</option>
-              <option value="pctAsc">${t('所持率が低い順', 'Lowest completion first')}</option>
-            </select>
-          </div>
-          <div class="em-control-row em-control-reset-row">
-            <button type="button" class="em-clear-filters-btn" id="emClearFiltersBtn" onclick="window.__emoteClearFilters()" title="${escapeHtml(t('名前検索・絞り込み・並び替えをすべて既定の状態に戻します', 'Resets the name search, filters, and sort order back to their defaults'))}">${t('フィルターを全てクリア', 'Clear all filters')}</button>
-          </div>
-          <div class="em-control-row" id="emBulkOwnRow" style="display:none;">
-            <button type="button" class="em-bulk-own-btn" id="emBulkOwnFilteredBtn" onclick="window.__emoteBulkOwnFiltered()"></button>
-          </div>
+          <div class="em-control-row em-bulk-row" id="emBulkOwnRow" style="display:none;"></div>
         </div>
-
-        <p class="em-sec-label" style="padding:22px 4px 8px; margin:0;">${t('達成率をシェア', 'Share your completion rate')}</p>
-        <button type="button" class="em-feature-btn em-feature-btn-twitter" onclick="window.__emoteShareOnX()">
-          <span class="em-feature-icon"><svg class="inline-icon" width="22" height="22"><use href="#i-upload"/></svg></span>
-          <span class="em-feature-label">${t('Xで画像を共有', 'Share image on X')}</span>
-        </button>
-        <button type="button" class="em-feature-btn" onclick="window.__emoteOpenShareCustomize()">
-          <span class="em-feature-icon"><svg class="inline-icon" width="22" height="22"><use href="#i-palette"/></svg></span>
-          <span class="em-feature-label">${t('カスタマイズして共有', 'Customize & share')}</span>
-        </button>
-        <button type="button" class="em-feature-btn" onclick="window.__emoteOpenAcquireLog()">
-          <span class="em-feature-icon"><svg class="inline-icon" width="22" height="22"><use href="#i-calendar"/></svg></span>
-          <span class="em-feature-label">${t('入手履歴', 'Acquisition Log')}</span>
-        </button>
 
         <div class="em-list-header-row">
           <span class="em-sec-label">${t('エモート一覧', 'Emote List')}</span>
@@ -286,8 +281,24 @@ function buildShell() {
           </div>
         </div>
 
+        <div class="em-snack-slot" id="emSnackSlot" aria-live="polite"></div>
         <div class="em-grid" id="emGrid"></div>
         <div class="em-list" id="emList"></div>
+
+        <p class="em-sec-label" style="padding:28px 4px 8px; margin:0;">${t('達成率をシェア', 'Share your completion rate')}</p>
+        <button type="button" class="em-feature-btn em-feature-btn-twitter" onclick="window.__emoteShareOnX()">
+          <span class="em-feature-icon"><svg class="inline-icon" width="22" height="22"><use href="#i-upload"/></svg></span>
+          <span class="em-feature-label">${t('Xで画像を共有', 'Share image on X')}</span>
+        </button>
+        <button type="button" class="em-feature-btn" onclick="window.__emoteOpenShareCustomize()">
+          <span class="em-feature-icon"><svg class="inline-icon" width="22" height="22"><use href="#i-palette"/></svg></span>
+          <span class="em-feature-label">${t('カスタマイズして共有', 'Customize & share')}</span>
+        </button>
+        <button type="button" class="em-feature-btn" onclick="window.__emoteOpenAcquireLog()">
+          <span class="em-feature-icon"><svg class="inline-icon" width="22" height="22"><use href="#i-calendar"/></svg></span>
+          <span class="em-feature-label">${t('入手履歴', 'Acquisition Log')}</span>
+        </button>
+
 
         <footer style="text-align:center; padding:24px 16px; color:var(--text-2); font-size:13px; border-top:1px solid var(--sep); margin-top:40px; line-height:1.6;">
           ${t('このサイトはSky 星を紡ぐ子どもたちの非公式ファンサイトです。thatgamecompanyは一切関与していません。', 'This site is an unofficial fan site for Sky: Children of the Light. thatgamecompany is not involved in any way.')}<br>
@@ -330,7 +341,6 @@ function getFilteredEmotesFromDom(data) {
   const search = containerEl.querySelector('#emSearchName').value.trim().toLowerCase();
   const filter = containerEl.querySelector('#emFilterStatus').value;
   const location = containerEl.querySelector('#emFilterLocation').value;
-  const guideOnly = containerEl.querySelector('#emFilterGuide').value === 'guideOnly';
   const source = containerEl.querySelector('#emFilterSource').value;
   return EMOTES.filter(e => {
     if (search) {
@@ -338,7 +348,6 @@ function getFilteredEmotesFromDom(data) {
       if (!haystack.includes(search)) return false;
     }
     if (location !== 'all' && e.location !== location) return false;
-    if (guideOnly && !e.isGuide) return false;
     if (source === 'spirit' && (!e.spirit || e.isGuide)) return false;
     if (source === 'guide' && !e.isGuide) return false;
     if (source === 'default' && e.spirit) return false;
@@ -352,20 +361,33 @@ function getFilteredEmotesFromDom(data) {
 
 function isFilterActive() {
   const search = containerEl.querySelector('#emSearchName').value.trim();
-  const filter = containerEl.querySelector('#emFilterStatus').value;
-  const location = containerEl.querySelector('#emFilterLocation').value;
-  const guide = containerEl.querySelector('#emFilterGuide').value;
-  const source = containerEl.querySelector('#emFilterSource').value;
-  return !!search || filter !== 'all' || location !== 'all' || guide !== 'all' || source !== 'all';
+  return !!search || activeSelectFilterCount() > 0;
+}
+// 折りたたみの中の絞り込み（所持状態・エリア・入手方法）のうち有効なものの数（検索・並び替えは数えない）
+function activeSelectFilterCount() {
+  return ['#emFilterStatus', '#emFilterLocation', '#emFilterSource'].filter(sel => containerEl.querySelector(sel).value !== 'all').length;
+}
+
+/* ── 絞り込みの開閉（メモリ上だけ。保存しない） ── */
+let filtersOpen = false;
+function handleToggleFilters() {
+  filtersOpen = !filtersOpen;
+  const body = containerEl.querySelector('#emFilterBody');
+  body.hidden = !filtersOpen;
+  containerEl.querySelector('#emFilterToggle').setAttribute('aria-expanded', String(filtersOpen));
+}
+function handleFilterChange() {
+  bulkConfirming = false; // 対象が変わるので、一括所持の確認は取り消す
+  renderList();
 }
 
 function handleClearFilters() {
   containerEl.querySelector('#emSearchName').value = '';
   containerEl.querySelector('#emFilterStatus').value = 'all';
   containerEl.querySelector('#emFilterLocation').value = 'all';
-  containerEl.querySelector('#emFilterGuide').value = 'all';
   containerEl.querySelector('#emFilterSource').value = 'all';
   containerEl.querySelector('#emSortOrder').value = 'default';
+  bulkConfirming = false;
   renderList();
 }
 
@@ -396,14 +418,57 @@ function handleToggleLevel(emoteId, level) {
   toggleLevel(emoteId, level);
   renderList();
 }
+// ↩️ 取り消し: 実行の直前に所持（emoteOwned_v1）と入手履歴（emoteAcquireLog_v1）を両方控え、戻す時は両方を一緒に戻す
+// （片方だけ戻って食い違うことがないように）。控えはメモリ上だけ
+let undoSnapshot = null;
+let undoTimer = null;
+function takeSnapshot() {
+  return { owned: JSON.parse(JSON.stringify(loadOwned())), log: JSON.parse(JSON.stringify(loadAcquireLog())) };
+}
+function showUndoSnack(msg, snap) {
+  undoSnapshot = snap;
+  const slot = containerEl && containerEl.querySelector('#emSnackSlot');
+  if (!slot) return;
+  slot.innerHTML = `<div class="em-snack" role="status"><span class="em-snack-text">${escapeHtml(msg)}</span>${snap ? `<button type="button" class="em-snack-btn" onclick="window.__emoteUndo()">${t('元に戻す', 'Undo')}</button>` : ''}</div>`;
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { undoSnapshot = null; if (containerEl) { const s2 = containerEl.querySelector('#emSnackSlot'); if (s2) s2.innerHTML = ''; } }, snap ? 8000 : 2600);
+}
+function handleUndo() {
+  const snap = undoSnapshot;
+  if (!snap) return;
+  undoSnapshot = null;
+  saveOwned(snap.owned);
+  saveAcquireLog(snap.log);
+  renderList();
+  showUndoSnack(t('元に戻しました', 'Undone'), null);
+}
+
 function handleToggleAllLevels(emoteId) {
+  const e = EMOTES.find(x => x.id === emoteId);
+  const snap = takeSnapshot();
+  const wasComplete = e && (snap.owned[emoteId] || []).length >= e.maxLevel;
   toggleAllLevels(emoteId);
   renderList();
+  if (e) showUndoSnack(tpl(wasComplete ? t('「{name}」の所持を解除しました', 'Cleared “{name}”') : t('「{name}」を全部所持にしました', 'Marked all of “{name}” as owned'), { name: emoteName(e) }), snap);
 }
+// 一括所持は2段階: 1回目で確認の表示に変え、［実行］で初めて書き込む
+let bulkConfirming = false;
 function handleBulkOwnFiltered() {
+  bulkConfirming = true;
+  renderList();
+}
+function handleBulkCancel() {
+  bulkConfirming = false;
+  renderList();
+}
+function handleBulkConfirm() {
   const filtered = getFilteredEmotesFromDom(loadOwned());
+  bulkConfirming = false;
+  if (!filtered.length) { renderList(); return; }
+  const snap = takeSnapshot();
   bulkOwnFiltered(filtered);
   renderList();
+  showUndoSnack(tpl(t('{n}件を全部所持にしました', 'Marked {n} emotes as owned'), { n: filtered.length }), snap);
 }
 
 /* ================================================================
@@ -454,7 +519,7 @@ function renderEmoteCardHtml(e, data, recentAcquireMap) {
     ? `<span class="em-recent-badge" title="${escapeHtml(tpl(t('{date} に入手', 'Acquired {date}'), { date: fmtAcquireLogDate(recentAcquireMap[e.id]) }))}">${RECENT_ICON_LIST} ${t('最近入手', 'New')}</span>`
     : '';
   return `
-    <div class="em-card ${isComplete ? 'is-complete' : ''}">
+    <div class="em-card ${isComplete ? 'is-complete' : ''} ${ownedCount === 0 ? 'is-none' : ''}">
       <div class="em-card-icon">
         <img src="${e.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('em-img-fallback')">
         <span class="em-card-icon-fallback"><svg class="inline-icon" width="20" height="20"><use href="#i-masks"/></svg></span>
@@ -485,9 +550,13 @@ function renderEmoteTileHtml(e, data, recentAcquireMap) {
   const tileRecentBadge = isRecentlyAcquired(recentAcquireMap, e.id)
     ? `<span class="em-tile-recent-badge" title="${escapeHtml(tpl(t('{date} に入手', 'Acquired {date}'), { date: fmtAcquireLogDate(recentAcquireMap[e.id]) }))}">${RECENT_ICON_TILE}</span>`
     : '';
+  const tileCount = (!isComplete && ownedCount > 0)
+    ? `<span class="em-tile-count" aria-label="${escapeHtml(tpl(t('{owned}/{total}レベル所持', '{owned}/{total} levels owned'), { owned: ownedCount, total: e.maxLevel }))}">${ownedCount}/${e.maxLevel}</span>`
+    : '';
   return `
     <div class="em-tile" title="${escapeHtml(locationDisplay(e))}">
-      <div class="em-tile-frame ${isComplete ? 'is-complete' : ''}">
+      <div class="em-tile-frame ${isComplete ? 'is-complete' : ''} ${ownedCount === 0 ? 'is-none' : ''}">
+        ${tileCount}
         <div class="em-tile-img-wrap">
           <img src="${e.img}" alt="${escapeHtml(emoteName(e))}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('em-img-fallback')">
           <span class="em-tile-fallback"><svg class="inline-icon" width="26" height="26"><use href="#i-masks"/></svg></span>
@@ -517,14 +586,17 @@ function renderList() {
     });
   }
 
-  const listHtml = filtered.map(e => renderEmoteCardHtml(e, data, recentAcquireMap)).join('');
-  const gridHtml = filtered.map(e => renderEmoteTileHtml(e, data, recentAcquireMap)).join('');
+  // 表示している方（リスト／グリッド）だけを描く（見えていない方は空にしておく）
   const emptyHtml = `<div class="em-empty-message">${t('条件に一致するエモートがありません。', 'No emotes match the current filter.')}</div>`;
-
   const listEl = containerEl.querySelector('#emList');
   const gridEl = containerEl.querySelector('#emGrid');
-  listEl.innerHTML = listHtml || emptyHtml;
-  gridEl.innerHTML = gridHtml || emptyHtml;
+  if (viewMode === 'list') {
+    listEl.innerHTML = filtered.map(e => renderEmoteCardHtml(e, data, recentAcquireMap)).join('') || emptyHtml;
+    gridEl.innerHTML = '';
+  } else {
+    gridEl.innerHTML = filtered.map(e => renderEmoteTileHtml(e, data, recentAcquireMap)).join('') || emptyHtml;
+    listEl.innerHTML = '';
+  }
   listEl.style.display = viewMode === 'list' ? 'flex' : 'none';
   gridEl.style.display = viewMode === 'grid' ? 'grid' : 'none';
   containerEl.querySelector('#emViewListBtn').classList.toggle('active', viewMode === 'list');
@@ -537,16 +609,23 @@ function renderList() {
 
   const bulkRow = containerEl.querySelector('#emBulkOwnRow');
   const showBulk = isFilterActive() && filtered.length > 0;
+  if (!showBulk) bulkConfirming = false;
   bulkRow.style.display = showBulk ? 'flex' : 'none';
   if (showBulk) {
-    const bulkBtn = containerEl.querySelector('#emBulkOwnFilteredBtn');
-    bulkBtn.innerHTML = bulkOwnBtnHtml(filtered.length);
-    bulkBtn.title = bulkOwnBtnTitleText();
+    bulkRow.innerHTML = bulkConfirming
+      ? `<div class="em-bulk-confirm" role="group">
+          <span>${tpl(t('{n}件を全部所持にしますか？', 'Mark all {n} emotes as owned?'), { n: filtered.length })}</span>
+          <button type="button" class="em-bulk-confirm-btn" onclick="window.__emoteBulkConfirm()">${t('実行', 'Do it')}</button>
+          <button type="button" class="em-bulk-cancel-btn" onclick="window.__emoteBulkCancel()">${t('取消', 'Cancel')}</button>
+        </div>`
+      : `<button type="button" class="em-bulk-own-btn" id="emBulkOwnFilteredBtn" onclick="window.__emoteBulkOwnFiltered()" title="${escapeHtml(bulkOwnBtnTitleText())}">${bulkOwnBtnHtml(filtered.length)}</button>`;
   }
+  renderFilterSummary(filtered.length);
 
   const stats = getStats();
   containerEl.querySelector('#emHdrCount').innerHTML = tpl(levelCountTemplate(), { owned: stats.owned, total: stats.total });
   containerEl.querySelector('#emHdrPct').innerHTML = formatPctHtml(stats.pct);
+  renderHeaderProgress(stats);
   // 👋 まだ何もチェックしていない時は、何をすればよいかを一言だけ出す（js/onboarding.js と同じ考え方。データは入れない）
   const guide = containerEl.querySelector('#emEmptyGuide');
   if (guide) guide.hidden = stats.owned > 0;
@@ -566,6 +645,64 @@ function renderGuideStats(stats) {
   card.style.display = 'flex';
   containerEl.querySelector('#emGuideHdrCount').innerHTML = tpl(levelCountTemplate(), { owned: stats.guideOwnedLv, total: stats.guideTotalLv });
   containerEl.querySelector('#emGuideHdrPct').innerHTML = formatPctHtml(stats.guidePct);
+  const bar = containerEl.querySelector('#emGuideHdrBar');
+  if (bar) bar.style.width = Math.min(100, stats.guidePct) + '%';
+}
+
+/* ================================================================
+   📊 全体の進捗バーと「次の一歩」（数値は getStats() の値から計算する。新しい集計は作らない）
+   ================================================================ */
+// 称号ごとの「あと何」の出し方（称号の定義 data/titles.js の check と同じ条件。定義そのものは変えない）
+function titleGap(id, s) {
+  const lvFor = (pct) => Math.max(0, Math.ceil(s.total * pct / 100) - s.owned);
+  switch (id) {
+    case 'apprentice': return { left: lvFor(10), of: Math.ceil(s.total * 0.1), text: n => tpl(t('あと{n}レベル', '{n} more levels'), { n }) };
+    case 'performer': return { left: lvFor(50), of: Math.ceil(s.total * 0.5), text: n => tpl(t('あと{n}レベル', '{n} more levels'), { n }) };
+    case 'grandmaster': return { left: Math.max(0, s.total - s.owned), of: s.total, text: n => tpl(t('あと{n}レベル', '{n} more levels'), { n }) };
+    case 'completionist': return { left: Math.max(0, s.emoteCount - s.ownedEmoteCount), of: s.emoteCount, text: n => tpl(t('未所持のエモートをあと{n}種', '{n} more unowned emotes'), { n }) };
+    case 'guideFan': return { left: Math.max(0, s.guideCount - s.ownedGuideCount), of: s.guideCount, text: n => tpl(t('案内人エモートをあと{n}種', '{n} more guide emotes'), { n }) };
+    default: return null;
+  }
+}
+function renderHeaderProgress(stats) {
+  const bar = containerEl.querySelector('#emHdrBar');
+  if (bar) bar.style.width = Math.min(100, stats.pct) + '%';
+  const next = containerEl.querySelector('#emHdrNext');
+  const leftLv = stats.total - stats.owned;
+  const leftKinds = stats.emoteCount - stats.ownedEmoteCount;
+  if (next) {
+    next.innerHTML = leftLv <= 0
+      ? `${ICON_CHECK_OK} ${t('すべてのエモートをコンプリートしました', 'Every emote is complete')}`
+      : tpl(t('コンプリートまで あと<b class="em-stat-num">{lv}</b>レベル（未所持<b class="em-stat-num">{kinds}</b>種）', '<b class="em-stat-num">{lv}</b> levels to go (<b class="em-stat-num">{kinds}</b> emotes unowned)'), { lv: leftLv, kinds: leftKinds });
+  }
+  // 次の称号: まだ獲得していない称号のうち、残りの割合が一番小さいもの
+  const titleEl = containerEl.querySelector('#emHdrNextTitle');
+  if (!titleEl) return;
+  const earned = loadTitles();
+  let best = null;
+  TITLES.forEach(title => {
+    if (earned[title.id]) return;
+    const g = titleGap(title.id, stats);
+    if (!g || g.left <= 0 || !g.of) return;
+    const ratio = g.left / g.of;
+    if (!best || ratio < best.ratio) best = { title, g, ratio };
+  });
+  titleEl.hidden = !best;
+  if (best) titleEl.innerHTML = `${best.title.icon} ${tpl(t('次の称号「{name}」まで {gap}', 'Next title “{name}”: {gap}'), { name: escapeHtml(L(best.title)), gap: best.g.text(best.g.left) })}`;
+}
+
+/* 折りたたんでいても、有効な絞り込みの件数と［クリア］を見せる */
+function renderFilterSummary(shown) {
+  const n = activeSelectFilterCount();
+  const badge = containerEl.querySelector('#emFilterBadge');
+  if (badge) { badge.hidden = n === 0; badge.textContent = String(n); }
+  const row = containerEl.querySelector('#emFilterActiveRow');
+  if (!row) return;
+  const active = isFilterActive();
+  row.hidden = !active;
+  if (active) {
+    containerEl.querySelector('#emFilterActiveText').innerHTML = tpl(t('絞り込み中：<b class="em-stat-num">{shown}</b> / {total}件', 'Filtered: <b class="em-stat-num">{shown}</b> / {total}'), { shown, total: EMOTES.length });
+  }
 }
 
 /* ================================================================
@@ -759,8 +896,25 @@ function injectStyles() {
   box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.emote-view .em-guide-header-card { margin-top: 12px; }
-.emote-view .em-guide-header-card .em-header-pct { color: var(--blue); }
+/* 全体カード: 上段（数字）＋進捗バー＋次の一歩＋案内人の細い1行 */
+.emote-view .em-header-card-main { flex-direction: column; align-items: stretch; gap: 0; }
+.emote-view .em-header-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.emote-view .em-progress { height: 8px; margin-top: 14px; border-radius: 4px; background: var(--bg); overflow: hidden; }
+.emote-view .em-progress i { display: block; height: 100%; width: 0; border-radius: 4px; background: var(--orange); transition: width 0.35s cubic-bezier(0.25, 1, 0.5, 1); }
+.emote-view .em-next { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--text-2); letter-spacing: 0.02em; }
+.emote-view .em-next-title { margin-top: 2px; }
+.emote-view .em-next[hidden] { display: none; }
+.emote-view .em-next .inline-icon { vertical-align: -3px; }
+.emote-view .em-guide-row {
+  display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 0.5px solid var(--sep);
+  font-size: 12.5px; color: var(--text-2); letter-spacing: 0.02em;
+}
+.emote-view .em-guide-row-label { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; color: var(--text); flex-shrink: 0; }
+.emote-view .em-guide-row-count { flex-shrink: 0; }
+.emote-view .em-guide-row-bar { flex: 1; min-width: 40px; height: 5px; border-radius: 3px; background: var(--bg); overflow: hidden; }
+.emote-view .em-guide-row-bar i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 3px; }
+.emote-view .em-guide-row-pct { font-weight: 800; color: var(--blue); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+@media (max-width: 380px) { .emote-view .em-guide-row-count { display: none; } }
 .emote-view .em-header-info { display: flex; align-items: center; gap: 12px; }
 .emote-view .em-header-icon { width: 44px; height: 44px; background: var(--bg); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .emote-view .em-header-name { font-size: 18px; font-weight: 700; }
@@ -792,6 +946,27 @@ function injectStyles() {
 .emote-view .em-search-input { font-size: 16px; }
 .emote-view .em-search-input::placeholder { color: var(--text-3); }
 .emote-view .em-control-reset-row { justify-content: flex-end; }
+.emote-view .em-search-row { flex-wrap: nowrap; }
+.emote-view .em-search-row .em-search-input { min-width: 0; }
+.emote-view .em-filter-toggle {
+  display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0; min-height: 40px; padding: 8px 12px;
+  border: 0; border-radius: var(--r-sm); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.emote-view .em-filter-toggle[aria-expanded="true"] { background: var(--orange-bg); color: var(--orange-d); }
+.emote-view .em-filter-toggle:active { transform: scale(0.96); }
+.emote-view .em-filter-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.emote-view .em-filter-badge { min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--orange); color: #fff; font-size: 11px; font-weight: 800; line-height: 18px; text-align: center; }
+.emote-view .em-filter-badge[hidden] { display: none; }
+.emote-view .em-filter-active-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--text-2); }
+.emote-view .em-filter-active-row[hidden], .emote-view .em-filter-body[hidden] { display: none; }
+.emote-view .em-filter-body { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; border-top: 0.5px solid var(--sep); padding-top: 12px; animation: emOpen 0.22s cubic-bezier(0.25, 1, 0.5, 1); }
+@keyframes emOpen { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.emote-view .em-bulk-confirm { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; width: 100%; padding: 10px 12px; border-radius: var(--r-sm); background: var(--blue-bg); font-size: 13px; font-weight: 700; color: var(--text); }
+.emote-view .em-bulk-confirm span { flex: 1; min-width: 160px; }
+.emote-view .em-bulk-confirm-btn, .emote-view .em-bulk-cancel-btn { min-height: 36px; padding: 7px 14px; border: 0; border-radius: var(--r-sm); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.emote-view .em-bulk-confirm-btn { background: var(--blue-solid); color: #fff; }
+.emote-view .em-bulk-cancel-btn { background: var(--card); color: var(--text); }
+.emote-view .em-bulk-confirm-btn:active, .emote-view .em-bulk-cancel-btn:active { transform: scale(0.96); }
 .emote-view .em-clear-filters-btn { background: var(--bg); border: none; color: var(--blue); border-radius: var(--r-sm); padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.15s; }
 .emote-view .em-clear-filters-btn:active { background: var(--sep); }
 .emote-view .em-clear-filters-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
@@ -823,15 +998,21 @@ function injectStyles() {
 .emote-view .em-tile { display: flex; flex-direction: column; gap: 5px; }
 .emote-view .em-tile-frame { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--card); border-radius: var(--r-sm); border: 2px solid transparent; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); }
 .emote-view .em-tile-frame.is-complete { border-color: var(--green); }
-.emote-view .em-tile-img-wrap { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); filter: grayscale(1) opacity(0.4); transition: filter 0.15s; }
-.emote-view .em-tile-frame.is-complete .em-tile-img-wrap { filter: none; }
+.emote-view .em-tile-img-wrap { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; background: var(--bg); transition: filter 0.15s; }
+/* 1レベルでも持っていればカラー。グレーは未所持（0レベル）の時だけ */
+.emote-view .em-tile-frame.is-none .em-tile-img-wrap { filter: grayscale(1) opacity(0.4); }
 .emote-view .em-tile-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 14%; display: block; }
 .emote-view .em-tile-img-wrap.em-img-fallback img { display: none; }
 .emote-view .em-tile-fallback { display: none; }
 .emote-view .em-tile-img-wrap.em-img-fallback .em-tile-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
-.emote-view .em-tile-levels { position: absolute; bottom: 4px; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; padding: 0 4px; }
-.emote-view .em-tile-lv-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: rgba(255,255,255,0.85); border: 1px solid var(--text-3); cursor: pointer; position: relative; padding: 0; }
-.emote-view .em-tile-lv-dot::before { content: ''; position: absolute; inset: -8px; }
+.emote-view .em-tile-levels { position: absolute; bottom: 5px; left: 0; right: 0; z-index: 2; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px; padding: 0 4px; }
+.emote-view .em-tile-lv-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; background: rgba(255,255,255,0.9); border: 1px solid var(--text-3); cursor: pointer; position: relative; padding: 0; }
+.emote-view .em-tile-lv-dot::before { content: ''; position: absolute; inset: -7px; }
+/* 一部所持のタイルの所持数（例: 3/4）。コンプリートは緑の枠で示すので出さない */
+.emote-view .em-tile-count {
+  position: absolute; right: 4px; bottom: 21px; z-index: 2; padding: 1px 5px; border-radius: 6px;
+  background: rgba(28,28,30,0.72); color: #fff; font-size: 10.5px; font-weight: 700; line-height: 1.4; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+}
 .emote-view .em-tile-lv-dot.is-owned { background: var(--green); border-color: var(--green); }
 .emote-view .em-tile-lv-dot:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .emote-view .em-tile-own-all-btn { position: absolute; top: 3px; right: 3px; z-index: 3; width: 18px; height: 18px; border-radius: 50%; background: var(--blue-solid); border: none; color: #fff; font-size: 10px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.35); cursor: pointer; padding: 0; }
@@ -849,8 +1030,8 @@ function injectStyles() {
 .emote-view .em-list { display: flex; flex-direction: column; gap: 8px; }
 .emote-view .em-card { background: var(--card); border-radius: var(--r); padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; transition: background 0.2s; }
 .emote-view .em-card.is-complete { background: rgba(52,199,89,0.05); }
-.emote-view .em-card-icon { width: 44px; height: 44px; border-radius: var(--r-sm); flex-shrink: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; filter: grayscale(1) opacity(0.5); transition: filter 0.15s; }
-.emote-view .em-card.is-complete .em-card-icon { filter: none; }
+.emote-view .em-card-icon { width: 44px; height: 44px; border-radius: var(--r-sm); flex-shrink: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; transition: filter 0.15s; }
+.emote-view .em-card.is-none .em-card-icon { filter: grayscale(1) opacity(0.5); }
 .emote-view .em-card-icon img { width: 100%; height: 100%; object-fit: contain; padding: 12%; display: block; }
 .emote-view .em-card-icon.em-img-fallback img { display: none; }
 .emote-view .em-card-icon-fallback { display: none; }
@@ -895,6 +1076,24 @@ function injectStyles() {
 .em-log-count { text-align: right; font-size: 11.5px; color: var(--hub-text-2); margin-top: 10px; }
 .em-log-count .em-stat-num { color: var(--hub-text); font-weight: 700; }
 
+.emote-view .em-snack-slot { position: fixed; left: 0; right: 0; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 2000; display: flex; justify-content: center; padding: 0 16px; pointer-events: none; }
+.emote-view .em-snack {
+  pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: 440px; padding: 10px 10px 10px 16px; border-radius: 14px;
+  background: rgba(28,28,30,0.92); color: #fff; font-size: 14px; font-weight: 600; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+  animation: emSnackIn 0.26s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.emote-view .em-snack-text { line-height: 1.5; }
+.emote-view .em-snack-btn { flex-shrink: 0; min-height: 36px; padding: 6px 12px; border: 0; border-radius: 10px; background: var(--orange); color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.emote-view .em-snack-btn:active { transform: scale(0.96); }
+@keyframes emSnackIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .emote-view .em-snack, .emote-view .em-filter-body { animation: iosFade 200ms ease; }
+  .emote-view .em-progress i { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .emote-view .em-next, .emote-view .em-guide-row, .emote-view .em-filter-active-row { color: var(--text); }
+  .emote-view .em-progress, .emote-view .em-guide-row-bar { border: 1px solid var(--text-2); }
+}
 .em-toast {
   position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(10px);
   background: rgba(28,28,30,0.92); color: #fff; padding: 12px 20px; border-radius: 999px;
