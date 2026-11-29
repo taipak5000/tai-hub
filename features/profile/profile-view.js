@@ -141,6 +141,7 @@ const PROFILE_SPRITE_HTML = `
 <svg id="${ICON_SPRITE_ID}" style="position:absolute;width:0;height:0;overflow:hidden;" aria-hidden="true"><defs>
 <symbol id="pv-i-link" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.167) translate(-12.5 -11.5)"><path d="M9 5H6.5A1.5 1.5 0 0 0 5 6.5v11A1.5 1.5 0 0 0 6.5 19h11a1.5 1.5 0 0 0 1.5-1.5V15"/><path d="M14 4h6v6"/><path d="M20 4L10 14"/></g></symbol>
 <symbol id="pv-i-x-logo" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.25) translate(-12 -12)"><path d="M5 5l14 14M19 5L5 19"/></g></symbol>
+<symbol id="pv-i-marshmallow" viewBox="0 0 24 24"><ellipse cx="12" cy="7.5" rx="7" ry="3"/><path d="M5 7.5v9c0 1.66 3.13 3 7 3s7-1.34 7-3v-9"/></symbol>
 <symbol id="pv-i-box" viewBox="0 0 24 24"><path d="M4 8.5L12 4l8 4.5v8L12 21l-8-4.5Z"/><path d="M4 8.5L12 12.5l8-4"/><path d="M12 12.5V21"/></symbol>
 </defs></svg>`;
 function injectLocalIconSprite() {
@@ -226,7 +227,7 @@ function renderShell() {
   `;
 }
 
-// リンクはX(Twitter)・お題箱の2件だけ（姉妹ツールの一覧は「関連ツール」と重複するため2026-10-28に削除）。
+// リンクはX(Twitter)・お題箱・マシュマロの3件だけ（マシュマロは2026-11-29に追加。姉妹ツールの一覧は「関連ツール」と重複するため2026-10-28に削除）。
 // hubRouteを持つ項目を足した場合はSPA内遷移、無ければ外部リンクとして開く。
 function renderLinksHtml() {
   return LINKS.map(link => {

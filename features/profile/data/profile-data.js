@@ -70,4 +70,12 @@ export const LINKS = [
     description: '感想やご意見はこちらへどうぞ。\nDMやリプで送りにくい内容も気軽にお送りください！',
     descriptionEn: "Feel free to send feedback or thoughts here.\nIt's also a good place for anything that feels awkward to send as a DM or reply!",
   },
+  {
+    icon: '<svg class="inline-icon" width="20" height="20"><use href="#pv-i-marshmallow"/></svg>',
+    title: 'マシュマロ',
+    titleEn: 'Marshmallow (Anonymous Messages)',
+    url: 'https://marshmallow-qa.com/2prha2q9ukj9t1r?t=FNTixb&utm_medium=url_text&utm_source=promotion',
+    description: '匿名でメッセージを送れます。\n名前を出さずに、感想やご意見を気軽にどうぞ！',
+    descriptionEn: 'Send me a message anonymously.\nFeel free to share feedback or thoughts without giving your name!',
+  },
 ];
