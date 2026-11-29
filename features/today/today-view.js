@@ -16,9 +16,9 @@ import { getActiveProfileId } from '../../js/state.js';
 import { navigate } from '../../js/router.js';
 import { ptParts } from '../../js/pacific-time.js';
 import { injectStylesheet } from '../bingo/bingo-view.js';
-import { loadBingo, weekKeyAt, countLines, FREE } from '../bingo/bingo-state.js';
+import { loadBingo, weekKeyAt, countLines, FREE, nextWeekStart } from '../bingo/bingo-state.js';
 import { loadFriendsDoc, upcomingAnniversaries } from '../friends/friends-state.js';
-import { omikujiBookHtml, oneYearAgoHtml, fillPhotos } from './today-memories.js';
+import { omikujiBookHtml, omikujiMonthRowsHtml, oneYearAgoHtml, fillPhotos } from './today-memories.js';
 import { loadOmikuji, drawOmikuji, gameDayKey, mergeTodoIntoDailyCheck, FORTUNES, LUCKY_REALMS, LUCKY_COLORS, MESSAGES } from './today-state.js';
 
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : ja);
@@ -72,6 +72,8 @@ export function mount(container, sub) {
     dc.mount(root().querySelector('.td-sheet'), { embedded: true, labLinks: true, onChange: updateSummary });
     render();
     root().querySelector('.td-top').addEventListener('click', onClick);
+    // おみくじ帳の過去の月は、開いた時に初めて描く（toggle は伝わらないので capture で拾う）
+    root().querySelector('.td-top').addEventListener('toggle', onBookToggle, true);
     root().querySelector('.td-after').addEventListener('click', onClick);
     root().querySelector('.td-bingo-sec .td-fold').addEventListener('click', toggleBingo);
     syncBingo();
@@ -212,7 +214,7 @@ function omikujiHtml() {
       <p class="td-omi-msg">${escapeHtml(L(MESSAGES[r.msg]))}</p>
       <dl class="td-omi-list">
         <div><dt>${t('ラッキーエリア', 'Lucky area')}</dt><dd>${escapeHtml(L(LUCKY_REALMS[r.realm]))}</dd></div>
-        ${emote ? `<div><dt>${t('ラッキーエモート', 'Lucky emote')}</dt><dd class="td-omi-emote">${emote.img ? `<span class="td-omi-emote-ic"><img src="${escapeHtml(emote.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>` : ''}${escapeHtml(CURRENT_LANG === 'en' ? emote.nameEn : emote.name)}</dd></div>` : ''}
+        ${emote ? `<div><dt>${t('ラッキーエモート', 'Lucky emote')}</dt><dd class="td-omi-emote">${emote.img ? `<span class="td-omi-emote-ic"><img src="${escapeHtml(emote.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></span>` : ''}<a class="td-omi-emote-link" href="#/emote" title="${t('エモート所持率管理を開く', 'Open the Emote tracker')}">${escapeHtml(CURRENT_LANG === 'en' ? emote.nameEn : emote.name)}</a></dd></div>` : ''}
         <div><dt>${t('ラッキーカラー', 'Lucky color')}</dt><dd><span class="td-omi-swatch" style="background:${color.hex}"></span>${escapeHtml(L(color))}</dd></div>
       </dl>
     </div>
@@ -220,12 +222,19 @@ function omikujiHtml() {
 }
 
 // 週替わりビンゴの折りたたみ。開いている時だけビンゴを組み込む（閉じている間は1行の進み具合だけ）
+// 次のお題の入れ替わり（太平洋時間の日曜0時）まで。1日未満は時間で
+function bingoLeft() {
+  const ms = Math.max(0, nextWeekStart() - Date.now());
+  const d = Math.floor(ms / 86400000);
+  if (d >= 1) return t(`入れ替わりまで あと${d}日`, `New card in ${d}d`);
+  return t(`入れ替わりまで あと${Math.max(1, Math.ceil(ms / 3600000))}時間`, `New card in ${Math.max(1, Math.ceil(ms / 3600000))}h`);
+}
 function bingoPeek() {
   const bg = loadBingo();
   if (!bg.week || bg.week.key !== weekKeyAt()) return t('今週のお題が待っています', 'This week’s card is ready');
   const filled = bg.week.marks.filter((m, i) => m && bg.week.cells[i] !== FREE).length;
   const total = bg.week.cells.filter(c => c !== FREE).length;
-  return t(`${countLines(bg.week.size, bg.week.marks)}ビンゴ・${filled}/${total}マス`, `${countLines(bg.week.size, bg.week.marks)} lines · ${filled}/${total}`);
+  return t(`${countLines(bg.week.size, bg.week.marks)}ビンゴ・${filled}/${total}マス・${bingoLeft()}`, `${countLines(bg.week.size, bg.week.marks)} lines · ${filled}/${total} · ${bingoLeft()}`);
 }
 async function syncBingo() {
   const sec = root() && root().querySelector('.td-bingo-sec');
@@ -264,6 +273,15 @@ function annivTitle(a) {
   if (a.kind === 'milestone') return t(`${who}さんとフレンドになって${a.count}日`, `${a.count} days with ${who}`);
   if (a.kind === 'birthday') return a.years ? t(`${who}さんの${a.years}歳の誕生日`, `${who}'s ${a.years}th birthday`) : t(`${who}さんの誕生日`, `${who}'s birthday`);
   return a.title;
+}
+
+function onBookToggle(e) {
+  const d = e.target;
+  if (!d || !d.matches || !d.matches('.td-ob-month-fold') || !d.open || d.dataset.filled) return;
+  const [y, m] = String(d.dataset.ym).split('-').map(Number);
+  const host = d.querySelector('.td-ob-month-rows');
+  if (host) host.innerHTML = omikujiMonthRowsHtml(y, m, gameDayKey());
+  d.dataset.filled = '1';
 }
 
 function onClick(e) {

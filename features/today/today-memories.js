@@ -20,47 +20,71 @@ const WD_JA = ['日', '月', '火', '水', '木', '金', '土'];
 const WD_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
-/* ── おみくじ帳 ── */
-export function omikujiBookHtml(todayKey) {
+/* ── おみくじ帳 ──
+   2026-11-29: 見出しに集計（通算・大吉の回数と割合・今月引いた日数）、帳の先頭に今日の運勢を出す。
+   今月だけを最初から描き、過去の月は開いた時に描く（omikujiMonthRowsHtml。today-view の toggle で呼ぶ）。
+   データの読み方・形は変えていない（読むだけ） */
+function bookList() {
   const days = loadOmikuji().days;
   // ゲームの日付（ゼロ埋めなし 'Y-M-D'）を数字で並べ替える
-  const list = Object.keys(days).map((k) => {
+  return Object.keys(days).map((k) => {
     const [y, m, d] = k.split('-').map(Number);
     return { k, y, m, d, r: days[k] };
-  }).sort((a, b) => (b.y - a.y) || (b.m - a.m) || (b.d - a.d));
-  if (!list.length) return '';
-  const months = [];
-  list.forEach((x) => {
-    const last = months[months.length - 1];
-    if (last && last.y === x.y && last.m === x.m) last.rows.push(x);
-    else months.push({ y: x.y, m: x.m, rows: [x] });
-  });
-  const rowHtml = (x) => {
-    const wd = new Date(x.y, x.m - 1, x.d).getDay();
-    const color = LUCKY_COLORS[x.r.color];
-    const dateLabel = t(`${x.m}/${x.d}（${WD_JA[wd]}）`, `${x.m}/${x.d} ${WD_EN[wd]}`);
-    return `<details class="td-ob-row f${x.r.f}${x.k === todayKey ? ' is-today' : ''}">
+  }).filter(x => x.r && FORTUNES[x.r.f]).sort((a, b) => (b.y - a.y) || (b.m - a.m) || (b.d - a.d));
+}
+function bookRowHtml(x, todayKey) {
+  const wd = new Date(x.y, x.m - 1, x.d).getDay();
+  const color = LUCKY_COLORS[x.r.color] || LUCKY_COLORS[0];
+  const dateLabel = t(`${x.m}/${x.d}（${WD_JA[wd]}）`, `${x.m}/${x.d} ${WD_EN[wd]}`);
+  return `<details class="td-ob-row f${x.r.f}${x.k === todayKey ? ' is-today' : ''}">
       <summary>
         <span class="td-ob-date">${escapeHtml(dateLabel)}</span>
         <span class="td-ob-fortune">${escapeHtml(L(FORTUNES[x.r.f]))}</span>
-        <span class="td-ob-realm">${escapeHtml(L(LUCKY_REALMS[x.r.realm]))}</span>
+        <span class="td-ob-realm">${escapeHtml(L(LUCKY_REALMS[x.r.realm] || LUCKY_REALMS[0]))}</span>
         <span class="td-ob-color"><span class="td-omi-swatch" style="background:${color.hex}"></span><span class="td-ob-color-name">${escapeHtml(L(color))}</span></span>
       </summary>
-      <p class="td-ob-msg">${escapeHtml(L(MESSAGES[x.r.msg]))}</p>
+      <p class="td-ob-msg">${escapeHtml(L(MESSAGES[x.r.msg] || MESSAGES[0]))}</p>
     </details>`;
-  };
+}
+/** 1か月分の行（過去の月を開いた時に描く） */
+export function omikujiMonthRowsHtml(y, m, todayKey) {
+  return bookList().filter(x => x.y === y && x.m === m).map(x => bookRowHtml(x, todayKey)).join('');
+}
+export function omikujiBookHtml(todayKey) {
+  const list = bookList();
+  if (!list.length) return '';
+  const [ty, tm] = String(todayKey).split('-').map(Number);
+  const months = [];
+  list.forEach((x) => {
+    const last = months[months.length - 1];
+    if (last && last.y === x.y && last.m === x.m) last.count++;
+    else months.push({ y: x.y, m: x.m, count: 1 });
+  });
+  // 集計（読むだけ）
+  const great = list.filter(x => x.r.f === 0).length;
+  const greatPct = Math.round((great / list.length) * 100);
+  const thisMonth = list.filter(x => x.y === ty && x.m === tm).length;
+  const today = list.find(x => x.k === todayKey);
+  const stats = t(`通算${list.length}日・大吉${great}回（${greatPct}%）・今月${thisMonth}日`, `${list.length} days · ${great} great (${greatPct}%) · ${thisMonth} this month`);
+  const monthTitle = mo => `${escapeHtml(t(`${mo.y}年${mo.m}月`, `${mo.m}/${mo.y}`))}<span>${escapeHtml(t(`${mo.count}日`, `${mo.count} days`))}</span>`;
   return `<details class="td-omibook">
     <summary class="td-omibook-sum">
       <svg class="inline-icon" width="16" height="16" aria-hidden="true"><use href="#i-calendar"/></svg>
       <span class="td-omibook-title">${t('おみくじ帳', 'Fortune log')}</span>
-      <span class="td-omibook-count">${escapeHtml(t(`${list.length}日分`, `${list.length} days`))}</span>
+      <span class="td-omibook-count">${escapeHtml(stats)}</span>
       <svg class="inline-icon td-omibook-chev" width="14" height="14" aria-hidden="true"><use href="#i-chevron-down"/></svg>
     </summary>
-    <div class="td-omibook-body">${months.map(mo => `
-      <section class="td-ob-month">
-        <h3 class="td-ob-month-title">${escapeHtml(t(`${mo.y}年${mo.m}月`, `${mo.m}/${mo.y}`))}<span>${escapeHtml(t(`${mo.rows.length}日`, `${mo.rows.length} days`))}</span></h3>
-        ${mo.rows.map(rowHtml).join('')}
-      </section>`).join('')}
+    <div class="td-omibook-body">
+      ${today ? `<p class="td-ob-today f${today.r.f}">${escapeHtml(t('今日の運勢', "Today's fortune"))}: <b>${escapeHtml(L(FORTUNES[today.r.f]))}</b></p>` : ''}
+      ${months.map(mo => (mo.y === ty && mo.m === tm)
+        ? `<section class="td-ob-month">
+        <h3 class="td-ob-month-title">${monthTitle(mo)}</h3>
+        ${list.filter(x => x.y === mo.y && x.m === mo.m).map(x => bookRowHtml(x, todayKey)).join('')}
+      </section>`
+        : `<details class="td-ob-month td-ob-month-fold" data-ym="${mo.y}-${mo.m}">
+        <summary class="td-ob-month-title">${monthTitle(mo)}<svg class="inline-icon td-ob-month-chev" width="13" height="13" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <div class="td-ob-month-rows"></div>
+      </details>`).join('')}
     </div>
   </details>`;
 }

@@ -956,3 +956,16 @@
   .changelog-view .cl-status.is-update .cl-status-ic { color: var(--hub-accent-ink); background: var(--hub-accent-bg); }
   .changelog-view .cl-update-btn { background: var(--hub-accent-ink); color: var(--hub-card); }
 }
+
+/* ── おみくじ帳の集計・今日の運勢・過去の月（開いた時に描く）／ラッキーエモートのリンク（2026-11-29） ── */
+.today-view .td-ob-today { margin: 2px 2px 10px; font-size: 13px; color: var(--hub-text-2); letter-spacing: 0.02em; }
+.today-view .td-ob-today b { font-size: 15px; color: var(--hub-accent-ink); }
+.today-view .td-ob-month-fold > summary { display: flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; min-height: 36px; }
+.today-view .td-ob-month-fold > summary::-webkit-details-marker { display: none; }
+.today-view .td-ob-month-chev { margin-left: auto; stroke: currentColor; transition: transform 0.2s ease; }
+.today-view .td-ob-month-fold[open] .td-ob-month-chev { transform: rotate(180deg); }
+.today-view .td-omi-emote-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.today-view .td-omi-emote-link:active { opacity: 0.6; }
+@media (prefers-reduced-motion: reduce) { .today-view .td-ob-month-chev { transition: none; } }
+.today-view .td-omibook-title { flex-shrink: 0; white-space: nowrap; }
+.today-view .td-omibook-count { min-width: 0; line-height: 1.5; }
