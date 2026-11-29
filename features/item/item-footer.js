@@ -10,6 +10,14 @@
 import { CURRENT_LANG, escapeHtml } from '../../js/i18n.js';
 
 const REFS = {
+  "nesting": {
+    "jaLabel": "参考・画像引用元:",
+    "enLabel": "References / image sources:",
+    "links": [
+      { "href": "https://sky-planner.com/shop/nesting", "ja": "Nesting Workshop (Sky Planner)", "en": "Nesting Workshop (Sky Planner)" },
+      { "href": "https://sky-children-of-the-light.fandom.com/wiki/Nesting_Workshop", "ja": "Nesting Workshop (Sky Wiki 英語)", "en": "Nesting Workshop (Sky Wiki English)" }
+    ]
+  },
   "dashboard": {
     "jaLabel": "参考・画像引用元:",
     "enLabel": "References / image sources:",

@@ -82,6 +82,7 @@
 .item-view .feature-icon { flex-shrink: 0; display: inline-flex; color: var(--text-2); }
 .item-view .feature-icon .inline-icon { stroke: currentColor; stroke-width: 2; vertical-align: 0; display: block; }
 .item-view .feature-label { display: block; font-weight: 600; font-size: 14px; color: var(--text); }
+.item-view .feature-label .dash-nesting-week { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-2); margin-left: 6px; }
 .item-view .feature-chev { margin-left: auto; flex-shrink: 0; stroke: var(--text-2); }
 @media (prefers-reduced-motion: reduce) { .item-view .feature-btn { transition: none; } }
 /* コーデ機能は元サイトと同じ2列 */

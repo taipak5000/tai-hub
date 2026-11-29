@@ -16,6 +16,7 @@
    カテゴリグリッドの所持数集計にのみ使う。
    ================================================================ */
 import { CURRENT_LANG, trCat, escapeHtml } from '../../js/i18n.js';
+import { nestingWeekAt } from './nesting-week.js';
 import { getCategoryState, isCountableItem, getActiveProfile, pfDisplayName } from '../../js/state.js';
 import { CATEGORY_REGISTRY } from './data/categories.js';
 import * as titlesPanel from './titles-panel.js';
@@ -239,6 +240,10 @@ function renderShell() {
         label: en ? 'Music Sheet Completion Tracker' : '楽譜コンプリート率',
         desc: en ? "Track which of the in-game Music Sheets you've collected, by acquisition method and candle cost"
                  : 'ゲーム内の楽譜の入手状況とコンプリート率を管理できます',
+      })}${featureBtnHtml({
+        href: '#/item/nesting', icon: 'i-building',
+        label: en ? `Nesting Workshop Rotation <small class="dash-nesting-week">Week ${nestingWeekAt().index + 1} now</small>`
+                  : `巣づくり工房の週替わり <small class="dash-nesting-week">今は第${nestingWeekAt().index + 1}週</small>`,
       })}</div>
 
       <p class="sec-label">${en ? 'Cost Management' : 'コスト管理'}</p>

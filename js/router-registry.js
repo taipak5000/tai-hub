@@ -34,6 +34,7 @@ const itemImporters = {
   cost: () => import('../features/item/cost-view.js'),
   musicSheet: () => import('../features/item/music-sheet-view.js'),
   allItems: () => import('../features/item/all-items-view.js'),
+  nesting: () => import('../features/item/nesting-view.js'),
 };
 const itemMods = {};
 let itemToken = 0;
@@ -57,6 +58,8 @@ const itemEntry = {
       targetKey = 'cost';
     } else if (sub === 'all') {
       targetKey = 'allItems';
+    } else if (sub === 'nesting') {
+      targetKey = 'nesting';
     } else {
       cat = CATEGORY_REGISTRY.find(c => c.key === sub);
       if (cat && cat.section === 'special') {
@@ -101,6 +104,7 @@ const itemEntry = {
     if (!sub || sub.startsWith('coord=') || sub.startsWith('closet=')) return CURRENT_LANG === 'en' ? 'Item Collection Tracker - tai-hub' : 'アイテム所持管理 - tai-hub';
     if (sub === 'cost') return CURRENT_LANG === 'en' ? 'Total Spent & Real Money - tai-hub' : '累計消費コスト・実額 - tai-hub';
     if (sub === 'all') return CURRENT_LANG === 'en' ? 'All Items - tai-hub' : '全アイテム一覧 - tai-hub';
+    if (sub === 'nesting') return CURRENT_LANG === 'en' ? 'Nesting Workshop Rotation - tai-hub' : '巣づくり工房の週替わり - tai-hub';
     const cat = CATEGORY_REGISTRY.find(c => c.key === sub);
     if (cat) return `${CURRENT_LANG === 'en' ? cat.nameEn : cat.name} - tai-hub`;
     return 'tai-hub';

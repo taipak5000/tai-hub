@@ -29,6 +29,7 @@ import { checkAndUnlockTitles } from './titles-panel.js';
 import { enhanceEventSelect, eventSet } from './event-multi.js';
 import { isSeasonLikeEvent } from './data/season-data.js';
 import { appendItemFooter } from './item-footer.js';
+import { nestingWeekAt } from './nesting-week.js';
 
 /* 季節・日々の登場順（イベント名順ソート／絞り込みセレクトの並び順）。
    item/cape.html他、全カテゴリページで完全に同一の定数として定義されて
@@ -132,6 +133,18 @@ export function unmount() {
 /* ================================================================
    描画：外枠（戻るリンク・ヘッダーバナー・フィルターパネル・一覧見出し）
    ================================================================ */
+// 大きい設置・小さい設置アイテムには、巣づくり工房の週替わりへの入口を出す（今が第何週かも）
+function nestingLinkHtml(cfg) {
+  if (!['large_placeable', 'small_placeable'].includes(cfg.key)) return '';
+  const en = CURRENT_LANG === 'en';
+  const w = nestingWeekAt();
+  return `<a class="cv-nesting-link" href="#/item/nesting">
+    <svg class="inline-icon" width="18" height="18" aria-hidden="true"><use href="#i-building"/></svg>
+    <span><b>${en ? 'Nesting Workshop by week' : '巣づくり工房の週替わり'}</b><small>${en ? `Week ${w.index + 1} is on sale now` : `今は第${w.index + 1}週の品が並んでいます`}</small></span>
+    <svg class="inline-icon cv-nesting-chev" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+  </a>`;
+}
+
 function renderShell(cfg) {
   const en = CURRENT_LANG === 'en';
   const catName = en ? cfg.nameEn : cfg.name;
@@ -163,6 +176,7 @@ function renderShell(cfg) {
           </div>
           <div class="cv-header-pct" id="catPct">--%</div>
         </div>
+        ${nestingLinkHtml(cfg)}
 
         <div class="cv-control-panel">
           <div class="cv-control-row">
@@ -646,6 +660,17 @@ function injectStyles() {
 .item-view .cv-header-count { font-size: 13px; color: var(--text-2); margin-top: 2px; }
 .item-view .cv-header-pct { font-size: 24px; font-weight: 800; color: var(--orange); }
 
+.item-view .cv-nesting-link {
+  display: flex; align-items: center; gap: 12px; margin-top: 12px; padding: 12px 16px;
+  background: var(--card); border-radius: var(--r); box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  color: var(--text); text-decoration: none; transition: transform 0.1s;
+}
+.item-view .cv-nesting-link:active { transform: scale(0.98); }
+.item-view .cv-nesting-link > .inline-icon { color: var(--orange); flex-shrink: 0; }
+.item-view .cv-nesting-link span { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.item-view .cv-nesting-link b { font-size: 14px; font-weight: 700; }
+.item-view .cv-nesting-link small { font-size: 12px; color: var(--text-2); }
+.item-view .cv-nesting-chev { color: var(--text-3); flex-shrink: 0; }
 .item-view .cv-control-panel {
   background: var(--card); border-radius: var(--r); padding: 16px; margin-top: 12px;
   box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 12px;
