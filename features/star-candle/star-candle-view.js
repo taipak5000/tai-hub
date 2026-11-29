@@ -47,7 +47,8 @@ import { CURRENT_LANG, trEvent } from '../../js/i18n.js';
 import { t } from './data/i18n-star-candle.js';
 import { TITLES } from './data/titles.js';
 import { fmt, jpDate, weekdayLabel, monthYearLabel, formatDateValue, computeWeeklyMilestones } from './date-utils.js';
-import { CURRENT_SEASON, EVENT_SCHEDULE, NEXT_UPDATE, isSeasonStarted } from '../item/data/season-data.js';
+import { CURRENT_SEASON, EVENT_SCHEDULE, NEXT_UPDATE, REVISIT_SPIRIT_SCHEDULES, isSeasonStarted } from '../item/data/season-data.js';
+import { cycleIndexAt, cycleBounds } from '../../js/pacific-time.js';
 import * as Forecast from './star-candle-forecast.js';
 import { takeCalcHandoff, showHandoffBanner } from '../shared/calc-handoff.js';
 
@@ -646,6 +647,8 @@ function wireEvents() {
     saveState();
     syncCurrentToSharedCurrency();
     Forecast.addHistoryEntry('feather', '羽 ' + feathers + '枚', edenWeekly, null);
+    // 内訳を知らせる（何度でも押せるので、二重に押した時に気付けるように）
+    showToast(escHtml(t('weekly.addToast', { n: feathers, amount: fmt(edenWeekly), total: fmt(parseFloat(els.current.value) || 0) })));
   });
 
   wireDatePicker();
@@ -673,6 +676,21 @@ function wireEvents() {
    （1週間後/2週間後/1ヶ月後）を添える。候補データは item の season-data を
    そのまま使う（このツール側に複製は持たない）。
    ================================================================ */
+// 開催中の再訪の終了日（周期の来訪は太平洋時間の壁時計で数える。features/tai-nomacan と同じ判定）
+function activeRevisitEnd(schedule) {
+  const now = new Date();
+  let start, end;
+  if (schedule.intervalDays) {
+    const k = cycleIndexAt(schedule, now);
+    start = cycleBounds(schedule, k).start;
+    end = cycleBounds(schedule, k).end;
+  } else {
+    start = new Date(schedule.start);
+    end = new Date(schedule.end);
+  }
+  return (start <= now && now <= end) ? end : null;
+}
+const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function renderDateQuickPresets() {
   const wrap = containerEl.querySelector('#scDateQuickPresets');
   if (!wrap) return;
@@ -692,6 +710,11 @@ function renderDateQuickPresets() {
     if (now <= end && (!start || now >= start) && end > now) {
       presets.push({ label: t('goal.presetEventEndTemplate', { name: trEvent(ev.name) }), dateStr: formatDateValue(end) });
     }
+  });
+  // 開催中の再訪精霊の終了日（ノマキャン計算機と同じ出し方。2026-11-29）
+  (REVISIT_SPIRIT_SCHEDULES || []).forEach((schedule) => {
+    const end = activeRevisitEnd(schedule);
+    if (end && end > now) presets.push({ label: t('goal.presetRevisitSpirit'), dateStr: formatDateValue(end) });
   });
   presets.push({ label: t('goal.presetOneWeek'), dateStr: formatDateValue(new Date(now.getTime() + 7 * 86400000)) });
   presets.push({ label: t('goal.presetTwoWeeks'), dateStr: formatDateValue(new Date(now.getTime() + 14 * 86400000)) });

@@ -250,6 +250,14 @@
 .star-candle-view .sc-predict-next-badge { display: inline-block; font-size: 10.5px; letter-spacing: .05em; color: var(--crimson-light); background: rgba(196,87,75,0.2); border-radius: 999px; padding: 3px 10px; }
 .sc-predict-check { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text-dim); cursor: pointer; white-space: nowrap; user-select: none; }
 .sc-predict-check input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var(--gold); cursor: pointer; }
+/* 獲得した本数（チェックの左。既存のチェックの文字の色・大きさに合わせた控えめな選択） */
+.sc-predict-check-wrap { display: inline-flex; align-items: center; gap: 8px; }
+.sc-day-amount {
+  font: inherit; font-size: 11px; color: var(--cream); background: transparent; border: 1px solid var(--text-dim); border-radius: 6px;
+  padding: 1px 4px; min-height: 24px; accent-color: var(--gold); cursor: pointer;
+}
+.sc-day-amount:disabled { opacity: 0.6; cursor: default; }
+.sc-day-amount option { color: #222; }
 .star-candle-view .sc-predict-next.is-checked, .star-candle-view .sc-predict-day.is-checked { opacity: 0.5; }
 .star-candle-view .sc-predict-countdown-row { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; }
 .star-candle-view .sc-predict-countdown-label { font-size: 12px; color: var(--crimson-light); white-space: nowrap; }

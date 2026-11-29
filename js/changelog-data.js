@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.29.10',
+    version: '2026.11.29.11',
     title: { ja: '創作物管理ツール・エモート所持率管理・デイリーチェックシートを見やすく', en: 'Clearer Creation Manager, Emote tracker and Daily Checklist' },
     date: '2026-11-29',
     items: [
@@ -26,6 +26,8 @@ export const CHANGELOG = [
       { type: 'new', ja: 'デイリーチェックシートのタブの下に「済んだ行を隠す」を足しました。オンにすると全部チェックした行（見出しごと済んだ時は見出しも）を隠して、「2行 済み（表示中 13行）」と［全部出す］を出します。チェックしてから少しおいて隠れるので、押し間違えても戻せます（数の入力中は隠れません）。目標をまだ決めていない時は、ツールバーに「目標を決めると、ここに進み具合が出ます［目標を決める］」を出します。「書き出す」には「今日の記録を画像に」を足し、今日チェックした状態のシートを画像で保存・共有できるようにしました（これまでの空欄のシートの画像は「空欄のシートを画像に」）。', en: 'Daily Checklist: "Hide finished rows" under the tabs hides fully checked rows (and finished headings) and shows "2 done (13 shown)" with Show all; rows hide a moment after you check them, and never while you type a count. Sheets without goals show a one-line prompt to set them. "Export" now has "Today’s log as image" for the checked sheet, alongside "Blank sheet as image".', route: 'daily-check' },
       { type: 'fix', ja: 'デイリーチェックシートの「画像で保存・共有」と「PDFで保存」が、新しいブラウザでは「作れませんでした」になって失敗していたのを直しました（紙面の色の書き方を、画像にする部品が読める形にしました。見た目は変わりません）。', en: 'Daily Checklist: fixed "Save as image" and "Save as PDF" failing in newer browsers (a color format the image tool could not read; the look is unchanged).', route: 'daily-check' },
       { type: 'improve', ja: 'デイリーチェックシートのおみくじ帳の見出しに「通算61日・大吉15回（25%）・今月28日」のような集計を出し、開くと先頭に今日の運勢が出るようにしました。過去の月は、開いた時に初めて読み込むので軽くなりました。今日のおみくじのラッキーエモートを押すとエモート所持率管理が開きます。週替わりビンゴの見出しには「入れ替わりまで あと◯日」も出します。', en: 'Daily Checklist: the fortune log header now shows totals (days, great blessings and their share, days this month) and today’s fortune at the top; past months load only when opened. Tap the lucky emote to open the Emote tracker, and the weekly bingo header shows the time until the next card.', route: 'daily-check' },
+      { type: 'improve', ja: 'ノマキャン計算機の「一日のペースから反映」と「今日の分を集め終わった」を押した時に、「所持通貨 130本 ＋ 今日のペース 15本 ＝ 145本にしました」のような内訳を出すようにし、2つの使い分けの説明を1行足しました。獲得履歴とクエスト記録の注記に、新しい順に50件（50日分）まで残ることを書きました。', en: 'Candle Calculator: "Fill from Daily Pace" and "Finished today’s collection" now show a breakdown when pressed, with a one-line note on when to use each. The history and quest log notes say that the newest 50 entries are kept.', route: 'tai-nomacan' },
+      { type: 'improve', ja: '星のキャンドル計算機の赤闇の予測で、実際に獲得した本数（0.5本刻み・最高報酬まで）を選んでから「獲得済み」を付けられるようにしました。外す時と履歴の「取り消す」は、記録した本数で戻します。目標日の候補に「再訪精霊の来訪終了日」を足し、羽の「＋◯本を加算」を押した時は「羽40枚分 ＋10本 → 今 50本」のように内訳を出します。', en: 'Star Candle Calculator: pick the amount you actually got (0.5 steps up to the maximum) before checking a Red Shard as collected; unchecking and Undo use the recorded amount. Target date shortcuts now include the traveling spirit’s departure, and adding feathers shows a breakdown.', route: 'star-candle' },
     ],
   },
   {

@@ -32,6 +32,10 @@ export const NOMA_I18N = {
     fillCurrentBtnPace: { ja: '一日のペースから反映(+{n}本)', en: 'Fill from Daily Pace (+{n} candles)' },
     fillCurrentBtnPaceOne: { ja: '一日のペースから反映(+{n}本)', en: 'Fill from Daily Pace (+{n} candle)' },
     surveyBtn: { ja: 'アンケートに回答した(+3本)', en: 'Answered the Survey (+3 candles)' },
+    // 2026-11-29: 「一日のペースから反映」と「今日の分を集め終わった」の使い分けと、押した時の内訳
+    fillVsFinishHint: { ja: '「一日のペースから反映」はゲーム内で確かめた所持数に合わせ直す時に、「今日の分を集め終わった」は今日の周回を終えた時に使います。', en: 'Use "Fill from Daily Pace" to match the amount you see in the game, and "Finished today\'s collection" after today\'s run.' },
+    fillToast: { ja: '所持通貨 {base}本 ＋ 今日のペース {rate}本 ＝ {total}本にしました', en: 'Owned {base} + today\'s pace {rate} = {total} candles' },
+    finishToast: { ja: '今日のペース {rate}本を加えました（今 {total}本）', en: 'Added today\'s pace of {rate} (now {total})' },
     questBtn: { ja: 'クエスト分(+4本)', en: 'Quest Reward (+4 candles)' },
     heartSentBtn: { ja: 'ハートを送った(-3本)', en: 'Sent a Heart (-3 candles)' },
     subtractAmountPlaceholder: { ja: '例: 10', en: 'e.g. 10' },
@@ -148,7 +152,7 @@ export const NOMA_I18N = {
   },
   history: {
     heading: { ja: '獲得履歴', en: 'History' },
-    note: { ja: '一日のペースからの反映・アンケート回答・クエスト分による増減を記録します(最大50件)。「取り消す」でその操作だけを元に戻せます。', en: 'Records increases and decreases from filling in from owned currency, survey answers, and quest rewards (up to 50 entries). Use "Undo" to revert just that one action.' },
+    note: { ja: '一日のペースからの反映・アンケート回答・クエスト分による増減を記録します。履歴は新しい順に50件まで残り、それより古いものは消えます（推移のグラフと実際の平均ペースも、この50件から計算します）。「取り消す」でその操作だけを元に戻せます。', en: 'Records increases and decreases from filling in from owned currency, survey answers, and quest rewards. The newest 50 entries are kept and older ones are removed (the trend graph and your actual average pace use these 50). Use "Undo" to revert just that one action.' },
     clearBtn: { ja: '履歴を全て消去', en: 'Clear all history' },
     empty: { ja: 'まだ履歴はありません。一日のペースからの反映・アンケート回答・クエスト分ボタンで記録されます。', en: 'No history yet. It will be recorded when you use the Fill from Owned Currency, Survey Answered, or Quest Reward buttons.' },
     emptyFiltered: { ja: 'この目標での履歴はまだありません。', en: 'No history yet for this goal.' },
@@ -188,7 +192,7 @@ export const NOMA_I18N = {
     inputPlaceholder: { ja: '例: 光の翼を集めた、キャンドルを配った、精霊と一緒に座った', en: 'e.g. Collected wax, gave candles, sat with a spirit' },
     inputHint: { ja: '今日終わらせたデイリークエストを自由に書き留めておけます。同じ日にもう一度保存すると、その日の内容が上書きされます。', en: "Jot down whatever daily quests you finished today, in your own words. Saving again on the same day overwrites that day's entry." },
     saveBtn: { ja: '今日の記録を保存', en: "Save Today's Log" },
-    note: { ja: '保存すると1日ごとに1件、記録として残ります(最大50日分)。', en: "Saving keeps one entry per day (up to 50 days)." },
+    note: { ja: '保存すると1日ごとに1件、記録として残ります。記録は新しい順に50日分まで残り、それより古いものは消えます。', en: "Saving keeps one entry per day. The newest 50 days are kept and older ones are removed." },
     streakEmptyText: { ja: '記録するとストリークが貯まります。今日やったデイリークエストを書いてみましょう。', en: "Start logging to build a streak — try writing down today's daily quests." },
     clearBtn: { ja: '記録を全て消去', en: 'Clear all logs' },
     confirmClear: { ja: 'デイリークエストの記録をすべて消去します。よろしいですか？', en: 'This will clear all daily quest logs. Are you sure?' },

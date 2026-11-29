@@ -36,11 +36,13 @@ export const SC_I18N = {
     presetSeasonEnd: { ja: 'シーズン終了日', en: 'Season End' },
     presetNextUpdate: { ja: '次回アップデート日', en: 'Next Update' },
     presetEventEndTemplate: { ja: '{name}終了日', en: '{name} End' },
+    presetRevisitSpirit: { ja: '再訪精霊の来訪終了日', en: 'Traveling Spirit Departure' },
     presetOneWeek: { ja: '1週間後', en: 'In 1 Week' },
     presetTwoWeeks: { ja: '2週間後', en: 'In 2 Weeks' },
     presetOneMonth: { ja: '1ヶ月後', en: 'In 1 Month' },
   },
   weekly: {
+    addToast: { ja: '羽{n}枚分 ＋{amount}本 → 今 {total}本', en: '{n} feathers: +{amount} → now {total}' },
     heading: { ja: '週の集め方', en: 'Weekly Gains' },
     featherLabel: { ja: '原罪で配る羽の枚数', en: 'Feathers from Eye of Eden' },
     readout: { ja: '{n}枚 = {amount}本', en: '{n} feathers = {amount} candles' },
@@ -125,6 +127,9 @@ export const SC_I18N = {
   forecast: {
     nextRedShard: { ja: '次の赤闇まで', en: 'Next Red Shard' },
     collected: { ja: '獲得済み', en: 'Collected' },
+    amountLabel: { ja: '獲得した本数', en: 'Candles received' },
+    amountLockedHint: { ja: '本数を変えたい時は、一度チェックを外して付け直してください', en: 'To change the amount, uncheck and check again' },
+    amountHint: { ja: '本数を選んでから「獲得済み」を付けると、その本数で所持本数と履歴に記録します（選ばなければ最高報酬）。', en: 'Pick an amount before checking "Collected" to record that many candles (defaults to the maximum).' },
     timeUntilEnd: { ja: '終了まで残り', en: 'Time until end' },
     timeUntilLanding: { ja: '着地まで残り', en: 'Time until landing' },
     headerLanding: { ja: '着地', en: 'Landing' },

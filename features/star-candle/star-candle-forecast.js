@@ -414,6 +414,33 @@ function checkboxHtml(dayKey, reward, checked) {
   return `<label class="sc-predict-check"><input type="checkbox" class="sc-day-check" data-day-key="${dayKey}" data-reward="${reward}"${checked ? ' checked' : ''}><span>${t('forecast.collected')}</span></label>`;
 }
 
+// 🕯️ 実際に獲得した本数（7日間予測の欄だけ。2026-11-29）。0.5本刻みで最高報酬まで、既定は最高報酬。
+// 選んだ値はメモリ上だけ（保存しない）。チェック済みの日は、履歴に記録した金額を出して選べなくする
+// （変えたい時は一度外して付け直す）。月表示カレンダーのチェックは従来どおり最高報酬
+const pickedAmount = {};
+function amountSelectHtml(dayKey, reward, checked) {
+  if (!(reward > 0)) return '';
+  const recorded = checked ? recordedShardAmount(dayKey) : null;
+  const value = checked ? (recorded !== null ? recorded : reward) : (pickedAmount[dayKey] !== undefined ? pickedAmount[dayKey] : reward);
+  const opts = [];
+  for (let v = 0.5; v <= reward + 1e-9; v += 0.5) opts.push(Math.round(v * 10) / 10);
+  if (!opts.includes(value)) opts.push(value);
+  opts.sort((a, b) => a - b);
+  const unit = CURRENT_LANG === 'ja' ? '本' : '';
+  return `<select class="sc-day-amount" data-day-key="${dayKey}" aria-label="${t('forecast.amountLabel')}" title="${t(checked ? 'forecast.amountLockedHint' : 'forecast.amountLabel')}"${checked ? ' disabled' : ''}>${opts.map(v => `<option value="${v}"${v === value ? ' selected' : ''}>${v}${unit}</option>`).join('')}</select>`;
+}
+function checkWithAmountHtml(dayKey, reward, checked) {
+  return `<span class="sc-predict-check-wrap">${amountSelectHtml(dayKey, reward, checked)}${checkboxHtml(dayKey, reward, checked)}</span>`;
+}
+// その日の赤闇で、いちばん最近チェックした時に加算した金額（履歴が正）。見つからなければ null
+function recordedShardAmount(dayKey) {
+  const list = loadHistory();
+  for (const e of list) {
+    if (e && e.source === 'shard' && e.dayKey === dayKey) return e.amount > 0 ? e.amount : null;
+  }
+  return null;
+}
+
 // 「獲得済み」チェックの実処理(所持本数の増減・checkedDays更新・恒久ログ・履歴記録)。
 // 7日間予測欄のチェックボックスと、月表示カレンダーの日別チェックボックスの両方から呼ばれる。
 function applyShardCheckToggle(key, reward, checked) {
@@ -426,6 +453,9 @@ function applyShardCheckToggle(key, reward, checked) {
     checkedDays[key] = true;
     ctxRef.recordShardCheckin(key);
   } else {
+    // 外す時は、チェックした時に実際に加算した金額（履歴）で戻す。履歴が流れて見つからない時は従来どおり最高報酬
+    const recorded = recordedShardAmount(key);
+    if (recorded !== null) reward = recorded;
     updated = Math.max(0, current - reward);
     delta = updated - current; // 0未満に張り付いた場合も実際の増減分だけを記録する
     delete checkedDays[key];
@@ -491,7 +521,7 @@ function renderForecast() {
     html += `<div class="sc-predict-next${nextChecked ? ' is-checked' : ''}${isHighValue(nextDay) ? ' is-high-value' : ''}">`;
     html += '<div class="sc-predict-next-top">';
     html += `<span class="sc-predict-next-badge">${t('forecast.nextRedShard')}</span>`;
-    html += checkboxHtml(nextDay.dayKey, nextDay.maxReward || 0, nextChecked);
+    html += checkWithAmountHtml(nextDay.dayKey, nextDay.maxReward || 0, nextChecked);
     html += '</div>';
 
     const firstEntry = nextDay.entries[0];
@@ -514,6 +544,7 @@ function renderForecast() {
         '</div>';
     });
     html += `<p class="sc-predict-next-note">${t('forecast.nextNote')}</p>`;
+    html += `<p class="sc-predict-next-note">${t('forecast.amountHint')}</p>`;
     html += '</div>';
 
     if (restDays.length > 0) {
@@ -526,7 +557,7 @@ function renderForecast() {
           html += `<div class="sc-predict-day${dChecked ? ' is-checked' : ''}${isHighValue(day) ? ' is-high-value' : ''}">`;
           html += '<div class="sc-predict-day-head">';
           html += `<span>${day.dateLabel}${badgeHtml(day)}<span class="sc-realm-tag">${realmLabel(day.realm)}${t('forecast.realmLocationSep')}${shardLocationName(day.location)}</span></span>`;
-          html += checkboxHtml(day.dayKey, day.maxReward || 0, dChecked);
+          html += checkWithAmountHtml(day.dayKey, day.maxReward || 0, dChecked);
           html += '</div>';
           html += `<div class="sc-predict-occ">${t('forecast.candidatesPrefix')}`;
           html += day.entries.map((e) => `<span class="sc-land-mini">${e.landShortDate} ${e.landLabel}</span><span class="sc-arrow-mini">→</span><span class="sc-end-mini">${e.endShortDate} ${e.endLabel}</span>`).join(t('forecast.listSep'));
@@ -563,14 +594,25 @@ function wireForecastEvents() {
   // 「獲得済み」チェック:イベント委譲のため、renderForecast()が予測リストを
   // 再描画しても再登録は不要。
   containerEl.querySelector('#scPredictList').addEventListener('change', (ev) => {
+    const sel = ev.target.closest ? ev.target.closest('.sc-day-amount') : null;
+    if (sel) { pickedAmount[sel.getAttribute('data-day-key')] = parseFloat(sel.value); return; }
     const cb = ev.target.closest ? ev.target.closest('.sc-day-check') : null;
     if (!cb) return;
     try {
       const key = cb.getAttribute('data-day-key');
-      const reward = parseFloat(cb.getAttribute('data-reward')) || 0;
+      const max = parseFloat(cb.getAttribute('data-reward')) || 0;
+      const amountEl = cb.closest('.sc-predict-check-wrap')?.querySelector('.sc-day-amount');
+      const picked = amountEl ? parseFloat(amountEl.value) : NaN;
+      const reward = cb.checked && picked > 0 && picked <= max ? picked : max;
       applyShardCheckToggle(key, reward, cb.checked);
       const container = cb.closest('.sc-predict-next, .sc-predict-day');
       if (container) container.classList.toggle('is-checked', cb.checked);
+      if (amountEl) {
+        // 付けたら選べなくし（記録した金額を出す）、外したら選び直せるようにする
+        amountEl.disabled = cb.checked;
+        if (!cb.checked) delete pickedAmount[key];
+        amountEl.title = t(cb.checked ? 'forecast.amountLockedHint' : 'forecast.amountLabel');
+      }
       if (shardCalOverlayEl && shardCalOverlayEl.classList.contains('open')) renderShardCalGrid();
     } catch (err) { /* no-op */ }
   });

@@ -53,6 +53,8 @@ import {
   CURRENT_SEASON, EVENT_SCHEDULE, NEXT_UPDATE, REVISIT_SPIRIT_SCHEDULES, isSeasonStarted,
 } from '../item/data/season-data.js';
 import { cycleIndexAt, cycleBounds } from '../../js/pacific-time.js';
+// 知らせに出す本数（小数第2位まで。桁区切り付き）
+const fmtN = n => (Math.round(n * 100) / 100).toLocaleString(CURRENT_LANG === 'en' ? 'en-US' : 'ja-JP');
 
 const STYLE_LINK_ID = 'nomacan-view-styles';
 const ICON_SPRITE_ID = 'nomacan-icon-sprite';
@@ -259,6 +261,7 @@ function renderShell() {
               <button type="button" class="quest-btn" id="nmQuestBtn">${t('goal.questBtn')}</button>
               <button type="button" class="heart-sent-btn" id="nmHeartSentBtn">${t('goal.heartSentBtn')}</button>
             </div>
+            <p class="field-hint">${t('goal.fillVsFinishHint')}</p>
             <div class="adjust-amount-row">
               <input type="number" id="nmSubtractAmount" inputmode="decimal" min="0" step="1" class="adjust-amount-input" placeholder="${t('goal.subtractAmountPlaceholder')}">
               <button type="button" class="subtract-amount-btn" id="nmSubtractAmountBtn">${t('goal.subtractAmountBtn')}</button>
@@ -470,13 +473,16 @@ function wireEvents() {
     // 分を上乗せして反映する。まだ反映されていない「今日の集め分」も一緒に見込んでおける
     const globalDailyRate = Math.max(0, Math.min(25, parseInt(els.dailyRate.value, 10) || 0));
     const dailyRate = currentEffectiveDailyRate(globalDailyRate);
-    const newVal = Math.max(0, S.readOwnedCandle()) + dailyRate;
+    const base = Math.max(0, S.readOwnedCandle());
+    const newVal = base + dailyRate;
     els.current.value = newVal;
     update();
     saveState();
     syncCurrentToSharedCurrency(); // 他の確定操作ボタンと同じく、共有ストレージ(wishOwnCurrency.candle)へも即反映
     recordHistory('history.entryFillCurrent', Math.round((newVal - before) * 100) / 100);
     syncCommittedCurrent();
+    // 内訳を知らせる（実際にセットした値から組み立てる。「今日の分を集め終わった」との二重加算に気付けるように）
+    queueNomaToast(escapeHtml(t('goal.fillToast', { base: fmtN(base), rate: fmtN(dailyRate), total: fmtN(newVal) })));
   });
   els.surveyBtn.addEventListener('click', () => {
     if (currentCommitTimer) clearTimeout(currentCommitTimer);
@@ -519,12 +525,14 @@ function wireEvents() {
     const dailyRate = currentEffectiveDailyRate(globalDailyRate);
     if (dailyRate <= 0) return;
     const current = Math.max(0, parseFloat(els.current.value) || 0);
-    els.current.value = Math.round((current + dailyRate) * 100) / 100;
+    const total = Math.round((current + dailyRate) * 100) / 100;
+    els.current.value = total;
     update();
     saveState();
     syncCurrentToSharedCurrency();
     recordHistory('history.entryFinishToday', dailyRate);
     syncCommittedCurrent();
+    queueNomaToast(escapeHtml(t('goal.finishToast', { rate: fmtN(dailyRate), total: fmtN(total) })));
   });
   if (els.paceSuggestBtn) {
     els.paceSuggestBtn.addEventListener('click', () => {
