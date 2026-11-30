@@ -648,6 +648,7 @@ function renderComposeToolsModal() {
           <span class="range-unit">${escapeHtml(t('rangeUnit'))}</span>
           <button type="button" class="mini-btn" data-act="copy-practice-range">${escapeHtml(t('copyFrameRangeBtn'))}</button>
         </div>
+        <select class="practice-section-select" id="practiceSectionSelect" aria-label="${escapeHtml(t('practiceSectionLabel'))}" hidden></select>
         <label class="metronome-row">
           <input type="checkbox" id="loopRangeToggle">
           <span>${escapeHtml(t('loopRangeToggleLabel'))}</span>
@@ -684,6 +685,9 @@ function renderComposeToolsModal() {
       <div class="compose-tools-section range-tools">
         <p class="compose-tools-section-label">${escapeHtml(t('rangeToolsLabel'))}</p>
         <p class="range-tools-target" id="rangeToolsTarget"></p>
+        <div class="range-tools-group">
+          <button type="button" class="mini-btn" id="selToPracticeBtn" data-act="selection-to-practice-range">${escapeHtml(t('selToPracticeBtn'))}</button>
+        </div>
 
         <div class="range-tools-group">
           <span class="range-tools-sub">${escapeHtml(t('pasteModeLabel'))}</span>
@@ -1504,6 +1508,7 @@ function wireStaticEvents() {
   $('sheetCollapseToggle').addEventListener('change', e => Sheet.onCollapseChange(e.target.checked));
   $('sheetButtonsToggle').addEventListener('change', e => Sheet.onButtonsChange(e.target.checked));
   $('perfPreviewToggle').addEventListener('change', e => P.setNextPreview(e.target.checked));
+  $('practiceSectionSelect').addEventListener('change', e => E.practiceRangeFromSection(e.target.value));
   $('perfAutoRepeatToggle').addEventListener('change', e => P.setAutoRepeat(e.target.checked));
   Sheet.onButtonStyleChanged(() => onButtonStyleChanged({ fromSheet: true }));
 
@@ -1646,6 +1651,7 @@ function onContainerClick(e) {
     case 'lap-again': P.lapAgain(); break;
     case 'lap-lower-hint': P.lapLowerHint(); break;
     case 'lap-widen': P.lapWiden(); break;
+    case 'selection-to-practice-range': E.selectionToPracticeRange(); break;
     case 'jump-weak-frame': E.jumpToFrame(parseInt(el.dataset.frame, 10), false); break;
     case 'practice-weak': if (E.setPracticeRangeToWeakFrames()) P.openPractice(); break;
     case 'start-key-capture': E.startKeyCapture(parseInt(el.dataset.idx, 10)); break;

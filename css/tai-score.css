@@ -292,6 +292,11 @@
 
 .tai-score-view .last-result-row { display: flex; flex-direction: column; gap: 2px; margin-top: 4px; font-size: 12px; color: var(--text-2); }
 /* よく間違えるマス（苦手マスの記録）。押すとそのマスへ。「苦手なマスを練習」は同じ行の最後 */
+.tai-score-view .practice-section-select {
+  display: block; margin: 8px 0 12px; width: 100%; max-width: 280px; padding: 7px 10px; border: 1px solid var(--sep); border-radius: 8px;
+  background: var(--card); color: var(--text); font: inherit; font-size: 13px;
+}
+.tai-score-view .practice-section-select[hidden] { display: none; }
 .tai-score-view .weak-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 2px 0 6px; }
 .tai-score-view .weak-label { font-weight: 600; letter-spacing: 0.02em; }
 /* 試験の履歴（直近5回）。ノーミスは緑 */

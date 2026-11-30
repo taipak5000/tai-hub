@@ -240,6 +240,8 @@ const landingPoint = currentY + project(v);
   お手本（`toggleDemo()`）は譜面ビューの再生と同じ作り（`A.playFrame`＋`frameDurationMs()`÷再生の速さ）。再生中は`RT.perfDemoPlaying`で判定しない。タイマーは`stopLapTimers()`で止める。
   試験の履歴の表示は`testHistoryOf()`（作曲画面の`renderLastResult()`に直近5件）。「復習どき」は`needsReview()`（最新のノーミス合格から7日以上・その後に練習なし）。
   カードの「練習」（`practice-song`）は`openEditor()`→`P.openPractice()`の順（範囲は作曲画面の入力欄から読むため）。
+  練習範囲の設定は`setPracticeRange()`（入力欄に入れて`onPracticeRangeChange()`で保存）。選択から＝`selectionToPracticeRange()`、セクションから＝`practiceRangeFromSection()`
+  （プルダウンの値は`getSections()`の並びの番号）。演奏画面を開いている間は Screen Wake Lock を持つ（`acquireWakeLock()`／閉じたら`releaseWakeLock()`、戻った時に取り直す）。
 - **楽譜づくりの「弾いて録音」**（`features/tai-score/tai-score-recorder.js`）: 作曲画面（`#recordPanel`）とフリー演奏（`#perfRecordPanel`）で共通。
   パネルが開いている間は、作曲画面の音の入力（`E.setNoteInterceptor`）とフリー演奏の音（`onPerfKeyPress`）を`R.hit()`へ回し、曲は書き換えない。
   止めた後に`quantizeNoteEventsToFrames()`で量子化し、「作る／追記する」まで保存しない（追記は`appendRecordedFrames()`、曲の速さに合わない時は`retimeForBpm()`→無理なら先頭にテンポ変化）。

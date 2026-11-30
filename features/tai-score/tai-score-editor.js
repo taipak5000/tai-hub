@@ -78,6 +78,7 @@ export function updatePracticeRangeBounds(resetToFull) {
   const endInput = document.getElementById('practiceRangeEnd');
   startInput.max = total;
   endInput.max = total;
+  renderPracticeSectionSelect();
   if (resetToFull) {
     const savedStart = song.practiceRangeStart;
     const savedEnd = song.practiceRangeEnd;
@@ -108,6 +109,49 @@ export function onPracticeRangeChange() {
   song.practiceRangeStart = parseInt(document.getElementById('practiceRangeStart').value, 10);
   song.practiceRangeEnd = parseInt(document.getElementById('practiceRangeEnd').value, 10);
   persistCurrentSong();
+}
+/* 練習範囲を開始・終了（0始まり）で設定し、入力欄と同じ経路で保存する */
+function setPracticeRange(start0, end0) {
+  const song = RT.currentSong;
+  if (!song) return;
+  const last = song.frames.length - 1;
+  const s = Math.max(0, Math.min(last, start0));
+  const e = Math.max(s, Math.min(last, end0));
+  document.getElementById('practiceRangeStart').value = s + 1; // 入力欄は1始まり
+  document.getElementById('practiceRangeEnd').value = e + 1;
+  onPracticeRangeChange();
+  showToast(t('practiceRangeSetToast', { start: s + 1, end: e + 1 }));
+}
+/** 譜面で選んでいる範囲を練習範囲にする（選択が無い時は何もしない） */
+export function selectionToPracticeRange() {
+  if (!RT.selection) return;
+  const r = editRange();
+  setPracticeRange(r.start, r.end);
+}
+/** セクションの目印から練習範囲を決める（開始＝そのセクション、終了＝次のセクションの直前、無ければ曲の終わり） */
+export function practiceRangeFromSection(value) {
+  const song = RT.currentSong;
+  const sel = document.getElementById('practiceSectionSelect');
+  if (!song || value === '' || value == null) return;
+  const secs = S.getSections(song);
+  const i = parseInt(value, 10);
+  if (sel) sel.value = ''; // 選んだら見出し（「セクションから選ぶ」）に戻す
+  if (!secs[i]) return;
+  const end = secs[i + 1] ? secs[i + 1].frame - 1 : song.frames.length - 1;
+  setPracticeRange(secs[i].frame, end);
+}
+// 練習範囲の横のセクションのプルダウン（曲にセクションがある時だけ出す）
+export function renderPracticeSectionSelect() {
+  const sel = document.getElementById('practiceSectionSelect');
+  const song = RT.currentSong;
+  if (!sel || !song) return;
+  // value は getSections() の並びの番号（選んだ時も同じ並びで探す）。曲の外を指す目印は出さない
+  const opts = S.getSections(song).map((s, i) => ({ s, i })).filter(x => x.s.frame < song.frames.length);
+  sel.hidden = !opts.length;
+  if (!opts.length) { sel.innerHTML = ''; return; }
+  sel.innerHTML = `<option value="">${escapeHtml(t('practiceSectionLabel'))}</option>`
+    + opts.map(({ s, i }) => `<option value="${i}">${escapeHtml(t('practiceSectionOption', { label: s.label, n: s.frame + 1 }))}</option>`).join('');
+  sel.value = '';
 }
 export function getPracticeRange() {
   const song = RT.currentSong;
@@ -1168,6 +1212,10 @@ export function renderRangeTools() {
   if (!song) return;
   renderSectionList();
   const r = editRange();
+  // 「選択中を練習範囲にする」は、譜面で範囲を選んでいる時だけ押せる
+  const selBtn = document.getElementById('selToPracticeBtn');
+  if (selBtn) selBtn.disabled = !RT.selection;
+  renderPracticeSectionSelect();
   const target = document.getElementById('rangeToolsTarget');
   if (target) target.textContent = r.start === r.end ? t('rangeToolsTargetOne', { n: r.start + 1 }) : t('rangeToolsTargetRange', { a: r.start + 1, b: r.end + 1, count: r.end - r.start + 1 });
   const ui = S.loadUiState();

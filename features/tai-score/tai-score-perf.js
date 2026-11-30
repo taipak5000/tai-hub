@@ -111,8 +111,31 @@ function renderFreePlayInstrumentRow() {
 function openPerfOverlay() {
   document.getElementById('perfOverlay').classList.add('open');
   trapPush('perfOverlay', document.getElementById('perfOverlay'));
+  acquireWakeLock();
 }
+
+/* ── 画面スリープの防止（Phase 5）。演奏画面を開いている間だけ Screen Wake Lock を持つ。
+   未対応・失敗は何も出さずに無視する。ほかのアプリに切り替えると放されるので、戻った時に取り直す ── */
+let wakeLock = null;
+async function acquireWakeLock() {
+  try {
+    if (!('wakeLock' in navigator) || wakeLock) return;
+    const lock = await navigator.wakeLock.request('screen');
+    if (!document.getElementById('perfOverlay')?.classList.contains('open')) { lock.release().catch(() => {}); return; } // 取れる前に閉じていた
+    wakeLock = lock;
+    wakeLock.addEventListener('release', () => { wakeLock = null; });
+  } catch (e) { wakeLock = null; }
+}
+function releaseWakeLock() {
+  const lock = wakeLock;
+  wakeLock = null;
+  if (lock) lock.release().catch(() => {});
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && document.getElementById('perfOverlay')?.classList.contains('open')) acquireWakeLock();
+});
 export function closePerformance() {
+  releaseWakeLock();
   stopLapTimers();
   showLapActions(false);
   R.discard(); // フリー演奏の録音の途中で閉じたら、何も保存せずに捨てる
