@@ -481,9 +481,15 @@ function renderPerfOverlay() {
         <input type="checkbox" id="perfPreviewToggle">
         <span>${escapeHtml(t('nextPreviewLabel'))}</span>
       </label>
+      <label class="perf-preview-toggle">
+        <input type="checkbox" id="perfAutoRepeatToggle">
+        <span>${escapeHtml(t('autoRepeatLabel'))}</span>
+      </label>
+      <button type="button" class="perf-tool-btn" id="perfDemoBtn" data-act="perf-demo">${escapeHtml(t('demoBtn'))}</button>
     </div>
     <div class="perf-preview" id="perfPreview" aria-live="polite" hidden></div>
     <div class="perf-footer" id="perfFooter"></div>
+    <div class="perf-lap-actions" id="perfLapActions" hidden></div>
     <div class="record-panel" id="perfRecordPanel" role="region" aria-label="${escapeHtml(t('recTitle'))}" hidden></div>
   </div>`;
 }
@@ -1496,6 +1502,7 @@ function wireStaticEvents() {
   $('sheetCollapseToggle').addEventListener('change', e => Sheet.onCollapseChange(e.target.checked));
   $('sheetButtonsToggle').addEventListener('change', e => Sheet.onButtonsChange(e.target.checked));
   $('perfPreviewToggle').addEventListener('change', e => P.setNextPreview(e.target.checked));
+  $('perfAutoRepeatToggle').addEventListener('change', e => P.setAutoRepeat(e.target.checked));
   Sheet.onButtonStyleChanged(() => onButtonStyleChanged({ fromSheet: true }));
 
   $('songNameInput').addEventListener('input', () => E.onSongMetaChange());
@@ -1631,6 +1638,10 @@ function onContainerClick(e) {
     case 'reset-key-bindings': E.resetKeyBindings(); break;
     case 'set-button-style': setButtonStyle(el.dataset.style); onButtonStyleChanged(); break;
     case 'set-hint-level': P.setHintLevel(parseInt(el.dataset.level, 10)); break;
+    case 'perf-demo': P.toggleDemo(); break;
+    case 'lap-again': P.lapAgain(); break;
+    case 'lap-lower-hint': P.lapLowerHint(); break;
+    case 'lap-widen': P.lapWiden(); break;
     case 'jump-weak-frame': E.jumpToFrame(parseInt(el.dataset.frame, 10), false); break;
     case 'practice-weak': if (E.setPracticeRangeToWeakFrames()) P.openPractice(); break;
     case 'start-key-capture': E.startKeyCapture(parseInt(el.dataset.idx, 10)); break;

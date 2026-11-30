@@ -465,8 +465,8 @@ export function triadNotes(root) { return [root, root + 2, root + 4].filter(i =>
 
 /* ── 作曲画面の細かな選択（貼り付け方・ずらし方・繰り返しの元）。曲データにも既存のキーにも混ぜず、専用のキーに置く ── */
 export const UI_STATE_KEY = () => nsKey('taiScoreUiState_v1');
-// nextPreview: 練習モードで次のマスの音を予告するか（曲ごとではなく、この保存枠の設定）
-const UI_STATE_DEFAULTS = { pasteMode: 'insert', shiftMode: 'wrap', repeatSource: 'range', playbackRate: 1, nextPreview: false };
+// nextPreview: 練習モードで次のマスの音を予告するか、autoRepeat: 練習を通したら自動でもう一周するか（どちらも曲ごとではなく、この保存枠の設定）
+const UI_STATE_DEFAULTS = { pasteMode: 'insert', shiftMode: 'wrap', repeatSource: 'range', playbackRate: 1, nextPreview: false, autoRepeat: false };
 export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5]; // チェック再生の速さの倍率（曲のBPMは変えない）
 export function loadUiState() {
   try {
@@ -478,6 +478,7 @@ export function loadUiState() {
       if (v.repeatSource === 'range' || v.repeatSource === 'clipboard') out.repeatSource = v.repeatSource;
       if (PLAYBACK_RATES.includes(v.playbackRate)) out.playbackRate = v.playbackRate;
       if (typeof v.nextPreview === 'boolean') out.nextPreview = v.nextPreview;
+      if (typeof v.autoRepeat === 'boolean') out.autoRepeat = v.autoRepeat;
     }
     return out;
   } catch (e) { return Object.assign({}, UI_STATE_DEFAULTS); }

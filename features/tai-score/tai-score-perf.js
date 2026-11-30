@@ -10,7 +10,7 @@ import { NOTE_LABELS, noteLabel, INSTRUMENT_LABELS, instrumentLabel } from './da
 import * as S from './tai-score-state.js';
 import * as A from './tai-score-audio.js';
 import { RT, escapeHtml, showToast, trapPush, trapPop } from './tai-score-runtime.js';
-import { getPracticeRange, stopPlayback, renderLastResult, registerPerfKeyHintRefresher } from './tai-score-editor.js';
+import { getPracticeRange, stopPlayback, renderLastResult, registerPerfKeyHintRefresher, onPracticeRangeChange } from './tai-score-editor.js';
 import * as R from './tai-score-recorder.js';
 
 let titlesRenderer = null;
@@ -26,8 +26,10 @@ registerPerfKeyHintRefresher(() => {
 export function openPractice() { startPerfSession('practice'); }
 export function openTestMode() { startPerfSession('test'); }
 
-function startPerfSession(mode) {
+// opts.again: 練習を続けてもう一周する時（演奏画面は開いたまま）。opts.noCountIn: お手本を聞いた直後など、カウントインを省く
+function startPerfSession(mode, opts = {}) {
   const song = RT.currentSong;
+  stopLapTimers();
   if (!song || song.frames.length === 0) {
     showToast(t('noSongToast'));
     return;
@@ -55,9 +57,13 @@ function startPerfSession(mode) {
   document.getElementById('perfRecBtn').style.display = 'none';
   renderPerfGrid();
   RT.perfFrameIndex = RT.perfRangeStart - 1;
+  RT.perfLapTouched = false; // この周でまだ何も押していない（「お手本を聞く」を出しておける）
+  RT.perfLapDone = false;
+  showLapActions(false);
   syncPracticeTools();
-  openPerfOverlay();
-  if (S.metronomeEnabled()) {
+  const overlay = document.getElementById('perfOverlay');
+  if (!(opts.again && overlay.classList.contains('open'))) openPerfOverlay();
+  if (S.metronomeEnabled() && !opts.noCountIn) {
     // 練習・試験モードはユーザーの入力待ちで進むため、一定間隔のメトロノームは
     // 鳴らし続けられない。代わりに開始前の4拍カウントインだけを鳴らす。
     RT.perfCountingIn = true;
@@ -107,6 +113,8 @@ function openPerfOverlay() {
   trapPush('perfOverlay', document.getElementById('perfOverlay'));
 }
 export function closePerformance() {
+  stopLapTimers();
+  showLapActions(false);
   R.discard(); // フリー演奏の録音の途中で閉じたら、何も保存せずに捨てる
   A.cancelCountIn();
   RT.perfCountingIn = false;
@@ -168,8 +176,10 @@ export function onPerfKeyPress(idx) {
     setTimeout(() => el.classList.remove('pressed-flash'), 120);
   }
   if (RT.perfMode === 'free') { R.hit(idx); return; } // フリー演奏の録音中は、弾いた音を記録する
-  if (RT.perfCountingIn) return; // カウントイン中は判定しない（音のプレビューだけは鳴らす）
+  if (RT.perfCountingIn || RT.perfDemoPlaying) return; // カウントイン中・お手本の再生中は判定しない（音のプレビューだけは鳴らす）
   if (RT.perfMode !== 'practice' && RT.perfMode !== 'test') return;
+  if (RT.perfLapDone) return; // 通し終わった後は、次の周を始めるまで判定しない
+  if (!RT.perfLapTouched) { RT.perfLapTouched = true; syncPracticeTools(); } // 弾き始めたら「お手本を聞く」は周回の合間まで隠す
   const frame = song.frames[RT.perfFrameIndex];
   if (!frame) return;
   if (!frame.includes(idx)) {
@@ -213,10 +223,11 @@ function goToNextPerfFrame() {
         ? t('passNoMistake')
         : t('passWithMistakes', { count: RT.perfMistakeCount });
     } else {
-      document.getElementById('perfFooter').textContent = t('performedToEnd');
+      document.getElementById('perfFooter').textContent = t('practiceLapDoneFooter'); // 続ける時は下のボタン（もう一周など）
     }
     document.getElementById('perfProgress').textContent = `${totalInRange} / ${totalInRange}`;
     recordPerfResult();
+    if (RT.perfMode === 'practice') onPracticeLapDone();
     return;
   }
   const posInRange = RT.perfFrameIndex - RT.perfRangeStart + 1;
@@ -257,8 +268,18 @@ function syncPracticeTools() {
   if (practice) {
     const level = S.practiceHintLevel(RT.currentSong);
     tools.querySelectorAll('[data-act="set-hint-level"]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === level)));
+    const ui = S.loadUiState();
     const tg = document.getElementById('perfPreviewToggle');
-    if (tg) tg.checked = !!S.loadUiState().nextPreview;
+    if (tg) tg.checked = !!ui.nextPreview;
+    const ar = document.getElementById('perfAutoRepeatToggle');
+    if (ar) ar.checked = !!ui.autoRepeat;
+    // 「お手本を聞く」は、弾き始める前と周回の合間（と再生中の「止める」）だけ出す
+    const demo = document.getElementById('perfDemoBtn');
+    if (demo) {
+      demo.hidden = !(RT.perfDemoPlaying || !RT.perfLapTouched) || RT.perfLapDone;
+      demo.textContent = RT.perfDemoPlaying ? t('demoStopBtn') : t('demoBtn');
+      demo.classList.toggle('active', !!RT.perfDemoPlaying);
+    }
   }
   renderNextPreview();
 }
@@ -287,6 +308,104 @@ export function setHintLevel(level) {
     document.getElementById('perfFooter').textContent = practiceFooterText();
   }
 }
+/* ── 練習ループ・区間拡張・お手本再生（Phase 3） ── */
+function stopLapTimers() {
+  clearTimeout(RT.perfAutoTimer); RT.perfAutoTimer = null;
+  clearTimeout(RT.perfDemoTimer); RT.perfDemoTimer = null;
+  RT.perfDemoPlaying = false;
+}
+function practiceRangeIsAtSongEnd() {
+  const song = RT.currentSong;
+  return !song || RT.perfRangeEnd >= song.frames.length - 1;
+}
+function showLapActions(show) {
+  const el = document.getElementById('perfLapActions');
+  if (!el) return;
+  if (!show) { el.hidden = true; el.innerHTML = ''; return; }
+  const level = S.practiceHintLevel(RT.currentSong);
+  const btn = (act, label, primary) => `<button type="button" class="perf-lap-btn${primary ? ' primary' : ''}" data-act="${act}">${escapeHtml(label)}</button>`;
+  el.innerHTML = btn('lap-again', t('lapAgainBtn'), true)
+    + (level >= 1 ? btn('lap-lower-hint', t('lapLowerHintBtn')) : '')
+    + (practiceRangeIsAtSongEnd() ? '' : btn('lap-widen', t('lapWidenBtn')))
+    + btn('perf-demo', t('demoBtn'));
+  el.hidden = false;
+}
+// 練習を通し終わった時。自動でもう一周ならボタンを出さず、1秒ほど完了の表示を見せてから次の周へ
+function onPracticeLapDone() {
+  RT.perfLapDone = true;
+  syncPracticeTools();
+  if (S.loadUiState().autoRepeat) {
+    document.getElementById('perfFooter').textContent = t('autoRepeatFooter');
+    RT.perfAutoTimer = setTimeout(() => { RT.perfAutoTimer = null; if (RT.perfMode === 'practice') startPerfSession('practice', { again: true }); }, 1100);
+    return;
+  }
+  showLapActions(true);
+}
+/** もう一周（同じ範囲・同じヒント） */
+export function lapAgain() { if (RT.perfMode === 'practice') startPerfSession('practice', { again: true }); }
+/** ヒントを1段下げてもう一周（段階は曲に保存） */
+export function lapLowerHint() {
+  if (RT.perfMode !== 'practice') return;
+  const level = S.practiceHintLevel(RT.currentSong);
+  if (level >= 1) setHintLevel(level - 1);
+  startPerfSession('practice', { again: true });
+}
+/** 練習範囲の終わりを2マス広げてもう一周（曲の終わりで止める。範囲の保存は入力欄と同じ経路） */
+export function lapWiden() {
+  const song = RT.currentSong;
+  if (RT.perfMode !== 'practice' || !song) return;
+  const total = song.frames.length;
+  const endInput = document.getElementById('practiceRangeEnd');
+  const startInput = document.getElementById('practiceRangeStart');
+  startInput.value = RT.perfRangeStart + 1; // 入力欄は1始まり
+  endInput.value = Math.min(total, RT.perfRangeEnd + 1 + 2);
+  onPracticeRangeChange();
+  startPerfSession('practice', { again: true });
+}
+/** 自動でもう一周のオン・オフ（UI状態に保存） */
+export function setAutoRepeat(on) { S.saveUiState({ autoRepeat: !!on }); }
+
+/** お手本を聞く（もう一度押すと止める）。練習範囲を、チェック再生の速さ・テンポ変化・マスの長さのとおりに1回鳴らし、
+    終わったらその周を最初から始める。鳴らしている間は判定しない */
+export function toggleDemo() {
+  if (RT.perfMode !== 'practice') return;
+  if (RT.perfDemoPlaying) { finishDemo(); return; }
+  const song = RT.currentSong;
+  if (!song) return;
+  stopLapTimers();
+  A.cancelCountIn();
+  RT.perfCountingIn = false;
+  RT.perfDemoPlaying = true;
+  RT.perfLapDone = false;
+  clearPerfTargets();
+  showLapActions(false);
+  syncPracticeTools();
+  document.getElementById('perfFooter').textContent = t('demoPlayingFooter');
+  const rate = S.loadUiState().playbackRate || 1;
+  let i = RT.perfRangeStart;
+  const step = () => {
+    if (!RT.perfDemoPlaying) return;
+    if (i > RT.perfRangeEnd) { finishDemo(); return; }
+    const frame = song.frames[i] || [];
+    A.playFrame(frame, song.pitch, song.instrument || 'Harp');
+    frame.forEach(idx => {
+      const el = document.querySelector(`#perfGrid .perf-key[data-idx="${idx}"]`);
+      if (el) { el.classList.add('demo-on'); setTimeout(() => el.classList.remove('demo-on'), 200); }
+    });
+    document.getElementById('perfProgress').textContent = `${i - RT.perfRangeStart + 1} / ${RT.perfRangeEnd - RT.perfRangeStart + 1}`;
+    const wait = S.frameDurationMs(song, i) / rate; // テンポ変化（bpmOverrides）とマスの長さ（frameLengths）を反映した待ち時間
+    i++;
+    RT.perfDemoTimer = setTimeout(step, wait);
+  };
+  step();
+}
+function finishDemo() {
+  clearTimeout(RT.perfDemoTimer); RT.perfDemoTimer = null;
+  RT.perfDemoPlaying = false;
+  document.querySelectorAll('#perfGrid .demo-on').forEach(el => el.classList.remove('demo-on'));
+  if (RT.perfMode === 'practice') startPerfSession('practice', { again: true, noCountIn: true }); // 聞き終えたら、その周を最初から
+}
+
 /** 「次のマスを予告」のオン・オフ（UI状態に保存。曲ごとではない） */
 export function setNextPreview(on) {
   S.saveUiState({ nextPreview: !!on });
@@ -297,7 +416,7 @@ function renderNextPreview() {
   const el = document.getElementById('perfPreview');
   if (!el) return;
   const song = RT.currentSong;
-  const active = song && RT.perfMode === 'practice' && !RT.perfCountingIn && S.loadUiState().nextPreview
+  const active = song && RT.perfMode === 'practice' && !RT.perfCountingIn && !RT.perfDemoPlaying && S.loadUiState().nextPreview
     && S.practiceHintLevel(song) > 0 && RT.perfFrameIndex >= RT.perfRangeStart && RT.perfFrameIndex <= RT.perfRangeEnd;
   let next = -1;
   if (active) {
