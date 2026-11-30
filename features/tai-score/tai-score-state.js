@@ -1007,6 +1007,21 @@ export function practiceHintLevel(song) {
   const v = song && song.practiceHintLevel;
   return HINT_LEVELS.includes(v) ? v : 3;
 }
+/** 試験の履歴（新しい順。壊れた行は除く） */
+export function testHistoryOf(song) {
+  return (Array.isArray(song && song.testHistory) ? song.testHistory : [])
+    .filter(h => h && Number.isFinite(h.at) && Number.isFinite(h.mistakes))
+    .sort((a, b) => b.at - a.at);
+}
+const REVIEW_AFTER_MS = 7 * 86400000;
+/** 復習どきか: 試験にノーミスで合格した最新の日から7日以上たち、その後に練習していない（一度も合格していない曲は対象外） */
+export function needsReview(song, now = Date.now()) {
+  const pass = testHistoryOf(song).find(h => h.mistakes === 0);
+  if (!pass) return false;
+  if (now - pass.at < REVIEW_AFTER_MS) return false;
+  const pr = song.lastPracticeResult;
+  return !(pr && Number.isFinite(pr.at) && pr.at > pass.at);
+}
 /** 試験の結果を履歴の先頭に足す（30件まで） */
 export function pushTestHistory(song, entry) {
   const list = Array.isArray(song.testHistory) ? song.testHistory : [];

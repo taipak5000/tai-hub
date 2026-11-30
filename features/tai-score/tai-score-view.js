@@ -811,6 +811,7 @@ function renderLibrary() {
   container.innerHTML = songs.map(s => {
     const name = s.name || t('untitledSong');
     const chips = [
+      S.needsReview(s) ? `<span class="song-chip review-chip" title="${escapeHtml(t('reviewChipTitle'))}">${escapeHtml(t('reviewChip'))}</span>` : '',
       chip('BPM', s.bpm),
       s.pitch ? chip(t('pitchLabel'), s.pitch) : '',
       s.instrument ? chip(t('chipInstrument'), INSTRUMENT_LABELS[s.instrument] ? t('instrument' + s.instrument) : instrumentLabel(s.instrument)) : '',
@@ -834,6 +835,7 @@ function renderLibrary() {
         ${results.length ? `<div class="song-card-results">${results.map(r => `<div>${escapeHtml(r)}</div>`).join('')}</div>` : ''}
         <div class="song-card-btns">
           <button type="button" class="mini-btn primary" data-act="open-editor" data-id="${s.id}">${escapeHtml(t('openBtn'))}</button>
+          <button type="button" class="mini-btn" data-act="practice-song" data-id="${s.id}">${escapeHtml(t('practiceSongBtn'))}</button>
           <button type="button" class="mini-btn" data-act="open-sheet" data-id="${s.id}">${escapeHtml(t('sheetViewBtn'))}</button>
           <button type="button" class="mini-btn" data-act="duplicate-song" data-id="${s.id}">${escapeHtml(t('duplicateBtn'))}</button>
         </div>
@@ -1613,6 +1615,8 @@ function onContainerClick(e) {
     case 'cancel-image-analysis': cancelImageAnalysis(); break;
     case 'clear-library-filters': clearLibraryFilters(); break;
     case 'open-editor': openEditor(el.dataset.id); break;
+    // カードの「練習」: 作曲画面で開いてから（練習の範囲は作曲画面の入力欄から読むため）、保存済みの範囲・ヒントで練習を始める
+    case 'practice-song': openEditor(el.dataset.id); if (RT.currentSong && RT.currentSong.id === el.dataset.id) P.openPractice(); break;
     case 'duplicate-song': duplicateSong(el.dataset.id); break;
     case 'delete-song': deleteSong(el.dataset.id); break;
     case 'trigger-file-input': document.getElementById(el.dataset.target).click(); break;

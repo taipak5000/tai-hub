@@ -1391,6 +1391,18 @@ export function renderLastResult() {
   const tr = song.lastTestResult;
   if (pr) lines.push(t('lastPracticeResultText', { date: d(pr.at) }));
   if (tr) lines.push(t(tr.mistakes === 0 ? 'lastTestResultTextNoMistake' : 'lastTestResultText', { date: d(tr.at), count: tr.mistakes }));
+  // 試験の履歴（直近5回）。上の欄が縦に伸びすぎないよう、1行に折り返す小さな札で並べる
+  const hist = S.testHistoryOf(song).slice(0, 5);
+  const md = ts => { const dt = new Date(ts); return t('historyDate', { m: dt.getMonth() + 1, d: dt.getDate() }); };
+  const histHtml = hist.length ? `
+    <div class="test-history-row">
+      <span class="weak-label">${escapeHtml(t('testHistoryLabel'))}</span>
+      ${hist.map(h => {
+        const range = Number.isFinite(h.rangeStart) && Number.isFinite(h.rangeEnd) ? t('historyRange', { start: h.rangeStart + 1, end: h.rangeEnd + 1 }) : '';
+        const res = h.mistakes === 0 ? t('historyNoMistake') : t('historyMistakes', { count: h.mistakes });
+        return `<span class="test-history-chip${h.mistakes === 0 ? ' pass' : ''}">${escapeHtml(md(h.at))} ${escapeHtml(res)}${escapeHtml(range)}</span>`;
+      }).join('')}
+    </div>` : '';
   // よく間違えるマス（上位5つ。押すとそのマスへ）と「苦手なマスを練習」。記録が無ければ出さない
   const weak = S.topMistakeFrames(song, 5);
   const weakHtml = weak.length ? `
@@ -1399,7 +1411,7 @@ export function renderLastResult() {
       ${weak.map(w => `<button type="button" class="weak-chip" data-act="jump-weak-frame" data-frame="${w.frame}" title="${escapeHtml(t('weakChipTitle', { n: w.frame + 1 }))}">${escapeHtml(t('weakChip', { n: w.frame + 1, count: w.count }))}</button>`).join('')}
       <button type="button" class="weak-practice-btn" data-act="practice-weak">${escapeHtml(t('practiceWeakBtn'))}</button>
     </div>` : '';
-  el.innerHTML = lines.map(line => `<div>${escapeHtml(line)}</div>`).join('') + weakHtml;
+  el.innerHTML = lines.map(line => `<div>${escapeHtml(line)}</div>`).join('') + histHtml + weakHtml;
 }
 
 /* 苦手なマス（1回以上間違えたマス）の「最初の1つ前〜最後の1つ後」を練習範囲にする（曲の範囲で丸める）。
