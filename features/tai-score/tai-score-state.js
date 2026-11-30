@@ -1014,13 +1014,16 @@ export function testHistoryOf(song) {
     .sort((a, b) => b.at - a.at);
 }
 const REVIEW_AFTER_MS = 7 * 86400000;
-/** 復習どきか: 試験にノーミスで合格した最新の日から7日以上たち、その後に練習していない（一度も合格していない曲は対象外） */
+/** 復習どきか: 試験にノーミスで合格した最新の日から7日以上たち、その後に練習も試験もしていない
+    （ミスの出た試験のやり直しも「復習した」と見なす。一度も合格していない曲は対象外） */
 export function needsReview(song, now = Date.now()) {
-  const pass = testHistoryOf(song).find(h => h.mistakes === 0);
+  const hist = testHistoryOf(song);
+  const pass = hist.find(h => h.mistakes === 0);
   if (!pass) return false;
   if (now - pass.at < REVIEW_AFTER_MS) return false;
   const pr = song.lastPracticeResult;
-  return !(pr && Number.isFinite(pr.at) && pr.at > pass.at);
+  if (pr && Number.isFinite(pr.at) && pr.at > pass.at) return false; // その後に練習した
+  return !(hist[0] && hist[0].at > pass.at); // その後に試験をした（新しい順なので先頭が最新）
 }
 /** 試験の結果を履歴の先頭に足す（30件まで） */
 export function pushTestHistory(song, entry) {
