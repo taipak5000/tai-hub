@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.11.30',
-    title: { ja: '楽譜づくりにコントローラーのボタン表示', en: 'Controller buttons in the Sheet Music Maker' },
+    version: '2026.11.30.2',
+    title: { ja: '楽譜づくりをコントローラーで演奏・入力', en: 'Play the Sheet Music Maker with a controller' },
     date: '2026-11-30',
     items: [
+      { type: 'new', ja: '楽譜づくりで、コントローラーをつないで弾けるようにしました。ゲームと同じボタン（LT・RT・A・B・X・Y・LB・RB・十字キー・スティック）で、演奏画面（フリー演奏・練習・試験・弾いて録音）では音が鳴り、作曲画面ではそのマスに音を入れたり消したりできます。作曲画面では、メニューボタンで次のマスへ、ビューボタンで再生／停止します。つないだ後、ボタンを1回押すと使えるようになり、マスの表示も自動でコントローラーのボタンに切り替わります。', en: 'You can now connect a controller to the Sheet Music Maker. With the same buttons as in the game (LT, RT, A, B, X, Y, LB, RB, D-pad and sticks), it plays notes on the play screen (free play, practice, test and record) and toggles notes on the compose screen, where Menu moves to the next tile and View plays or stops. Press any button once after connecting; the tiles switch to controller buttons automatically.', route: 'tai-score' },
       { type: 'new', ja: '楽譜づくりで、マスにコントローラーのボタンを出せるようにしました。「キー・ボタン設定」の「マスに出すボタン」で「コントローラー」を選ぶと、作曲画面（グリッド・ピアノ・五線譜）・演奏画面・譜面ビューに、ゲームでコントローラー（Xboxの配置）を使った時のボタン（LT・RT・A・B・X・Y・LB・RB・十字キー・スティック）が出ます。譜面ビューでは「コントローラーのボタン」のチェックでも切り替えられ、絵が読めるようマスを一回り大きくします（スマホで「大」を選ぶと1行2マス）。印刷・PDFにもボタンの絵が出ます。', en: 'The Sheet Music Maker can now show controller buttons on the tiles. Under "Keys & Buttons", choose "Controller" for "Buttons shown on tiles" to see the in-game controller buttons (Xbox layout: LT, RT, A, B, X, Y, LB, RB, D-pad and sticks) on the compose screen (grid, piano, staff), the play screen and the sheet view. The sheet view also has a "Controller buttons" checkbox and draws larger tiles so the buttons stay readable (two per row on phones at Large). Printing and PDF show the buttons too.', route: 'tai-score' },
     ],
   },

@@ -54,6 +54,7 @@ import * as MidiImport from './import/midi-import.js';
 import * as Sheet from './tai-score-sheet.js';
 import * as R from './tai-score-recorder.js';
 import { BUTTON_SYMBOLS_HTML, getButtonStyle, setButtonStyle } from './controller-buttons.js';
+import * as GP from './tai-score-gamepad.js';
 
 const STYLE_LINK_ID = 'tai-score-view-styles';
 const ICON_SPRITE_ID = 'tai-score-icon-sprite';
@@ -93,6 +94,7 @@ export function mount(container, sub) {
   wireStaticEvents();
   wireDelegatedEvents();
   installGlobalKeydown();
+  GP.start({ note: onGamepadNote, start: onGamepadStart, back: onGamepadBack, connected: onGamepadConnected });
 
   renderLibrary();
   renderTitles();
@@ -117,6 +119,7 @@ function recoverFullSongCodeFromHash() {
 }
 
 export function unmount() {
+  GP.stop();
   R.discard(true); // 録音の途中で画面を離れたら、何も保存せずに捨てる
   Sheet.teardown();
   E.stopPlayback();
@@ -447,6 +450,7 @@ function renderKeyBindModal() {
           <button type="button" class="sheet-seg-btn" data-act="set-button-style" data-style="controller" aria-pressed="false">${escapeHtml(t('buttonStyleController'))}</button>
         </div>
         <div class="hint btn-style-hint">${escapeHtml(t('buttonStyleHint'))}</div>
+        <div class="hint btn-style-hint">${escapeHtml(t('gamepadHint'))}</div>
       </div>
       <div class="hint">${escapeHtml(t('keyBindHint'))}</div>
       <div class="keybind-list" id="keyBindList"></div>
@@ -1722,6 +1726,33 @@ function handleGlobalKeydown(e) {
       E.toggleNote(idx);
       e.preventDefault();
     }
+  }
+}
+/* ── コントローラー（tai-score-gamepad.js）。音のボタンはキーボードの音のキーと同じ所へ渡す ── */
+function gamepadScene() {
+  if (!RT.containerEl || Sheet.isOpen()) return null;
+  if (RT.containerEl.querySelector('.modal-overlay.open')) return null; // 設定などの画面が開いている間は何もしない
+  const perfOpen = RT.perfMode && document.getElementById('perfOverlay').classList.contains('open');
+  if (perfOpen) return 'perf';
+  if (RT.currentSong && document.getElementById('composeOverlay')?.classList.contains('open')) return 'compose';
+  return null;
+}
+function onGamepadNote(i) {
+  const scene = gamepadScene();
+  if (scene === 'perf') P.onPerfKeyPress(i);
+  else if (scene === 'compose') E.toggleNote(i);
+}
+// メニュー（Start）＝作曲画面で「次へ」、ビュー（Back）＝作曲画面で再生／停止（録音中は音のボタンだけ受け付ける）
+function onGamepadStart() { if (gamepadScene() === 'compose' && !R.isActive()) E.nextOrAddFrame(); }
+function onGamepadBack() { if (gamepadScene() === 'compose' && !R.isActive()) E.togglePlayback(); }
+function onGamepadConnected() {
+  // つないだら、マスの表示もコントローラーのボタンにする（キーボードに戻したい時は設定で戻せる）
+  if (getButtonStyle() !== 'controller') {
+    setButtonStyle('controller');
+    onButtonStyleChanged();
+    showToast(t('gamepadConnectedSwitched'));
+  } else {
+    showToast(t('gamepadConnected'));
   }
 }
 function installGlobalKeydown() {
