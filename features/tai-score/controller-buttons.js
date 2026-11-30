@@ -4,7 +4,7 @@
    ゲームの楽器をコントローラー（Xbox配置）で弾く時の割り当て（15マス。左上から右へ・上から下へ）:
      上段  LT ・ RT ・ 十字キー↓ ・ A ・ 十字キー←
      中段  X  ・ 十字キー↑ ・ Y ・ 十字キー→ ・ B
-     下段  LB ・ RB ・ 左スティック◀ ・ 右スティック◀ ・ 左スティック◀▶
+     下段  LB ・ RB ・ 左スティック◀ ・ 右スティック◀ ・ 左スティック▶
    （利用者がゲーム画面で確かめた並び。2026-11-29）
 
    ・設定は「キーボード」と「コントローラー」の2つ（taiScoreButtonStyle_v1、プロフィールごと）。
@@ -29,7 +29,7 @@ export function isControllerStyle() { return getButtonStyle() === 'controller'; 
 const NAMES = [
   ['LT', 'LT'], ['RT', 'RT'], ['十字キー↓', 'D-pad ↓'], ['A', 'A'], ['十字キー←', 'D-pad ←'],
   ['X', 'X'], ['十字キー↑', 'D-pad ↑'], ['Y', 'Y'], ['十字キー→', 'D-pad →'], ['B', 'B'],
-  ['LB', 'LB'], ['RB', 'RB'], ['左スティック◀', 'Left stick ◀'], ['右スティック◀', 'Right stick ◀'], ['左スティック◀▶', 'Left stick ◀▶'],
+  ['LB', 'LB'], ['RB', 'RB'], ['左スティック◀', 'Left stick ◀'], ['右スティック◀', 'Right stick ◀'], ['左スティック▶', 'Left stick ▶'],
 ];
 export function buttonName(i) { const n = NAMES[i]; return n ? (CURRENT_LANG === 'en' ? n[1] : n[0]) : ''; }
 
@@ -43,12 +43,13 @@ const DPAD_ARMS = { up: 'M9 2.5h6v6.5H9Z', down: 'M9 15h6v6.5H9Z', left: 'M2.5 9
 const dpad = dir => `<path d="M9 2.5h6V9h6.5v6H15v6.5H9V15H2.5V9H9Z"/><path fill="currentColor" stroke="none" d="${DPAD_ARMS[dir]}"/>`;
 const ARROW_L = '<path fill="currentColor" stroke="none" d="M4.3 8.6 0.6 12l3.7 3.4Z"/>';
 const ARROW_R = '<path fill="currentColor" stroke="none" d="M19.7 8.6 23.4 12l-3.7 3.4Z"/>';
-const stick = (s, both) => `<circle cx="12" cy="12" r="7"/>${label(s, 9, 15.3)}${ARROW_L}${both ? ARROW_R : ''}`;
+// スティックは倒す向きの矢印を1つだけ付ける（dir: 'left' | 'right'）
+const stick = (s, dir) => `<circle cx="12" cy="12" r="7"/>${label(s, 9, 15.3)}${dir === 'right' ? ARROW_R : ARROW_L}`;
 
 const GLYPHS = [
   trigger('LT'), trigger('RT'), dpad('down'), face('A'), dpad('left'),
   face('X'), dpad('up'), face('Y'), dpad('right'), face('B'),
-  bumper('LB'), bumper('RB'), stick('L', false), stick('R', false), stick('L', true),
+  bumper('LB'), bumper('RB'), stick('L', 'left'), stick('R', 'left'), stick('L', 'right'),
 ];
 
 /** 文書に置く symbol 群（楽譜づくりの専用スプライトに入れる） */
