@@ -924,6 +924,8 @@ function duplicateSong(id) {
   clone.updatedAt = Date.now();
   delete clone.lastPracticeResult;
   delete clone.lastTestResult;
+  delete clone.frameMistakes; // 練習の記録は複製しない（新しい曲として始める）
+  delete clone.testHistory;
   songs.unshift(clone);
   S.saveSongs(songs);
   announceNewTitles(S.recordSongCreated());
@@ -1615,6 +1617,8 @@ function onContainerClick(e) {
     case 'open-key-bind-modal': E.openKeyBindModal(); break;
     case 'reset-key-bindings': E.resetKeyBindings(); break;
     case 'set-button-style': setButtonStyle(el.dataset.style); onButtonStyleChanged(); break;
+    case 'jump-weak-frame': E.jumpToFrame(parseInt(el.dataset.frame, 10), false); break;
+    case 'practice-weak': if (E.setPracticeRangeToWeakFrames()) P.openPractice(); break;
     case 'start-key-capture': E.startKeyCapture(parseInt(el.dataset.idx, 10)); break;
     case 'close-performance': P.closePerformance(); break;
     case 'set-free-instrument': P.setFreePlayInstrument(el.dataset.code); break;

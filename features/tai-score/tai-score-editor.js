@@ -867,6 +867,8 @@ function snapshotCurrentSong() {
     bpmOverrides: JSON.parse(JSON.stringify(RT.currentSong.bpmOverrides || {})),
     frameLengths: JSON.parse(JSON.stringify(RT.currentSong.frameLengths || {})),
     sections: JSON.parse(JSON.stringify(RT.currentSong.sections || [])),
+    // 苦手マスの記録もマスの増減でずれるので、元に戻した時に一緒に戻す
+    frameMistakes: JSON.parse(JSON.stringify(RT.currentSong.frameMistakes || {})),
     selectedFrameIndex: RT.selectedFrameIndex,
     // 曲全体のBPM・調・楽器も元に戻せるようにする（曲名は対象外）
     bpm: RT.currentSong.bpm,
@@ -882,6 +884,7 @@ function applySnapshot(snap) {
   else delete song.bpmOverrides;
   restoreFrameLengths(snap.frameLengths);
   if (Array.isArray(snap.sections)) { if (snap.sections.length) song.sections = snap.sections; else delete song.sections; }
+  if (snap.frameMistakes) { if (Object.keys(snap.frameMistakes).length) song.frameMistakes = snap.frameMistakes; else delete song.frameMistakes; }
   if (typeof snap.bpm === 'number') song.bpm = snap.bpm;
   if (typeof snap.pitch === 'string') song.pitch = snap.pitch;
   if (typeof snap.instrument === 'string') song.instrument = snap.instrument;
@@ -1388,7 +1391,28 @@ export function renderLastResult() {
   const tr = song.lastTestResult;
   if (pr) lines.push(t('lastPracticeResultText', { date: d(pr.at) }));
   if (tr) lines.push(t(tr.mistakes === 0 ? 'lastTestResultTextNoMistake' : 'lastTestResultText', { date: d(tr.at), count: tr.mistakes }));
-  el.innerHTML = lines.map(line => `<div>${escapeHtml(line)}</div>`).join('');
+  // よく間違えるマス（上位5つ。押すとそのマスへ）と「苦手なマスを練習」。記録が無ければ出さない
+  const weak = S.topMistakeFrames(song, 5);
+  const weakHtml = weak.length ? `
+    <div class="weak-row">
+      <span class="weak-label">${escapeHtml(t('weakFramesLabel'))}</span>
+      ${weak.map(w => `<button type="button" class="weak-chip" data-act="jump-weak-frame" data-frame="${w.frame}" title="${escapeHtml(t('weakChipTitle', { n: w.frame + 1 }))}">${escapeHtml(t('weakChip', { n: w.frame + 1, count: w.count }))}</button>`).join('')}
+      <button type="button" class="weak-practice-btn" data-act="practice-weak">${escapeHtml(t('practiceWeakBtn'))}</button>
+    </div>` : '';
+  el.innerHTML = lines.map(line => `<div>${escapeHtml(line)}</div>`).join('') + weakHtml;
+}
+
+/* 苦手なマス（1回以上間違えたマス）の「最初の1つ前〜最後の1つ後」を練習範囲にする（曲の範囲で丸める）。
+   保存は範囲の入力欄と同じ経路（onPracticeRangeChange）。範囲を決められたら true */
+export function setPracticeRangeToWeakFrames() {
+  const song = RT.currentSong;
+  const span = song && S.mistakeFrameSpan(song);
+  if (!span) return false;
+  const last = song.frames.length - 1;
+  document.getElementById('practiceRangeStart').value = Math.max(0, span.min - 1) + 1; // 入力欄は1始まり
+  document.getElementById('practiceRangeEnd').value = Math.min(last, span.max + 1) + 1;
+  onPracticeRangeChange();
+  return true;
 }
 
 /* ================================================================

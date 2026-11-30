@@ -43,6 +43,7 @@ function startPerfSession(mode) {
   RT.perfRangeStart = range.start;
   RT.perfRangeEnd = range.end;
   RT.perfMistakeCount = 0;
+  RT.perfFrameMistakes = {}; // このセッションで間違えた音の数（マス番号→回数）。終わった時にまとめて曲へ足す
   const isFullRange = range.start === 0 && range.end === song.frames.length - 1;
   const rangeLabel = isFullRange ? '' : t('rangeLabelTemplate', { start: range.start + 1, end: range.end + 1 });
   const songName = song.name || t('untitledSong');
@@ -119,11 +120,15 @@ export function closePerformance() {
 function recordPerfResult() {
   const song = RT.currentSong;
   if (!song) return;
+  const at = Date.now();
   if (RT.perfMode === 'test') {
-    song.lastTestResult = { at: Date.now(), mistakes: RT.perfMistakeCount };
+    song.lastTestResult = { at, mistakes: RT.perfMistakeCount };
+    S.pushTestHistory(song, { at, mistakes: RT.perfMistakeCount, rangeStart: RT.perfRangeStart, rangeEnd: RT.perfRangeEnd });
   } else if (RT.perfMode === 'practice') {
-    song.lastPracticeResult = { at: Date.now() };
+    song.lastPracticeResult = { at };
   }
+  S.addFrameMistakes(song, RT.perfFrameMistakes); // このセッションで間違えたマスを苦手マスの記録に足す（保存は下の1回だけ）
+  RT.perfFrameMistakes = {};
   const songs = S.loadSongs();
   const idx = songs.findIndex(s => s.id === song.id);
   if (idx >= 0) songs[idx] = song; else songs.unshift(song);
@@ -165,6 +170,12 @@ export function onPerfKeyPress(idx) {
   if (RT.perfMode !== 'practice' && RT.perfMode !== 'test') return;
   const frame = song.frames[RT.perfFrameIndex];
   if (!frame) return;
+  if (!frame.includes(idx)) {
+    // 苦手マスの記録（練習・試験とも）。練習では画面の動きは変えず、裏で数えるだけ
+    const fi = RT.perfFrameIndex;
+    RT.perfFrameMistakes = RT.perfFrameMistakes || {};
+    RT.perfFrameMistakes[fi] = (RT.perfFrameMistakes[fi] || 0) + 1;
+  }
   if (frame.includes(idx)) {
     if (!RT.perfHitSet.has(idx)) {
       RT.perfHitSet.add(idx);

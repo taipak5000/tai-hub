@@ -46,7 +46,10 @@ export const LOOP_RANGE_KEY = () => nsKey('taiScoreLoopRangeEnabled_v1');
              無い曲は空として扱い、書き足さない。共有コード・ファイルには含めない）, updatedAt,
            practiceRangeStart?, practiceRangeEnd?: 練習・試験の範囲（1始まりのマス番号、
              未指定なら曲全体）、loopRangeEnabled?: その範囲をループ再生するか、
-           lastPracticeResult?: { at }、lastTestResult?: { at, mistakes } }
+           lastPracticeResult?: { at }、lastTestResult?: { at, mistakes },
+           frameMistakes?: { [0始まりのマス番号]: 間違えた回数 }（練習・試験で間違えた音を押した延べ回数。マスの増減・反転で番号をずらす）,
+           testHistory?: [{ at, mistakes, rangeStart, rangeEnd }]（試験の結果。新しい順・30件まで。範囲は0始まり） }
+           ※ frameMistakes・testHistory も、無い曲は空として扱い書き足さない。共有コード・ファイルには含めない。
    （形状は移植元と完全に同一。詳細は移植元コメント参照）
    ================================================================ */
 // 旧サイトの楽譜づくりには保存枠（プロフィール）が無く、曲・称号・キー割り当ては1つの共通キーにあった
@@ -219,9 +222,9 @@ export function effectiveBpmAtFrame(song, idx) {
   }
   return song ? song.bpm : 150;
 }
-// マス番号をキーにした表（テンポ変化 bpmOverrides・マスの長さ frameLengths）は、マスの削除・挿入に合わせて番号をずらす。
-// 下の2つの関数は名前に Bpm と付いているが、両方の表をまとめてずらす（呼び出し側を増やさないため）
-const PER_FRAME_MAPS = ['bpmOverrides', 'frameLengths'];
+// マス番号をキーにした表（テンポ変化 bpmOverrides・マスの長さ frameLengths・苦手マスの記録 frameMistakes）は、
+// マスの削除・挿入に合わせて番号をずらす。下の2つの関数は名前に Bpm と付いているが、全部の表をまとめてずらす（呼び出し側を増やさないため）
+const PER_FRAME_MAPS = ['bpmOverrides', 'frameLengths', 'frameMistakes'];
 // fi番目のマスを削除する時、それより後ろのインデックスを1つずつ詰める
 export function shiftBpmOverridesForDelete(song, fi) {
   PER_FRAME_MAPS.forEach(key => {
@@ -234,6 +237,11 @@ export function shiftBpmOverridesForDelete(song, fi) {
     });
     song[key] = next;
   });
+  dropEmptyMistakes(song);
+}
+// 苦手マスの記録が空になったら項目ごと消す（無い曲と同じ形に戻す）
+function dropEmptyMistakes(song) {
+  if (song.frameMistakes && !Object.keys(song.frameMistakes).length) delete song.frameMistakes;
 }
 // at番目の位置にcount個のマスを挿入する時、それ以降のインデックスを後ろへずらして空ける
 // （挿入されたマス自体には既存のテンポ変化・長さは付かない）
@@ -288,7 +296,8 @@ export function invertNotesInFrames(frames) {
 export function reverseFramesInSong(song, start, end) {
   const mirror = i => start + end - i;
   song.frames.splice(start, end - start + 1, ...song.frames.slice(start, end + 1).reverse());
-  ['bpmOverrides', 'frameLengths'].forEach(key => {
+  // 苦手マスの記録（frameMistakes）もマスと一緒に動かす（そのマスで間違えた記録なので）
+  ['bpmOverrides', 'frameLengths', 'frameMistakes'].forEach(key => {
     if (!song[key]) return;
     const next = {};
     Object.keys(song[key]).forEach(k => {
@@ -952,5 +961,44 @@ export function stripPersonalPracticeData(song) {
   delete copy.lastPracticeResult;
   delete copy.lastTestResult;
   delete copy.sections; // セクションの目印は自分の作業用。共有の形は変えない
+  delete copy.frameMistakes; // 苦手マスの記録・試験の履歴も自分の練習の記録
+  delete copy.testHistory;
   return copy;
+}
+
+/* ================================================================
+   苦手マスの記録（frameMistakes）と試験の履歴（testHistory）
+   ================================================================ */
+const TEST_HISTORY_LIMIT = 30;
+/** 1回の練習・試験で数えた { マス番号: 回数 } を曲の記録に足す（0回のマスは書かない） */
+export function addFrameMistakes(song, counts) {
+  const keys = Object.keys(counts || {}).filter(k => counts[k] > 0);
+  if (!keys.length) return;
+  const map = song.frameMistakes || {};
+  keys.forEach(k => { map[k] = (map[k] || 0) + counts[k]; });
+  song.frameMistakes = map;
+}
+/** 間違えた回数が多い順のマス [{ frame（0始まり）, count }]（同じ回数ならマスの順。曲に無いマスは除く） */
+export function topMistakeFrames(song, limit = 5) {
+  const map = song && song.frameMistakes;
+  if (!map) return [];
+  const total = song.frames.length;
+  return Object.keys(map)
+    .map(k => ({ frame: parseInt(k, 10), count: map[k] }))
+    .filter(x => Number.isInteger(x.frame) && x.frame >= 0 && x.frame < total && x.count > 0)
+    .sort((a, b) => b.count - a.count || a.frame - b.frame)
+    .slice(0, limit);
+}
+/** 苦手なマス（1回以上）の最初と最後（0始まり）。記録が無ければ null */
+export function mistakeFrameSpan(song) {
+  const all = topMistakeFrames(song, Infinity);
+  if (!all.length) return null;
+  const frames = all.map(x => x.frame);
+  return { min: Math.min(...frames), max: Math.max(...frames) };
+}
+/** 試験の結果を履歴の先頭に足す（30件まで） */
+export function pushTestHistory(song, entry) {
+  const list = Array.isArray(song.testHistory) ? song.testHistory : [];
+  list.unshift(entry);
+  song.testHistory = list.slice(0, TEST_HISTORY_LIMIT);
 }
