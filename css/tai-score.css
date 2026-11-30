@@ -610,12 +610,36 @@
 .tai-score-view .perf-key-hint.is-btn .inline-icon { width: clamp(16px, 5.5vw, 26px); height: clamp(16px, 5.5vw, 26px); stroke-width: 2; }
 .tai-score-view .perf-key:active, .tai-score-view .perf-key.pressed-flash { transform: scale(0.93); background: var(--pink-bg); color: var(--pink-d); }
 .tai-score-view .perf-key.target { background: var(--card); color: var(--pink-d); box-shadow: 0 0 0 3px var(--pink) inset; animation: tsPerfPulse 0.9s ease-in-out infinite; }
+/* ヒントの段階「うすい」「最初だけ」: 枠の濃さを「ふつう」のおよそ半分にし、文字はふだんの色のまま */
+.tai-score-view .perf-key.target.target-weak { color: var(--text-2); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 45%, transparent) inset; animation-name: tsPerfPulseWeak; }
+@keyframes tsPerfPulseWeak {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--pink) 45%, transparent) inset; }
+  50% { box-shadow: 0 0 0 5px color-mix(in srgb, var(--pink) 45%, transparent) inset; }
+}
 .tai-score-view .perf-key.hit { background: var(--green); color: #fff; box-shadow: none; animation: none; }
 .tai-score-view .perf-key.miss-flash { background: var(--red); color: #fff; }
 @keyframes tsPerfPulse {
   0%, 100% { box-shadow: 0 0 0 3px var(--pink) inset; }
   50% { box-shadow: 0 0 0 7px var(--pink) inset; }
 }
+/* 練習モードの道具（ヒントの段階・次のマスを予告）。盤面と下の文言のあいだ */
+.tai-score-view .perf-practice-tools { flex-shrink: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px; padding: 10px 4px 0; }
+.tai-score-view .perf-practice-tools[hidden], .tai-score-view .perf-preview[hidden] { display: none; }
+.tai-score-view .perf-hint-seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 10px; background: var(--card); box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+.tai-score-view .perf-hint-label { font-size: 11.5px; font-weight: 700; color: var(--text-2); letter-spacing: 0.04em; padding: 0 6px 0 8px; }
+.tai-score-view .perf-hint-btn {
+  border: 0; background: none; color: var(--text-2); border-radius: 8px; padding: 5px 9px; min-height: 30px;
+  font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.tai-score-view .perf-hint-btn[aria-pressed="true"] { background: var(--pink-btn); color: #fff; }
+.tai-score-view .perf-hint-btn:active { transform: scale(0.95); }
+.tai-score-view .perf-preview-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); cursor: pointer; }
+.tai-score-view .perf-preview-toggle input { accent-color: var(--pink); width: 16px; height: 16px; margin: 0; }
+.tai-score-view .perf-preview { flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px; padding: 8px 4px 0; font-size: 12px; color: var(--text-2); }
+.tai-score-view .perf-preview-label { font-weight: 700; letter-spacing: 0.04em; }
+.tai-score-view .perf-preview-chip { padding: 1px 8px; border-radius: 999px; border: 1px solid var(--sep); background: var(--card); color: var(--text); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .tai-score-view .perf-hint-btn:active { transform: none; } }
+@media (prefers-contrast: more) { .tai-score-view .perf-key.target.target-weak { box-shadow: 0 0 0 3px var(--pink) inset; animation-name: tsPerfPulse; } }
 .tai-score-view .perf-footer { flex-shrink: 0; text-align: center; font-size: 12.5px; color: var(--text-2); padding: 10px 4px 2px; }
 
 /* ── 譜面ビュー（全画面。曲の全マスを折り返して並べる。tai-score-sheet.js） ── */

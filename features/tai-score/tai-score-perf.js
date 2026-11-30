@@ -55,6 +55,7 @@ function startPerfSession(mode) {
   document.getElementById('perfRecBtn').style.display = 'none';
   renderPerfGrid();
   RT.perfFrameIndex = RT.perfRangeStart - 1;
+  syncPracticeTools();
   openPerfOverlay();
   if (S.metronomeEnabled()) {
     // 練習・試験モードはユーザーの入力待ちで進むため、一定間隔のメトロノームは
@@ -85,6 +86,7 @@ export function openFreeMode() {
   renderFreePlayInstrumentRow();
   renderPerfGrid();
   clearPerfTargets();
+  syncPracticeTools(); // 練習用の道具（ヒント・予告）は隠す
   openPerfOverlay();
 }
 export function setFreePlayInstrument(code) {
@@ -221,20 +223,88 @@ function goToNextPerfFrame() {
   document.getElementById('perfProgress').textContent = `${posInRange} / ${totalInRange}`;
   if (RT.perfMode === 'practice') {
     highlightPerfTargets();
-    document.getElementById('perfFooter').textContent = t('practiceTargetFooter');
+    document.getElementById('perfFooter').textContent = practiceFooterText();
   } else {
     clearPerfTargets();
     document.getElementById('perfFooter').textContent = t('testTargetFooter');
   }
 }
+// お手本の光らせ方は、練習モードのヒントの段階で変える（3＝全部・2＝全部をうすく・1＝最初の1音だけをうすく・0＝光らせない）。
+// 押せた音（.hit）はそのまま残す（段階を切り替えても、押せたことが分かるように）
 function highlightPerfTargets() {
-  clearPerfTargets();
+  document.querySelectorAll('#perfGrid .perf-key').forEach(el => el.classList.remove('target', 'target-weak'));
   const frame = RT.currentSong.frames[RT.perfFrameIndex] || [];
-  frame.forEach(idx => {
+  const level = RT.perfMode === 'practice' ? S.practiceHintLevel(RT.currentSong) : 3;
+  const shown = level === 3 || level === 2 ? frame : level === 1 ? frame.slice(0, 1) : [];
+  shown.forEach(idx => {
     const el = document.querySelector(`#perfGrid .perf-key[data-idx="${idx}"]`);
-    if (el) el.classList.add('target');
+    if (el) el.classList.add('target', ...(level < 3 ? ['target-weak'] : []));
   });
+  renderNextPreview();
 }
 function clearPerfTargets() {
-  document.querySelectorAll('#perfGrid .perf-key').forEach(el => el.classList.remove('target', 'hit'));
+  document.querySelectorAll('#perfGrid .perf-key').forEach(el => el.classList.remove('target', 'target-weak', 'hit'));
+  renderNextPreview();
+}
+
+/* ── 練習モードのヒントの段階と「次のマスを予告」（Phase 2） ── */
+// 練習モードの時だけ道具を出し、今の曲の段階・予告の設定を映す
+function syncPracticeTools() {
+  const tools = document.getElementById('perfPracticeTools');
+  if (!tools) return;
+  const practice = RT.perfMode === 'practice';
+  tools.hidden = !practice;
+  if (practice) {
+    const level = S.practiceHintLevel(RT.currentSong);
+    tools.querySelectorAll('[data-act="set-hint-level"]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.level === level)));
+    const tg = document.getElementById('perfPreviewToggle');
+    if (tg) tg.checked = !!S.loadUiState().nextPreview;
+  }
+  renderNextPreview();
+}
+// 曲の練習の設定だけを保存する（作曲の更新日時は変えない。練習結果の保存と同じ書き方）
+function saveSongPracticeSetting(song) {
+  const songs = S.loadSongs();
+  const idx = songs.findIndex(s => s.id === song.id);
+  if (idx < 0) return;
+  songs[idx] = song;
+  S.saveSongs(songs);
+}
+// 練習中の下の文言（ヒントの段階に合わせる。「なし」で「光っているマスを」と出さない）
+function practiceFooterText() {
+  const level = S.practiceHintLevel(RT.currentSong);
+  return t(level === 0 ? 'practiceNoHintFooter' : level === 1 ? 'practiceFirstHintFooter' : 'practiceTargetFooter');
+}
+/** ヒントの段階を変える（曲に保存し、今のマスの光り方にすぐ反映する） */
+export function setHintLevel(level) {
+  const song = RT.currentSong;
+  if (!song || RT.perfMode !== 'practice' || !S.HINT_LEVELS.includes(level)) return;
+  if (level === 3) delete song.practiceHintLevel; else song.practiceHintLevel = level; // 3（ふつう）は書かない＝無い曲と同じ
+  saveSongPracticeSetting(song);
+  syncPracticeTools();
+  if (RT.perfFrameIndex >= RT.perfRangeStart && RT.perfFrameIndex <= RT.perfRangeEnd && !RT.perfCountingIn) {
+    highlightPerfTargets();
+    document.getElementById('perfFooter').textContent = practiceFooterText();
+  }
+}
+/** 「次のマスを予告」のオン・オフ（UI状態に保存。曲ごとではない） */
+export function setNextPreview(on) {
+  S.saveUiState({ nextPreview: !!on });
+  renderNextPreview();
+}
+// 次に音のあるマス（範囲の中）の音名を、下に小さく並べる。ヒントなし（段階0）の時は出さない（暗記の妨げになるため）
+function renderNextPreview() {
+  const el = document.getElementById('perfPreview');
+  if (!el) return;
+  const song = RT.currentSong;
+  const active = song && RT.perfMode === 'practice' && !RT.perfCountingIn && S.loadUiState().nextPreview
+    && S.practiceHintLevel(song) > 0 && RT.perfFrameIndex >= RT.perfRangeStart && RT.perfFrameIndex <= RT.perfRangeEnd;
+  let next = -1;
+  if (active) {
+    for (let i = RT.perfFrameIndex + 1; i <= RT.perfRangeEnd; i++) if ((song.frames[i] || []).length) { next = i; break; }
+  }
+  if (next < 0) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  el.innerHTML = `<span class="perf-preview-label">${escapeHtml(t('nextPreviewHead'))}</span>`
+    + song.frames[next].map(i => `<span class="perf-preview-chip">${escapeHtml(noteLabel(i))}</span>`).join('');
 }

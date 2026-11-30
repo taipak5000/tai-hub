@@ -232,6 +232,10 @@ const landingPoint = currentY + project(v);
   キーの文字を出す所（作曲画面のグリッド・ピアノ・五線譜は`keyBadgeHtml()`、演奏画面は`perfHintHtml()`）と譜面ビュー・印刷（印刷は`sp-tsb-*`に複製）で切り替える。切り替えたら`refreshAllKeyHints()`と`Sheet.refreshIfOpen()`。
   実際のコントローラーでの入力は`tai-score-gamepad.js`（Gamepad API。つながっている間だけrAFで読み、押した瞬間だけ`onGamepadNote()`→演奏画面は`P.onPerfKeyPress()`、作曲画面は`E.toggleNote()`。
   モーダル・譜面ビューが開いている間は渡さない。Start＝次へ・Back＝再生/停止）。ボタン番号と15マスの対応は`NOTE_INPUTS`（標準配置）。つないだ時に表示をコントローラーへ切り替える。
+- **楽譜づくりの練習・暗記支援**（指示書の Phase 1〜）: 曲の任意項目`frameMistakes`（マス番号→間違えた延べ回数。`PER_FRAME_MAPS`・`reverseFramesInSong`・取り消しの記録でマスと一緒にずらす）・
+  `testHistory`（試験の結果、新しい順30件）・`practiceHintLevel`（0〜3、無ければ3）。どれも`stripPersonalPracticeData()`で共有から外し、複製では写さない。
+  間違いは演奏中`RT.perfFrameMistakes`に数え、`recordPerfResult()`で1回だけ保存する。練習の設定の保存は`saveSongPracticeSetting()`（更新日時を変えない）。
+  ヒントの光り方は`highlightPerfTargets()`（`target-weak`）、次のマスの予告はUI状態`nextPreview`（`renderNextPreview()`。段階0では出さない）。
 - **楽譜づくりの「弾いて録音」**（`features/tai-score/tai-score-recorder.js`）: 作曲画面（`#recordPanel`）とフリー演奏（`#perfRecordPanel`）で共通。
   パネルが開いている間は、作曲画面の音の入力（`E.setNoteInterceptor`）とフリー演奏の音（`onPerfKeyPress`）を`R.hit()`へ回し、曲は書き換えない。
   止めた後に`quantizeNoteEventsToFrames()`で量子化し、「作る／追記する」まで保存しない（追記は`appendRecordedFrames()`、曲の速さに合わない時は`retimeForBpm()`→無理なら先頭にテンポ変化）。

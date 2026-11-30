@@ -472,6 +472,17 @@ function renderPerfOverlay() {
     </div>
     <div class="perf-instrument-row" id="perfInstrumentRow" style="display:none;"></div>
     <div class="perf-grid" id="perfGrid"></div>
+    <div class="perf-practice-tools" id="perfPracticeTools" hidden>
+      <div class="perf-hint-seg" role="group" aria-label="${escapeHtml(t('hintLevelLabel'))}">
+        <span class="perf-hint-label">${escapeHtml(t('hintLevelLabel'))}</span>
+        ${[3, 2, 1, 0].map(lv => `<button type="button" class="perf-hint-btn" data-act="set-hint-level" data-level="${lv}" aria-pressed="false">${escapeHtml(t('hintLevel' + lv))}</button>`).join('')}
+      </div>
+      <label class="perf-preview-toggle">
+        <input type="checkbox" id="perfPreviewToggle">
+        <span>${escapeHtml(t('nextPreviewLabel'))}</span>
+      </label>
+    </div>
+    <div class="perf-preview" id="perfPreview" aria-live="polite" hidden></div>
     <div class="perf-footer" id="perfFooter"></div>
     <div class="record-panel" id="perfRecordPanel" role="region" aria-label="${escapeHtml(t('recTitle'))}" hidden></div>
   </div>`;
@@ -926,6 +937,7 @@ function duplicateSong(id) {
   delete clone.lastTestResult;
   delete clone.frameMistakes; // 練習の記録は複製しない（新しい曲として始める）
   delete clone.testHistory;
+  delete clone.practiceHintLevel;
   songs.unshift(clone);
   S.saveSongs(songs);
   announceNewTitles(S.recordSongCreated());
@@ -1483,6 +1495,7 @@ function wireStaticEvents() {
   $('midiKeySelect').addEventListener('change', e => { if (!midiPending) return; midiPending.pitch = e.target.value; midiPending.keyChosenByUser = true; refreshMidiPreview(); });
   $('sheetCollapseToggle').addEventListener('change', e => Sheet.onCollapseChange(e.target.checked));
   $('sheetButtonsToggle').addEventListener('change', e => Sheet.onButtonsChange(e.target.checked));
+  $('perfPreviewToggle').addEventListener('change', e => P.setNextPreview(e.target.checked));
   Sheet.onButtonStyleChanged(() => onButtonStyleChanged({ fromSheet: true }));
 
   $('songNameInput').addEventListener('input', () => E.onSongMetaChange());
@@ -1617,6 +1630,7 @@ function onContainerClick(e) {
     case 'open-key-bind-modal': E.openKeyBindModal(); break;
     case 'reset-key-bindings': E.resetKeyBindings(); break;
     case 'set-button-style': setButtonStyle(el.dataset.style); onButtonStyleChanged(); break;
+    case 'set-hint-level': P.setHintLevel(parseInt(el.dataset.level, 10)); break;
     case 'jump-weak-frame': E.jumpToFrame(parseInt(el.dataset.frame, 10), false); break;
     case 'practice-weak': if (E.setPracticeRangeToWeakFrames()) P.openPractice(); break;
     case 'start-key-capture': E.startKeyCapture(parseInt(el.dataset.idx, 10)); break;

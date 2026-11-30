@@ -48,8 +48,9 @@ export const LOOP_RANGE_KEY = () => nsKey('taiScoreLoopRangeEnabled_v1');
              未指定なら曲全体）、loopRangeEnabled?: その範囲をループ再生するか、
            lastPracticeResult?: { at }、lastTestResult?: { at, mistakes },
            frameMistakes?: { [0始まりのマス番号]: 間違えた回数 }（練習・試験で間違えた音を押した延べ回数。マスの増減・反転で番号をずらす）,
-           testHistory?: [{ at, mistakes, rangeStart, rangeEnd }]（試験の結果。新しい順・30件まで。範囲は0始まり） }
-           ※ frameMistakes・testHistory も、無い曲は空として扱い書き足さない。共有コード・ファイルには含めない。
+           testHistory?: [{ at, mistakes, rangeStart, rangeEnd }]（試験の結果。新しい順・30件まで。範囲は0始まり）,
+           practiceHintLevel?: 練習モードのヒントの段階（0＝なし・1＝最初の1音だけ・2＝うすい・3＝ふつう。無ければ3） }
+           ※ frameMistakes・testHistory・practiceHintLevel も、無い曲は空として扱い書き足さない。共有コード・ファイルには含めない。
    （形状は移植元と完全に同一。詳細は移植元コメント参照）
    ================================================================ */
 // 旧サイトの楽譜づくりには保存枠（プロフィール）が無く、曲・称号・キー割り当ては1つの共通キーにあった
@@ -464,7 +465,8 @@ export function triadNotes(root) { return [root, root + 2, root + 4].filter(i =>
 
 /* ── 作曲画面の細かな選択（貼り付け方・ずらし方・繰り返しの元）。曲データにも既存のキーにも混ぜず、専用のキーに置く ── */
 export const UI_STATE_KEY = () => nsKey('taiScoreUiState_v1');
-const UI_STATE_DEFAULTS = { pasteMode: 'insert', shiftMode: 'wrap', repeatSource: 'range', playbackRate: 1 };
+// nextPreview: 練習モードで次のマスの音を予告するか（曲ごとではなく、この保存枠の設定）
+const UI_STATE_DEFAULTS = { pasteMode: 'insert', shiftMode: 'wrap', repeatSource: 'range', playbackRate: 1, nextPreview: false };
 export const PLAYBACK_RATES = [0.5, 0.75, 1, 1.25, 1.5]; // チェック再生の速さの倍率（曲のBPMは変えない）
 export function loadUiState() {
   try {
@@ -475,6 +477,7 @@ export function loadUiState() {
       if (['wrap', 'drop', 'abort'].includes(v.shiftMode)) out.shiftMode = v.shiftMode;
       if (v.repeatSource === 'range' || v.repeatSource === 'clipboard') out.repeatSource = v.repeatSource;
       if (PLAYBACK_RATES.includes(v.playbackRate)) out.playbackRate = v.playbackRate;
+      if (typeof v.nextPreview === 'boolean') out.nextPreview = v.nextPreview;
     }
     return out;
   } catch (e) { return Object.assign({}, UI_STATE_DEFAULTS); }
@@ -963,6 +966,7 @@ export function stripPersonalPracticeData(song) {
   delete copy.sections; // セクションの目印は自分の作業用。共有の形は変えない
   delete copy.frameMistakes; // 苦手マスの記録・試験の履歴も自分の練習の記録
   delete copy.testHistory;
+  delete copy.practiceHintLevel;
   return copy;
 }
 
@@ -995,6 +999,12 @@ export function mistakeFrameSpan(song) {
   if (!all.length) return null;
   const frames = all.map(x => x.frame);
   return { min: Math.min(...frames), max: Math.max(...frames) };
+}
+/** 練習モードのヒントの段階（0〜3。無い・壊れた値は3＝ふつう） */
+export const HINT_LEVELS = [3, 2, 1, 0];
+export function practiceHintLevel(song) {
+  const v = song && song.practiceHintLevel;
+  return HINT_LEVELS.includes(v) ? v : 3;
 }
 /** 試験の結果を履歴の先頭に足す（30件まで） */
 export function pushTestHistory(song, entry) {
