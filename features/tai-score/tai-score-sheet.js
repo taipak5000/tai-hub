@@ -8,12 +8,15 @@
    ・「空のマスを詰める」をオンにすると、続いた休みを小さな「休み×n」の札1つにまとめる。
    ・マスを押すと選んで音を鳴らす。再生は選んだマスから。「このマスを編集」で作曲モードのそのマスへ移る。
    ・大きさ（小・中・大）と詰める設定は端末に保存する（taiScoreSheetPrefs_v1）。
+   ・「コントローラーのボタン」をオンにすると、鳴る音の印の代わりにコントローラーのボタンの絵を出す
+     （controller-buttons.js。作曲画面・演奏画面のボタン表示と同じ設定）。絵が読めるよう、マスは一回り大きくする。
    ================================================================ */
 import { t } from './data/i18n-score.js';
 import { noteLabel } from './data/constants.js';
 import * as S from './tai-score-state.js';
 import * as A from './tai-score-audio.js';
 import { escapeHtml, trapPush, trapPop } from './tai-score-runtime.js';
+import { isControllerStyle, setButtonStyle, buttonName, BUTTON_SYMBOLS_HTML } from './controller-buttons.js';
 
 const PREFS_KEY = 'taiScoreSheetPrefs_v1';
 const SIZES = ['s', 'm', 'l'];
@@ -54,6 +57,10 @@ export function renderSheetOverlay() {
         <input type="checkbox" id="sheetCollapseToggle">
         <span>${escapeHtml(t('sheetCollapseLabel'))}</span>
       </label>
+      <label class="sheet-collapse">
+        <input type="checkbox" id="sheetButtonsToggle">
+        <span>${escapeHtml(t('sheetButtonsLabel'))}</span>
+      </label>
       <button type="button" class="transport-btn sheet-print-btn" data-act="sheet-print" title="${escapeHtml(t('sheetPrintTitle'))}"><svg class="inline-icon" width="15" height="15"><use href="#ts-i-print"/></svg>${escapeHtml(t('sheetPrintBtn'))}</button>
       <button type="button" class="transport-btn sheet-edit-btn" data-act="sheet-edit">${escapeHtml(t('sheetEditBtn'))}</button>
     </div>
@@ -62,10 +69,17 @@ export function renderSheetOverlay() {
 }
 
 function frameLabel(frame) {
-  return frame.length ? frame.slice().sort((a, b) => a - b).map(i => noteLabel(i)).join('・') : t('sheetRest');
+  const btn = isControllerStyle();
+  return frame.length ? frame.slice().sort((a, b) => a - b).map(i => (btn ? `${noteLabel(i)}(${buttonName(i)})` : noteLabel(i))).join('・') : t('sheetRest');
 }
 function cellHtml(frame, fi) {
-  const on = frame.map(i => `<i class="sheet-n${(i % 5) % 2 === 1 ? ' dia' : ''}" style="grid-area:${Math.floor(i / 5) + 1}/${(i % 5) + 1}"></i>`).join('');
+  const btn = isControllerStyle();
+  const on = frame.map(i => {
+    const area = `grid-area:${Math.floor(i / 5) + 1}/${(i % 5) + 1}`;
+    // コントローラー表示: 印の代わりにボタンの絵（<use>で共通の symbol を使い回す）
+    if (btn) return `<i class="sheet-n btn" style="${area}"><svg class="inline-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#tsb-${i}"/></svg></i>`;
+    return `<i class="sheet-n${(i % 5) % 2 === 1 ? ' dia' : ''}" style="${area}"></i>`;
+  }).join('');
   const bpmOv = S.frameBpmOverride(song, fi);
   const len = S.frameLength(song, fi);
   const secLabel = sectionLabels && sectionLabels.get(fi);
@@ -84,7 +98,7 @@ function renderBody() {
   if (!body || !song) return;
   sectionLabels = new Map(S.getSections(song).map(sec => [sec.frame, sec.label]));
   const { size, collapse } = loadPrefs();
-  body.className = 'sheet-body size-' + size;
+  body.className = 'sheet-body size-' + size + (isControllerStyle() ? ' btn-mode' : '');
   fitColumns();
   const frames = song.frames;
   let html = '';
@@ -106,18 +120,25 @@ function renderBody() {
   document.querySelectorAll('#sheetOverlay .sheet-seg-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.size === size)));
   const tg = $('sheetCollapseToggle');
   if (tg) tg.checked = collapse;
+  const bt = $('sheetButtonsToggle');
+  if (bt) bt.checked = isControllerStyle();
 }
 
 // 1行に並べるマスの数を、画面の幅と大きさの設定から4の倍数で決める（大きさは目安の幅）
 const SIZE_PX = { s: 42, m: 64, l: 96 };
+// コントローラーのボタンの絵を出す時は、絵が読めるよう一回り大きくする（css の .btn-mode と同じ値）
+const SIZE_PX_BTN = { s: 64, m: 96, l: 128 };
 function fitColumns() {
   const body = $('sheetBody');
   if (!body) return;
   const w = body.clientWidth - 8;
   const gap = { s: 4, m: 6, l: 8 }[loadPrefs().size];
-  const fit = Math.max(1, Math.floor((w + gap) / (SIZE_PX[loadPrefs().size] + gap)));
-  // 4マス（1拍）のまとまりを崩さないよう、狭い画面でも最低4列にする
-  body.style.setProperty('--sheet-cols', String(Math.max(4, fit - (fit % 4))));
+  const fit = Math.max(1, Math.floor((w + gap) / ((isControllerStyle() ? SIZE_PX_BTN : SIZE_PX)[loadPrefs().size] + gap)));
+  // 4マス（1拍）のまとまりを崩さないよう、狭い画面でも最低4列にする。
+  // コントローラーのボタン表示で「大」の時だけは、ボタンの絵が読める大きさになるよう2列まで減らす（拍の頭は太い線で分かる）
+  const minCols = isControllerStyle() && loadPrefs().size === 'l' ? 2 : 4;
+  const cols = fit >= 4 ? fit - (fit % 4) : (minCols === 2 && fit >= 2 ? 2 : 4);
+  body.style.setProperty('--sheet-cols', String(Math.max(minCols, cols)));
 }
 let resizeObs = null;
 
@@ -218,6 +239,18 @@ export function handleClick(act, el) {
     default: return false;
   }
 }
+/** 譜面ビューの「コントローラーのボタン」（作曲画面・演奏画面のボタン表示と同じ設定を切り替える） */
+export function onButtonsChange(checked) {
+  setButtonStyle(checked ? 'controller' : 'keyboard');
+  renderBody();
+  scrollToCell(selected, false);
+  if (buttonStyleListener) buttonStyleListener();
+}
+let buttonStyleListener = null;
+/** ボタン表示を切り替えた時に、作曲画面などの表示も直す（view.js が登録する） */
+export function onButtonStyleChanged(fn) { buttonStyleListener = fn; }
+/** ほかの画面で切り替えた時に、開いている譜面ビューを描き直す */
+export function refreshIfOpen() { if (isOpen()) renderBody(); }
 export function onCollapseChange(checked) {
   const p = loadPrefs(); p.collapse = !!checked; savePrefs(p);
   renderBody();
@@ -250,6 +283,8 @@ export function handleKeydown(e) {
    ・「空のマスを詰める」がオンなら、印刷でも詰める。
    ================================================================ */
 const PRINT_COLS = { s: 16, m: 12, l: 8 };
+// コントローラーのボタンの絵は小さいと読めないので、1行のマス数を減らす（4の倍数のまま）
+const PRINT_COLS_BTN = { s: 12, m: 8, l: 4 };
 const GRID_SYMBOL = (() => {
   let g = '';
   for (let i = 0; i < 15; i++) {
@@ -259,6 +294,10 @@ const GRID_SYMBOL = (() => {
   return g;
 })();
 function printNoteShapes(frame) {
+  // コントローラー表示: 各位置（10×10）にボタンの絵を置く（線は .sp-on の色）
+  if (isControllerStyle()) {
+    return frame.map(i => `<use href="#sp-tsb-${i}" x="${(i % 5) * 10 + 0.4}" y="${Math.floor(i / 5) * 10 + 0.4}" width="9.2" height="9.2"/>`).join('');
+  }
   return frame.map(i => {
     const cx = (i % 5) * 10 + 5, cy = Math.floor(i / 5) * 10 + 5;
     return (i % 5) % 2 === 1 ? `<path d="M${cx} ${cy - 4.4} ${cx + 4.4} ${cy} ${cx} ${cy + 4.4} ${cx - 4.4} ${cy}z"/>` : `<circle cx="${cx}" cy="${cy}" r="4"/>`;
@@ -266,7 +305,7 @@ function printNoteShapes(frame) {
 }
 function buildPrintHtml() {
   const { size, collapse } = loadPrefs();
-  const cols = PRINT_COLS[size];
+  const cols = (isControllerStyle() ? PRINT_COLS_BTN : PRINT_COLS)[size];
   // 並べる単位（マス、または詰めた休み）を作ってから、cols個ずつの行に分ける
   const units = [];
   const frames = song.frames;
@@ -288,7 +327,7 @@ function buildPrintHtml() {
       + (bpmOv !== null ? `<span class="sp-bpm">♩${bpmOv}</span>` : '')
       + (S.frameLength(song, u.fi) !== 1 ? `<span class="sp-bpm">${escapeHtml(t('frameLenUnit', { len: S.lengthLabel(S.frameLength(song, u.fi)) }))}</span>` : '')
       + `</div><div class="sp-cell${u.fi % 4 === 0 ? ' beat' : ''}">`
-      + `<svg viewBox="0 0 50 30" aria-hidden="true"><use href="#spGrid" class="sp-off"/><g class="sp-on">${printNoteShapes(u.frame)}</g></svg></div></div>`;
+      + `<svg viewBox="0 0 50 30" aria-hidden="true"><use href="#spGrid" class="sp-off"/><g class="${isControllerStyle() ? 'sp-on sp-btn' : 'sp-on'}">${printNoteShapes(u.frame)}</g></svg></div></div>`;
   };
   let rows = '';
   for (let i = 0; i < units.length; i += cols) {
@@ -296,7 +335,7 @@ function buildPrintHtml() {
   }
   const d = new Date();
   const dateStr = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
-  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="spGrid" viewBox="0 0 50 30">${GRID_SYMBOL}</symbol></defs></svg>
+  return `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="spGrid" viewBox="0 0 50 30">${GRID_SYMBOL}</symbol>${isControllerStyle() ? BUTTON_SYMBOLS_HTML.replace(/id="tsb-/g, 'id="sp-tsb-') : ''}</defs></svg>
     <header class="sp-head">
       <h1 class="sp-title">${escapeHtml(song.name || t('untitledSong'))}</h1>
       <p class="sp-meta">${escapeHtml($('sheetMeta').textContent)}${song.pitch ? ` ・ ${escapeHtml(t('pitchLabel'))} ${escapeHtml(song.pitch)}` : ''}</p>

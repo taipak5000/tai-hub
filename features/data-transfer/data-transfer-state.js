@@ -128,6 +128,8 @@ export const SITE_CATALOG = [
   { id: 'score', label: '楽譜づくり', labelEn: 'Sheet Music Maker', namespaced: false, keys: [
     'taiScoreSongs_v1', 'taiScoreKeyBindings_v1', 'taiScoreInputMode_v1', 'taiScoreFreePlayInstrument_v1',
     'taiScoreTitles_v1', 'taiScoreLibrarySort_v1', 'taiScoreMetronomeEnabled_v1',
+    // 🩹 2026-11-29に追加: マスに出すボタン（キーボード／コントローラー）
+    'taiScoreButtonStyle_v1',
   ] },
   // 🩹 旧サイト(tai-transfer)2026-09-26の修正を反映: 星紡ぎカードは公開済みなのでバックアップ対象に表示する
   { id: 'tai-card', label: '星紡ぎカード', labelEn: 'Star-Spinning Cards', namespaced: true, keys: [

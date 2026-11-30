@@ -5,6 +5,7 @@
    移植元: tai-score/index.html 行3805-4025・3865-3885（フリー演奏）。
    ================================================================ */
 import { t } from './data/i18n-score.js';
+import { isControllerStyle, buttonGlyph, buttonName } from './controller-buttons.js';
 import { NOTE_LABELS, noteLabel, INSTRUMENT_LABELS, instrumentLabel } from './data/constants.js';
 import * as S from './tai-score-state.js';
 import * as A from './tai-score-audio.js';
@@ -132,9 +133,14 @@ function recordPerfResult() {
 }
 
 // pointerdown（押した瞬間）で反応させ、和音の同時押しに対応する
+// 演奏画面のマスの下の小さな印（キーボードの文字、またはコントローラーのボタンの絵）
+function perfHintHtml(i) {
+  if (isControllerStyle()) return `<span class="perf-key-hint is-btn" title="${escapeHtml(buttonName(i))}">${buttonGlyph(i, 22)}</span>`;
+  return `<span class="perf-key-hint">${escapeHtml(S.keyDisplayLabel(RT.keyBindings[i]))}</span>`;
+}
 export function renderPerfGrid() {
   const grid = document.getElementById('perfGrid');
-  grid.innerHTML = NOTE_LABELS.map((_, i) => `<div class="perf-key" data-idx="${i}"><span class="perf-key-label">${escapeHtml(noteLabel(i))}</span><span class="perf-key-hint">${escapeHtml(S.keyDisplayLabel(RT.keyBindings[i]))}</span></div>`).join('');
+  grid.innerHTML = NOTE_LABELS.map((_, i) => `<div class="perf-key" data-idx="${i}"><span class="perf-key-label">${escapeHtml(noteLabel(i))}</span>${perfHintHtml(i)}</div>`).join('');
   grid.querySelectorAll('.perf-key').forEach(el => {
     el.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
     el.addEventListener('pointerdown', e => {

@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.11.30',
+    title: { ja: '楽譜づくりにコントローラーのボタン表示', en: 'Controller buttons in the Sheet Music Maker' },
+    date: '2026-11-30',
+    items: [
+      { type: 'new', ja: '楽譜づくりで、マスにコントローラーのボタンを出せるようにしました。「キー・ボタン設定」の「マスに出すボタン」で「コントローラー」を選ぶと、作曲画面（グリッド・ピアノ・五線譜）・演奏画面・譜面ビューに、ゲームでコントローラー（Xboxの配置）を使った時のボタン（LT・RT・A・B・X・Y・LB・RB・十字キー・スティック）が出ます。譜面ビューでは「コントローラーのボタン」のチェックでも切り替えられ、絵が読めるようマスを一回り大きくします（スマホで「大」を選ぶと1行2マス）。印刷・PDFにもボタンの絵が出ます。', en: 'The Sheet Music Maker can now show controller buttons on the tiles. Under "Keys & Buttons", choose "Controller" for "Buttons shown on tiles" to see the in-game controller buttons (Xbox layout: LT, RT, A, B, X, Y, LB, RB, D-pad and sticks) on the compose screen (grid, piano, staff), the play screen and the sheet view. The sheet view also has a "Controller buttons" checkbox and draws larger tiles so the buttons stay readable (two per row on phones at Large). Printing and PDF show the buttons too.', route: 'tai-score' },
+    ],
+  },
+  {
     version: '2026.11.29.22',
     title: { ja: '創作物管理ツール・エモート所持率管理・デイリーチェックシートを見やすく、星のキャンドル計算機に複数の目標', en: 'Clearer Creation Manager, Emote tracker and Daily Checklist; multiple Star Candle goals' },
     date: '2026-11-29',

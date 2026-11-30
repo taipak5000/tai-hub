@@ -226,6 +226,10 @@ const landingPoint = currentY + project(v);
   マスの増減の経路（`deleteFrame`・`deleteFrameRange`・`insertBlankFrameAfter`・`insertBlankFrames`・`insertClipAt`）で`shiftSectionsForInsert/Delete()`を呼ぶ
   （`shiftBpmOverridesForInsert/Delete()`には混ぜない）。マスの増減を新しく足したら、ここも呼ぶ。共有コード・書き出しには含めない（`stripPersonalPracticeData()`が消す）。
   作曲画面の演奏時間は`timingTable()`（`persistCurrentSong()`のたびに作り直す）、書き方は`formatDuration()`で譜面ビューとそろえる。
+- **楽譜づくりのコントローラーのボタン表示**（`features/tai-score/controller-buttons.js`、`taiScoreButtonStyle_v1`＝`'keyboard'|'controller'`、プロフィールごと・データ引継ぎの対象）:
+  15マスとボタンの対応はゲームと同じ（上段 LT・RT・十字↓・A・十字← ／ 中段 X・十字↑・Y・十字→・B ／ 下段 LB・RB・左スティック◀・右スティック◀・左スティック◀▶。利用者が確認済み）。
+  絵は symbol `tsb-0`〜`tsb-14`（楽譜づくりの専用スプライトに入れる）を`<use>`で使い回す。ツールの`.inline-icon`はピンク固定なので、ボタンの絵は`.ts-btn-glyph`で置いた所の文字色に従わせる。
+  キーの文字を出す所（作曲画面のグリッド・ピアノ・五線譜は`keyBadgeHtml()`、演奏画面は`perfHintHtml()`）と譜面ビュー・印刷（印刷は`sp-tsb-*`に複製）で切り替える。切り替えたら`refreshAllKeyHints()`と`Sheet.refreshIfOpen()`。
 - **楽譜づくりの「弾いて録音」**（`features/tai-score/tai-score-recorder.js`）: 作曲画面（`#recordPanel`）とフリー演奏（`#perfRecordPanel`）で共通。
   パネルが開いている間は、作曲画面の音の入力（`E.setNoteInterceptor`）とフリー演奏の音（`onPerfKeyPress`）を`R.hit()`へ回し、曲は書き換えない。
   止めた後に`quantizeNoteEventsToFrames()`で量子化し、「作る／追記する」まで保存しない（追記は`appendRecordedFrames()`、曲の速さに合わない時は`retimeForBpm()`→無理なら先頭にテンポ変化）。

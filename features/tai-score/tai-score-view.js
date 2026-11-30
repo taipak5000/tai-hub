@@ -53,6 +53,7 @@ import * as ImageImport from './import/image-import.js';
 import * as MidiImport from './import/midi-import.js';
 import * as Sheet from './tai-score-sheet.js';
 import * as R from './tai-score-recorder.js';
+import { BUTTON_SYMBOLS_HTML, getButtonStyle, setButtonStyle } from './controller-buttons.js';
 
 const STYLE_LINK_ID = 'tai-score-view-styles';
 const ICON_SPRITE_ID = 'tai-score-icon-sprite';
@@ -161,6 +162,7 @@ const LOCAL_SPRITE_HTML = `<svg id="${ICON_SPRITE_ID}" style="position:absolute;
 <symbol id="ts-i-insert" viewBox="0 0 24 24"><path d="M4.5 6.5h5v11h-5ZM14.5 6.5h5v11h-5Z"/><path d="M12 3.5v17" stroke-dasharray="2 2"/></symbol>
 <symbol id="ts-i-eraser" viewBox="0 0 24 24"><path d="M15.5 4.5l4 4-9 9h-4l-2-2a1.4 1.4 0 0 1 0-2Z"/><path d="M10 9l5 5M10.5 19.5H20"/></symbol>
 <symbol id="ts-i-hammer" viewBox="0 0 24 24"><g transform="translate(12 12) scale(1.389) translate(-11.5 -12.1)"><path d="M14.8 6.2l3 3-2.1 2.1-3-3Z"/><path d="M12.7 8.3l-7.5 7.5v2.2h2.2l7.5-7.5Z"/></g></symbol>
+${BUTTON_SYMBOLS_HTML}
 </defs></svg>`;
 function injectLocalIconSprite() {
   if (document.getElementById(ICON_SPRITE_ID)) return;
@@ -422,6 +424,14 @@ function renderConfirmModal() {
     </div>
   </div>`;
 }
+/* ボタンの表示（キーボード／コントローラー）を切り替えた時に、キーの文字・ボタンの絵が出る所を全部描き直す */
+function onButtonStyleChanged({ fromSheet = false } = {}) {
+  const style = getButtonStyle();
+  document.querySelectorAll('[data-act="set-button-style"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === style)));
+  E.refreshAllKeyHints(); // 作曲画面のグリッド・ピアノ・五線譜と、開いている演奏画面
+  E.renderKeyBindModal();
+  if (!fromSheet) Sheet.refreshIfOpen();
+}
 function renderKeyBindModal() {
   return `
   <div class="modal-overlay" id="keyBindModal">
@@ -429,6 +439,14 @@ function renderKeyBindModal() {
       <div class="modal-header">
         <span class="modal-title" id="keyBindModalTitle">${escapeHtml(t('keyBindModalTitle'))}</span>
         <button type="button" class="modal-close" data-act="close-key-bind-modal"><span class="icon-chip" style="width:22px; height:22px;"><svg class="inline-icon" width="16" height="16"><use href="#i-close"/></svg></span></button>
+      </div>
+      <div class="btn-style-block">
+        <div class="btn-style-label">${escapeHtml(t('buttonStyleLabel'))}</div>
+        <div class="sheet-seg btn-style-seg" role="group" aria-label="${escapeHtml(t('buttonStyleLabel'))}">
+          <button type="button" class="sheet-seg-btn" data-act="set-button-style" data-style="keyboard" aria-pressed="false">${escapeHtml(t('buttonStyleKeyboard'))}</button>
+          <button type="button" class="sheet-seg-btn" data-act="set-button-style" data-style="controller" aria-pressed="false">${escapeHtml(t('buttonStyleController'))}</button>
+        </div>
+        <div class="hint btn-style-hint">${escapeHtml(t('buttonStyleHint'))}</div>
       </div>
       <div class="hint">${escapeHtml(t('keyBindHint'))}</div>
       <div class="keybind-list" id="keyBindList"></div>
@@ -1458,6 +1476,8 @@ function wireStaticEvents() {
   $('midiPartsList').addEventListener('change', () => refreshMidiKeys());
   $('midiKeySelect').addEventListener('change', e => { if (!midiPending) return; midiPending.pitch = e.target.value; midiPending.keyChosenByUser = true; refreshMidiPreview(); });
   $('sheetCollapseToggle').addEventListener('change', e => Sheet.onCollapseChange(e.target.checked));
+  $('sheetButtonsToggle').addEventListener('change', e => Sheet.onButtonsChange(e.target.checked));
+  Sheet.onButtonStyleChanged(() => onButtonStyleChanged({ fromSheet: true }));
 
   $('songNameInput').addEventListener('input', () => E.onSongMetaChange());
   $('songPitchInput').addEventListener('change', () => E.onSongMetaChange());
@@ -1590,6 +1610,7 @@ function onContainerClick(e) {
     case 'close-key-bind-modal': E.closeKeyBindModal(); break;
     case 'open-key-bind-modal': E.openKeyBindModal(); break;
     case 'reset-key-bindings': E.resetKeyBindings(); break;
+    case 'set-button-style': setButtonStyle(el.dataset.style); onButtonStyleChanged(); break;
     case 'start-key-capture': E.startKeyCapture(parseInt(el.dataset.idx, 10)); break;
     case 'close-performance': P.closePerformance(); break;
     case 'set-free-instrument': P.setFreePlayInstrument(el.dataset.code); break;

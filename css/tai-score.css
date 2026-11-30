@@ -470,6 +470,14 @@
 .tai-score-view .piano-key .key-badge { top: 4px; left: 4px; right: auto; }
 .tai-score-view .piano-key.on .key-badge { color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.18); }
 [data-theme="dark"] .tai-score-view .key-badge { background: rgba(0,0,0,0.5); color: var(--text-2); }
+/* コントローラーのボタンの絵（controller-buttons.js）。文字の札より少し大きく、線は文字色 */
+.tai-score-view .key-badge.is-btn { padding: 1px; line-height: 0; color: var(--pink-d); }
+/* ツール全体の .inline-icon はピンク固定なので、ボタンの絵だけは置いた所の文字色に従わせる */
+.tai-score-view .ts-btn-glyph, .tai-score-view .sheet-n.btn .inline-icon { stroke: currentColor; color: inherit; }
+.tai-score-view .key-badge.is-btn .inline-icon { stroke-width: 2; }
+.tai-score-view .big-note.on .key-badge.is-btn, .tai-score-view .piano-key.on .key-badge.is-btn { color: #fff; background: rgba(0,0,0,0.16); }
+/* ひし形のマスは clip-path で角が切れるので、印は右上ではなく上の真ん中に置く（キーの文字も同じ） */
+.tai-score-view .big-note.diamond-shape .key-badge { top: 9%; right: auto; left: 50%; transform: translateX(-50%); }
 
 .tai-score-view .current-frame-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
 .tai-score-view .current-frame-head .current-frame-label { margin-bottom: 0; }
@@ -583,6 +591,10 @@
 }
 .tai-score-view .perf-key-label { font-size: clamp(15px, 5vw, 28px); font-weight: 700; line-height: 1; }
 .tai-score-view .perf-key-hint { font-size: clamp(9px, 2vw, 12px); font-weight: 700; opacity: 0.5; letter-spacing: 0.5px; }
+/* コントローラーのボタンの絵は、弾く時の手がかりなので文字の札より濃く・大きく出す */
+.tai-score-view .perf-key-hint.is-btn { opacity: 0.9; line-height: 0; color: var(--pink-d); }
+.tai-score-view .perf-key.hit .perf-key-hint.is-btn, .tai-score-view .perf-key.miss-flash .perf-key-hint.is-btn { color: inherit; }
+.tai-score-view .perf-key-hint.is-btn .inline-icon { width: clamp(16px, 5.5vw, 26px); height: clamp(16px, 5.5vw, 26px); stroke-width: 2; }
 .tai-score-view .perf-key:active, .tai-score-view .perf-key.pressed-flash { transform: scale(0.93); background: var(--pink-bg); color: var(--pink-d); }
 .tai-score-view .perf-key.target { background: var(--card); color: var(--pink-d); box-shadow: 0 0 0 3px var(--pink) inset; animation: tsPerfPulse 0.9s ease-in-out infinite; }
 .tai-score-view .perf-key.hit { background: var(--green); color: #fff; box-shadow: none; animation: none; }
@@ -647,6 +659,13 @@
 .tai-score-view .sheet-cell.rest .sheet-dots::before { opacity: 0.45; }
 .tai-score-view .sheet-n { position: relative; display: block; margin: 14%; border-radius: 50%; background: var(--note-on); }
 .tai-score-view .sheet-n.dia { border-radius: 0; clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); margin: 6%; }
+/* コントローラーのボタン表示（controller-buttons.js）。印の代わりにボタンの絵を出し、マスを一回り大きくする（sheet.js の SIZE_PX_BTN と同じ値） */
+.tai-score-view .sheet-body.btn-mode { --sheet-w: 96px; }
+.tai-score-view .sheet-body.btn-mode.size-s { --sheet-w: 64px; }
+.tai-score-view .sheet-body.btn-mode.size-l { --sheet-w: 128px; }
+.tai-score-view .sheet-n.btn { margin: 0; border-radius: 0; background: none; color: var(--note-on); font-style: normal; display: flex; align-items: center; justify-content: center; }
+/* 狭い画面でも読めるよう、位置の枠より少し大きく描く（隣の薄い印に少し掛かってもよい） */
+.tai-score-view .sheet-n.btn svg { flex: none; width: 118%; height: 118%; stroke-width: 2.1; overflow: visible; }
 .tai-score-view .sheet-idx {
   position: absolute; top: -9px; left: -4px; padding: 0 4px; border-radius: 999px; background: var(--text-2); color: #fff;
   font-size: 10px; font-weight: 700; line-height: 15px; letter-spacing: 0.02em; font-variant-numeric: tabular-nums;
@@ -699,6 +718,8 @@
   .sheet-print-root .sp-cell svg { display: block; width: 100%; height: auto; }
   .sheet-print-root .sp-off { fill: #D8D8DC; }
   .sheet-print-root .sp-on { fill: #C8003C; }
+  /* コントローラーのボタンの絵（線で描く。文字・塗りの部分は currentColor） */
+  .sheet-print-root .sp-btn { fill: none; stroke: #C8003C; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; color: #C8003C; }
   .sheet-print-root .sp-bpm { color: #0040DD; }
   .sheet-print-root .sp-rest { flex: 1; margin: 22% 0; display: flex; align-items: center; justify-content: center; border: 0.25mm dashed #C7C7CC; border-radius: 99mm; font-size: 7pt; color: #48484A; white-space: nowrap; overflow: hidden; }
   .sheet-print-root .sp-foot { margin-top: 6mm; font-size: 7.5pt; color: #8E8E93; text-align: right; }
@@ -852,6 +873,10 @@
 
 .tai-score-view .keybind-list { display: flex; flex-direction: column; gap: 6px; margin: 14px 0; max-height: 50vh; overflow-y: auto; }
 .tai-score-view .keybind-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--r-sm); background: var(--bg); }
+.tai-score-view .btn-style-block { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--sep); }
+.tai-score-view .btn-style-label { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+.tai-score-view .btn-style-seg { align-self: flex-start; background: var(--bg); }
+.tai-score-view .btn-style-hint { margin: 0; }
 .tai-score-view .keybind-row.capturing { background: var(--pink-bg); box-shadow: 0 0 0 1.5px var(--pink) inset; animation: tsPerfPulse 0.9s ease-in-out infinite; }
 .tai-score-view .keybind-note { flex: 1; font-size: 13.5px; font-weight: 600; display: flex; align-items: baseline; gap: 5px; }
 .tai-score-view .keybind-note-idx { font-size: 10px; color: var(--text-2); font-weight: 500; }

@@ -9,6 +9,7 @@
    ================================================================ */
 import { t } from './data/i18n-score.js';
 import { NOTE_LABELS, noteLabel, PITCHES, DEFAULT_KEY_BINDINGS } from './data/constants.js';
+import { isControllerStyle, getButtonStyle, buttonGlyph, buttonName } from './controller-buttons.js';
 import * as S from './tai-score-state.js';
 import * as A from './tai-score-audio.js';
 import { RT, escapeHtml, showToast, openModal, closeModal, registerCustomClose, trapPush, trapPop } from './tai-score-runtime.js';
@@ -118,6 +119,12 @@ export function getPracticeRange() {
   return { start: start - 1, end: end - 1 };
 }
 
+/* マスのキーの印（キーボードの文字、またはコントローラーのボタンの絵。設定は controller-buttons.js） */
+export function keyBadgeHtml(i) {
+  if (isControllerStyle()) return `<span class="key-badge is-btn" title="${escapeHtml(buttonName(i))}">${buttonGlyph(i, 15)}</span>`;
+  return `<span class="key-badge">${escapeHtml(S.keyDisplayLabel(RT.keyBindings[i]))}</span>`;
+}
+
 export function renderBigGrid() {
   const grid = document.getElementById('bigGrid');
   const song = RT.currentSong;
@@ -126,7 +133,7 @@ export function renderBigGrid() {
     const on = frame.includes(i);
     const diamond = (i % 5) % 2 === 1;
     const cls = ['big-note', on && 'on', diamond && 'diamond-shape'].filter(Boolean).join(' ');
-    return `<div class="${cls}" data-idx="${i}" data-act="toggle-note" data-note="${i}">${escapeHtml(noteLabel(i))}<span class="key-badge">${escapeHtml(S.keyDisplayLabel(RT.keyBindings[i]))}</span></div>`;
+    return `<div class="${cls}" data-idx="${i}" data-act="toggle-note" data-note="${i}">${escapeHtml(noteLabel(i))}${keyBadgeHtml(i)}</div>`;
   }).join('');
   renderPianoKeys();
   renderStaffPicker();
@@ -209,7 +216,7 @@ export function renderPianoKeys() {
     const on = frame.includes(i);
     const octaveStart = i === 7 || i === 14;
     const blackKey = hasBlackKeyAfter(i) ? `<div class="piano-black-key" title="${escapeHtml(t('blackKeyTitle'))}"></div>` : '';
-    const keyBadge = `<span class="key-badge">${escapeHtml(S.keyDisplayLabel(RT.keyBindings[i]))}</span>`;
+    const keyBadge = keyBadgeHtml(i);
     const cls = ['piano-key', on && 'on', octaveStart && 'octave-start'].filter(Boolean).join(' ');
     return `<div class="${cls}" data-idx="${i}" data-act="toggle-note" data-note="${i}">${blackKey}${keyBadge}${escapeHtml(noteLabel(i))}</div>`;
   }).join('');
@@ -246,7 +253,9 @@ export function renderStaffPicker() {
         <rect x="${STAFF_NOTE_X - 16}" y="${y - 8}" width="70" height="16" fill="transparent" pointer-events="all" style="cursor:pointer;"/>
         <ellipse cx="${STAFF_NOTE_X}" cy="${y}" rx="6.4" ry="5" fill="${on ? 'var(--note-on)' : 'var(--card)'}" stroke="${on ? 'var(--note-on)' : 'var(--text-3)'}" stroke-width="1.4"/>
         <text x="${STAFF_NOTE_X + 14}" y="${y + 4}" font-size="11" font-weight="600" fill="var(--text-2)">${escapeHtml(noteLabel(i))}</text>
-        <text x="${STAFF_NOTE_X + 36}" y="${y + 4}" font-size="9.5" font-weight="700" fill="var(--text-3)">${escapeHtml(S.keyDisplayLabel(RT.keyBindings[i]))}</text>
+        ${isControllerStyle()
+          ? `<use href="#tsb-${i}" x="${STAFF_NOTE_X + 34}" y="${y - 7}" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--text-2)"/>`
+          : `<text x="${STAFF_NOTE_X + 36}" y="${y + 4}" font-size="9.5" font-weight="700" fill="var(--text-3)">${escapeHtml(S.keyDisplayLabel(RT.keyBindings[i]))}</text>`}
       </g>`;
   });
   svg.innerHTML = html;
@@ -1419,6 +1428,8 @@ export function closeKeyBindModal() {
   closeModal('keyBindModal');
 }
 export function renderKeyBindModal() {
+  const style = getButtonStyle();
+  document.querySelectorAll('#keyBindModal [data-act="set-button-style"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.style === style)));
   const wrap = document.getElementById('keyBindList');
   if (!wrap) return;
   wrap.innerHTML = NOTE_LABELS.map((_, i) => {
