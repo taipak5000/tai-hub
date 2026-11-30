@@ -234,7 +234,7 @@ const landingPoint = currentY + project(v);
   モーダル・譜面ビューが開いている間は渡さない。Start＝次へ・Back＝再生/停止）。ボタン番号と15マスの対応は`NOTE_INPUTS`（標準配置）。つないだ時に表示をコントローラーへ切り替える。
 - **楽譜づくりの練習・暗記支援**（指示書の Phase 1〜）: 曲の任意項目`frameMistakes`（マス番号→間違えた延べ回数。`PER_FRAME_MAPS`・`reverseFramesInSong`・取り消しの記録でマスと一緒にずらす）・
   `testHistory`（試験の結果、新しい順30件）・`practiceHintLevel`（0〜3、無ければ3）。どれも`stripPersonalPracticeData()`で共有から外し、複製では写さない。
-  間違いは演奏中`RT.perfFrameMistakes`に数え、`recordPerfResult()`で1回だけ保存する。練習の設定の保存は`saveSongPracticeSetting()`（更新日時を変えない）。
+  間違いは演奏中`RT.perfFrameMistakes`に数え、`recordPerfResult()`で1回だけ保存する。消すのは`resetFrameMistakes()`（確認あり。取り消しの記録の中の`frameMistakes`も空にする）。練習の設定の保存は`saveSongPracticeSetting()`（更新日時を変えない）。
   ヒントの光り方は`highlightPerfTargets()`（`target-weak`）、次のマスの予告はUI状態`nextPreview`（`renderNextPreview()`。段階0では出さない）。
   周回は`startPerfSession('practice', { again: true })`（演奏画面を開き直さない）。通し終えたら`onPracticeLapDone()`→ボタン（`showLapActions()`）か、UI状態`autoRepeat`なら約1秒後に次の周。
   お手本（`toggleDemo()`）は譜面ビューの再生と同じ作り（`A.playFrame`＋`frameDurationMs()`÷再生の速さ）。再生中は`RT.perfDemoPlaying`で判定しない。タイマーは`stopLapTimers()`で止める。

@@ -1653,6 +1653,7 @@ function onContainerClick(e) {
     case 'lap-widen': P.lapWiden(); break;
     case 'selection-to-practice-range': E.selectionToPracticeRange(); break;
     case 'jump-weak-frame': E.jumpToFrame(parseInt(el.dataset.frame, 10), false); break;
+    case 'reset-weak': E.resetFrameMistakes(); break;
     case 'practice-weak': if (E.setPracticeRangeToWeakFrames()) P.openPractice(); break;
     case 'start-key-capture': E.startKeyCapture(parseInt(el.dataset.idx, 10)); break;
     case 'close-performance': P.closePerformance(); break;

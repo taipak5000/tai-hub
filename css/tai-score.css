@@ -309,12 +309,17 @@
   border: 1px solid var(--sep); background: var(--card); color: var(--text); border-radius: 999px;
   padding: 2px 8px; font: inherit; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer;
 }
-.tai-score-view .weak-chip:active, .tai-score-view .weak-practice-btn:active { transform: scale(0.95); }
+.tai-score-view .weak-chip:active, .tai-score-view .weak-practice-btn:active, .tai-score-view .weak-reset-btn:active { transform: scale(0.95); }
+/* 記録をリセット（控えめな文字のボタン。押すと確認が出る） */
+.tai-score-view .weak-reset-btn {
+  border: 0; background: none; color: var(--text-2); padding: 3px 6px; border-radius: 999px;
+  font: inherit; font-size: 11.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;
+}
 .tai-score-view .weak-practice-btn {
   border: 0; background: var(--pink-btn); color: #fff; border-radius: 999px;
   padding: 3px 10px; font: inherit; font-size: 11.5px; font-weight: 700; cursor: pointer;
 }
-@media (prefers-reduced-motion: reduce) { .tai-score-view .weak-chip:active, .tai-score-view .weak-practice-btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tai-score-view .weak-chip:active, .tai-score-view .weak-practice-btn:active, .tai-score-view .weak-reset-btn:active { transform: none; } }
 
 /* 🎨 作曲モードのタイムライン専用トークン（.compose-overlayの中だけに閉じる） */
 .tai-score-view .compose-overlay {
@@ -932,6 +937,8 @@
 
 /* ── 作曲ツールパネル・キーボード設定・共有モーダルは演奏オーバーレイより手前に出す ── */
 .tai-score-view #composeToolsModal, .tai-score-view #keyBindModal, .tai-score-view #shareModal { z-index: 1250; }
+/* 確認の画面は、作曲画面・演奏画面・上のモーダルのどれから開いても一番手前に出す（作曲画面の「記録をリセット」など） */
+.tai-score-view #confirmModal { z-index: 1300; }
 .tai-score-view .compose-tools-section { margin-bottom: 16px; }
 .tai-score-view .compose-tools-section:last-child { margin-bottom: 0; }
 .tai-score-view .compose-tools-section-label { font-size: 12px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; }

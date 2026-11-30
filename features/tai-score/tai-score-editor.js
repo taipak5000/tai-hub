@@ -12,7 +12,7 @@ import { NOTE_LABELS, noteLabel, PITCHES, DEFAULT_KEY_BINDINGS } from './data/co
 import { isControllerStyle, getButtonStyle, buttonGlyph, buttonName } from './controller-buttons.js';
 import * as S from './tai-score-state.js';
 import * as A from './tai-score-audio.js';
-import { RT, escapeHtml, showToast, openModal, closeModal, registerCustomClose, trapPush, trapPop } from './tai-score-runtime.js';
+import { RT, escapeHtml, showToast, showConfirm, openModal, closeModal, registerCustomClose, trapPush, trapPop } from './tai-score-runtime.js';
 
 /* ================================================================
    タブ切替（作曲モード全画面オーバーレイの開閉）
@@ -1458,8 +1458,25 @@ export function renderLastResult() {
       <span class="weak-label">${escapeHtml(t('weakFramesLabel'))}</span>
       ${weak.map(w => `<button type="button" class="weak-chip" data-act="jump-weak-frame" data-frame="${w.frame}" title="${escapeHtml(t('weakChipTitle', { n: w.frame + 1 }))}">${escapeHtml(t('weakChip', { n: w.frame + 1, count: w.count }))}</button>`).join('')}
       <button type="button" class="weak-practice-btn" data-act="practice-weak">${escapeHtml(t('practiceWeakBtn'))}</button>
+      <button type="button" class="weak-reset-btn" data-act="reset-weak">${escapeHtml(t('resetWeakBtn'))}</button>
     </div>` : '';
   el.innerHTML = lines.map(line => `<div>${escapeHtml(line)}</div>`).join('') + histHtml + weakHtml;
+}
+
+/* 苦手マスの記録を消す（確認してから）。曲の更新日時は変えない（練習の記録の保存と同じ書き方）。
+   取り消し（Undo）の記録にも苦手マスの記録が入っているので、そちらも空にする（取り消しで消した記録が戻らないように） */
+export function resetFrameMistakes() {
+  const song = RT.currentSong;
+  if (!song || !song.frameMistakes) return;
+  showConfirm(t('resetWeakConfirm'), () => {
+    delete song.frameMistakes;
+    [RT.editHistory, RT.redoHistory].forEach(list => (list || []).forEach(snap => { if (snap) snap.frameMistakes = {}; }));
+    const songs = S.loadSongs();
+    const idx = songs.findIndex(s => s.id === song.id);
+    if (idx >= 0) { songs[idx] = song; S.saveSongs(songs); }
+    renderLastResult();
+    showToast(t('resetWeakToast'));
+  }, t('resetWeakOk'));
 }
 
 /* 苦手なマス（1回以上間違えたマス）の「最初の1つ前〜最後の1つ後」を練習範囲にする（曲の範囲で丸める）。
