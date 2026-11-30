@@ -238,7 +238,7 @@ const landingPoint = currentY + project(v);
   ヒントの光り方は`highlightPerfTargets()`（`target-weak`）、次のマスの予告はUI状態`nextPreview`（`renderNextPreview()`。段階0では出さない）。
   周回は`startPerfSession('practice', { again: true })`（演奏画面を開き直さない）。通し終えたら`onPracticeLapDone()`→ボタン（`showLapActions()`）か、UI状態`autoRepeat`なら約1秒後に次の周。
   お手本（`toggleDemo()`）は譜面ビューの再生と同じ作り（`A.playFrame`＋`frameDurationMs()`÷再生の速さ）。再生中は`RT.perfDemoPlaying`で判定しない。タイマーは`stopLapTimers()`で止める。
-  試験の履歴の表示は`testHistoryOf()`（作曲画面の`renderLastResult()`に直近5件）。「復習どき」は`needsReview()`（最新のノーミス合格から7日以上・その後に練習なし）。
+  試験の履歴の表示は`testHistoryOf()`（作曲画面の`renderLastResult()`に直近5件）。「復習どき」は`needsReview()`（最新のノーミス合格から7日以上・その後に練習も試験もなし。ミスの出た試験のやり直しも復習と見なす）。
   カードの「練習」（`practice-song`）は`openEditor()`→`P.openPractice()`の順（範囲は作曲画面の入力欄から読むため）。
   練習範囲の設定は`setPracticeRange()`（入力欄に入れて`onPracticeRangeChange()`で保存）。選択から＝`selectionToPracticeRange()`、セクションから＝`practiceRangeFromSection()`
   （プルダウンの値は`getSections()`の並びの番号）。演奏画面を開いている間は Screen Wake Lock を持つ（`acquireWakeLock()`／閉じたら`releaseWakeLock()`、戻った時に取り直す）。
