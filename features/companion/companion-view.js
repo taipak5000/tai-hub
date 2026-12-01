@@ -39,13 +39,10 @@
        提供済み。
      - 表示設定モーダル（ダークモード切替の第二導線・キーボードショート
        カットの有効/無効） → remove。js/chrome/settings-modal.jsが提供済み。
-     - ダッシュボード（今日・今週・今月。カレンダー・デイリー予定・
-       通知リマインダー） → features/shared/event-dashboard.js（このバッチで
-       wingsをベースに切り出された共有モジュール）をmountする形に置き換えた。
-       companion自身が持っていた「今日の連れ歩き記録」（ワンタップ記録・
-       連続記録(ストリーク)・月間カレンダー・履歴一覧）はこのツール固有の
-       機能のため、そのまま移植してダッシュボードモーダルの中に共有
-       モジュールと並べて表示する（下記参照）。
+     - ダッシュボード（今日・今週・今月） → 2026-12-01 にこのツールの中の入口（ボタン）と
+       モーダルを外した（ドックと右端のパネルの共通ダッシュボードで見られるため）。
+       連れ歩きの記録（今日の記録・連続記録・カレンダーでの追加/変更/削除）は、
+       メイン画面の「連れ歩きの記録」カード（.wr-card）にある。
    【状態・ストレージ】localStorage キー名・JSON形状は元実装と完全一致
    （nsKey()でプロフィール名前空間化）:
      - sky_companion_v4_data: {
@@ -79,10 +76,6 @@
    【意図的な簡略化（deviationsFromSourceにも記載）】
    - 上記の通りプロフィール比較・所持通貨・データ引継ぎ・ホーム画面アイコンの
      各モーダルは移植していない（chromeが肩代わり、または非該当のため）。
-   - ダッシュボードの.icsカレンダー書き出しは、共有モジュール
-     (event-dashboard.js)側にオプトインの実装が追加されたため、
-     このツールもmount(el, {icsExport:true})で明示的に有効化して含めている
-     （companion自身の元実装にも存在した機能）。
    - 4言語(ja/en/zh-TW/ko)だった文言をja/enの2言語に絞った。
    - アイコンは共有スプライト（js/icon-sprite.js）に無い分だけ、
      tai-nomacan/share等と同じ方式でこのファイル専用のローカルスプライト
@@ -90,7 +83,6 @@
    ================================================================ */
 import { CURRENT_LANG, RAW_LANG } from '../../js/i18n.js';
 import { nsKey, readCompanionDataRaw } from '../../js/state.js';
-import * as eventDashboard from '../shared/event-dashboard.js';
 import {
   TRANSLATIONS_ZH_TW, TRANSLATIONS_KO, NAME_ZH_TW, NAME_KO, TYPE_LABELS_ZH_TW, TYPE_LABELS_KO,
   FORECAST_TIER_LABELS_ZH_TW, FORECAST_TIER_LABELS_KO, FIRST_UNLOCK_SUFFIX_I18N, DATE_LOCALE_I18N,
@@ -614,75 +606,6 @@ const TEMPLATE = `
     <span class="oneyear-banner-text">{{ t('oneyear_banner_pre') }}<b>{{ oneYearAgoSpiritName }}</b>{{ t('oneyear_banner_post') }}</span>
     <button type="button" class="oneyear-banner-close" :title="t('oneyear_dismiss_title')" :aria-label="t('oneyear_dismiss_title')" @click="dismissOneYearAgoBanner"><span class="icon-chip" style="width:22px; height:22px;"><svg class="inline-icon" width="16" height="16"><use href="#i-close"/></svg></span></button>
   </div>
-
-  <!-- 📅 今日・今週・今月ダッシュボードを開くボタン -->
-  <button type="button" class="dash-entry-btn" @click="openDashboardModal">
-    <svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg> {{ t('dash_btn_title') }}
-  </button>
-
-  <!-- ═══ 🗓️ ダッシュボード（今日・今週・今月） ═══ -->
-  <div class="modal-overlay" ref="dashOverlayEl" @click.self="closeDashboardModal">
-    <div class="modal-card">
-      <button type="button" class="modal-close-btn" @click="closeDashboardModal"><svg class="inline-icon" width="16" height="16"><use href="#i-close"/></svg></button>
-      <div class="modal-title">{{ t('dash_title') }}</div>
-
-      <div ref="edbBodyEl"></div>
-
-      <div class="dash-section">
-        <p class="dash-section-label">{{ t('dash_walk_label') }}</p>
-        <div class="dash-row" v-if="hasLoggedWalkToday" style="background:rgba(52,197,89,0.08); color:var(--success-text);">
-          <span class="dash-row-icon"><svg class="inline-icon ok" width="13" height="13"><use href="#i-check"/></svg></span>
-          <span class="dash-row-text">{{ t('dash_walk_logged_pre') }}<b>{{ todayWalkLogSpiritName }}</b>{{ t('dash_walk_logged_post') }}</span>
-        </div>
-        <template v-else>
-          <p class="pf-hint" style="margin:0 0 8px;">{{ t('dash_walk_hint') }}</p>
-          <div class="preset-group">
-            <button type="button" class="btn-sm" v-for="spirit in spirits" :key="spirit.id" @click="logTodayWalk(spirit.id)">{{ spiritName(spirit) }}</button>
-          </div>
-        </template>
-        <div class="stats-grid" style="margin-top:10px;">
-          <div class="stat-box">
-            <div style="font-size: 11px; color: var(--text-gray);">{{ t('dash_walk_streak_current') }}</div>
-            <div class="stat-val" style="color: var(--accent-orange);">{{ currentWalkStreak }} <span style="font-size: 12px; font-weight: normal; color: var(--text-gray);">{{ t('calc_day_unit') }}</span></div>
-          </div>
-          <div class="stat-box">
-            <div style="font-size: 11px; color: var(--text-gray);">{{ t('dash_walk_streak_longest') }}</div>
-            <div class="stat-val" style="color: var(--accent-blue);">{{ longestWalkStreak }} <span style="font-size: 12px; font-weight: normal; color: var(--text-gray);">{{ t('calc_day_unit') }}</span></div>
-          </div>
-        </div>
-        <div style="margin-top:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" @click="showWalkCalendar = !showWalkCalendar">
-            <span style="font-size:10.5px; color:var(--text-gray); font-weight:bold;">{{ t('dash_walk_cal_toggle') }}</span>
-            <span style="font-size:10.5px; color:var(--text-gray); font-weight:bold;">{{ showWalkCalendar ? t('shared_close') : t('shared_open') }}</span>
-          </div>
-          <div v-if="showWalkCalendar">
-            <div class="walk-cal-nav-row">
-              <button type="button" class="walk-cal-nav-btn" :title="t('dash_walk_cal_prev_title')" @click="walkCalendarPrevMonth">‹</button>
-              <span class="walk-cal-month-label">{{ walkCalendarLabel }}</span>
-              <button type="button" class="walk-cal-nav-btn" :title="t('dash_walk_cal_next_title')" @click="walkCalendarNextMonth">›</button>
-            </div>
-            <div class="walk-cal-grid">
-              <div v-for="dow in walkCalendarDowLabels" :key="'dow'+dow" class="walk-cal-dow">{{ dow }}</div>
-              <div v-for="cell in walkCalendarDays" :key="cell.key" class="walk-cal-day" :class="{ 'is-padding': cell.isPadding, 'has-log': cell.hasLog, 'is-today': cell.isToday }">{{ cell.isPadding ? '' : cell.day }}</div>
-            </div>
-          </div>
-        </div>
-        <div v-if="walkLog.length" style="margin-top:10px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; cursor:pointer;" @click="showWalkHistory = !showWalkHistory">
-            <span style="font-size:10.5px; color:var(--text-gray); font-weight:bold;">{{ t('dash_walk_history_toggle', { n: walkLog.length }) }}</span>
-            <span style="font-size:10.5px; color:var(--text-gray); font-weight:bold;">{{ showWalkHistory ? t('shared_close') : t('shared_open') }}</span>
-          </div>
-          <div v-if="showWalkHistory" class="multi-spirit-log">
-            <div v-for="(entry, idx) in walkLogDisplay" :key="idx" class="multi-spirit-log-row">
-              <span class="msl-day">{{ entry.date }}</span>
-              <span><svg class="inline-icon" width="11" height="11"><use href="#cp-i-footprint"/></svg> {{ entry.spiritNameDisplay }}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
 
   <!-- 📅 連れ歩きの記録カード: 記録できているか・毎日続いているかを一目で分かるように、メイン画面に常時表示する。
        日付のマスをタップすると、過去の記録の追加・変更・削除ができる（連れ歩き日数カウンターも連動） -->
@@ -1270,8 +1193,6 @@ function buildSetup(Vue) {
        パッチをスキップし、二度と開かなくなる（実機で確認済みの不具合）。
        refを使わずclassListを直接操作すれば、Escでの外部クローズ後も
        毎回確実に'open'を付け外しできる。 ── */
-    const dashOverlayEl = ref(null);
-    const edbBodyEl = ref(null);
     const toastMessage = ref('');
     const toastVisible = ref(false);
     let toastHideTimer = null;
@@ -1993,18 +1914,6 @@ function buildSetup(Vue) {
     };
 
     /* ================================================================
-       🗓️ ダッシュボードモーダル（features/shared/event-dashboard.js をmount）
-       ================================================================ */
-    const openDashboardModal = () => {
-      if (dashOverlayEl.value) dashOverlayEl.value.classList.add('open');
-      nextTick(() => { if (edbBodyEl.value) eventDashboard.mount(edbBodyEl.value, { icsExport: true }); });
-    };
-    const closeDashboardModal = () => {
-      if (dashOverlayEl.value) dashOverlayEl.value.classList.remove('open');
-      eventDashboard.unmount();
-    };
-
-    /* ================================================================
        💾 保存・読み込み（nsKey()でプロフィール名前空間化）
        ================================================================ */
     const save = () => {
@@ -2110,7 +2019,6 @@ function buildSetup(Vue) {
       linkAlive = false;
       if (seasonCountdownTimer) clearInterval(seasonCountdownTimer);
       clearTimeout(toastHideTimer);
-      eventDashboard.unmount();
     });
     watch([activeIndex, spirits, hasSeasonPass, ownedCandles, estimatedDailyCandles, walkLog, sharedNotes], () => { save(); }, { deep: true });
 
@@ -2135,7 +2043,6 @@ function buildSetup(Vue) {
       walkHeatmap, walkEditDate, walkEditEntry, walkEditSpiritName, walkEditLabel, openWalkEdit, setWalkLogFor, removeWalkLogFor,
       showOneYearAgoBanner, oneYearAgoSpiritName, dismissOneYearAgoBanner,
       spiritForecasts, grandTotalCandles, getForecastIconId, forecastEtaText,
-      dashOverlayEl, openDashboardModal, closeDashboardModal, edbBodyEl,
       toastMessage, toastVisible,
     };
   };
@@ -2164,6 +2071,5 @@ export async function mount(container /* , sub */) {
 
 export function unmount() {
   mountToken++;
-  eventDashboard.unmount();
   if (app) { app.unmount(); app = null; }
 }

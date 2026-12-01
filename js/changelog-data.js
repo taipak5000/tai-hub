@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.01',
+    title: { ja: '精霊同行ツールをすっきり', en: 'A tidier Spirit Companion Tool' },
+    date: '2026-12-01',
+    items: [
+      { type: 'remove', ja: '精霊同行ツールの上にあった「今日・今週・今月ダッシュボード」のボタンをなくしました。今日・今週・今月の予定は、下のドック（ワイド画面では右端のパネル）のダッシュボードで見られます。連れ歩きの記録は、これまでどおりメイン画面の「連れ歩きの記録」カードでつけられます。', en: 'Removed the "Today / This Week / This Month Dashboard" button from the Spirit Companion Tool. The schedule is still available from the dashboard in the dock (or the right-side panel on wide screens), and walks are still logged on the "Walk log" card on the main screen.', route: 'companion' },
+    ],
+  },
+  {
     version: '2026.11.30.9',
     title: { ja: '楽譜づくりをコントローラーで演奏・入力、苦手なマスの練習', en: 'Controller play and weak-spot practice in the Sheet Music Maker' },
     date: '2026-11-30',

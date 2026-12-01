@@ -1380,20 +1380,6 @@
         @media (prefers-reduced-motion: reduce) {.companion-view *, .companion-view *::before, .companion-view *::after{ animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }.companion-view .pf-modal-overlay.is-visible{ animation: iosFade 200ms ease !important; animation-duration: 200ms !important; }.companion-view .pf-modal-card{ animation: none !important; transform: none !important; }
         }
 
-        /* 🩹 「今日・今週・今月」ダッシュボードを開くボタン。CSSが未定義だった
-           ため、border/backgroundにブラウザ既定値が乗ったまま無地の<button>
-           として表示されていた(tai-hub/CLAUDE.mdのborder未リセット系の不具合と
-           同種)。wings-view.js の .wg-dash-trigger-btn と同じ見た目を、
-           companionのトークン(--card-bg/--border-color)で再現する。 */
-        .companion-view .dash-entry-btn {
-          width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
-          background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px;
-          padding: 11px; font-size: 13.5px; font-weight: 700; color: var(--text-color); cursor: pointer;
-          font-family: inherit; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04);
-          margin-bottom: 14px; transition: background-color 0.15s;
-        }
-        .companion-view .dash-entry-btn:active { transform: scale(0.98); }
-
 /* 📅 連れ歩きの記録カード（メイン画面の草グラフ＋過去の記録の編集） */
 .companion-view .wr-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 14px; padding: 14px 16px; margin: 0 0 14px; }
 .companion-view .wr-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
