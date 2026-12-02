@@ -395,7 +395,7 @@ function getUpcomingRevisits() {
   const items = [];
   REVISIT_DATA.forEach((s) => {
     s.visits.forEach((v) => {
-      if (v.type !== 'SV') return;
+      if (v.type !== 'SV' && v.type !== 'TS') return; // 旅の精霊は終了日を書いた来訪だけ（過去の分は endDate: null）
       if (!v.endDate) return;
       if (v.endDate < todayStr) return;
       items.push({ spirit: s, visit: v, ongoing: v.date <= todayStr });

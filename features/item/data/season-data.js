@@ -72,21 +72,21 @@ export const REVISIT_SPIRIT_SCHEDULES = [
     // 2週間おきに4日間だけ来る旅の精霊の再訪周期。来訪ごとに違う精霊が来るため、
     // 入れ替わるたびにitemsとanchorStart/anchorEndを直近の実際の来訪に合わせて更新する
     // （intervalDaysは周期そのものなので変更不要）。
-    // 次の来訪(日本時間 2026-11-19 17:00〜11-23 16:59)は「思慮深き座長」の予想（11/18(水)に確定予定。外れたら差し替える）。
-    // items は精霊ツリーでキャンドルで買えるアイテム（mask_024＝マスク, portable_item_013＝シロフォン, cape_033＝ケープ）。
-    // その前(11-05〜11-09)は「ぽんぽんする若者」(head_accessory_001＝イヤーマフ, portable_item_012＝ウクレレ)。
+    // 次の来訪(日本時間 2026-12-03 17:00〜12-07 16:59)は「ダブルタッチの光採取者」（12/2に確定）。
+    // items は精霊ツリーでキャンドルで買えるアイテム（mask_012＝マスク, hairstyle_045＝ヘアスタイル, portable_item_008＝フルート）。
+    // その前(11-19〜11-23)は「思慮深き座長」(mask_024＝マスク, portable_item_013＝シロフォン, cape_033＝ケープ)。
     // 🕐 夏時間が11/1に終わったので、日本時間では17:00始まり・16:59終わり。太平洋時間（-08:00）の0:00〜23:59:59で書いておくと、
     //    3月に夏時間へ戻った後の周期も自動で16:00始まりに戻る（周期は太平洋時間の壁時計で数えるため）。
     // spiritJa/spiritEn はお知らせ（js/notices.js）が「待っている精霊」と照らし合わせるのに使う。精霊が入れ替わったら一緒に更新する
-    spiritJa: '思慮深き座長',
-    spiritEn: 'Thoughtful Director',
+    spiritJa: 'ダブルタッチの光採取者',
+    spiritEn: 'Doublefive Light Catcher',
     items: [
-      { catKey: 'mask', id: 'mask_024' },
-      { catKey: 'portable_item', id: 'portable_item_013' },
-      { catKey: 'cape', id: 'cape_033' },
+      { catKey: 'mask', id: 'mask_012' },
+      { catKey: 'hairstyle', id: 'hairstyle_045' },
+      { catKey: 'portable_item', id: 'portable_item_008' },
     ],
-    anchorStart: '2026-11-19T00:00:00-08:00', // 日本時間 2026/11/19 17:00
-    anchorEnd: '2026-11-22T23:59:59-08:00',   // 日本時間 2026/11/23 16:59:59
+    anchorStart: '2026-12-03T00:00:00-08:00', // 日本時間 2026/12/3 17:00
+    anchorEnd: '2026-12-06T23:59:59-08:00',   // 日本時間 2026/12/7 16:59:59
     intervalDays: 14,
   },
   {

@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.02',
-    title: { ja: '再訪精霊データベースの「待っている」を修正', en: 'Fixed "Waiting" in the Returning Spirits Database' },
+    version: '2026.12.02.2',
+    title: { ja: '次の旅の精霊はダブルタッチの光採取者', en: 'Next Traveling Spirit: Doublefive Light Catcher' },
     date: '2026-12-02',
     items: [
+      { type: 'improve', ja: '次の旅の精霊（日本時間 12/3 17:00〜12/7 16:59）が「ダブルタッチの光採取者」に確定したので、「最有力候補」から確定の予定に変えました。再訪精霊データベースの「進行中・次回の特別来訪」に出し、お知らせ・ダッシュボード・「待っている」の知らせも、この精霊とアイテム（マスク・ヘアスタイル・フルート）に合わせています。', en: 'The next Traveling Spirit (Dec 3–7, JST) is confirmed as the Doublefive Light Catcher, so it is no longer marked as a prediction. It appears under "Ongoing & upcoming special visits" in the Returning Spirits Database, and notices, the dashboard and "Waiting" alerts now use this spirit and its items (mask, hair and flute).', route: 'tai-revisit' },
       { type: 'fix', ja: '再訪精霊データベースを開き直した後、「待っている」を押すと印は付くのに保存されず、もう一度押さないと決まらないことがあったのを直しました。ほかのツールでも、開き直した後に1回のタップが2回分に数えられることがあったのをあわせて直しています。', en: 'Fixed an issue where, after reopening the Returning Spirits Database, tapping "Waiting" showed the mark but did not save it until you tapped again. Other tools that could count one tap twice after being reopened are fixed too.', route: 'tai-revisit' },
     ],
   },
