@@ -447,7 +447,7 @@ function renderUpcomingRevisits() {
             <span class="spirit-badge area">${escapeHtml(areaLabel(s.area))}</span>
           </div>
           ${spiritItemsHtml(s.nameEn)}
-          <div class="visit-list"><span class="visit-chip ${predicted ? 'predicted' : 'sv'}">${dateLabel}</span></div>
+          <div class="visit-list"><span class="visit-chip ${predicted ? 'predicted' : (v.type === 'SV' ? 'sv' : '')}">${dateLabel}</span></div>
           ${note}
           ${treeSlotHtml(s.nameJa)}
         </div>
