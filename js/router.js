@@ -56,7 +56,12 @@ function applyRoute() {
   if (currentEntry && currentEntry !== entry && typeof currentEntry.unmount === 'function') {
     currentEntry.unmount();
   }
-  appRoot.innerHTML = '';
+  // ツールを描く外枠（#route-root）は、画面を切り替えるたびに新しい空の要素に取り替える。
+  // ツールが外枠そのものに付けた処理（addEventListener）は innerHTML='' では消えず、開き直すたびに重なって
+  // 1回のタップで2回動く不具合になっていた（再訪精霊データベースの「待っている」など。2026-12-02）
+  const fresh = appRoot.cloneNode(false); // 子要素も処理も写さない（id・classだけ）
+  appRoot.replaceWith(fresh);
+  appRoot = fresh;
   updateSiteFooter(toolKey); // 共通フッターの参考リンクをこのツールのものにする（ページごとに変わるツールはmount後に差し替える）
   entry.mount(appRoot, sub);
   currentEntry = entry;

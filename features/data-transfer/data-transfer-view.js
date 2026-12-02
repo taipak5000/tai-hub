@@ -97,8 +97,8 @@ export function mount(container, sub) {
 }
 
 export function unmount() {
-  // container-scoped リスナー（wireEvents内）はrouterがinnerHTML=''でDOMごと
-  // 破棄するため個別removeは不要。document/window直付けのリスナーは持たない。
+  // container に付けたリスナー（wireEvents内）は、router が画面の切り替えごとに container（#route-root）を
+  // 新しい要素に取り替えるので個別removeは不要（2026-12-02〜）。document/window直付けのリスナーは持たない。
   containerEl = null;
   els = {};
 }

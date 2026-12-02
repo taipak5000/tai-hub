@@ -145,6 +145,15 @@ export function initSiteFooter(el, routeRoot) {
     placeFooter();
   }
 }
+// ルーターは画面を切り替えるたびに #route-root を新しい要素に取り替える（router.js）。見張る相手も取り替える
+function followRouteRoot() {
+  const el = document.getElementById('route-root');
+  if (!el || el === routeRootEl || !rootObserver) return;
+  routeRootEl = el;
+  rootObserver.disconnect();
+  rootObserver.observe(routeRootEl, { childList: true });
+  placeFooter();
+}
 
 /* 今のツールの一番外側の要素（Vue のツールは Vue が描く要素） */
 function findHost() {
@@ -173,6 +182,7 @@ function placeFooter() {
 
 /** ルートが変わった時（js/router.js）。そのツールの参考リンクに差し替える */
 export function updateSiteFooter(toolKey) {
+  followRouteRoot();
   lang = MULTI_LANG_TOOLS.includes(toolKey) ? RAW_LANG : CURRENT_LANG;
   currentRefs = FOOTER_REFS[toolKey] || null;
   render();

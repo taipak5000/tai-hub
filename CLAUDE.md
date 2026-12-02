@@ -110,7 +110,7 @@ const landingPoint = currentY + project(v);
 
 - フッターは全ツールで1つ（`index.html`の`#site-footer`）。並びは「非公式ファンサイトである旨 → 作成・ご意見（@Skyzztai ／ リクエストフォーム ／ マシュマロ）
   → ツール固有の注記 → 参考・画像引用元 → 設定・クレジット・プライバシーポリシー」。**ツールの中に自前のフッターを書かない**。
-- ツールは`#app-root`の中の`#route-root`に描く（`router.js`）。フッターは各ツールの一番外側の要素（Vueのツールはその内側の要素）の末尾へ移して表示し、
+- ツールは`#app-root`の中の`#route-root`に描く（`router.js`）。`#route-root`は画面を切り替えるたびに新しい空の要素に取り替える（ツールが外枠に付けたリスナーが残って重なり、1回のタップが2回動く不具合があったため）。ツールは`#route-root`を変数に持ち続けず、`mount()`で受け取った要素を使う。フッターは各ツールの一番外側の要素（Vueのツールはその内側の要素）の末尾へ移して表示し、
   ツールが描き直して外れたら`MutationObserver`で付け直す。ツールの背景の上に出るので境目ができず、文字色はツールの文字色を受け継ぐ（`css/chrome.css`の`#site-footer`）。
 - ツール固有の参考リンク・注記は`FOOTER_REFS`（ルート名がキー）に足す。ページごとに変わるもの（アイテム所持管理）は表示した時に`setSiteFooterRefs()`で差し替える
   （`features/item/item-footer.js`の`REFS`）。繁中・韓は精霊同行ツールだけ（`MULTI_LANG_TOOLS`）。

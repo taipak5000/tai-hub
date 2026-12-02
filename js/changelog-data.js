@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.02',
+    title: { ja: '再訪精霊データベースの「待っている」を修正', en: 'Fixed "Waiting" in the Returning Spirits Database' },
+    date: '2026-12-02',
+    items: [
+      { type: 'fix', ja: '再訪精霊データベースを開き直した後、「待っている」を押すと印は付くのに保存されず、もう一度押さないと決まらないことがあったのを直しました。ほかのツールでも、開き直した後に1回のタップが2回分に数えられることがあったのをあわせて直しています。', en: 'Fixed an issue where, after reopening the Returning Spirits Database, tapping "Waiting" showed the mark but did not save it until you tapped again. Other tools that could count one tap twice after being reopened are fixed too.', route: 'tai-revisit' },
+    ],
+  },
+  {
     version: '2026.12.01',
     title: { ja: '精霊同行ツールをすっきり', en: 'A tidier Spirit Companion Tool' },
     date: '2026-12-01',
