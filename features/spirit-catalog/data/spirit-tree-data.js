@@ -77,6 +77,12 @@
 //   name-based guess), present for 466/508 Emote nodes. Use this to sync
 //   node unlocks with emote's emoteOwned_v1 (per-emote array of owned
 //   level numbers) storage.
+// - 2026-12-03: 案内人（Guide）27人のツリーを、アップデート後の3列のクエストツリーに差し替えた
+//   （出典: 英語版 Sky Wiki 各案内人のページの Quest Tree。行は下から上へクエスト番号が上がる）。
+//   tiersIndependent:true ＝ 段が別々の木（前の段を待たない）、gridCols:3 ＝ 列の位置（col 0=左・1=中・2=右）を保って並べる、
+//   tierLabels ＝ 段の名前。段は 2=クエストツリー・1=シーズンパスのツリー（wiki の Friendship Tree、下から順）・
+//   0=季節の間だけの品（今のツリーに無い品。所持の連動のため残す）。row は 0 が一番上。
+//   今までのノードは guid を変えずに移した（解放の記録が残る）。wiki に無いワープと、今のツリーに無いクエストは外した。
 export const SPIRIT_TREE_DATA = [
     {
         "guid":  "os6ryCdFZ5",
@@ -7037,248 +7043,237 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "cr2m1Ibgsl"
     },
     {
-        "guid":  "WFqMqmjVv9",
-        "name":  "Abyss Guide",
-        "type":  "Guide",
-        "season":  "Season of Abyss",
-        "seasonOrderIndex":  0,
-        "area":  "Treasure Reef",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/e/e0/SOAbyss-Abyss-Guide.png",
-        "treeGuid":  "xz8rpLZQmm",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  15,
-        "nodes":  [
-                      {
-                          "guid":  "xns82LP3Gt",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "q_hFj239P3",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "D1l-W0GLwh",
-                          "n":  "TeAhpF5l2v",
-                          "ne":  "pqRQRiMp67",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "pqRQRiMp67",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Ya2cCEllDX",
-                          "itemName":  "Abyss Ultimate Pendant",
-                          "itemNameJa":  "深淵のペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "TOO3VxqYRZ",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_012"
-                      },
-                      {
-                          "guid":  "TOO3VxqYRZ",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "rfwNbdvXQz",
-                          "itemName":  "Abyss Ultimate Face Accessory",
-                          "itemNameJa":  "深淵の究極ヘッドアクセサリー",
-                          "itemType":  "HeadAccessory",
-                          "nw":  null,
-                          "n":  "MSoJcvKCKg",
-                          "ne":  null,
-                          "itemCatKey":  "head_accessory",
-                          "itemCostId":  "head_accessory_004"
-                      },
-                      {
-                          "guid":  "MSoJcvKCKg",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "8Oy0j-LGR_",
-                          "itemName":  "Abyss Ultimate Cape",
-                          "itemNameJa":  "深淵の究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "_3YV2lzNDS",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_063"
-                      },
-                      {
-                          "guid":  "_3YV2lzNDS",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "zYUN2fkYOQ",
-                          "itemName":  "Abyss Ultimate Mask",
-                          "itemNameJa":  "深淵の究極　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_051"
-                      },
-                      {
-                          "guid":  "TeAhpF5l2v",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WmIBNGUBOM",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "IrEYl3nQiT",
-                          "n":  "ZzEAcE0gLh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ZzEAcE0gLh",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "UDBLLL_RkX",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "amT_A5iWDG",
-                          "n":  "eDkxmL9TKF",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "eDkxmL9TKF",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "0p1PuMa1qF",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "rhGOSjJ-nB",
-                          "n":  "PZfpILbiTu",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PZfpILbiTu",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "emplzik5B0",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "e9NqD94Wf-",
-                          "n":  "Km3r0EnaFQ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Km3r0EnaFQ",
-                          "cost":  {
-                                       "c":  48
-                                   },
-                          "itemGuid":  "P2xV7cdviC",
-                          "itemName":  "Abyss Guide Mask",
-                          "itemNameJa":  "深淵の案内人　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_052"
-                      },
-                      {
-                          "guid":  "e9NqD94Wf-",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BxgvIhtAAa",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rhGOSjJ-nB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "4UDGOyQjbU",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "amT_A5iWDG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "UjRuSPnN7Y",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "IrEYl3nQiT",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "6U8e52uY26",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "D1l-W0GLwh",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "6xObJRMVCx",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "深淵の季節の案内人",
-        "rootNodeGuid":  "xns82LP3Gt"
+        "guid": "WFqMqmjVv9",
+        "name": "Abyss Guide",
+        "type": "Guide",
+        "season": "Season of Abyss",
+        "seasonOrderIndex": 0,
+        "area": "Treasure Reef",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/e/e0/SOAbyss-Abyss-Guide.png",
+        "treeGuid": "xz8rpLZQmm",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 15,
+        "nodes": [
+            {
+                "guid": "xns82LP3Gt",
+                "cost": {},
+                "itemGuid": "q_hFj239P3",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "TeAhpF5l2v",
+                "cost": {},
+                "itemGuid": "WmIBNGUBOM",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "e9NqD94Wf-",
+                "cost": {},
+                "itemGuid": "BxgvIhtAAa",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "ZzEAcE0gLh",
+                "cost": {},
+                "itemGuid": "UDBLLL_RkX",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "rhGOSjJ-nB",
+                "cost": {},
+                "itemGuid": "4UDGOyQjbU",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "eDkxmL9TKF",
+                "cost": {},
+                "itemGuid": "0p1PuMa1qF",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "amT_A5iWDG",
+                "cost": {},
+                "itemGuid": "UjRuSPnN7Y",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "IrEYl3nQiT",
+                "cost": {},
+                "itemGuid": "6U8e52uY26",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "PZfpILbiTu",
+                "cost": {},
+                "itemGuid": "emplzik5B0",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Km3r0EnaFQ",
+                "cost": {
+                    "c": 48
+                },
+                "itemGuid": "P2xV7cdviC",
+                "itemName": "Abyss Guide Mask",
+                "itemNameJa": "深淵の案内人　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_052",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "D1l-W0GLwh",
+                "cost": {},
+                "itemGuid": "6xObJRMVCx",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "pqRQRiMp67",
+                "cost": {},
+                "itemGuid": "Ya2cCEllDX",
+                "itemName": "Abyss Ultimate Pendant",
+                "itemNameJa": "深淵のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_012",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "TOO3VxqYRZ",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "rfwNbdvXQz",
+                "itemName": "Abyss Ultimate Face Accessory",
+                "itemNameJa": "深淵の究極ヘッドアクセサリー",
+                "itemType": "HeadAccessory",
+                "itemCatKey": "head_accessory",
+                "itemCostId": "head_accessory_004",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "MSoJcvKCKg",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "8Oy0j-LGR_",
+                "itemName": "Abyss Ultimate Cape",
+                "itemNameJa": "深淵の究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_063",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "_3YV2lzNDS",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "zYUN2fkYOQ",
+                "itemName": "Abyss Ultimate Mask",
+                "itemNameJa": "深淵の究極　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_051",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "深淵の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "4gwH1Tn9he",
@@ -8124,353 +8119,349 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "cpwvdVEzKN",
-        "name":  "Assembly Guide",
-        "type":  "Guide",
-        "season":  "Season of Assembly",
-        "seasonOrderIndex":  0,
-        "area":  "The Treehouse",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/63/Assembly-Guide-Spirit.png",
-        "treeGuid":  "FvRPGlaPpW",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  22,
-        "nodes":  [
-                      {
-                          "guid":  "dBH2AWEdO9",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "srvkkR75YW",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "KVqudTeVQ7",
-                          "n":  "MmSP3pMVsf",
-                          "ne":  "fYkmpZNwi6",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "fYkmpZNwi6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Hfu-dI_t7e",
-                          "itemName":  "Assembly Ultimate Pendant",
-                          "itemNameJa":  null,
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "rYnGpAsHAN",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_009"
-                      },
-                      {
-                          "guid":  "rYnGpAsHAN",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "bOx0bcbPix",
-                          "itemName":  "Assembly Ultimate Mask",
-                          "itemNameJa":  null,
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  "A4Dkmob6-c",
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_040"
-                      },
-                      {
-                          "guid":  "A4Dkmob6-c",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "_qNmWZx0rp",
-                          "itemName":  "Assembly Ultimate Hair",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "lekFrRUyKi",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_071"
-                      },
-                      {
-                          "guid":  "lekFrRUyKi",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "B59f4_ru60",
-                          "itemName":  "Assembly Ultimate Bugle",
-                          "itemNameJa":  "大樹の究極ラッパ",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  "Ji2B6vFsuJ",
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_019"
-                      },
-                      {
-                          "guid":  "Ji2B6vFsuJ",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "ZdKPdWs2xL",
-                          "itemName":  "Assembly Ultimate Cape",
-                          "itemNameJa":  null,
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_049"
-                      },
-                      {
-                          "guid":  "MmSP3pMVsf",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tppcnxBORd",
-                          "itemName":  "High Five",
-                          "itemNameJa":  "ハイタッチ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "5k-OCX0qb0",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5k-OCX0qb0",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "lT9zT9m0fm",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "ggKjjBGZky",
-                          "n":  "o-kNUz8Zos",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "o-kNUz8Zos",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "zvNA-aFO_N",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "vsgFsnH6Q2",
-                          "n":  "dRS0xEgAnc",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "dRS0xEgAnc",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WT4sxsdjxU",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "InspZWtIlI",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "InspZWtIlI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "W1uCIbviNd",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "iux67QpUTH",
-                          "n":  "vEsaLxhWmE",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vEsaLxhWmE",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "kUyRgMkRv4",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "PCqN50fMRq",
-                          "n":  "cbHbX3Ei9B",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "cbHbX3Ei9B",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "fp3sCcGPDT",
-                          "itemName":  "Double-Five",
-                          "itemNameJa":  "ダブルタッチ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "JMrcrQ3-lU",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "JMrcrQ3-lU",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iJ4O7SASJW",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  "89NgpQUrsx",
-                          "n":  "P2yh773_w5",
-                          "ne":  "ANiCuPzBh9",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ANiCuPzBh9",
-                          "cost":  {
-                                       "c":  30
-                                   },
-                          "itemGuid":  "3R6A1mzG6f",
-                          "itemName":  "Assembly Bookcase",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_010"
-                      },
-                      {
-                          "guid":  "P2yh773_w5",
-                          "cost":  {
-                                       "h":  24
-                                   },
-                          "itemGuid":  "laiUQayJhD",
-                          "itemName":  "Assembly Tent",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_013"
-                      },
-                      {
-                          "guid":  "89NgpQUrsx",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "eN9vWXxnX-",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PCqN50fMRq",
-                          "cost":  {
-                                       "h":  12
-                                   },
-                          "itemGuid":  "PPtPoGemsA",
-                          "itemName":  "Assembly Brazier",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_009"
-                      },
-                      {
-                          "guid":  "iux67QpUTH",
-                          "cost":  {
-                                       "c":  8
-                                   },
-                          "itemGuid":  "J8C4DuO7Du",
-                          "itemName":  "Assembly Jar",
-                          "itemNameJa":  null,
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_010"
-                      },
-                      {
-                          "guid":  "vsgFsnH6Q2",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "KO47yNy6pk",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ggKjjBGZky",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "BUJZPtO4HN",
-                          "itemName":  "Assembly Pillow",
-                          "itemNameJa":  null,
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_011"
-                      },
-                      {
-                          "guid":  "KVqudTeVQ7",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "sQkVBP30nf",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "大樹に集う季節の案内人",
-        "rootNodeGuid":  "dBH2AWEdO9"
+        "guid": "cpwvdVEzKN",
+        "name": "Assembly Guide",
+        "type": "Guide",
+        "season": "Season of Assembly",
+        "seasonOrderIndex": 0,
+        "area": "The Treehouse",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/63/Assembly-Guide-Spirit.png",
+        "treeGuid": "FvRPGlaPpW",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 23,
+        "nodes": [
+            {
+                "guid": "dBH2AWEdO9",
+                "cost": {},
+                "itemGuid": "srvkkR75YW",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "_3OQrokMO7",
+                "cost": {},
+                "itemGuid": "qqbIr5W31x",
+                "itemName": "Magic",
+                "itemNameJa": "魔法",
+                "itemType": "Special",
+                "tier": 2,
+                "row": 7,
+                "col": 2
+            },
+            {
+                "guid": "5k-OCX0qb0",
+                "cost": {},
+                "itemGuid": "lT9zT9m0fm",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "MmSP3pMVsf",
+                "cost": {},
+                "itemGuid": "tppcnxBORd",
+                "itemName": "High Five",
+                "itemNameJa": "ハイタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 1
+            },
+            {
+                "guid": "ggKjjBGZky",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "BUJZPtO4HN",
+                "itemName": "Assembly Pillow",
+                "itemNameJa": null,
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_011",
+                "tier": 2,
+                "row": 6,
+                "col": 2
+            },
+            {
+                "guid": "89NgpQUrsx",
+                "cost": {},
+                "itemGuid": "eN9vWXxnX-",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "o-kNUz8Zos",
+                "cost": {},
+                "itemGuid": "zvNA-aFO_N",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "dRS0xEgAnc",
+                "cost": {},
+                "itemGuid": "WT4sxsdjxU",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "vsgFsnH6Q2",
+                "cost": {},
+                "itemGuid": "KO47yNy6pk",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "InspZWtIlI",
+                "cost": {},
+                "itemGuid": "W1uCIbviNd",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "iux67QpUTH",
+                "cost": {
+                    "c": 8
+                },
+                "itemGuid": "J8C4DuO7Du",
+                "itemName": "Assembly Jar",
+                "itemNameJa": null,
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_010",
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "vEsaLxhWmE",
+                "cost": {},
+                "itemGuid": "kUyRgMkRv4",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "cbHbX3Ei9B",
+                "cost": {},
+                "itemGuid": "fp3sCcGPDT",
+                "itemName": "Double-Five",
+                "itemNameJa": "ダブルタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "PCqN50fMRq",
+                "cost": {
+                    "h": 12
+                },
+                "itemGuid": "PPtPoGemsA",
+                "itemName": "Assembly Brazier",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_009",
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "P2yh773_w5",
+                "cost": {
+                    "h": 24
+                },
+                "itemGuid": "laiUQayJhD",
+                "itemName": "Assembly Tent",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_013",
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "JMrcrQ3-lU",
+                "cost": {},
+                "itemGuid": "iJ4O7SASJW",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "ANiCuPzBh9",
+                "cost": {
+                    "c": 30
+                },
+                "itemGuid": "3R6A1mzG6f",
+                "itemName": "Assembly Bookcase",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_010",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "KVqudTeVQ7",
+                "cost": {},
+                "itemGuid": "sQkVBP30nf",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "fYkmpZNwi6",
+                "cost": {},
+                "itemGuid": "Hfu-dI_t7e",
+                "itemName": "Assembly Ultimate Pendant",
+                "itemNameJa": null,
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_009",
+                "tier": 1,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "rYnGpAsHAN",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "bOx0bcbPix",
+                "itemName": "Assembly Ultimate Mask",
+                "itemNameJa": null,
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_040",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "A4Dkmob6-c",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "_qNmWZx0rp",
+                "itemName": "Assembly Ultimate Hair",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_071",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "lekFrRUyKi",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "B59f4_ru60",
+                "itemName": "Assembly Ultimate Bugle",
+                "itemNameJa": "大樹の究極ラッパ",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_019",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "Ji2B6vFsuJ",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "ZdKPdWs2xL",
+                "itemName": "Assembly Ultimate Cape",
+                "itemNameJa": null,
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_049",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "大樹に集う季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "94UEgV7ic1",
@@ -9655,452 +9646,432 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "0vZERa0V2K"
     },
     {
-        "guid":  "OaAUJHNIjE",
-        "name":  "AURORA Guide",
-        "type":  "Guide",
-        "season":  "Season of AURORA",
-        "seasonOrderIndex":  0,
-        "area":  "The Coliseum",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/62/SoAurora-Seasonal-guide.png",
-        "treeGuid":  "P1nzgnNVFT",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  27,
-        "nodes":  [
-                      {
-                          "guid":  "NlJnO3uHyG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "YXvxchiY37",
-                          "itemName":  "AURORA Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "Y88dgRuvKn",
-                          "ne":  "uvjAFdghAX",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "uvjAFdghAX",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "JCRIpETL35",
-                          "itemName":  "AURORA Ultimate Pendant",
-                          "itemNameJa":  "AURORAのペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "pDWQme751I",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_015"
-                      },
-                      {
-                          "guid":  "pDWQme751I",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "Gon7mR-WVa",
-                          "itemName":  "AURORA Ultimate Hair",
-                          "itemNameJa":  "AURORAの究極ヘア",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "caXDPylsfl",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_103"
-                      },
-                      {
-                          "guid":  "caXDPylsfl",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "kr95Zsf1Cs",
-                          "itemName":  "AURORA Ultimate Outfit",
-                          "itemNameJa":  "AURORAの究極　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  "VmydFPHMOG",
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_015"
-                      },
-                      {
-                          "guid":  "VmydFPHMOG",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "Gp3p9OdxMA",
-                          "itemName":  "AURORA Ultimate Cape",
-                          "itemNameJa":  "AURORAの究極のケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_077"
-                      },
-                      {
-                          "guid":  "Y88dgRuvKn",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "0vCi-aJZlj",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "x-UTXoKjbT",
-                          "n":  "qGCGoowulK",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qGCGoowulK",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iZ1lQxrYIi",
-                          "itemName":  "Silent Clap",
-                          "itemNameJa":  "サイレント拍手",
-                          "itemType":  "Emote",
-                          "nw":  "XgfMGuxq0E",
-                          "n":  "veie6FnVuN",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_088",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "veie6FnVuN",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "hwdDrpL-K5",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "gHejaClz1U",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "gHejaClz1U",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "uEYrMRIKMS",
-                          "itemName":  "Conduct",
-                          "itemNameJa":  "指揮",
-                          "itemType":  "Emote",
-                          "nw":  "Zph3RIk7Su",
-                          "n":  "36Q_ELFpNX",
-                          "ne":  "f32HNPZ1IR",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_087",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "f32HNPZ1IR",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "WaJAeLkow7",
-                          "itemName":  "Conduct",
-                          "itemNameJa":  "指揮",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "eMCH9as63S",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_087",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "eMCH9as63S",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "KhbsMGJgui",
-                          "itemName":  "Conduct",
-                          "itemNameJa":  "指揮",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_087",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "36Q_ELFpNX",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "GL-0kVxHfU",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "_7_oCjYRa0",
-                          "n":  "ID_BPAMeyd",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ID_BPAMeyd",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "uSlZPzJdDo",
-                          "itemName":  "Skipping",
-                          "itemNameJa":  "スキップ",
-                          "itemType":  "Emote",
-                          "nw":  "shfLcrv-Ob",
-                          "n":  "MayY839V9U",
-                          "ne":  "OIIjkpk_yW",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_089",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "OIIjkpk_yW",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "AR3AyfDRZu",
-                          "itemName":  "Skipping",
-                          "itemNameJa":  "スキップ",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "W0uc6SOBOe",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_089",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "W0uc6SOBOe",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "qKwEFLirdj",
-                          "itemName":  "Skipping",
-                          "itemNameJa":  "スキップ",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_089",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "MayY839V9U",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "KJ846bsf8j",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "U59X95fCiO",
-                          "n":  "P8HDax8m7Q",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "P8HDax8m7Q",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "a1zSVQ8GlN",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "U8tAk12n_V",
-                          "n":  "q4ec0pxmQD",
-                          "ne":  "DCm3ZMc7rZ",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "DCm3ZMc7rZ",
-                          "cost":  {
-                                       "c":  200
-                                   },
-                          "itemGuid":  "pugHKsR-io",
-                          "itemName":  "Cure for Me Outfit",
-                          "itemNameJa":  "キュア・フォー・ミー・アウトフィット",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_016"
-                      },
-                      {
-                          "guid":  "q4ec0pxmQD",
-                          "cost":  {
-                                       "c":  50
-                                   },
-                          "itemGuid":  "-66QzAlj3l",
-                          "itemName":  "Cure for Me Mask",
-                          "itemNameJa":  null,
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_065"
-                      },
-                      {
-                          "guid":  "U8tAk12n_V",
-                          "cost":  {
-                                       "c":  20
-                                   },
-                          "itemGuid":  "xed4G-_mSE",
-                          "itemName":  "Queendom",
-                          "itemNameJa":  "AURORAの声",
-                          "itemType":  "Music",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "U59X95fCiO",
-                          "cost":  {
-                                       "c":  20
-                                   },
-                          "itemGuid":  "uVFQgZBbyy",
-                          "itemName":  "Through the Eyes of a Child",
-                          "itemNameJa":  "AURORAの声",
-                          "itemType":  "Music",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "shfLcrv-Ob",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "IJUeE1lOwt",
-                          "itemName":  "Skipping",
-                          "itemNameJa":  "スキップ",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_089",
-                          "emoteLevel":  2
-                      },
-                      {
-                          "guid":  "_7_oCjYRa0",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "QmFZUU1klg",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Zph3RIk7Su",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "VdWQyivAwr",
-                          "itemName":  "Conduct",
-                          "itemNameJa":  "指揮",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_087",
-                          "emoteLevel":  2
-                      },
-                      {
-                          "guid":  "XgfMGuxq0E",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "3cRBKxvpUY",
-                          "itemName":  "Silent Clap",
-                          "itemNameJa":  "サイレント拍手",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "rkBcVFRxvv",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_088",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "rkBcVFRxvv",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "RNEBgyMjrV",
-                          "itemName":  "Silent Clap",
-                          "itemNameJa":  "サイレント拍手",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_088",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "x-UTXoKjbT",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "7L0kmOL8-h",
-                          "itemName":  "Silent Clap",
-                          "itemNameJa":  "サイレント拍手",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_088",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "AURORAの季節の案内人",
-        "rootNodeGuid":  "NlJnO3uHyG"
+        "guid": "OaAUJHNIjE",
+        "name": "AURORA Guide",
+        "type": "Guide",
+        "season": "Season of AURORA",
+        "seasonOrderIndex": 0,
+        "area": "The Coliseum",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/62/SoAurora-Seasonal-guide.png",
+        "treeGuid": "P1nzgnNVFT",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 26,
+        "nodes": [
+            {
+                "guid": "Y88dgRuvKn",
+                "cost": {},
+                "itemGuid": "0vCi-aJZlj",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 9,
+                "col": 0
+            },
+            {
+                "guid": "veie6FnVuN",
+                "cost": {},
+                "itemGuid": "hwdDrpL-K5",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 0
+            },
+            {
+                "guid": "U59X95fCiO",
+                "cost": {
+                    "c": 20
+                },
+                "itemGuid": "uVFQgZBbyy",
+                "itemName": "Through the Eyes of a Child",
+                "itemNameJa": "AURORAの声",
+                "itemType": "Music",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 1
+            },
+            {
+                "guid": "36Q_ELFpNX",
+                "cost": {},
+                "itemGuid": "GL-0kVxHfU",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "x-UTXoKjbT",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "7L0kmOL8-h",
+                "itemName": "Silent Clap",
+                "itemNameJa": "サイレント拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_088",
+                "emoteLevel": 2,
+                "tier": 2,
+                "row": 7,
+                "col": 1
+            },
+            {
+                "guid": "qGCGoowulK",
+                "cost": {},
+                "itemGuid": "iZ1lQxrYIi",
+                "itemName": "Silent Clap",
+                "itemNameJa": "サイレント拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_088",
+                "emoteLevel": 1,
+                "tier": 2,
+                "row": 7,
+                "col": 2
+            },
+            {
+                "guid": "rkBcVFRxvv",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "RNEBgyMjrV",
+                "itemName": "Silent Clap",
+                "itemNameJa": "サイレント拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_088",
+                "emoteLevel": 4,
+                "tier": 2,
+                "row": 6,
+                "col": 1
+            },
+            {
+                "guid": "XgfMGuxq0E",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "3cRBKxvpUY",
+                "itemName": "Silent Clap",
+                "itemNameJa": "サイレント拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_088",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 6,
+                "col": 2
+            },
+            {
+                "guid": "U8tAk12n_V",
+                "cost": {
+                    "c": 20
+                },
+                "itemGuid": "xed4G-_mSE",
+                "itemName": "Queendom",
+                "itemNameJa": "AURORAの声",
+                "itemType": "Music",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "MayY839V9U",
+                "cost": {},
+                "itemGuid": "KJ846bsf8j",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "gHejaClz1U",
+                "cost": {},
+                "itemGuid": "uEYrMRIKMS",
+                "itemName": "Conduct",
+                "itemNameJa": "指揮",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_087",
+                "emoteLevel": 1,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "Zph3RIk7Su",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "VdWQyivAwr",
+                "itemName": "Conduct",
+                "itemNameJa": "指揮",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_087",
+                "emoteLevel": 2,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "eMCH9as63S",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "KhbsMGJgui",
+                "itemName": "Conduct",
+                "itemNameJa": "指揮",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_087",
+                "emoteLevel": 4,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "f32HNPZ1IR",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "WaJAeLkow7",
+                "itemName": "Conduct",
+                "itemNameJa": "指揮",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_087",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "_7_oCjYRa0",
+                "cost": {},
+                "itemGuid": "QmFZUU1klg",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "P8HDax8m7Q",
+                "cost": {},
+                "itemGuid": "a1zSVQ8GlN",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "ID_BPAMeyd",
+                "cost": {},
+                "itemGuid": "uSlZPzJdDo",
+                "itemName": "Skipping",
+                "itemNameJa": "スキップ",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_089",
+                "emoteLevel": 1,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "shfLcrv-Ob",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "IJUeE1lOwt",
+                "itemName": "Skipping",
+                "itemNameJa": "スキップ",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_089",
+                "emoteLevel": 2,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "W0uc6SOBOe",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "qKwEFLirdj",
+                "itemName": "Skipping",
+                "itemNameJa": "スキップ",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_089",
+                "emoteLevel": 4,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "OIIjkpk_yW",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "AR3AyfDRZu",
+                "itemName": "Skipping",
+                "itemNameJa": "スキップ",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_089",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "uvjAFdghAX",
+                "cost": {},
+                "itemGuid": "JCRIpETL35",
+                "itemName": "AURORA Ultimate Pendant",
+                "itemNameJa": "AURORAのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_015",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "pDWQme751I",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "Gon7mR-WVa",
+                "itemName": "AURORA Ultimate Hair",
+                "itemNameJa": "AURORAの究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_103",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "caXDPylsfl",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "kr95Zsf1Cs",
+                "itemName": "AURORA Ultimate Outfit",
+                "itemNameJa": "AURORAの究極　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_015",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "VmydFPHMOG",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "Gp3p9OdxMA",
+                "itemName": "AURORA Ultimate Cape",
+                "itemNameJa": "AURORAの究極のケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_077",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "DCm3ZMc7rZ",
+                "cost": {
+                    "c": 200
+                },
+                "itemGuid": "pugHKsR-io",
+                "itemName": "Cure for Me Outfit",
+                "itemNameJa": "キュア・フォー・ミー・アウトフィット",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_016",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "q4ec0pxmQD",
+                "cost": {
+                    "c": 50
+                },
+                "itemGuid": "-66QzAlj3l",
+                "itemName": "Cure for Me Mask",
+                "itemNameJa": null,
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_065",
+                "tier": 0,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "AURORAの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "0": {
+                "ja": "季節の間だけの品",
+                "en": "Season-only items"
+            },
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "20Xw7fuZWr",
@@ -12114,346 +12085,316 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "hbXkkZbBsk",
-        "name":  "Blue Bird Guide",
-        "type":  "Guide",
-        "season":  "Season of the Blue Bird",
-        "seasonOrderIndex":  0,
-        "area":  "Blue Bird theater",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/6f/Blue-Bird-Ultimate-Guide.png",
-        "treeGuid":  "9ZMGsZeH1U",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  21,
-        "nodes":  [
-                      {
-                          "guid":  "RzXXb9widZ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Azfq9QXE-j",
-                          "itemName":  "Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "PSa1InvuFy",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PSa1InvuFy",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "21ko7YfZ3q",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "MH3rLTidMd",
-                          "n":  "gggE-xUgSU",
-                          "ne":  "2f5veSfmbE",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "2f5veSfmbE",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "n1YjbdbEKs",
-                          "itemName":  "Blue Bird Ultimate Pendant",
-                          "itemNameJa":  "青い鳥のペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "Up0rwUsuH1",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_025"
-                      },
-                      {
-                          "guid":  "Up0rwUsuH1",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "CU-pHFpqYK",
-                          "itemName":  "Blue Bird Ultimate Face Accessory",
-                          "itemNameJa":  "青い鳥の究極　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  "Xsro0z3Ycn",
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_018"
-                      },
-                      {
-                          "guid":  "Xsro0z3Ycn",
-                          "cost":  {
-                                       "sh":  3
-                                   },
-                          "itemGuid":  "1J4OD5kzBS",
-                          "itemName":  "Blue Bird Ultimate Cape",
-                          "itemNameJa":  "青い鳥の究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_108"
-                      },
-                      {
-                          "guid":  "gggE-xUgSU",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "oYKrCXABfE",
-                          "itemName":  "Cough",
-                          "itemNameJa":  "咳き込む",
-                          "itemType":  "Emote",
-                          "nw":  "FZkpaBqCMz",
-                          "n":  "EPGcRKpLYm",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_107",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "EPGcRKpLYm",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "XXqa96GPb-",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "4ZLWhKCEEl",
-                          "n":  "7jP7rLV8w3",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "7jP7rLV8w3",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "DNkorof1de",
-                          "itemName":  "Cough",
-                          "itemNameJa":  "咳き込む",
-                          "itemType":  "Emote",
-                          "nw":  "T7L-qU_idA",
-                          "n":  "JkIfAwP9AB",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_107",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "JkIfAwP9AB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "dTUONORhoP",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "IA6zkzUKRC",
-                          "n":  "mILDBQvsnr",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "mILDBQvsnr",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "N6tMLLZzXC",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "MGtepwSaTg",
-                          "n":  "poibN1xWhx",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "poibN1xWhx",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "gNld1YAW4D",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "NCVjZVkwSo",
-                          "n":  "oJ6rjbbfGa",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "oJ6rjbbfGa",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "yrnH1iDS2g",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  "xRKncXxnCs",
-                          "n":  "REgNC3sJAq",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "REgNC3sJAq",
-                          "cost":  {
-                                       "h":  18
-                                   },
-                          "itemGuid":  "nEc3TKQJST",
-                          "itemName":  "Perch Tree",
-                          "itemNameJa":  "止まり木",
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_023"
-                      },
-                      {
-                          "guid":  "xRKncXxnCs",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "Mra78XxrKT",
-                          "itemName":  "Blue Bird Call",
-                          "itemNameJa":  "青い鳥の鳴き声",
-                          "itemType":  "Call",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "NCVjZVkwSo",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "00xVeEcFGx",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "MGtepwSaTg",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "UNzV5t0pyZ",
-                          "itemName":  "Despondent Stance",
-                          "itemNameJa":  "落胆したポーズ",
-                          "itemType":  "Stance",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "IA6zkzUKRC",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tzmOxWzueh",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "T7L-qU_idA",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "aJaAlY6zrA",
-                          "itemName":  "Cough",
-                          "itemNameJa":  "咳き込む",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_107",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "4ZLWhKCEEl",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "05wSj1dyAK",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "FZkpaBqCMz",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "WNhK6M9xLz",
-                          "itemName":  "Cough",
-                          "itemNameJa":  "咳き込む",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_107",
-                          "emoteLevel":  2
-                      },
-                      {
-                          "guid":  "MH3rLTidMd",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "sJRgP2oxK6",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "青い鳥の季節の案内人",
-        "rootNodeGuid":  "RzXXb9widZ"
+        "guid": "hbXkkZbBsk",
+        "name": "Blue Bird Guide",
+        "type": "Guide",
+        "season": "Season of the Blue Bird",
+        "seasonOrderIndex": 0,
+        "area": "Blue Bird theater",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/6f/Blue-Bird-Ultimate-Guide.png",
+        "treeGuid": "9ZMGsZeH1U",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 20,
+        "nodes": [
+            {
+                "guid": "PSa1InvuFy",
+                "cost": {},
+                "itemGuid": "21ko7YfZ3q",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "EPGcRKpLYm",
+                "cost": {},
+                "itemGuid": "XXqa96GPb-",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "gggE-xUgSU",
+                "cost": {},
+                "itemGuid": "oYKrCXABfE",
+                "itemName": "Cough",
+                "itemNameJa": "咳き込む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_107",
+                "emoteLevel": 1,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "NCVjZVkwSo",
+                "cost": {},
+                "itemGuid": "00xVeEcFGx",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "JkIfAwP9AB",
+                "cost": {},
+                "itemGuid": "dTUONORhoP",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "FZkpaBqCMz",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "WNhK6M9xLz",
+                "itemName": "Cough",
+                "itemNameJa": "咳き込む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_107",
+                "emoteLevel": 2,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "IA6zkzUKRC",
+                "cost": {},
+                "itemGuid": "tzmOxWzueh",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "mILDBQvsnr",
+                "cost": {},
+                "itemGuid": "N6tMLLZzXC",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "7jP7rLV8w3",
+                "cost": {},
+                "itemGuid": "DNkorof1de",
+                "itemName": "Cough",
+                "itemNameJa": "咳き込む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_107",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "4ZLWhKCEEl",
+                "cost": {},
+                "itemGuid": "05wSj1dyAK",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "poibN1xWhx",
+                "cost": {},
+                "itemGuid": "gNld1YAW4D",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "T7L-qU_idA",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "aJaAlY6zrA",
+                "itemName": "Cough",
+                "itemNameJa": "咳き込む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_107",
+                "emoteLevel": 4,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "MGtepwSaTg",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "UNzV5t0pyZ",
+                "itemName": "Despondent Stance",
+                "itemNameJa": "落胆したポーズ",
+                "itemType": "Stance",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "MH3rLTidMd",
+                "cost": {},
+                "itemGuid": "sJRgP2oxK6",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "oJ6rjbbfGa",
+                "cost": {},
+                "itemGuid": "yrnH1iDS2g",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "xRKncXxnCs",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "Mra78XxrKT",
+                "itemName": "Blue Bird Call",
+                "itemNameJa": "青い鳥の鳴き声",
+                "itemType": "Call",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "REgNC3sJAq",
+                "cost": {
+                    "h": 18
+                },
+                "itemGuid": "nEc3TKQJST",
+                "itemName": "Perch Tree",
+                "itemNameJa": "止まり木",
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_023",
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "2f5veSfmbE",
+                "cost": {},
+                "itemGuid": "n1YjbdbEKs",
+                "itemName": "Blue Bird Ultimate Pendant",
+                "itemNameJa": "青い鳥のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_025",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "Up0rwUsuH1",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "CU-pHFpqYK",
+                "itemName": "Blue Bird Ultimate Face Accessory",
+                "itemNameJa": "青い鳥の究極　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_018",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "Xsro0z3Ycn",
+                "cost": {
+                    "sh": 3
+                },
+                "itemGuid": "1J4OD5kzBS",
+                "itemName": "Blue Bird Ultimate Cape",
+                "itemNameJa": "青い鳥の究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_108",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "青い鳥の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "2iDZqeJXTf",
@@ -13294,277 +13235,248 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "nc8Qjghjoy"
     },
     {
-        "guid":  "JGWXCmBmxi",
-        "name":  "Carnival Guide",
-        "type":  "Guide",
-        "season":  "Season of Carnival",
-        "seasonOrderIndex":  0,
-        "area":  "Wandering Carnival",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/05/Carnival-Ultimate-Guide-cutout.png",
-        "treeGuid":  "vBTjT3BmeP",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  true,
-        "nodeCount":  17,
-        "nodes":  [
-                      {
-                          "guid":  "ZQJXf88hyx",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "8BR4UCzOaB",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kybez3XHgY",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "f8A7rOODB8",
-                          "itemName":  "Wandering Carnival Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "lNLHILtVQX",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "rn-mrR3YeT",
-                          "itemName":  "Carnival Ultimate Pendant",
-                          "itemNameJa":  "カーニバルのペンダント",
-                          "itemType":  "Necklace",
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_029"
-                      },
-                      {
-                          "guid":  "7328exK2tY",
-                          "tier":  0,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "NQkQftFUgs",
-                          "itemName":  "Carnival Ultimate Hair",
-                          "itemNameJa":  "カーニバルの究極ヘア",
-                          "itemType":  "Hair",
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_139"
-                      },
-                      {
-                          "guid":  "ZAjT74eH3m",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WUasrZnveA",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "W2QSmuvsWN",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "9_k0CQ1YsG",
-                          "itemName":  "Challenge Ball Dispenser",
-                          "itemNameJa":  null,
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "RtqRuRH6fZ",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "zZUdfICRQ2",
-                          "itemName":  "Carnival Ultimate Cape",
-                          "itemNameJa":  "カーニバルの究極ケープ",
-                          "itemType":  "Cape",
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_121"
-                      },
-                      {
-                          "guid":  "XQLqNFLZBI",
-                          "tier":  1,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "2Vy0pNifOU",
-                          "itemName":  "Challenge Target",
-                          "itemNameJa":  null,
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "z-3oriexOa",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "57EO-fkbji",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "XisVC7P2Hn",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Arp_S5eGTr",
-                          "itemName":  "Challenge Token",
-                          "itemNameJa":  null,
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "mGvgBL8hpn",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cq-IJWqb7_",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "im6M6dRWq2",
-                          "tier":  3,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "O4xqaYqznq",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "nsPdlfkx6d",
-                          "tier":  3,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "MyKYmUPlXn",
-                          "itemName":  "Challenge Bounce Pad",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_116"
-                      },
-                      {
-                          "guid":  "Dql3b9ZXLY",
-                          "tier":  3,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "zgRZHjhJ7s",
-                          "itemName":  "Challenge Platform",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_117"
-                      },
-                      {
-                          "guid":  "askYc-YXUN",
-                          "tier":  4,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Q_lEEUIZr4",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "HyEQTfK7EW",
-                          "tier":  4,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-                                       "c":  26
-                                   },
-                          "itemGuid":  "3P_JhPsOhm",
-                          "itemName":  "Carnival Rhythm Bird Plush",
-                          "itemNameJa":  null,
-                          "itemType":  "Prop",
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_030"
-                      },
-                      {
-                          "guid":  "-r5lQ3ZugZ",
-                          "tier":  4,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Jp6_7kTLS2",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "カーニバルの季節の案内人"
+        "guid": "JGWXCmBmxi",
+        "name": "Carnival Guide",
+        "type": "Guide",
+        "season": "Season of Carnival",
+        "seasonOrderIndex": 0,
+        "area": "Wandering Carnival",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/05/Carnival-Ultimate-Guide-cutout.png",
+        "treeGuid": "vBTjT3BmeP",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 16,
+        "nodes": [
+            {
+                "guid": "ZQJXf88hyx",
+                "cost": {},
+                "itemGuid": "8BR4UCzOaB",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "ZAjT74eH3m",
+                "cost": {},
+                "itemGuid": "WUasrZnveA",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "W2QSmuvsWN",
+                "cost": {},
+                "itemGuid": "9_k0CQ1YsG",
+                "itemName": "Challenge Ball Dispenser",
+                "itemNameJa": null,
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "XQLqNFLZBI",
+                "cost": {},
+                "itemGuid": "2Vy0pNifOU",
+                "itemName": "Challenge Target",
+                "itemNameJa": null,
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "z-3oriexOa",
+                "cost": {},
+                "itemGuid": "57EO-fkbji",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "XisVC7P2Hn",
+                "cost": {},
+                "itemGuid": "Arp_S5eGTr",
+                "itemName": "Challenge Token",
+                "itemNameJa": null,
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "mGvgBL8hpn",
+                "cost": {},
+                "itemGuid": "cq-IJWqb7_",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "im6M6dRWq2",
+                "cost": {},
+                "itemGuid": "O4xqaYqznq",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "nsPdlfkx6d",
+                "cost": {},
+                "itemGuid": "MyKYmUPlXn",
+                "itemName": "Challenge Bounce Pad",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_116",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "Dql3b9ZXLY",
+                "cost": {},
+                "itemGuid": "zgRZHjhJ7s",
+                "itemName": "Challenge Platform",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_117",
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "askYc-YXUN",
+                "cost": {},
+                "itemGuid": "Q_lEEUIZr4",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "HyEQTfK7EW",
+                "cost": {
+                    "c": 26
+                },
+                "itemGuid": "3P_JhPsOhm",
+                "itemName": "Carnival Rhythm Bird Plush",
+                "itemNameJa": null,
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_030",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "-r5lQ3ZugZ",
+                "cost": {},
+                "itemGuid": "Jp6_7kTLS2",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "lNLHILtVQX",
+                "cost": {},
+                "itemGuid": "rn-mrR3YeT",
+                "itemName": "Carnival Ultimate Pendant",
+                "itemNameJa": "カーニバルのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_029",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "7328exK2tY",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "NQkQftFUgs",
+                "itemName": "Carnival Ultimate Hair",
+                "itemNameJa": "カーニバルの究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_139",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "RtqRuRH6fZ",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "zZUdfICRQ2",
+                "itemName": "Carnival Ultimate Cape",
+                "itemNameJa": "カーニバルの究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_121",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "カーニバルの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "-tFOmsGdoa",
@@ -14436,322 +14348,302 @@ export const SPIRIT_TREE_DATA = [
         "nameJa":  "カーニバルの旅役者"
     },
     {
-        "guid":  "qLy-B0hLER",
-        "name":  "Vase with Fifteen Sunflowers",
-        "type":  "Guide",
-        "season":  "Dear Van Gogh",
-        "seasonOrderIndex":  0,
-        "area":  "Starry Gallery",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/0f/Dear-Van-Gogh-Ultimate-guide.png",
-        "treeGuid":  "NkSfCh1o4W",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  true,
-        "nodeCount":  20,
-        "nodes":  [
-                      {
-                          "guid":  "1VyEZLTMej",
-                          "tier":  0,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "FSFieG0auQ",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "aBG5R-Wjpu",
-                          "tier":  0,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "_GHnVtEpOA",
-                          "itemName":  "Dear Van Gogh Ultimate Pendant",
-                          "itemNameJa":  "親愛なるファン・ゴッホへ　ペンダント",
-                          "itemType":  "Necklace",
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_029b"
-                      },
-                      {
-                          "guid":  "rTMkyo8ps7",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ROMpZZAmoj",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Hzwq3gNp4n",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "QtIKu1yrWz",
-                          "itemName":  "Bulb Field Painting Prop",
-                          "itemNameJa":  "オランダの花壇",
-                          "itemType":  "Prop",
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_132c"
-                      },
-                      {
-                          "guid":  "ucBnU6hQc5",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "2cm-8PvvzE",
-                          "itemName":  "Dear Van Gogh Ultimate Hair",
-                          "itemNameJa":  "親愛なるファン・ゴッホへ　究極ヘア",
-                          "itemType":  "Hair",
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_141c"
-                      },
-                      {
-                          "guid":  "h4ekoTqcZt",
-                          "tier":  1,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "qOfG2a7-e0",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ZJGMr3g6so",
-                          "tier":  1,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "79IJJygQsw",
-                          "itemName":  "Self-Portrait with Grey Felt Hat",
-                          "itemNameJa":  "灰色のフェルト帽の自画像",
-                          "itemType":  "Prop",
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_132f"
-                      },
-                      {
-                          "guid":  "en_VEKZitX",
-                          "tier":  1,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "mfoVfazSNx",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0Maj2kuS97",
-                          "tier":  1,
-                          "row":  2,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "xSiJ9g0eum",
-                          "itemName":  "Bedroom in Arles Painting Prop",
-                          "itemNameJa":  "ファン・ゴッホの寝室",
-                          "itemType":  "Prop",
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_132e"
-                      },
-                      {
-                          "guid":  "33dXqWBULr",
-                          "tier":  2,
-                          "row":  2,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cyHa3tGo0U",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "AVxM3nbZ37",
-                          "tier":  2,
-                          "row":  2,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WEh6XDpC2I",
-                          "itemName":  "Almond Blossoms Painting Prop",
-                          "itemNameJa":  "花咲くアーモンドの木の枝",
-                          "itemType":  "Prop",
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_132b"
-                      },
-                      {
-                          "guid":  "Qh9AhzqiqW",
-                          "tier":  2,
-                          "row":  2,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "LEMuAPds0I",
-                          "itemName":  "Dear Van Gogh Ultimate Cape",
-                          "itemNameJa":  "親愛なるファン・ゴッホへ　究極ケープ",
-                          "itemType":  "Cape",
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_121c"
-                      },
-                      {
-                          "guid":  "FnIHKbjcox",
-                          "tier":  2,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "_e_B0Ow2pM",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "9VsN6myvwL",
-                          "tier":  2,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-DKvcVY8de",
-                          "itemName":  "Wheatfield with Crows Painting Prop",
-                          "itemNameJa":  "カラスのいる麦畑",
-                          "itemType":  "Prop",
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_132i"
-                      },
-                      {
-                          "guid":  "rV1VNPET-F",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Z2IzvWRyeV",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "tVXCCDv6Ll",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "1wQzUDtFrC",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "36N6H1B5Wk",
-                          "tier":  3,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ltxvv3j5NL",
-                          "itemName":  "Starry Night Painting Prop",
-                          "itemNameJa":  "星月夜",
-                          "itemType":  "Prop",
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_132j"
-                      },
-                      {
-                          "guid":  "x5N0ozZYJr",
-                          "tier":  3,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "te5dxg40i2",
-                          "itemName":  "Dear Van Gogh Ultimate Teaset",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_026b"
-                      },
-                      {
-                          "guid":  "t--OeyBCT7",
-                          "tier":  3,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-                                       "c":  120
-                                   },
-                          "itemGuid":  "KwENV96jIh",
-                          "itemName":  "Easel Prop",
-                          "itemNameJa":  "イーゼル",
-                          "itemType":  "Furniture",
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_128"
-                      },
-                      {
-                          "guid":  "m_CWBnno1c",
-                          "tier":  3,
-                          "row":  2,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "jIgAsmOXcH",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "ゴッホの季節の案内人"
+        "guid": "qLy-B0hLER",
+        "name": "Vase with Fifteen Sunflowers",
+        "type": "Guide",
+        "season": "Dear Van Gogh",
+        "seasonOrderIndex": 0,
+        "area": "Starry Gallery",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/0f/Dear-Van-Gogh-Ultimate-guide.png",
+        "treeGuid": "NkSfCh1o4W",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 20,
+        "nodes": [
+            {
+                "guid": "1VyEZLTMej",
+                "cost": {},
+                "itemGuid": "FSFieG0auQ",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "rTMkyo8ps7",
+                "cost": {},
+                "itemGuid": "ROMpZZAmoj",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "Hzwq3gNp4n",
+                "cost": {},
+                "itemGuid": "QtIKu1yrWz",
+                "itemName": "Bulb Field Painting Prop",
+                "itemNameJa": "オランダの花壇",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_132c",
+                "tier": 2,
+                "row": 6,
+                "col": 1
+            },
+            {
+                "guid": "ZJGMr3g6so",
+                "cost": {},
+                "itemGuid": "79IJJygQsw",
+                "itemName": "Self-Portrait with Grey Felt Hat",
+                "itemNameJa": "灰色のフェルト帽の自画像",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_132f",
+                "tier": 2,
+                "row": 6,
+                "col": 2
+            },
+            {
+                "guid": "h4ekoTqcZt",
+                "cost": {},
+                "itemGuid": "qOfG2a7-e0",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "en_VEKZitX",
+                "cost": {},
+                "itemGuid": "mfoVfazSNx",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "0Maj2kuS97",
+                "cost": {},
+                "itemGuid": "xSiJ9g0eum",
+                "itemName": "Bedroom in Arles Painting Prop",
+                "itemNameJa": "ファン・ゴッホの寝室",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_132e",
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "33dXqWBULr",
+                "cost": {},
+                "itemGuid": "cyHa3tGo0U",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "AVxM3nbZ37",
+                "cost": {},
+                "itemGuid": "WEh6XDpC2I",
+                "itemName": "Almond Blossoms Painting Prop",
+                "itemNameJa": "花咲くアーモンドの木の枝",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_132b",
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "9VsN6myvwL",
+                "cost": {},
+                "itemGuid": "-DKvcVY8de",
+                "itemName": "Wheatfield with Crows Painting Prop",
+                "itemNameJa": "カラスのいる麦畑",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_132i",
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "FnIHKbjcox",
+                "cost": {},
+                "itemGuid": "_e_B0Ow2pM",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "tVXCCDv6Ll",
+                "cost": {},
+                "itemGuid": "1wQzUDtFrC",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "rV1VNPET-F",
+                "cost": {},
+                "itemGuid": "Z2IzvWRyeV",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "36N6H1B5Wk",
+                "cost": {},
+                "itemGuid": "ltxvv3j5NL",
+                "itemName": "Starry Night Painting Prop",
+                "itemNameJa": "星月夜",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_132j",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "t--OeyBCT7",
+                "cost": {
+                    "c": 120
+                },
+                "itemGuid": "KwENV96jIh",
+                "itemName": "Easel Prop",
+                "itemNameJa": "イーゼル",
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_128",
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "m_CWBnno1c",
+                "cost": {},
+                "itemGuid": "jIgAsmOXcH",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "aBG5R-Wjpu",
+                "cost": {},
+                "itemGuid": "_GHnVtEpOA",
+                "itemName": "Dear Van Gogh Ultimate Pendant",
+                "itemNameJa": "親愛なるファン・ゴッホへ　ペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_029b",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "ucBnU6hQc5",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "2cm-8PvvzE",
+                "itemName": "Dear Van Gogh Ultimate Hair",
+                "itemNameJa": "親愛なるファン・ゴッホへ　究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_141c",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "Qh9AhzqiqW",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "LEMuAPds0I",
+                "itemName": "Dear Van Gogh Ultimate Cape",
+                "itemNameJa": "親愛なるファン・ゴッホへ　究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_121c",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "x5N0ozZYJr",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "te5dxg40i2",
+                "itemName": "Dear Van Gogh Ultimate Teaset",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_026b",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "ゴッホの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "j3glWGK1kn",
@@ -15638,233 +15530,220 @@ export const SPIRIT_TREE_DATA = [
         "nameJa":  "素朴な思い出"
     },
     {
-        "guid":  "sj6YhQZQvM",
-        "name":  "Dreams Guide",
-        "type":  "Guide",
-        "season":  "Season of Dreams",
-        "seasonOrderIndex":  0,
-        "area":  "Village of Dreams",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/9b/Dreams-Guide-Spirit.png",
-        "treeGuid":  "f74U1Fp5Nk",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  14,
-        "nodes":  [
-                      {
-                          "guid":  "E6A7ecGOwR",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "IEocuR75Kz",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "Ph4Q_VSk5W",
-                          "n":  "kha7LQ60kq",
-                          "ne":  "8NYvtjWILo",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8NYvtjWILo",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-w8MPNCSjY",
-                          "itemName":  "Dreams Ultimate Pendant",
-                          "itemNameJa":  null,
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "oqHi3BKS0C",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_008"
-                      },
-                      {
-                          "guid":  "oqHi3BKS0C",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "HgkvwqNp19",
-                          "itemName":  "Dreams Ultimate Mask",
-                          "itemNameJa":  null,
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  "p_rZs-XFkt",
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_039"
-                      },
-                      {
-                          "guid":  "p_rZs-XFkt",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "w1EkwcgG88",
-                          "itemName":  "Dreams Ultimate Cape",
-                          "itemNameJa":  null,
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_048"
-                      },
-                      {
-                          "guid":  "kha7LQ60kq",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Ee2bEKMr-j",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "yl3Pzw6gkd",
-                          "n":  "9607gdxyoA",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "9607gdxyoA",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "AxqrNrIvYZ",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "Xlgqb91xS9",
-                          "n":  "qJ7EVbW4Oh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qJ7EVbW4Oh",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "lgkuCpwOmm",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "kHy8lsNHmD",
-                          "n":  "XXsfA90gZ7",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "XXsfA90gZ7",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "fLXHdJRrG8",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "o-xV7unZpv",
-                          "n":  "KX8s8DF-_r",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "KX8s8DF-_r",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "A1_575s2B4",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "o-xV7unZpv",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "taODWkgTDL",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kHy8lsNHmD",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "vJybn8Qhwm",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Xlgqb91xS9",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "2W13vwHJMg",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "yl3Pzw6gkd",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tgubkIn9Nz",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Ph4Q_VSk5W",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "fK9D1Hmks2",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "夢かなう季節の案内人",
-        "rootNodeGuid":  "E6A7ecGOwR"
+        "guid": "sj6YhQZQvM",
+        "name": "Dreams Guide",
+        "type": "Guide",
+        "season": "Season of Dreams",
+        "seasonOrderIndex": 0,
+        "area": "Village of Dreams",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/9b/Dreams-Guide-Spirit.png",
+        "treeGuid": "f74U1Fp5Nk",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 14,
+        "nodes": [
+            {
+                "guid": "E6A7ecGOwR",
+                "cost": {},
+                "itemGuid": "IEocuR75Kz",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "kha7LQ60kq",
+                "cost": {},
+                "itemGuid": "Ee2bEKMr-j",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "o-xV7unZpv",
+                "cost": {},
+                "itemGuid": "taODWkgTDL",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "9607gdxyoA",
+                "cost": {},
+                "itemGuid": "AxqrNrIvYZ",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "kHy8lsNHmD",
+                "cost": {},
+                "itemGuid": "vJybn8Qhwm",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "qJ7EVbW4Oh",
+                "cost": {},
+                "itemGuid": "lgkuCpwOmm",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "Xlgqb91xS9",
+                "cost": {},
+                "itemGuid": "2W13vwHJMg",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "yl3Pzw6gkd",
+                "cost": {},
+                "itemGuid": "tgubkIn9Nz",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "XXsfA90gZ7",
+                "cost": {},
+                "itemGuid": "fLXHdJRrG8",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "KX8s8DF-_r",
+                "cost": {},
+                "itemGuid": "A1_575s2B4",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "Ph4Q_VSk5W",
+                "cost": {},
+                "itemGuid": "fK9D1Hmks2",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "8NYvtjWILo",
+                "cost": {},
+                "itemGuid": "-w8MPNCSjY",
+                "itemName": "Dreams Ultimate Pendant",
+                "itemNameJa": null,
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_008",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "oqHi3BKS0C",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "HgkvwqNp19",
+                "itemName": "Dreams Ultimate Mask",
+                "itemNameJa": null,
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_039",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "p_rZs-XFkt",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "w1EkwcgG88",
+                "itemName": "Dreams Ultimate Cape",
+                "itemNameJa": null,
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_048",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "夢かなう季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "KhFZE8z0-I",
@@ -16691,235 +16570,213 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "iCVOo-FNbd",
-        "name":  "Duets Guide",
-        "type":  "Guide",
-        "season":  "Season of Duets",
-        "seasonOrderIndex":  0,
-        "area":  "Concert Hall",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/e/eb/Duets-Ultimate-Guide.png",
-        "treeGuid":  "voApj8nmhQ",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  14,
-        "nodes":  [
-                      {
-                          "guid":  "RTwKtxkvqi",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "DtfPuD-xSP",
-                          "itemName":  "Concert Hall Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "2fswREyaxJ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "2fswREyaxJ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "g5if_hfGQ-",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "zLUfSW4pVU",
-                          "n":  "EaE3N7kN0v",
-                          "ne":  "iby7lIaFPB",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "iby7lIaFPB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "3iG8im9Sgu",
-                          "itemName":  "Duets Ultimate Pendant",
-                          "itemNameJa":  null,
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "NEO0V_QhWq",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_022"
-                      },
-                      {
-                          "guid":  "NEO0V_QhWq",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "i9it79Bnon",
-                          "itemName":  "Duets Ultimate Prop",
-                          "itemNameJa":  "重なる音色の究極ポスター",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  "w2j-Z-vruS",
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_100"
-                      },
-                      {
-                          "guid":  "w2j-Z-vruS",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "bOUW5LY8PU",
-                          "itemName":  "Duets Ultimate Cape",
-                          "itemNameJa":  null,
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "qUqOUDuxMR",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_097"
-                      },
-                      {
-                          "guid":  "qUqOUDuxMR",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "O9jSph-v7e",
-                          "itemName":  "Duets Ultimate Instrument",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_099c"
-                      },
-                      {
-                          "guid":  "EaE3N7kN0v",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "25PSOB8TyZ",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "GpBPsEWVPr",
-                          "n":  "BdgMwWpdUv",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BdgMwWpdUv",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "kSUpmc7BGK",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "uiFFvOV26K",
-                          "n":  "R4Y_Q3RES_",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "R4Y_Q3RES_",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "a2jmBtI7SB",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "XtmRITBo-6",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "XtmRITBo-6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "pronMA7m25",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "mQ2jU8yZwP",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "mQ2jU8yZwP",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "kvggIFZaT3",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "uiFFvOV26K",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "xGUAqqh4hK",
-                          "itemName":  "Duet Bow",
-                          "itemNameJa":  "仲良しお辞儀",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  null,
-                          "emoteLevel":  null
-                      },
-                      {
-                          "guid":  "GpBPsEWVPr",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "mEvAN9gteG",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zLUfSW4pVU",
-                          "cost":  {
-                                       "c":  65
-                                   },
-                          "itemGuid":  "diBkeTRe1G",
-                          "itemName":  "Duets Mask",
-                          "itemNameJa":  null,
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_079"
-                      }
-                  ],
-        "nameJa":  "重なる音色の季節の案内人",
-        "rootNodeGuid":  "RTwKtxkvqi"
+        "guid": "iCVOo-FNbd",
+        "name": "Duets Guide",
+        "type": "Guide",
+        "season": "Season of Duets",
+        "seasonOrderIndex": 0,
+        "area": "Concert Hall",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/e/eb/Duets-Ultimate-Guide.png",
+        "treeGuid": "voApj8nmhQ",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 13,
+        "nodes": [
+            {
+                "guid": "2fswREyaxJ",
+                "cost": {},
+                "itemGuid": "g5if_hfGQ-",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "EaE3N7kN0v",
+                "cost": {},
+                "itemGuid": "25PSOB8TyZ",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "zLUfSW4pVU",
+                "cost": {
+                    "c": 65
+                },
+                "itemGuid": "diBkeTRe1G",
+                "itemName": "Duets Mask",
+                "itemNameJa": null,
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_079",
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "mQ2jU8yZwP",
+                "cost": {},
+                "itemGuid": "kvggIFZaT3",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "BdgMwWpdUv",
+                "cost": {},
+                "itemGuid": "kSUpmc7BGK",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "uiFFvOV26K",
+                "cost": {},
+                "itemGuid": "xGUAqqh4hK",
+                "itemName": "Duet Bow",
+                "itemNameJa": "仲良しお辞儀",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": null,
+                "emoteLevel": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "R4Y_Q3RES_",
+                "cost": {},
+                "itemGuid": "a2jmBtI7SB",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "XtmRITBo-6",
+                "cost": {},
+                "itemGuid": "pronMA7m25",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "GpBPsEWVPr",
+                "cost": {},
+                "itemGuid": "mEvAN9gteG",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "iby7lIaFPB",
+                "cost": {},
+                "itemGuid": "3iG8im9Sgu",
+                "itemName": "Duets Ultimate Pendant",
+                "itemNameJa": null,
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_022",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "NEO0V_QhWq",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "i9it79Bnon",
+                "itemName": "Duets Ultimate Prop",
+                "itemNameJa": "重なる音色の究極ポスター",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_100",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "w2j-Z-vruS",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "bOUW5LY8PU",
+                "itemName": "Duets Ultimate Cape",
+                "itemNameJa": null,
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_097",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "qUqOUDuxMR",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "O9jSph-v7e",
+                "itemName": "Duets Ultimate Instrument",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_099c",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "重なる音色の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "o4ZuAa_Q8u",
@@ -17681,248 +17538,246 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "JbSDLaN0Xu"
     },
     {
-        "guid":  "ZomY9nil8V",
-        "name":  "Enchantment Guide",
-        "type":  "Guide",
-        "season":  "Season of Enchantment",
-        "seasonOrderIndex":  0,
-        "area":  "Forgotten Ark",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/f/f0/Enchantment-Guide-Spirit.png",
-        "treeGuid":  "MBr5qVDM3P",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  15,
-        "nodes":  [
-                      {
-                          "guid":  "kt2WO262jv",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "TX3Mc_wTaK",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "dF7uQHfL_a",
-                          "n":  "i4einymP9d",
-                          "ne":  "OBuEW9srW5",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "OBuEW9srW5",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "l47AxvwiAp",
-                          "itemName":  "Enchantment Ultimate Pendant",
-                          "itemNameJa":  "魔法のペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "GfsdlwRU-0",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_005"
-                      },
-                      {
-                          "guid":  "GfsdlwRU-0",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "FlOSNmw_38",
-                          "itemName":  "Enchantment Ultimate Hair Tassels",
-                          "itemNameJa":  "魔法の究極ヘッドアクセサリー",
-                          "itemType":  "HeadAccessory",
-                          "nw":  null,
-                          "n":  "VYrv1UraQ5",
-                          "ne":  null,
-                          "itemCatKey":  "head_accessory",
-                          "itemCostId":  "head_accessory_002"
-                      },
-                      {
-                          "guid":  "VYrv1UraQ5",
-                          "cost":  {
-                                       "sh":  4
-                                   },
-                          "itemGuid":  "EUVtYtLoeB",
-                          "itemName":  "Enchantment Ultimate Hair",
-                          "itemNameJa":  "魔法の究極ヘア",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_058"
-                      },
-                      {
-                          "guid":  "i4einymP9d",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "xetNt922-X",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "rZ8hz4NdEI",
-                          "n":  "sA7W195hE6",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "sA7W195hE6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "jE6TSih_f4",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "HEMQuTSu3l",
-                          "n":  "mSMV14JZfv",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "mSMV14JZfv",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "5BkWZkgMA_",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "kwk_A2dPiL",
-                          "n":  "bOKaKtMaPp",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "bOKaKtMaPp",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "uXMhRXIsiE",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "G-CMBzQhxa",
-                          "n":  "9rVgySJtBZ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "9rVgySJtBZ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "TyFTGUX8JI",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "LUnfQiC8MS",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "LUnfQiC8MS",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "qLtGw28-YW",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "G-CMBzQhxa",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "lX0TVFI7XL",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kwk_A2dPiL",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "y_5OcOYKYk",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "HEMQuTSu3l",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "j7JuYf11ng",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rZ8hz4NdEI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "efLb_Kt_om",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "dF7uQHfL_a",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "bGP2yknqSS",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "魔法の季節の案内人",
-        "rootNodeGuid":  "kt2WO262jv"
+        "guid": "ZomY9nil8V",
+        "name": "Enchantment Guide",
+        "type": "Guide",
+        "season": "Season of Enchantment",
+        "seasonOrderIndex": 0,
+        "area": "Forgotten Ark",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/f/f0/Enchantment-Guide-Spirit.png",
+        "treeGuid": "MBr5qVDM3P",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 16,
+        "nodes": [
+            {
+                "guid": "kt2WO262jv",
+                "cost": {},
+                "itemGuid": "TX3Mc_wTaK",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "i4einymP9d",
+                "cost": {},
+                "itemGuid": "xetNt922-X",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "G-CMBzQhxa",
+                "cost": {},
+                "itemGuid": "lX0TVFI7XL",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "sA7W195hE6",
+                "cost": {},
+                "itemGuid": "jE6TSih_f4",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "kwk_A2dPiL",
+                "cost": {},
+                "itemGuid": "y_5OcOYKYk",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "mSMV14JZfv",
+                "cost": {},
+                "itemGuid": "5BkWZkgMA_",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "HEMQuTSu3l",
+                "cost": {},
+                "itemGuid": "j7JuYf11ng",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "rZ8hz4NdEI",
+                "cost": {},
+                "itemGuid": "efLb_Kt_om",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "bOKaKtMaPp",
+                "cost": {},
+                "itemGuid": "uXMhRXIsiE",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "dF7uQHfL_a",
+                "cost": {},
+                "itemGuid": "bGP2yknqSS",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "9rVgySJtBZ",
+                "cost": {},
+                "itemGuid": "TyFTGUX8JI",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "LUnfQiC8MS",
+                "cost": {},
+                "itemGuid": "qLtGw28-YW",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "Ojtj9VE5b4",
+                "cost": {},
+                "itemGuid": "lX0TVFI7XL",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "OBuEW9srW5",
+                "cost": {},
+                "itemGuid": "l47AxvwiAp",
+                "itemName": "Enchantment Ultimate Pendant",
+                "itemNameJa": "魔法のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_005",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "GfsdlwRU-0",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "FlOSNmw_38",
+                "itemName": "Enchantment Ultimate Hair Tassels",
+                "itemNameJa": "魔法の究極ヘッドアクセサリー",
+                "itemType": "HeadAccessory",
+                "itemCatKey": "head_accessory",
+                "itemCostId": "head_accessory_002",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "VYrv1UraQ5",
+                "cost": {
+                    "sh": 4
+                },
+                "itemGuid": "EUVtYtLoeB",
+                "itemName": "Enchantment Ultimate Hair",
+                "itemNameJa": "魔法の究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_058",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "魔法の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "HphxLKhDBZ",
@@ -19067,248 +18922,233 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "FF8u1g9XI_",
-        "name":  "Flight Guide",
-        "type":  "Guide",
-        "season":  "Season of Flight",
-        "seasonOrderIndex":  0,
-        "area":  "The Wind Paths",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/5/54/Flight_Guide.png",
-        "treeGuid":  "23Vo9a04Sm",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  15,
-        "nodes":  [
-                      {
-                          "guid":  "Tviv_8P0R_",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "TI-CpaXFhK",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "3m-H14O9J9",
-                          "n":  "xeBmep90uk",
-                          "ne":  "Cfh5asERB6",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Cfh5asERB6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "4Yk3OcGKKp",
-                          "itemName":  "Flight Ultimate Pendant",
-                          "itemNameJa":  "羽ばたくペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "Bdht1YgRfV",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_011"
-                      },
-                      {
-                          "guid":  "Bdht1YgRfV",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "cbWKMsAh7H",
-                          "itemName":  "Flight Ultimate Hair Accessory",
-                          "itemNameJa":  "羽ばたく究極ヘアアクセサリー",
-                          "itemType":  "HairAccessory",
-                          "nw":  null,
-                          "n":  "UhutWl8JrX",
-                          "ne":  null,
-                          "itemCatKey":  "hair_accessory",
-                          "itemCostId":  "hair_accessory_005"
-                      },
-                      {
-                          "guid":  "UhutWl8JrX",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "SxX0bNDJaR",
-                          "itemName":  "Flight Ultimate Outfit",
-                          "itemNameJa":  null,
-                          "itemType":  "OutfitShoes",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_079"
-                      },
-                      {
-                          "guid":  "xeBmep90uk",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Bg_bDXCpyl",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "EXpaa_f_dl",
-                          "n":  "63GCJMVztT",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "63GCJMVztT",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "k1p3Ab7Pe4",
-                          "itemName":  "High Five",
-                          "itemNameJa":  "ハイタッチ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "YFjy8-tGGr",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YFjy8-tGGr",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WrBllT55vV",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "NWL6gQ70GI",
-                          "n":  "I3wSB4AyZZ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "I3wSB4AyZZ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "W51TEfrNbi",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "rX9fOUx5ws",
-                          "n":  "etq8-uDGAY",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "etq8-uDGAY",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "17es70sy2v",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "XOKcuqYBRG",
-                          "n":  "0NMdkeZ2Hx",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0NMdkeZ2Hx",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "HUGmcCBr9V",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "XOKcuqYBRG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "7ygaxVUmTQ",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rX9fOUx5ws",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "gDGKJGZyxB",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "NWL6gQ70GI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "FeoKFHiu3V",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "EXpaa_f_dl",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "H2o2kLXB1t",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "3m-H14O9J9",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "4cAnXifY1a",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "羽ばたく季節の案内人",
-        "rootNodeGuid":  "Tviv_8P0R_"
+        "guid": "FF8u1g9XI_",
+        "name": "Flight Guide",
+        "type": "Guide",
+        "season": "Season of Flight",
+        "seasonOrderIndex": 0,
+        "area": "The Wind Paths",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/5/54/Flight_Guide.png",
+        "treeGuid": "23Vo9a04Sm",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 15,
+        "nodes": [
+            {
+                "guid": "Tviv_8P0R_",
+                "cost": {},
+                "itemGuid": "TI-CpaXFhK",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "xeBmep90uk",
+                "cost": {},
+                "itemGuid": "Bg_bDXCpyl",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "XOKcuqYBRG",
+                "cost": {},
+                "itemGuid": "7ygaxVUmTQ",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "YFjy8-tGGr",
+                "cost": {},
+                "itemGuid": "WrBllT55vV",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "63GCJMVztT",
+                "cost": {},
+                "itemGuid": "k1p3Ab7Pe4",
+                "itemName": "High Five",
+                "itemNameJa": "ハイタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "rX9fOUx5ws",
+                "cost": {},
+                "itemGuid": "gDGKJGZyxB",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "I3wSB4AyZZ",
+                "cost": {},
+                "itemGuid": "W51TEfrNbi",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "NWL6gQ70GI",
+                "cost": {},
+                "itemGuid": "FeoKFHiu3V",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "EXpaa_f_dl",
+                "cost": {},
+                "itemGuid": "H2o2kLXB1t",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "etq8-uDGAY",
+                "cost": {},
+                "itemGuid": "17es70sy2v",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "0NMdkeZ2Hx",
+                "cost": {},
+                "itemGuid": "HUGmcCBr9V",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "3m-H14O9J9",
+                "cost": {},
+                "itemGuid": "4cAnXifY1a",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "Cfh5asERB6",
+                "cost": {},
+                "itemGuid": "4Yk3OcGKKp",
+                "itemName": "Flight Ultimate Pendant",
+                "itemNameJa": "羽ばたくペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_011",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "Bdht1YgRfV",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "cbWKMsAh7H",
+                "itemName": "Flight Ultimate Hair Accessory",
+                "itemNameJa": "羽ばたく究極ヘアアクセサリー",
+                "itemType": "HairAccessory",
+                "itemCatKey": "hair_accessory",
+                "itemCostId": "hair_accessory_005",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "UhutWl8JrX",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "SxX0bNDJaR",
+                "itemName": "Flight Ultimate Outfit",
+                "itemNameJa": null,
+                "itemType": "OutfitShoes",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_079",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "羽ばたく季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "9Wl9kwxoFk",
@@ -21253,382 +21093,339 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "XEv6O28-r7",
-        "name":  "Lightmending Guide",
-        "type":  "Guide",
-        "season":  "Season of Lightmending",
-        "seasonOrderIndex":  0,
-        "area":  "Fractured Lantern Storage",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/2/2b/Lightmending-Guide-cutout.png",
-        "treeGuid":  "9QWYwAUdDG",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  true,
-        "nodeCount":  24,
-        "nodes":  [
-                      {
-                          "guid":  "U65O1DVwDs",
-                          "tier":  0,
-                          "row":  2,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "fas1vCSYhL",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "z3-VIUI_6l",
-                          "tier":  0,
-                          "row":  2,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "f4HdPwg9Sd",
-                          "itemName":  "Lightmending Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "2eANYDUQpF",
-                          "tier":  0,
-                          "row":  2,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Oe5QyiRFtk",
-                          "itemName":  "Lightmending Ultimate Pendant",
-                          "itemNameJa":  "光の修繕者のペンダント",
-                          "itemType":  "Necklace",
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_028"
-                      },
-                      {
-                          "guid":  "c1FH1Cn71T",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "S2CmbF6ZM2",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Wr3ARpnOvj",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "RcY1hWSqz-",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "37oFviI-ys",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "1ohT-Y7uUe",
-                          "itemName":  "Lightmending Ultimate Mask",
-                          "itemNameJa":  "光の修繕者の究極　マスク",
-                          "itemType":  "Mask",
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_084"
-                      },
-                      {
-                          "guid":  "ZvrM10f_vq",
-                          "tier":  0,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ttbcIi-2zb",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Vx9DUUt-3e",
-                          "tier":  1,
-                          "row":  2,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Vy7ojXH_pW",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vS2pHP4Ua3",
-                          "tier":  1,
-                          "row":  2,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "rzTxvn-C-L",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ovE247wsyc",
-                          "tier":  1,
-                          "row":  2,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "bR78DxxVAu",
-                          "itemName":  "Lightmending Ultimate Hair",
-                          "itemNameJa":  "光の修繕者の究極ヘア",
-                          "itemType":  "Hair",
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_136"
-                      },
-                      {
-                          "guid":  "QC-oaf4MXx",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "XGQV5cpTVc",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "11r56gZ035",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "SWbjGomlNC",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "yF8eEYsKeS",
-                          "tier":  1,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Q6B2R3Ths0",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "VIgYdV3vgW",
-                          "tier":  2,
-                          "row":  2,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "VQ4KRlmObB",
-                          "itemName":  "Quest 7",
-                          "itemNameJa":  "クエスト7",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_cofE3qPH8",
-                          "tier":  2,
-                          "row":  2,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "7JfGJ7SciM",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "OC1a3zYwA-",
-                          "tier":  2,
-                          "row":  2,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "16L7u4aZjO",
-                          "itemName":  "Lightmending Ultimate Cape",
-                          "itemNameJa":  "光の修繕者の究極ケープ",
-                          "itemType":  "Cape",
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_116"
-                      },
-                      {
-                          "guid":  "FysTz26WFj",
-                          "tier":  2,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "XkOsm-SXq0",
-                          "itemName":  "Quest 8",
-                          "itemNameJa":  "クエスト8",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "to7beOrL1r",
-                          "tier":  2,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Z10jNHU46P",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "cC4mDHheXz",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iU4SddpHiA",
-                          "itemName":  "Quest 9",
-                          "itemNameJa":  "クエスト9",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Hs58f9fnK6",
-                          "tier":  3,
-                          "row":  2,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "x3qmX6Ozq8",
-                          "itemName":  "Quest 10",
-                          "itemNameJa":  "クエスト10",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "JwqkysH0p7",
-                          "tier":  3,
-                          "row":  2,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "sKT8LvMLjD",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "RJbMDvqPFo",
-                          "tier":  3,
-                          "row":  2,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BliLw-6mPb",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "1Tfqmm5UrO",
-                          "tier":  3,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "hkAVzHgszc",
-                          "itemName":  "Quest 11",
-                          "itemNameJa":  "クエスト11",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BO3BGL6OuK",
-                          "tier":  3,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "lkBzjfF9uj",
-                          "itemName":  "Quest 12",
-                          "itemNameJa":  "クエスト12",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "光の修繕者の季節の案内人"
+        "guid": "XEv6O28-r7",
+        "name": "Lightmending Guide",
+        "type": "Guide",
+        "season": "Season of Lightmending",
+        "seasonOrderIndex": 0,
+        "area": "Fractured Lantern Storage",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/2/2b/Lightmending-Guide-cutout.png",
+        "treeGuid": "9QWYwAUdDG",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 23,
+        "nodes": [
+            {
+                "guid": "U65O1DVwDs",
+                "cost": {},
+                "itemGuid": "fas1vCSYhL",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 11,
+                "col": 0
+            },
+            {
+                "guid": "Wr3ARpnOvj",
+                "cost": {},
+                "itemGuid": "RcY1hWSqz-",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 11,
+                "col": 2
+            },
+            {
+                "guid": "c1FH1Cn71T",
+                "cost": {},
+                "itemGuid": "S2CmbF6ZM2",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 10,
+                "col": 0
+            },
+            {
+                "guid": "ZvrM10f_vq",
+                "cost": {},
+                "itemGuid": "ttbcIi-2zb",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 9,
+                "col": 0
+            },
+            {
+                "guid": "Vx9DUUt-3e",
+                "cost": {},
+                "itemGuid": "Vy7ojXH_pW",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 0
+            },
+            {
+                "guid": "vS2pHP4Ua3",
+                "cost": {},
+                "itemGuid": "rzTxvn-C-L",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 1
+            },
+            {
+                "guid": "11r56gZ035",
+                "cost": {},
+                "itemGuid": "SWbjGomlNC",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 2
+            },
+            {
+                "guid": "QC-oaf4MXx",
+                "cost": {},
+                "itemGuid": "XGQV5cpTVc",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "yF8eEYsKeS",
+                "cost": {},
+                "itemGuid": "Q6B2R3Ths0",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "VIgYdV3vgW",
+                "cost": {},
+                "itemGuid": "VQ4KRlmObB",
+                "itemName": "Quest 7",
+                "itemNameJa": "クエスト7",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "_cofE3qPH8",
+                "cost": {},
+                "itemGuid": "7JfGJ7SciM",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "to7beOrL1r",
+                "cost": {},
+                "itemGuid": "Z10jNHU46P",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "FysTz26WFj",
+                "cost": {},
+                "itemGuid": "XkOsm-SXq0",
+                "itemName": "Quest 8",
+                "itemNameJa": "クエスト8",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "cC4mDHheXz",
+                "cost": {},
+                "itemGuid": "iU4SddpHiA",
+                "itemName": "Quest 9",
+                "itemNameJa": "クエスト9",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "Hs58f9fnK6",
+                "cost": {},
+                "itemGuid": "x3qmX6Ozq8",
+                "itemName": "Quest 10",
+                "itemNameJa": "クエスト10",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "JwqkysH0p7",
+                "cost": {},
+                "itemGuid": "sKT8LvMLjD",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "RJbMDvqPFo",
+                "cost": {},
+                "itemGuid": "BliLw-6mPb",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "1Tfqmm5UrO",
+                "cost": {},
+                "itemGuid": "hkAVzHgszc",
+                "itemName": "Quest 11",
+                "itemNameJa": "クエスト11",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "BO3BGL6OuK",
+                "cost": {},
+                "itemGuid": "lkBzjfF9uj",
+                "itemName": "Quest 12",
+                "itemNameJa": "クエスト12",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "2eANYDUQpF",
+                "cost": {},
+                "itemGuid": "Oe5QyiRFtk",
+                "itemName": "Lightmending Ultimate Pendant",
+                "itemNameJa": "光の修繕者のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_028",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "37oFviI-ys",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "1ohT-Y7uUe",
+                "itemName": "Lightmending Ultimate Mask",
+                "itemNameJa": "光の修繕者の究極　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_084",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "ovE247wsyc",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "bR78DxxVAu",
+                "itemName": "Lightmending Ultimate Hair",
+                "itemNameJa": "光の修繕者の究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_136",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "OC1a3zYwA-",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "16L7u4aZjO",
+                "itemName": "Lightmending Ultimate Cape",
+                "itemNameJa": "光の修繕者の究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_116",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "光の修繕者の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "la4vZslNOy",
@@ -23619,367 +23416,328 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "rpBWF2PFJc",
-        "name":  "Migration Guide",
-        "type":  "Guide",
-        "season":  "Season of Migration",
-        "seasonOrderIndex":  0,
-        "area":  "Dawn Circle",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/91/Migration-Ultimate-Guide.png",
-        "treeGuid":  "IVb8WCKt8D",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  true,
-        "nodeCount":  23,
-        "nodes":  [
-                      {
-                          "guid":  "RTje2sQbDf",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Q5L4uyGTZh",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BvZNonEg4z",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "yArVcGtuj9",
-                          "itemName":  "Migration Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "iB3vN3wulM",
-                          "tier":  0,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "TkfP81iPy9",
-                          "itemName":  "Migration Ultimate Pendant",
-                          "itemNameJa":  "渡りのペンダント",
-                          "itemType":  "Necklace",
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_027"
-                      },
-                      {
-                          "guid":  "DEjV0YzK4j",
-                          "tier":  0,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "7TtaA7y6DH",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "dCtodX8-2C",
-                          "tier":  0,
-                          "row":  0,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "Aiozp3MLPb",
-                          "itemName":  "Migration Ultimate Shoes",
-                          "itemNameJa":  "渡りの究極　靴",
-                          "itemType":  "Shoes",
-                          "itemCatKey":  "shoes",
-                          "itemCostId":  "shoes_014"
-                      },
-                      {
-                          "guid":  "eoqXwyNVfY",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "muha_qJwpZ",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "tzI9RG4290",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "0f_K0ZZDvt",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Fj6_fYi-LK",
-                          "tier":  1,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "0hpLNK4u9L",
-                          "itemName":  "Migration Ultimate Outfit",
-                          "itemNameJa":  "渡りの究極　服",
-                          "itemType":  "Outfit",
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_041"
-                      },
-                      {
-                          "guid":  "zoNkAU2lUv",
-                          "tier":  1,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "eO59rVUk-J",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "NQLhGo3wVU",
-                          "tier":  1,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "QGqFI8P5eX",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YzAC-ypl-5",
-                          "tier":  2,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "PBQEP0GsKM",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "CVZOVQxIn7",
-                          "tier":  2,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ylO_HPX6oM",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "KIcUmxzswP",
-                          "tier":  2,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "byDLLv3Ryz",
-                          "itemName":  "Migration Ultimate Face Accessory",
-                          "itemNameJa":  "渡りの究極　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_020"
-                      },
-                      {
-                          "guid":  "iBoxpERjGF",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "GKZJHzSWqc",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0hGiGPNCzb",
-                          "tier":  2,
-                          "row":  0,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Q7fEICa0-8",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "oGvTrwgIck",
-                          "tier":  3,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-6HGDtS9Ax",
-                          "itemName":  "Quest 7",
-                          "itemNameJa":  "クエスト7",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8kcD2KTQ_x",
-                          "tier":  3,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "52qGpxeSzO",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "L1I8Uo47XP",
-                          "tier":  3,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "HuPhXSOb0L",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "dKE6PlUw3l",
-                          "tier":  3,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cBfZD5uyzo",
-                          "itemName":  "Quest 8",
-                          "itemNameJa":  "クエスト8",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "hVb_kmCJlq",
-                          "tier":  4,
-                          "row":  1,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "KLxRF7Uwxs",
-                          "itemName":  "Quest 9",
-                          "itemNameJa":  "クエスト9",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PnhaGyOV4F",
-                          "tier":  4,
-                          "row":  1,
-                          "col":  1,
-                          "cost":  {
-                                       "c":  32
-                                   },
-                          "itemGuid":  "zL1iKh03F8",
-                          "itemName":  "Migration Bell",
-                          "itemNameJa":  "渡りの持ち物アイテム",
-                          "itemType":  "Furniture",
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_026"
-                      },
-                      {
-                          "guid":  "aLhY8eo_Vs",
-                          "tier":  4,
-                          "row":  1,
-                          "col":  2,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "hpYRRuKPrf",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Uppf-aDVeo",
-                          "tier":  4,
-                          "row":  0,
-                          "col":  0,
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "wpZqxTG5l7",
-                          "itemName":  "Quest 10",
-                          "itemNameJa":  "クエスト10",
-                          "itemType":  "Quest",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "渡りの季節の案内人"
+        "guid": "rpBWF2PFJc",
+        "name": "Migration Guide",
+        "type": "Guide",
+        "season": "Season of Migration",
+        "seasonOrderIndex": 0,
+        "area": "Dawn Circle",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/91/Migration-Ultimate-Guide.png",
+        "treeGuid": "IVb8WCKt8D",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 22,
+        "nodes": [
+            {
+                "guid": "RTje2sQbDf",
+                "cost": {},
+                "itemGuid": "Q5L4uyGTZh",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 9,
+                "col": 0
+            },
+            {
+                "guid": "DEjV0YzK4j",
+                "cost": {},
+                "itemGuid": "7TtaA7y6DH",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 0
+            },
+            {
+                "guid": "eoqXwyNVfY",
+                "cost": {},
+                "itemGuid": "muha_qJwpZ",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "tzI9RG4290",
+                "cost": {},
+                "itemGuid": "0f_K0ZZDvt",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 1
+            },
+            {
+                "guid": "NQLhGo3wVU",
+                "cost": {},
+                "itemGuid": "QGqFI8P5eX",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 2
+            },
+            {
+                "guid": "zoNkAU2lUv",
+                "cost": {},
+                "itemGuid": "eO59rVUk-J",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "YzAC-ypl-5",
+                "cost": {},
+                "itemGuid": "PBQEP0GsKM",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "CVZOVQxIn7",
+                "cost": {},
+                "itemGuid": "ylO_HPX6oM",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "0hGiGPNCzb",
+                "cost": {},
+                "itemGuid": "Q7fEICa0-8",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "iBoxpERjGF",
+                "cost": {},
+                "itemGuid": "GKZJHzSWqc",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "oGvTrwgIck",
+                "cost": {},
+                "itemGuid": "-6HGDtS9Ax",
+                "itemName": "Quest 7",
+                "itemNameJa": "クエスト7",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "8kcD2KTQ_x",
+                "cost": {},
+                "itemGuid": "52qGpxeSzO",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "L1I8Uo47XP",
+                "cost": {},
+                "itemGuid": "HuPhXSOb0L",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "dKE6PlUw3l",
+                "cost": {},
+                "itemGuid": "cBfZD5uyzo",
+                "itemName": "Quest 8",
+                "itemNameJa": "クエスト8",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "hVb_kmCJlq",
+                "cost": {},
+                "itemGuid": "KLxRF7Uwxs",
+                "itemName": "Quest 9",
+                "itemNameJa": "クエスト9",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "PnhaGyOV4F",
+                "cost": {
+                    "c": 32
+                },
+                "itemGuid": "zL1iKh03F8",
+                "itemName": "Migration Bell",
+                "itemNameJa": "渡りの持ち物アイテム",
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_026",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "aLhY8eo_Vs",
+                "cost": {},
+                "itemGuid": "hpYRRuKPrf",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "Uppf-aDVeo",
+                "cost": {},
+                "itemGuid": "wpZqxTG5l7",
+                "itemName": "Quest 10",
+                "itemNameJa": "クエスト10",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "iB3vN3wulM",
+                "cost": {},
+                "itemGuid": "TkfP81iPy9",
+                "itemName": "Migration Ultimate Pendant",
+                "itemNameJa": "渡りのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_027",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "dCtodX8-2C",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "Aiozp3MLPb",
+                "itemName": "Migration Ultimate Shoes",
+                "itemNameJa": "渡りの究極　靴",
+                "itemType": "Shoes",
+                "itemCatKey": "shoes",
+                "itemCostId": "shoes_014",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "Fj6_fYi-LK",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "0hpLNK4u9L",
+                "itemName": "Migration Ultimate Outfit",
+                "itemNameJa": "渡りの究極　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_041",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "KIcUmxzswP",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "byDLLv3Ryz",
+                "itemName": "Migration Ultimate Face Accessory",
+                "itemNameJa": "渡りの究極　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_020",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "渡りの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "1mYa5Pnpdy",
@@ -25019,278 +24777,263 @@ export const SPIRIT_TREE_DATA = [
         "nameJa":  "渡りの鐘職人"
     },
     {
-        "guid":  "PN_V8C4WOq",
-        "name":  "Moments Guide",
-        "type":  "Guide",
-        "season":  "Season of Moments",
-        "seasonOrderIndex":  0,
-        "area":  "Prairie Peaks",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/94/Moments-Ultimate-Guide.png",
-        "treeGuid":  "DFxVkg9lpF",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  17,
-        "nodes":  [
-                      {
-                          "guid":  "bWmPbtc36n",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "K_OhSP_gST",
-                          "itemName":  "Camera",
-                          "itemNameJa":  "カメラ",
-                          "itemType":  "Held",
-                          "nw":  "nla9RZusTP",
-                          "n":  "V0aNfjCk_Z",
-                          "ne":  "9tzFO12e02",
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_041"
-                      },
-                      {
-                          "guid":  "9tzFO12e02",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "lbckL2aX2B",
-                          "itemName":  "Moments Ultimate Pendant",
-                          "itemNameJa":  "瞬きのペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "VQzAr7Sh76",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_018"
-                      },
-                      {
-                          "guid":  "VQzAr7Sh76",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "DS5QeApzvs",
-                          "itemName":  "Moments Ultimate Glasses",
-                          "itemNameJa":  "瞬きの究極　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  "b6cfikXL46",
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_014"
-                      },
-                      {
-                          "guid":  "b6cfikXL46",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "W-3Nh_yWGv",
-                          "itemName":  "Moments Ultimate Camera",
-                          "itemNameJa":  "瞬きの究極カメラ",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  "vRNYKRs1OX",
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_040"
-                      },
-                      {
-                          "guid":  "vRNYKRs1OX",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "nBg1iBLlGM",
-                          "itemName":  "Moments Ultimate Hat",
-                          "itemNameJa":  "瞬きの究極ヘアアクセサリー",
-                          "itemType":  "HairAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hair_accessory",
-                          "itemCostId":  "hair_accessory_011"
-                      },
-                      {
-                          "guid":  "V0aNfjCk_Z",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "bZLp8uDLBH",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "z7PRDaD43u",
-                          "n":  "j5OeUd5fvO",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "j5OeUd5fvO",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tPSfwv25tD",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "_hsm5oaadQ",
-                          "n":  "cJy75s3bXp",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "cJy75s3bXp",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BUkqSHBWBP",
-                          "itemName":  "High Five",
-                          "itemNameJa":  "ハイタッチ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "3fmFyGystn",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "3fmFyGystn",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Bt81wczcyz",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "-3e20E7A88",
-                          "n":  "39DDzF3H2S",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "39DDzF3H2S",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "QYqOsJH08k",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "swC3NxwUr7",
-                          "n":  "wmFjqbBVqW",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "wmFjqbBVqW",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "RGIkrdzAHQ",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "85-XTpSaCt",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "85-XTpSaCt",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "T_Y0iSIKrS",
-                          "itemName":  "Drone",
-                          "itemNameJa":  "ドローン",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "swC3NxwUr7",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iMrPI958ew",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "-3e20E7A88",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BIe6DgYn08",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_hsm5oaadQ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "XQXq0JUaSV",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "z7PRDaD43u",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "IncDUgOVKU",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "nla9RZusTP",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "PXOxK5ZTiw",
-                          "itemName":  "Prairie Caves Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "瞬きの季節の案内人",
-        "rootNodeGuid":  "bWmPbtc36n"
+        "guid": "PN_V8C4WOq",
+        "name": "Moments Guide",
+        "type": "Guide",
+        "season": "Season of Moments",
+        "seasonOrderIndex": 0,
+        "area": "Prairie Peaks",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/94/Moments-Ultimate-Guide.png",
+        "treeGuid": "DFxVkg9lpF",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 17,
+        "nodes": [
+            {
+                "guid": "V0aNfjCk_Z",
+                "cost": {},
+                "itemGuid": "bZLp8uDLBH",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "bWmPbtc36n",
+                "cost": {},
+                "itemGuid": "K_OhSP_gST",
+                "itemName": "Camera",
+                "itemNameJa": "カメラ",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_041",
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "j5OeUd5fvO",
+                "cost": {},
+                "itemGuid": "tPSfwv25tD",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "swC3NxwUr7",
+                "cost": {},
+                "itemGuid": "iMrPI958ew",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "3fmFyGystn",
+                "cost": {},
+                "itemGuid": "Bt81wczcyz",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "cJy75s3bXp",
+                "cost": {},
+                "itemGuid": "BUkqSHBWBP",
+                "itemName": "High Five",
+                "itemNameJa": "ハイタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "-3e20E7A88",
+                "cost": {},
+                "itemGuid": "BIe6DgYn08",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "39DDzF3H2S",
+                "cost": {},
+                "itemGuid": "QYqOsJH08k",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "_hsm5oaadQ",
+                "cost": {},
+                "itemGuid": "XQXq0JUaSV",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "z7PRDaD43u",
+                "cost": {},
+                "itemGuid": "IncDUgOVKU",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "wmFjqbBVqW",
+                "cost": {},
+                "itemGuid": "RGIkrdzAHQ",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "85-XTpSaCt",
+                "cost": {
+                    "c": 25
+                },
+                "itemGuid": "T_Y0iSIKrS",
+                "itemName": "Drone",
+                "itemNameJa": "ドローン",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "i-iBShRqTV",
+                "cost": {},
+                "itemGuid": "iMrPI958ew",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "9tzFO12e02",
+                "cost": {},
+                "itemGuid": "lbckL2aX2B",
+                "itemName": "Moments Ultimate Pendant",
+                "itemNameJa": "瞬きのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_018",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "VQzAr7Sh76",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "DS5QeApzvs",
+                "itemName": "Moments Ultimate Glasses",
+                "itemNameJa": "瞬きの究極　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_014",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "b6cfikXL46",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "W-3Nh_yWGv",
+                "itemName": "Moments Ultimate Camera",
+                "itemNameJa": "瞬きの究極カメラ",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_040",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "vRNYKRs1OX",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "nBg1iBLlGM",
+                "itemName": "Moments Ultimate Hat",
+                "itemNameJa": "瞬きの究極ヘアアクセサリー",
+                "itemType": "HairAccessory",
+                "itemCatKey": "hair_accessory",
+                "itemCostId": "hair_accessory_011",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "瞬きの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "jh-fGKllmH",
@@ -26066,316 +25809,292 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "vW9xp55w6t",
-        "name":  "The Moomin Storybook",
-        "type":  "Guide",
-        "season":  "Season of Moomin",
-        "seasonOrderIndex":  0,
-        "area":  "Moominvalley Glade",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/c/c9/Moomin-Ultimate-guide.png",
-        "treeGuid":  "WGIrheVuUd",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  19,
-        "nodes":  [
-                      {
-                          "guid":  "8_QAGF_cuK",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "AOzrztb94H",
-                          "itemName":  "Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "6fDptytQp4",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "6fDptytQp4",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "M4jG56FhYY",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "WSBJ992gbF",
-                          "n":  "Wd9z98lxbo",
-                          "ne":  "YlEndiNM7o",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YlEndiNM7o",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "1uyZfKjJg5",
-                          "itemName":  "Moomin Ultimate Pendant",
-                          "itemNameJa":  "ムーミンのペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "K8tJUE8H_e",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_023"
-                      },
-                      {
-                          "guid":  "K8tJUE8H_e",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "dkfdFCaemY",
-                          "itemName":  "Moomin Ultimate Umbrella",
-                          "itemNameJa":  "ムーミンの究極の傘",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  "3d_lsspaRe",
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_042"
-                      },
-                      {
-                          "guid":  "3d_lsspaRe",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "8JjPl9WZDJ",
-                          "itemName":  "Moomin Ultimate Plush",
-                          "itemNameJa":  "ムーミンの究極のぬいぐるみ",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  "hkcc7q0eXn",
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_023"
-                      },
-                      {
-                          "guid":  "hkcc7q0eXn",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "Rb06PBDZi5",
-                          "itemName":  "Moomin Ultimate Outfit",
-                          "itemNameJa":  "ムーミンの究極　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_032"
-                      },
-                      {
-                          "guid":  "Wd9z98lxbo",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "AwSkTYwlI6",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "G8SMsDJr_u",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "G8SMsDJr_u",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "qQ76Owlmiz",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "wionXk5YSK",
-                          "n":  "ott3-sOpP6",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ott3-sOpP6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "0Bw9Rv8C-m",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "_4xsyvYEkP",
-                          "n":  "LqrsiCmIEj",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "LqrsiCmIEj",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "IuYvhTYq50",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "PB8v25zTYk",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PB8v25zTYk",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "otoI-tynmI",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  "gc3s1bCfQs",
-                          "n":  "luXj-OBMiq",
-                          "ne":  "42iX16VW6p",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "42iX16VW6p",
-                          "cost":  {
-                                       "c":  35
-                                   },
-                          "itemGuid":  "5_qdhtwFCV",
-                          "itemName":  "Moomin Storybook Painting",
-                          "itemNameJa":  "ムーミン一家の肖像画",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_112"
-                      },
-                      {
-                          "guid":  "luXj-OBMiq",
-                          "cost":  {
-                                       "c":  190
-                                   },
-                          "itemGuid":  "Q5N32W3OFJ",
-                          "itemName":  "Moomin Storybook Outfit",
-                          "itemNameJa":  "ムーミンの本　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_031"
-                      },
-                      {
-                          "guid":  "gc3s1bCfQs",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "AGYsMcJMkZ",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_4xsyvYEkP",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "kd1Kr8dyLE",
-                          "itemName":  "Read",
-                          "itemNameJa":  "本を読む",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "3TsBNz8Trr",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_103",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "3TsBNz8Trr",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "Oh0sB7s1ej",
-                          "itemName":  "Read",
-                          "itemNameJa":  "本を読む",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_103",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "wionXk5YSK",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "7dSq6EPvZO",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "WSBJ992gbF",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "zM4WRnZZPv",
-                          "itemName":  "Read",
-                          "itemNameJa":  "本を読む",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "21cqactLSD",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_103",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "21cqactLSD",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "CKSp0pSfZu",
-                          "itemName":  "Read",
-                          "itemNameJa":  "本を読む",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_103",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "ムーミンの本",
-        "rootNodeGuid":  "8_QAGF_cuK"
+        "guid": "vW9xp55w6t",
+        "name": "The Moomin Storybook",
+        "type": "Guide",
+        "season": "Season of Moomin",
+        "seasonOrderIndex": 0,
+        "area": "Moominvalley Glade",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/c/c9/Moomin-Ultimate-guide.png",
+        "treeGuid": "WGIrheVuUd",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 18,
+        "nodes": [
+            {
+                "guid": "6fDptytQp4",
+                "cost": {},
+                "itemGuid": "M4jG56FhYY",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "Wd9z98lxbo",
+                "cost": {},
+                "itemGuid": "AwSkTYwlI6",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "WSBJ992gbF",
+                "cost": {},
+                "itemGuid": "zM4WRnZZPv",
+                "itemName": "Read",
+                "itemNameJa": "本を読む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_103",
+                "emoteLevel": 1,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "21cqactLSD",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "CKSp0pSfZu",
+                "itemName": "Read",
+                "itemNameJa": "本を読む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_103",
+                "emoteLevel": 2,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "G8SMsDJr_u",
+                "cost": {},
+                "itemGuid": "qQ76Owlmiz",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "gc3s1bCfQs",
+                "cost": {},
+                "itemGuid": "AGYsMcJMkZ",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "ott3-sOpP6",
+                "cost": {},
+                "itemGuid": "0Bw9Rv8C-m",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "_4xsyvYEkP",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "kd1Kr8dyLE",
+                "itemName": "Read",
+                "itemNameJa": "本を読む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_103",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "3TsBNz8Trr",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "Oh0sB7s1ej",
+                "itemName": "Read",
+                "itemNameJa": "本を読む",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_103",
+                "emoteLevel": 4,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "LqrsiCmIEj",
+                "cost": {},
+                "itemGuid": "IuYvhTYq50",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "luXj-OBMiq",
+                "cost": {
+                    "c": 190
+                },
+                "itemGuid": "Q5N32W3OFJ",
+                "itemName": "Moomin Storybook Outfit",
+                "itemNameJa": "ムーミンの本　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_031",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "42iX16VW6p",
+                "cost": {
+                    "c": 35
+                },
+                "itemGuid": "5_qdhtwFCV",
+                "itemName": "Moomin Storybook Painting",
+                "itemNameJa": "ムーミン一家の肖像画",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_112",
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "PB8v25zTYk",
+                "cost": {},
+                "itemGuid": "otoI-tynmI",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "wionXk5YSK",
+                "cost": {},
+                "itemGuid": "7dSq6EPvZO",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "YlEndiNM7o",
+                "cost": {},
+                "itemGuid": "1uyZfKjJg5",
+                "itemName": "Moomin Ultimate Pendant",
+                "itemNameJa": "ムーミンのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_023",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "K8tJUE8H_e",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "dkfdFCaemY",
+                "itemName": "Moomin Ultimate Umbrella",
+                "itemNameJa": "ムーミンの究極の傘",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_042",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "3d_lsspaRe",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "8JjPl9WZDJ",
+                "itemName": "Moomin Ultimate Plush",
+                "itemNameJa": "ムーミンの究極のぬいぐるみ",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_023",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "hkcc7q0eXn",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "Rb06PBDZi5",
+                "itemName": "Moomin Ultimate Outfit",
+                "itemNameJa": "ムーミンの究極　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_032",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "ムーミンの本",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "9RTxyGCw9v",
@@ -27054,233 +26773,207 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "ylgBy-RCz9"
     },
     {
-        "guid":  "ksZ0eZfHEZ",
-        "name":  "Nesting Guide",
-        "type":  "Guide",
-        "season":  "Season of Nesting",
-        "seasonOrderIndex":  0,
-        "area":  "Nesting Workshop",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/61/Nesting-Ultimate-Guide.png",
-        "treeGuid":  "D5NXQFGNZE",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  14,
-        "nodes":  [
-                      {
-                          "guid":  "vrUGKRtjOO",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "apFm1Bs1M9",
-                          "itemName":  "Nesting Workshop Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "vUoRGulA02",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vUoRGulA02",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "sTirXPanvw",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "wBzelEdUAQ",
-                          "n":  "OP5PNWoCRE",
-                          "ne":  "CCcYWY3zwp",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "CCcYWY3zwp",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "8Dny2xje80",
-                          "itemName":  "Nesting Ultimate Pendant",
-                          "itemNameJa":  "巣づくりのペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "WMymtPk-KU",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_021"
-                      },
-                      {
-                          "guid":  "WMymtPk-KU",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "yN19ZpyYJH",
-                          "itemName":  "Nesting Ultimate Outfit",
-                          "itemNameJa":  null,
-                          "itemType":  "OutfitShoes",
-                          "nw":  null,
-                          "n":  "FEqH_JDtX2",
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_092"
-                      },
-                      {
-                          "guid":  "FEqH_JDtX2",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "j419c2Vg0Y",
-                          "itemName":  "Nesting Ultimate Prop",
-                          "itemNameJa":  "フィギュア",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_115"
-                      },
-                      {
-                          "guid":  "OP5PNWoCRE",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "FvV7XUot2a",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "LCKeQCjXhH",
-                          "n":  "F4YdNgT0fg",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "F4YdNgT0fg",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "GEL35nYKir",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "HbQTtrY71v",
-                          "n":  "po4IOQmOgp",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "po4IOQmOgp",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "sltsAOaTHb",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "Ver8cPlcgY",
-                          "n":  "G-xZcu3sj5",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "G-xZcu3sj5",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "7Alei6q5H_",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "kpxZP8FnR0",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kpxZP8FnR0",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "zZECdGu82K",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Ver8cPlcgY",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Fvw9PSl5Yc",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "HbQTtrY71v",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "T4YhxmDLDx",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "LCKeQCjXhH",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Bqk5icCyoa",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "wBzelEdUAQ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "HpuikQ-KJz",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "巣づくりの季節の案内人",
-        "rootNodeGuid":  "vrUGKRtjOO"
+        "guid": "ksZ0eZfHEZ",
+        "name": "Nesting Guide",
+        "type": "Guide",
+        "season": "Season of Nesting",
+        "seasonOrderIndex": 0,
+        "area": "Nesting Workshop",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/61/Nesting-Ultimate-Guide.png",
+        "treeGuid": "D5NXQFGNZE",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 13,
+        "nodes": [
+            {
+                "guid": "vUoRGulA02",
+                "cost": {},
+                "itemGuid": "sTirXPanvw",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "OP5PNWoCRE",
+                "cost": {},
+                "itemGuid": "FvV7XUot2a",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "kpxZP8FnR0",
+                "cost": {},
+                "itemGuid": "zZECdGu82K",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "F4YdNgT0fg",
+                "cost": {},
+                "itemGuid": "GEL35nYKir",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "Ver8cPlcgY",
+                "cost": {},
+                "itemGuid": "Fvw9PSl5Yc",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "HbQTtrY71v",
+                "cost": {},
+                "itemGuid": "T4YhxmDLDx",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "po4IOQmOgp",
+                "cost": {},
+                "itemGuid": "sltsAOaTHb",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "LCKeQCjXhH",
+                "cost": {},
+                "itemGuid": "Bqk5icCyoa",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "G-xZcu3sj5",
+                "cost": {},
+                "itemGuid": "7Alei6q5H_",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "wBzelEdUAQ",
+                "cost": {},
+                "itemGuid": "HpuikQ-KJz",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "CCcYWY3zwp",
+                "cost": {},
+                "itemGuid": "8Dny2xje80",
+                "itemName": "Nesting Ultimate Pendant",
+                "itemNameJa": "巣づくりのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_021",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "WMymtPk-KU",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "yN19ZpyYJH",
+                "itemName": "Nesting Ultimate Outfit",
+                "itemNameJa": null,
+                "itemType": "OutfitShoes",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_092",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "FEqH_JDtX2",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "j419c2Vg0Y",
+                "itemName": "Nesting Ultimate Prop",
+                "itemNameJa": "フィギュア",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_115",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "巣づくりの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "L6Rqyh4Xi9",
@@ -27899,248 +27592,230 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "79knrpLvHO"
     },
     {
-        "guid":  "v-bxcGqGaa",
-        "name":  "Spirit of Mural",
-        "type":  "Guide",
-        "season":  "Season of the Nine-Colored Deer",
-        "seasonOrderIndex":  0,
-        "area":  "Crescent Oasis",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/a/a4/Nine-Colored-Deer-Guide-Spirit.png",
-        "treeGuid":  "Lvuz1tp6P9",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  15,
-        "nodes":  [
-                      {
-                          "guid":  "BLKy0jnYaU",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cVufRaQV8i",
-                          "itemName":  "Crescent Oasis Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "ZDSSxR38hq",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ZDSSxR38hq",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "MNCU8eU8DD",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "ljL8xVlKd5",
-                          "n":  "bLnAtun9f2",
-                          "ne":  "F57WDV2jHE",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "F57WDV2jHE",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "9uVcch8mbe",
-                          "itemName":  "Nine-Colored Deer Ultimate Pendant",
-                          "itemNameJa":  "九色の鹿のペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "QMGvJNWoaa",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_020"
-                      },
-                      {
-                          "guid":  "QMGvJNWoaa",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "qoqOCLQ-on",
-                          "itemName":  "Nine-Colored Deer Ultimate Hair",
-                          "itemNameJa":  "九色の鹿の究極ヘア",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "3Tm0igcl3q",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_118"
-                      },
-                      {
-                          "guid":  "3Tm0igcl3q",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "F_U2ISvmGv",
-                          "itemName":  "Nine-Colored Deer Ultimate Outfit",
-                          "itemNameJa":  "九色の鹿の究極　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  "VK13DJd426",
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_023"
-                      },
-                      {
-                          "guid":  "VK13DJd426",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "gLB3Tnn8mb",
-                          "itemName":  "Nine-Colored Deer Ultimate Cape",
-                          "itemNameJa":  "九色の鹿の究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_091"
-                      },
-                      {
-                          "guid":  "bLnAtun9f2",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "34QZ7XGmqQ",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "2TXRk9FRs-",
-                          "n":  "RNeY7IIMyd",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "RNeY7IIMyd",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "fQy562ANnr",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "iCUj55f3b4",
-                          "n":  "PtWomo0hFW",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PtWomo0hFW",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "6XaS3dbRqt",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "yxPPGH-woJ",
-                          "n":  "92BhkHqATw",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "92BhkHqATw",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "dhfAgLzgAw",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "yZyQeX6F_O",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "yZyQeX6F_O",
-                          "cost":  {
-                                       "c":  120
-                                   },
-                          "itemGuid":  "Gn1DSb6m5E",
-                          "itemName":  "Spirit Of Mural Mask",
-                          "itemNameJa":  "九色の鹿の贈り物　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_077"
-                      },
-                      {
-                          "guid":  "yxPPGH-woJ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "vkEGa6fKaY",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "iCUj55f3b4",
-                          "cost":  {
-                                       "c":  50
-                                   },
-                          "itemGuid":  "kD0sX_iI2I",
-                          "itemName":  "Spirit of Mural Hair Accessory",
-                          "itemNameJa":  null,
-                          "itemType":  "HairAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hair_accessory",
-                          "itemCostId":  "hair_accessory_014"
-                      },
-                      {
-                          "guid":  "2TXRk9FRs-",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "r62F4kbMp4",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ljL8xVlKd5",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "otoaOaPh_P",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "壁画の精",
-        "rootNodeGuid":  "BLKy0jnYaU"
+        "guid": "v-bxcGqGaa",
+        "name": "Spirit of Mural",
+        "type": "Guide",
+        "season": "Season of the Nine-Colored Deer",
+        "seasonOrderIndex": 0,
+        "area": "Crescent Oasis",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/a/a4/Nine-Colored-Deer-Guide-Spirit.png",
+        "treeGuid": "Lvuz1tp6P9",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 14,
+        "nodes": [
+            {
+                "guid": "ZDSSxR38hq",
+                "cost": {},
+                "itemGuid": "MNCU8eU8DD",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "bLnAtun9f2",
+                "cost": {},
+                "itemGuid": "34QZ7XGmqQ",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "yxPPGH-woJ",
+                "cost": {},
+                "itemGuid": "vkEGa6fKaY",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "RNeY7IIMyd",
+                "cost": {},
+                "itemGuid": "fQy562ANnr",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "2TXRk9FRs-",
+                "cost": {},
+                "itemGuid": "r62F4kbMp4",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "PtWomo0hFW",
+                "cost": {},
+                "itemGuid": "6XaS3dbRqt",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "iCUj55f3b4",
+                "cost": {
+                    "c": 50
+                },
+                "itemGuid": "kD0sX_iI2I",
+                "itemName": "Spirit of Mural Hair Accessory",
+                "itemNameJa": null,
+                "itemType": "HairAccessory",
+                "itemCatKey": "hair_accessory",
+                "itemCostId": "hair_accessory_014",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "ljL8xVlKd5",
+                "cost": {},
+                "itemGuid": "otoaOaPh_P",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "92BhkHqATw",
+                "cost": {},
+                "itemGuid": "dhfAgLzgAw",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "F57WDV2jHE",
+                "cost": {},
+                "itemGuid": "9uVcch8mbe",
+                "itemName": "Nine-Colored Deer Ultimate Pendant",
+                "itemNameJa": "九色の鹿のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_020",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "QMGvJNWoaa",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "qoqOCLQ-on",
+                "itemName": "Nine-Colored Deer Ultimate Hair",
+                "itemNameJa": "九色の鹿の究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_118",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "3Tm0igcl3q",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "F_U2ISvmGv",
+                "itemName": "Nine-Colored Deer Ultimate Outfit",
+                "itemNameJa": "九色の鹿の究極　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_023",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "VK13DJd426",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "gLB3Tnn8mb",
+                "itemName": "Nine-Colored Deer Ultimate Cape",
+                "itemNameJa": "九色の鹿の究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_091",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "yZyQeX6F_O",
+                "cost": {
+                    "c": 120
+                },
+                "itemGuid": "Gn1DSb6m5E",
+                "itemName": "Spirit Of Mural Mask",
+                "itemNameJa": "九色の鹿の贈り物　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_077",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "壁画の精",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "0": {
+                "ja": "季節の間だけの品",
+                "en": "Season-only items"
+            },
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid": "gyEBXKOIwY",
@@ -28897,293 +28572,269 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid": "pr2026lv1a"
     },
     {
-        "guid":  "_ZYvHXY8HB",
-        "name":  "Passage Guide",
-        "type":  "Guide",
-        "season":  "Season of Passage",
-        "seasonOrderIndex":  0,
-        "area":  "Passage Rock",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/04/Passage-Ultimate-guide.png",
-        "treeGuid":  "LrH-L-oKn1",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  18,
-        "nodes":  [
-                      {
-                          "guid":  "dSSO_hBPjf",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "s_2ZN-bnbP",
-                          "itemName":  "Isle Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "dBj9hABf3E",
-                          "ne":  "lRjQukmKjd",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "lRjQukmKjd",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "SSNqKMOI2E",
-                          "itemName":  "Passage Ultimate Pendant",
-                          "itemNameJa":  "ならいのペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "WcvmuMq3K-",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_017"
-                      },
-                      {
-                          "guid":  "WcvmuMq3K-",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "8Kf_oq9FWL",
-                          "itemName":  "Passage Ultimate Mask",
-                          "itemNameJa":  "ならいの究極　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  "GIBxV4HFwm",
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_068"
-                      },
-                      {
-                          "guid":  "GIBxV4HFwm",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "HYdEzP1Gat",
-                          "itemName":  "Passage Ultimate Cape",
-                          "itemNameJa":  "ならいの究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_084"
-                      },
-                      {
-                          "guid":  "dBj9hABf3E",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "wUo9ZKVEpq",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "flX8ILZRu5",
-                          "n":  "BigUX_n0P2",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BigUX_n0P2",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WUiJnkBm0n",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "Cia1Bxeivk",
-                          "n":  "TVMrH02Bgx",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "TVMrH02Bgx",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "gM93l96JzS",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "HCPPxPsnJT",
-                          "n":  "u5QFXViCSA",
-                          "ne":  "WLiLVNkrNV",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "WLiLVNkrNV",
-                          "cost":  {
-                                       "c":  44
-                                   },
-                          "itemGuid":  "oM9Xecb_kS",
-                          "itemName":  "Passage Boar Mask",
-                          "itemNameJa":  "助力のならいの仮面",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_070"
-                      },
-                      {
-                          "guid":  "u5QFXViCSA",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "YoluGOPKvu",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "ZicSG28qGO",
-                          "n":  "xBoxl_xrLg",
-                          "ne":  "Iawt_hSvo5",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Iawt_hSvo5",
-                          "cost":  {
-                                       "c":  46
-                                   },
-                          "itemGuid":  "zozW0cQQhx",
-                          "itemName":  "Passage Monkey Mask",
-                          "itemNameJa":  "協調のならいの仮面",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_072"
-                      },
-                      {
-                          "guid":  "xBoxl_xrLg",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "86bhs1nb7d",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "H9nzrYqUMY",
-                          "n":  "RAzgLPfsBN",
-                          "ne":  "5kiDMWhiWz",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5kiDMWhiWz",
-                          "cost":  {
-                                       "h":  39
-                                   },
-                          "itemGuid":  "ZAwpq_6GeO",
-                          "itemName":  "Hacky Sack Prop",
-                          "itemNameJa":  "ならいのフットバッグ",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_020"
-                      },
-                      {
-                          "guid":  "RAzgLPfsBN",
-                          "cost":  {
-                                       "c":  52
-                                   },
-                          "itemGuid":  "9mhT-2bV4K",
-                          "itemName":  "Passage Raccoon Mask",
-                          "itemNameJa":  "団結のならいの仮面",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_071"
-                      },
-                      {
-                          "guid":  "H9nzrYqUMY",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Hs7ZfjulPo",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ZicSG28qGO",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "9vAPFo1A8D",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "HCPPxPsnJT",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "0FSzrtLVBr",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Cia1Bxeivk",
-                          "cost":  {
-                                       "c":  48
-                                   },
-                          "itemGuid":  "kA-N6gBSIG",
-                          "itemName":  "Passage Serow Mask",
-                          "itemNameJa":  "信頼のならいの仮面",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_069"
-                      },
-                      {
-                          "guid":  "flX8ILZRu5",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "c53WkGR334",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "ならいの季節の案内人",
-        "rootNodeGuid":  "dSSO_hBPjf"
+        "guid": "_ZYvHXY8HB",
+        "name": "Passage Guide",
+        "type": "Guide",
+        "season": "Season of Passage",
+        "seasonOrderIndex": 0,
+        "area": "Passage Rock",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/04/Passage-Ultimate-guide.png",
+        "treeGuid": "LrH-L-oKn1",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 17,
+        "nodes": [
+            {
+                "guid": "dBj9hABf3E",
+                "cost": {},
+                "itemGuid": "wUo9ZKVEpq",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "BigUX_n0P2",
+                "cost": {},
+                "itemGuid": "WUiJnkBm0n",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "H9nzrYqUMY",
+                "cost": {},
+                "itemGuid": "Hs7ZfjulPo",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "TVMrH02Bgx",
+                "cost": {},
+                "itemGuid": "gM93l96JzS",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "Cia1Bxeivk",
+                "cost": {
+                    "c": 48
+                },
+                "itemGuid": "kA-N6gBSIG",
+                "itemName": "Passage Serow Mask",
+                "itemNameJa": "信頼のならいの仮面",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_069",
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "ZicSG28qGO",
+                "cost": {},
+                "itemGuid": "9vAPFo1A8D",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "u5QFXViCSA",
+                "cost": {},
+                "itemGuid": "YoluGOPKvu",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "WLiLVNkrNV",
+                "cost": {
+                    "c": 44
+                },
+                "itemGuid": "oM9Xecb_kS",
+                "itemName": "Passage Boar Mask",
+                "itemNameJa": "助力のならいの仮面",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_070",
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "HCPPxPsnJT",
+                "cost": {},
+                "itemGuid": "0FSzrtLVBr",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "xBoxl_xrLg",
+                "cost": {},
+                "itemGuid": "86bhs1nb7d",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "Iawt_hSvo5",
+                "cost": {
+                    "c": 46
+                },
+                "itemGuid": "zozW0cQQhx",
+                "itemName": "Passage Monkey Mask",
+                "itemNameJa": "協調のならいの仮面",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_072",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "RAzgLPfsBN",
+                "cost": {
+                    "c": 52
+                },
+                "itemGuid": "9mhT-2bV4K",
+                "itemName": "Passage Raccoon Mask",
+                "itemNameJa": "団結のならいの仮面",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_071",
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "flX8ILZRu5",
+                "cost": {},
+                "itemGuid": "c53WkGR334",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "5kiDMWhiWz",
+                "cost": {
+                    "h": 39
+                },
+                "itemGuid": "ZAwpq_6GeO",
+                "itemName": "Hacky Sack Prop",
+                "itemNameJa": "ならいのフットバッグ",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_020",
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "lRjQukmKjd",
+                "cost": {},
+                "itemGuid": "SSNqKMOI2E",
+                "itemName": "Passage Ultimate Pendant",
+                "itemNameJa": "ならいのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_017",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "WcvmuMq3K-",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "8Kf_oq9FWL",
+                "itemName": "Passage Ultimate Mask",
+                "itemNameJa": "ならいの究極　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_068",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "GIBxV4HFwm",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "HYdEzP1Gat",
+                "itemName": "Passage Ultimate Cape",
+                "itemNameJa": "ならいの究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_084",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "ならいの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "udBbDIhZtD",
@@ -29996,383 +29647,343 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "qSggZYj_x3",
-        "name":  "Performance Guide",
-        "type":  "Guide",
-        "season":  "Season of Performance",
-        "seasonOrderIndex":  0,
-        "area":  "Village Theatre",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/43/SOP-Ultimate-guide.png",
-        "treeGuid":  "QPaLIzQqeU",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  24,
-        "nodes":  [
-                      {
-                          "guid":  "VIzdFH49NS",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "372sosqEJH",
-                          "itemName":  "Performance Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "C2PneP8_R4",
-                          "ne":  "qoA5CP_vua",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qoA5CP_vua",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "RjZyODIr_2",
-                          "itemName":  "Performance Ultimate Pendant",
-                          "itemNameJa":  "表現者たちのペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "deY2PDU3Yf",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_013"
-                      },
-                      {
-                          "guid":  "deY2PDU3Yf",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "DBRlaSaues",
-                          "itemName":  "Performance Ultimate Mask",
-                          "itemNameJa":  "表現者たちの究極　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  "X_Odiyggx5",
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_054"
-                      },
-                      {
-                          "guid":  "X_Odiyggx5",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "sYYg6rFPj6",
-                          "itemName":  "Performance Ultimate Cape",
-                          "itemNameJa":  "表現者たちの究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "_4vW_20oCx",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_064"
-                      },
-                      {
-                          "guid":  "_4vW_20oCx",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "Lw93RiDG46",
-                          "itemName":  "Performance Ultimate Hair",
-                          "itemNameJa":  "表現者たちの究極ヘア",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_090"
-                      },
-                      {
-                          "guid":  "C2PneP8_R4",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "zEvxnuBJf1",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "rW5dNBiiAE",
-                          "n":  "vX009zQLab",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vX009zQLab",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "c8_ZLp9iaS",
-                          "itemName":  "High Five",
-                          "itemNameJa":  "ハイタッチ",
-                          "itemType":  "Special",
-                          "nw":  "U4PjPoPWuB",
-                          "n":  "mgKaDKY7vn",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "mgKaDKY7vn",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "so8M_6pkle",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "vBhx-vCIVZ",
-                          "n":  "vS2RWMmgn6",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vS2RWMmgn6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WKPWSGukRo",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "rsI26WGsll",
-                          "n":  "lasDJZ0VaV",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "lasDJZ0VaV",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "gCZ2rqRL6s",
-                          "itemName":  "Double-Five",
-                          "itemNameJa":  "ダブルタッチ",
-                          "itemType":  "Special",
-                          "nw":  "fPqfoV-tI0",
-                          "n":  "saQdgFu4KQ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "saQdgFu4KQ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "NERbBLZV7z",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "AjLZQdBy_l",
-                          "n":  "7eaPI4hIGO",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "7eaPI4hIGO",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-vYFjLWhNW",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  "D3UL40Opc2",
-                          "n":  "XdNmZOR-bP",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "XdNmZOR-bP",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "sldyWGHPcu",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "5XXb49wJ4O",
-                          "n":  "ksbUXfWKMA",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ksbUXfWKMA",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "A_Thh0cGjn",
-                          "itemName":  "Duet Dance",
-                          "itemNameJa":  "ペアダンス",
-                          "itemType":  "Special",
-                          "nw":  "YBGLFTjsSu",
-                          "n":  "6UFiGvNdvZ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "6UFiGvNdvZ",
-                          "cost":  {
-                                       "c":  52
-                                   },
-                          "itemGuid":  "P8hCjt0Cpn",
-                          "itemName":  "Performance Flower Pot Prop",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_017"
-                      },
-                      {
-                          "guid":  "YBGLFTjsSu",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-naooktwJY",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5XXb49wJ4O",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ALc8DIOm6x",
-                          "itemName":  "Trail",
-                          "itemNameJa":  "トレイル",
-                          "itemType":  "Spell",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "D3UL40Opc2",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "1ADCbzCXoo",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "AjLZQdBy_l",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "LpgZ0dXuiR",
-                          "itemName":  "Magic",
-                          "itemNameJa":  "魔法",
-                          "itemType":  "Spell",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "fPqfoV-tI0",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "i6OtHRDrbp",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rsI26WGsll",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "X0i3rZEDQ6",
-                          "itemName":  "Magic",
-                          "itemNameJa":  "魔法",
-                          "itemType":  "Spell",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vBhx-vCIVZ",
-                          "cost":  {
-                                       "c":  42
-                                   },
-                          "itemGuid":  "HsIlEsnI4A",
-                          "itemName":  "Performance Guide Mask",
-                          "itemNameJa":  "表現者たちの案内人　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_057"
-                      },
-                      {
-                          "guid":  "U4PjPoPWuB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "5g17gSJBUj",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rW5dNBiiAE",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "CLpPsg-2LT",
-                          "itemName":  "Magic",
-                          "itemNameJa":  "魔法",
-                          "itemType":  "Spell",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "表現者たちの季節の案内人",
-        "rootNodeGuid":  "VIzdFH49NS"
+        "guid": "qSggZYj_x3",
+        "name": "Performance Guide",
+        "type": "Guide",
+        "season": "Season of Performance",
+        "seasonOrderIndex": 0,
+        "area": "Village Theatre",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/43/SOP-Ultimate-guide.png",
+        "treeGuid": "QPaLIzQqeU",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 23,
+        "nodes": [
+            {
+                "guid": "C2PneP8_R4",
+                "cost": {},
+                "itemGuid": "zEvxnuBJf1",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 0
+            },
+            {
+                "guid": "mgKaDKY7vn",
+                "cost": {},
+                "itemGuid": "so8M_6pkle",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "vX009zQLab",
+                "cost": {},
+                "itemGuid": "c8_ZLp9iaS",
+                "itemName": "High Five",
+                "itemNameJa": "ハイタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 1
+            },
+            {
+                "guid": "AjLZQdBy_l",
+                "cost": {},
+                "itemGuid": "LpgZ0dXuiR",
+                "itemName": "Magic",
+                "itemNameJa": "魔法",
+                "itemType": "Spell",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 2
+            },
+            {
+                "guid": "YBGLFTjsSu",
+                "cost": {},
+                "itemGuid": "-naooktwJY",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 2
+            },
+            {
+                "guid": "vS2RWMmgn6",
+                "cost": {},
+                "itemGuid": "WKPWSGukRo",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "lasDJZ0VaV",
+                "cost": {},
+                "itemGuid": "gCZ2rqRL6s",
+                "itemName": "Double-Five",
+                "itemNameJa": "ダブルタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "vBhx-vCIVZ",
+                "cost": {
+                    "c": 42
+                },
+                "itemGuid": "HsIlEsnI4A",
+                "itemName": "Performance Guide Mask",
+                "itemNameJa": "表現者たちの案内人　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_057",
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "D3UL40Opc2",
+                "cost": {},
+                "itemGuid": "1ADCbzCXoo",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "rsI26WGsll",
+                "cost": {},
+                "itemGuid": "X0i3rZEDQ6",
+                "itemName": "Magic",
+                "itemNameJa": "魔法",
+                "itemType": "Spell",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "saQdgFu4KQ",
+                "cost": {},
+                "itemGuid": "NERbBLZV7z",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "7eaPI4hIGO",
+                "cost": {},
+                "itemGuid": "-vYFjLWhNW",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "rW5dNBiiAE",
+                "cost": {},
+                "itemGuid": "CLpPsg-2LT",
+                "itemName": "Magic",
+                "itemNameJa": "魔法",
+                "itemType": "Spell",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "fPqfoV-tI0",
+                "cost": {},
+                "itemGuid": "i6OtHRDrbp",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "XdNmZOR-bP",
+                "cost": {},
+                "itemGuid": "sldyWGHPcu",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "ksbUXfWKMA",
+                "cost": {},
+                "itemGuid": "A_Thh0cGjn",
+                "itemName": "Duet Dance",
+                "itemNameJa": "ペアダンス",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "6UFiGvNdvZ",
+                "cost": {
+                    "c": 52
+                },
+                "itemGuid": "P8hCjt0Cpn",
+                "itemName": "Performance Flower Pot Prop",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_017",
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "U4PjPoPWuB",
+                "cost": {},
+                "itemGuid": "5g17gSJBUj",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "5XXb49wJ4O",
+                "cost": {},
+                "itemGuid": "ALc8DIOm6x",
+                "itemName": "Trail",
+                "itemNameJa": "トレイル",
+                "itemType": "Spell",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "qoA5CP_vua",
+                "cost": {},
+                "itemGuid": "RjZyODIr_2",
+                "itemName": "Performance Ultimate Pendant",
+                "itemNameJa": "表現者たちのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_013",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "deY2PDU3Yf",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "DBRlaSaues",
+                "itemName": "Performance Ultimate Mask",
+                "itemNameJa": "表現者たちの究極　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_054",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "X_Odiyggx5",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "sYYg6rFPj6",
+                "itemName": "Performance Ultimate Cape",
+                "itemNameJa": "表現者たちの究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_064",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "_4vW_20oCx",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "Lw93RiDG46",
+                "itemName": "Performance Ultimate Hair",
+                "itemNameJa": "表現者たちの究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_090",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "表現者たちの季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "4iotcmsn0K",
@@ -31356,188 +30967,194 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "n1c5Bls9Xa"
     },
     {
-        "guid":  "DKFofCESGJ",
-        "name":  "Prophecy Guide",
-        "type":  "Guide",
-        "season":  "Season of Prophecy",
-        "seasonOrderIndex":  0,
-        "area":  "Cave of Prophecies",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/33/Prophecy-Guide-Spirit.png",
-        "treeGuid":  "SQZ7rff2Ck",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  11,
-        "nodes":  [
-                      {
-                          "guid":  "CRDwOv02Yn",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "C__QqZMFNy",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "eM7SUlgKHv",
-                          "n":  "kLTHS0ihd6",
-                          "ne":  "4DClxjQT6N",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "4DClxjQT6N",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "DxQ_9zIh5h",
-                          "itemName":  "Prophecy Ultimate Pendant",
-                          "itemNameJa":  null,
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "hIoiw2gLzF",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_007"
-                      },
-                      {
-                          "guid":  "hIoiw2gLzF",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "wGQSuhVWXD",
-                          "itemName":  "Prophecy Ultimate Drum",
-                          "itemNameJa":  "預言の究極ドラム",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  "xM4sZDf0RW",
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_017"
-                      },
-                      {
-                          "guid":  "xM4sZDf0RW",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "GYWFafVVd_",
-                          "itemName":  "Prophecy Ultimate Mask",
-                          "itemNameJa":  "預言の究極マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_035"
-                      },
-                      {
-                          "guid":  "kLTHS0ihd6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "4BLJ-WV8ex",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "qNTd-UVwj-",
-                          "n":  "MUEMM5G5ep",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "MUEMM5G5ep",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "phnJrWRFNt",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "TZCrfNy6FI",
-                          "n":  "YZGcmEarLI",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YZGcmEarLI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "vW_bfSM4YI",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "-4VSg0qqpy",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "-4VSg0qqpy",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "lwJTKNHAyz",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "TZCrfNy6FI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tb4ZD1ui0P",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qNTd-UVwj-",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Ns8AgO_pYM",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "eM7SUlgKHv",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "9jynWmsXgb",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "預言者の季節の案内人",
-        "rootNodeGuid":  "CRDwOv02Yn"
+        "guid": "DKFofCESGJ",
+        "name": "Prophecy Guide",
+        "type": "Guide",
+        "season": "Season of Prophecy",
+        "seasonOrderIndex": 0,
+        "area": "Cave of Prophecies",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/33/Prophecy-Guide-Spirit.png",
+        "treeGuid": "SQZ7rff2Ck",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 12,
+        "nodes": [
+            {
+                "guid": "CRDwOv02Yn",
+                "cost": {},
+                "itemGuid": "C__QqZMFNy",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "kLTHS0ihd6",
+                "cost": {},
+                "itemGuid": "4BLJ-WV8ex",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "TZCrfNy6FI",
+                "cost": {},
+                "itemGuid": "tb4ZD1ui0P",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "MUEMM5G5ep",
+                "cost": {},
+                "itemGuid": "phnJrWRFNt",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "qNTd-UVwj-",
+                "cost": {},
+                "itemGuid": "Ns8AgO_pYM",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "YZGcmEarLI",
+                "cost": {},
+                "itemGuid": "vW_bfSM4YI",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "-4VSg0qqpy",
+                "cost": {},
+                "itemGuid": "lwJTKNHAyz",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "eM7SUlgKHv",
+                "cost": {},
+                "itemGuid": "9jynWmsXgb",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "yYcjb3pEay",
+                "cost": {},
+                "itemGuid": "tb4ZD1ui0P",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "4DClxjQT6N",
+                "cost": {},
+                "itemGuid": "DxQ_9zIh5h",
+                "itemName": "Prophecy Ultimate Pendant",
+                "itemNameJa": null,
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_007",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "hIoiw2gLzF",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "wGQSuhVWXD",
+                "itemName": "Prophecy Ultimate Drum",
+                "itemNameJa": "預言の究極ドラム",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_017",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "xM4sZDf0RW",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "GYWFafVVd_",
+                "itemName": "Prophecy Ultimate Mask",
+                "itemNameJa": "預言の究極マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_035",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "預言者の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "9Rgsos9xqE",
@@ -32483,353 +32100,313 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "JWj113We5R",
-        "name":  "Radiance Guide",
-        "type":  "Guide",
-        "season":  "Season of Radiance",
-        "seasonOrderIndex":  0,
-        "area":  "Aviary Shopping Area",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/bb/Radiance-Ultimate-Guide.png",
-        "treeGuid":  "QveGTQI48L",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  22,
-        "nodes":  [
-                      {
-                          "guid":  "30o85y24PC",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "QIps5uVewq",
-                          "itemName":  "Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "gsLit7c3fv",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "gsLit7c3fv",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "KW23zNIOAB",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "e4zOJAc5up",
-                          "n":  "mp-IH0OP49",
-                          "ne":  "azZO3hv0Ic",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "azZO3hv0Ic",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "qZftgHp6gU",
-                          "itemName":  "Radiance Ultimate Pendant",
-                          "itemNameJa":  "光に染まるペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "HndDpIMu7D",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_024"
-                      },
-                      {
-                          "guid":  "HndDpIMu7D",
-                          "cost":  {
-                                       "sh":  1
-                                   },
-                          "itemGuid":  "-7DilSTRJc",
-                          "itemName":  "Radiance Ultimate Cape",
-                          "itemNameJa":  "光に染まる究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "x_zEnC5ju3",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_104"
-                      },
-                      {
-                          "guid":  "x_zEnC5ju3",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "uSSYbcdA1j",
-                          "itemName":  "Radiance Ultimate Mask",
-                          "itemNameJa":  "光に染まる究極　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_080"
-                      },
-                      {
-                          "guid":  "mp-IH0OP49",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "oDcA32WC8W",
-                          "itemName":  "Red dye",
-                          "itemNameJa":  "赤色染料",
-                          "itemType":  "Special",
-                          "nw":  "C4TRm6jFjy",
-                          "n":  "7uOCDuprLh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "7uOCDuprLh",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "PSYGfoPTf4",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "O__j9AyTix",
-                          "n":  "IkYMhB8lc3",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "IkYMhB8lc3",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "qQp-VGymOg",
-                          "itemName":  "Green dye",
-                          "itemNameJa":  "緑色染料",
-                          "itemType":  "Special",
-                          "nw":  "zyAHxzd9hY",
-                          "n":  "II4X07t3rB",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "II4X07t3rB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "mkm_4wXBUW",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "TvCYJrRv_Y",
-                          "n":  "NQ1hfzK0oO",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "NQ1hfzK0oO",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cvOsMkY8GI",
-                          "itemName":  "Blue dye",
-                          "itemNameJa":  "青色染料",
-                          "itemType":  "Special",
-                          "nw":  "5k5FEbZTRr",
-                          "n":  "g87e0IWbiw",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "g87e0IWbiw",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "qrQ95DxuiF",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "CZutiq9Tef",
-                          "n":  "8lf-_-G52b",
-                          "ne":  "qxII_XRsOw",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qxII_XRsOw",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BV0YXjyPMn",
-                          "itemName":  "Black dye",
-                          "itemNameJa":  "黒色染料",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8lf-_-G52b",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BUrJCAml11",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "Fd0D4EM66Q",
-                          "n":  "C5gj7N9L8f",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "C5gj7N9L8f",
-                          "cost":  {
-                                       "h":  12
-                                   },
-                          "itemGuid":  "EzIn2w-a7F",
-                          "itemName":  "Radiance Star Cape",
-                          "itemNameJa":  "光に染まる星のケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_023"
-                      },
-                      {
-                          "guid":  "Fd0D4EM66Q",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "sIl_d9jexO",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "CZutiq9Tef",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "MckZBl8YKZ",
-                          "itemName":  "White dye",
-                          "itemNameJa":  "白色染料",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5k5FEbZTRr",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "X-ZEatDvCW",
-                          "itemName":  "Purple dye",
-                          "itemNameJa":  "紫色染料",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "TvCYJrRv_Y",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "GYEdlq522n",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zyAHxzd9hY",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "VVYOh40dHB",
-                          "itemName":  "Cyan dye",
-                          "itemNameJa":  "水色染料",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "O__j9AyTix",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WVmBnD7MoH",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "C4TRm6jFjy",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "CZlugW79hr",
-                          "itemName":  "Yellow dye",
-                          "itemNameJa":  "黄色染料",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "e4zOJAc5up",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "A69vvaZvXD",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "光に染まる季節の案内人",
-        "rootNodeGuid":  "30o85y24PC"
+        "guid": "JWj113We5R",
+        "name": "Radiance Guide",
+        "type": "Guide",
+        "season": "Season of Radiance",
+        "seasonOrderIndex": 0,
+        "area": "Aviary Shopping Area",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/bb/Radiance-Ultimate-Guide.png",
+        "treeGuid": "QveGTQI48L",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 21,
+        "nodes": [
+            {
+                "guid": "gsLit7c3fv",
+                "cost": {},
+                "itemGuid": "KW23zNIOAB",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 0
+            },
+            {
+                "guid": "7uOCDuprLh",
+                "cost": {},
+                "itemGuid": "PSYGfoPTf4",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "mp-IH0OP49",
+                "cost": {},
+                "itemGuid": "oDcA32WC8W",
+                "itemName": "Red dye",
+                "itemNameJa": "赤色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 1
+            },
+            {
+                "guid": "C4TRm6jFjy",
+                "cost": {},
+                "itemGuid": "CZlugW79hr",
+                "itemName": "Yellow dye",
+                "itemNameJa": "黄色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 2
+            },
+            {
+                "guid": "Fd0D4EM66Q",
+                "cost": {},
+                "itemGuid": "sIl_d9jexO",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 2
+            },
+            {
+                "guid": "II4X07t3rB",
+                "cost": {},
+                "itemGuid": "mkm_4wXBUW",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "IkYMhB8lc3",
+                "cost": {},
+                "itemGuid": "qQp-VGymOg",
+                "itemName": "Green dye",
+                "itemNameJa": "緑色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "zyAHxzd9hY",
+                "cost": {},
+                "itemGuid": "VVYOh40dHB",
+                "itemName": "Cyan dye",
+                "itemNameJa": "水色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "TvCYJrRv_Y",
+                "cost": {},
+                "itemGuid": "GYEdlq522n",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "g87e0IWbiw",
+                "cost": {},
+                "itemGuid": "qrQ95DxuiF",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "NQ1hfzK0oO",
+                "cost": {},
+                "itemGuid": "cvOsMkY8GI",
+                "itemName": "Blue dye",
+                "itemNameJa": "青色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "5k5FEbZTRr",
+                "cost": {},
+                "itemGuid": "X-ZEatDvCW",
+                "itemName": "Purple dye",
+                "itemNameJa": "紫色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "O__j9AyTix",
+                "cost": {},
+                "itemGuid": "WVmBnD7MoH",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "8lf-_-G52b",
+                "cost": {},
+                "itemGuid": "BUrJCAml11",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "C5gj7N9L8f",
+                "cost": {
+                    "h": 12
+                },
+                "itemGuid": "EzIn2w-a7F",
+                "itemName": "Radiance Star Cape",
+                "itemNameJa": "光に染まる星のケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_023",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "CZutiq9Tef",
+                "cost": {},
+                "itemGuid": "MckZBl8YKZ",
+                "itemName": "White dye",
+                "itemNameJa": "白色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "e4zOJAc5up",
+                "cost": {},
+                "itemGuid": "A69vvaZvXD",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "qxII_XRsOw",
+                "cost": {},
+                "itemGuid": "BV0YXjyPMn",
+                "itemName": "Black dye",
+                "itemNameJa": "黒色染料",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "azZO3hv0Ic",
+                "cost": {},
+                "itemGuid": "qZftgHp6gU",
+                "itemName": "Radiance Ultimate Pendant",
+                "itemNameJa": "光に染まるペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_024",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "HndDpIMu7D",
+                "cost": {
+                    "sh": 1
+                },
+                "itemGuid": "-7DilSTRJc",
+                "itemName": "Radiance Ultimate Cape",
+                "itemNameJa": "光に染まる究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_104",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "x_zEnC5ju3",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "uSSYbcdA1j",
+                "itemName": "Radiance Ultimate Mask",
+                "itemNameJa": "光に染まる究極　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_080",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "光に染まる季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "SS7FZgJDLx",
@@ -33588,473 +33165,425 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "IbnYlt3G_Q"
     },
     {
-        "guid":  "ZGSnOxK9gb",
-        "name":  "Remembrance Guide",
-        "type":  "Guide",
-        "season":  "Season of Remembrance",
-        "seasonOrderIndex":  0,
-        "area":  "Repository of Refuge",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/f/f5/SoRemembrance-Ultimate-guide.png",
-        "treeGuid":  "fchA5IwiRm",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  30,
-        "nodes":  [
-                      {
-                          "guid":  "N8gfMfr2VV",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "c0KdEygWIK",
-                          "itemName":  "Remembrance Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "XPsU7JBKX1",
-                          "ne":  "P2qOpSJX96",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "P2qOpSJX96",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "YU30BrQAM1",
-                          "itemName":  "Remembrance Ultimate Pendant",
-                          "itemNameJa":  "追慕のペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "PhQTB1_FIi",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_016"
-                      },
-                      {
-                          "guid":  "PhQTB1_FIi",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "IKrJLeNVIL",
-                          "itemName":  "Remembrance Ultimate Sash",
-                          "itemNameJa":  "追慕の究極　ネックレス",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "ePwOq1TrlQ",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_037"
-                      },
-                      {
-                          "guid":  "ePwOq1TrlQ",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "x-JyLNAyBY",
-                          "itemName":  "Remembrance Ultimate Manta Projector",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_020"
-                      },
-                      {
-                          "guid":  "XPsU7JBKX1",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "lia3qGhqvA",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "DPspPCXE1w",
-                          "n":  "mtWzBJJ0lW",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "mtWzBJJ0lW",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "vOXpY0l3FA",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "9a89Ps76ae",
-                          "n":  "RWSirQBakW",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "RWSirQBakW",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "wckdW6fsjv",
-                          "itemName":  "High Five",
-                          "itemNameJa":  "ハイタッチ",
-                          "itemType":  "Special",
-                          "nw":  "vacnfOut5S",
-                          "n":  "SK596flYgj",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "SK596flYgj",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "uMOURZju5o",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "p-kVey7GM4",
-                          "n":  "2Je2UFXX6e",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "2Je2UFXX6e",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "LHvJcN3c1o",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "5_uZFtIrJ6",
-                          "n":  "uiqYitgJ-o",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "uiqYitgJ-o",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "fbbjgWF330",
-                          "itemName":  "Double-Five",
-                          "itemNameJa":  "ダブルタッチ",
-                          "itemType":  "Special",
-                          "nw":  "no5jU88Ajm",
-                          "n":  "b3FZ_Etl0g",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "b3FZ_Etl0g",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "TMVanCtb1T",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "1JWBlZuNl3",
-                          "n":  "vweBknGrU8",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vweBknGrU8",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Pf7HGPSK2I",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  "2RY_WCti4R",
-                          "n":  "TGp1ycoE2F",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "TGp1ycoE2F",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "2pixQYfTCD",
-                          "itemName":  "Quest 7",
-                          "itemNameJa":  "クエスト7",
-                          "itemType":  "Quest",
-                          "nw":  "KbrXnz9HFX",
-                          "n":  "KiSGtMgw-T",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "KiSGtMgw-T",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "xpntoR6DSl",
-                          "itemName":  "Quest 8",
-                          "itemNameJa":  "クエスト8",
-                          "itemType":  "Quest",
-                          "nw":  "jZajkyoRrR",
-                          "n":  "YDygyIriIZ",
-                          "ne":  "Z-hLvl-U_c",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Z-hLvl-U_c",
-                          "cost":  {
-                                       "h":  17
-                                   },
-                          "itemGuid":  "TV24ErY4KC",
-                          "itemName":  "Remembrance Manta Plush",
-                          "itemNameJa":  "マンタのぬいぐるみ",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_017"
-                      },
-                      {
-                          "guid":  "YDygyIriIZ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tJB9vtMmBJ",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  "U11yzNJK8O",
-                          "n":  "yec71Z4yCr",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "yec71Z4yCr",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "bU0whqWAde",
-                          "itemName":  "Quest 9",
-                          "itemNameJa":  "クエスト9",
-                          "itemType":  "Quest",
-                          "nw":  "UYsfk-k1iM",
-                          "n":  "zujB8mhxjY",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zujB8mhxjY",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "4a7FBf31jp",
-                          "itemName":  "Quest 10",
-                          "itemNameJa":  "クエスト10",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "UYsfk-k1iM",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tCEMb-VdXV",
-                          "itemName":  "Trail",
-                          "itemNameJa":  "トレイル",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "U11yzNJK8O",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "4B5cAwYmjl",
-                          "itemName":  "Trail",
-                          "itemNameJa":  "トレイル",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "jZajkyoRrR",
-                          "cost":  {
-                                       "h":  19
-                                   },
-                          "itemGuid":  "6jVOMj3-8W",
-                          "itemName":  "Remembrance Crab Plush",
-                          "itemNameJa":  "カニのぬいぐるみ",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_016"
-                      },
-                      {
-                          "guid":  "KbrXnz9HFX",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "8RhUhFkRd5",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "2RY_WCti4R",
-                          "cost":  {
-                                       "c":  40
-                                   },
-                          "itemGuid":  "h81gLcnMDK",
-                          "itemName":  "Remembrance Potted Plant",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_018"
-                      },
-                      {
-                          "guid":  "1JWBlZuNl3",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "IRDLs3NTMx",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "no5jU88Ajm",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Hgv4K5wpAl",
-                          "itemName":  "Trail",
-                          "itemNameJa":  "トレイル",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5_uZFtIrJ6",
-                          "cost":  {
-                                       "c":  50
-                                   },
-                          "itemGuid":  "Fj9LJn7tW7",
-                          "itemName":  "Remembrance Kettle",
-                          "itemNameJa":  null,
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_019"
-                      },
-                      {
-                          "guid":  "p-kVey7GM4",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "YY8sLMjHTu",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vacnfOut5S",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "p3BbbHjDD9",
-                          "itemName":  "Magic",
-                          "itemNameJa":  "魔法",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "9a89Ps76ae",
-                          "cost":  {
-                                       "c":  30
-                                   },
-                          "itemGuid":  "Nu-xXrnsmW",
-                          "itemName":  "Remembrance Chimes Prop",
-                          "itemNameJa":  "追慕の風鈴",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_015"
-                      },
-                      {
-                          "guid":  "DPspPCXE1w",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "7l65NNSJgu",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "追慕の季節の案内人",
-        "rootNodeGuid":  "N8gfMfr2VV"
+        "guid": "ZGSnOxK9gb",
+        "name": "Remembrance Guide",
+        "type": "Guide",
+        "season": "Season of Remembrance",
+        "seasonOrderIndex": 0,
+        "area": "Repository of Refuge",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/f/f5/SoRemembrance-Ultimate-guide.png",
+        "treeGuid": "fchA5IwiRm",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 29,
+        "nodes": [
+            {
+                "guid": "XPsU7JBKX1",
+                "cost": {},
+                "itemGuid": "lia3qGhqvA",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 11,
+                "col": 0
+            },
+            {
+                "guid": "mtWzBJJ0lW",
+                "cost": {},
+                "itemGuid": "vOXpY0l3FA",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 10,
+                "col": 0
+            },
+            {
+                "guid": "SK596flYgj",
+                "cost": {},
+                "itemGuid": "uMOURZju5o",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 9,
+                "col": 0
+            },
+            {
+                "guid": "RWSirQBakW",
+                "cost": {},
+                "itemGuid": "wckdW6fsjv",
+                "itemName": "High Five",
+                "itemNameJa": "ハイタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 9,
+                "col": 1
+            },
+            {
+                "guid": "9a89Ps76ae",
+                "cost": {
+                    "c": 30
+                },
+                "itemGuid": "Nu-xXrnsmW",
+                "itemName": "Remembrance Chimes Prop",
+                "itemNameJa": "追慕の風鈴",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_015",
+                "tier": 2,
+                "row": 9,
+                "col": 2
+            },
+            {
+                "guid": "2Je2UFXX6e",
+                "cost": {},
+                "itemGuid": "LHvJcN3c1o",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 0
+            },
+            {
+                "guid": "KbrXnz9HFX",
+                "cost": {},
+                "itemGuid": "8RhUhFkRd5",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 1
+            },
+            {
+                "guid": "vacnfOut5S",
+                "cost": {},
+                "itemGuid": "p3BbbHjDD9",
+                "itemName": "Magic",
+                "itemNameJa": "魔法",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 8,
+                "col": 2
+            },
+            {
+                "guid": "b3FZ_Etl0g",
+                "cost": {},
+                "itemGuid": "TMVanCtb1T",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "uiqYitgJ-o",
+                "cost": {},
+                "itemGuid": "fbbjgWF330",
+                "itemName": "Double-Five",
+                "itemNameJa": "ダブルタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 1
+            },
+            {
+                "guid": "5_uZFtIrJ6",
+                "cost": {
+                    "c": 50
+                },
+                "itemGuid": "Fj9LJn7tW7",
+                "itemName": "Remembrance Kettle",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_019",
+                "tier": 2,
+                "row": 7,
+                "col": 2
+            },
+            {
+                "guid": "vweBknGrU8",
+                "cost": {},
+                "itemGuid": "Pf7HGPSK2I",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "1JWBlZuNl3",
+                "cost": {},
+                "itemGuid": "IRDLs3NTMx",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 1
+            },
+            {
+                "guid": "UYsfk-k1iM",
+                "cost": {},
+                "itemGuid": "tCEMb-VdXV",
+                "itemName": "Trail",
+                "itemNameJa": "トレイル",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 2
+            },
+            {
+                "guid": "TGp1ycoE2F",
+                "cost": {},
+                "itemGuid": "2pixQYfTCD",
+                "itemName": "Quest 7",
+                "itemNameJa": "クエスト7",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "2RY_WCti4R",
+                "cost": {
+                    "c": 40
+                },
+                "itemGuid": "h81gLcnMDK",
+                "itemName": "Remembrance Potted Plant",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_018",
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "p-kVey7GM4",
+                "cost": {},
+                "itemGuid": "YY8sLMjHTu",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "KiSGtMgw-T",
+                "cost": {},
+                "itemGuid": "xpntoR6DSl",
+                "itemName": "Quest 8",
+                "itemNameJa": "クエスト8",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "yec71Z4yCr",
+                "cost": {},
+                "itemGuid": "bU0whqWAde",
+                "itemName": "Quest 9",
+                "itemNameJa": "クエスト9",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "YDygyIriIZ",
+                "cost": {},
+                "itemGuid": "tJB9vtMmBJ",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "jZajkyoRrR",
+                "cost": {
+                    "h": 19
+                },
+                "itemGuid": "6jVOMj3-8W",
+                "itemName": "Remembrance Crab Plush",
+                "itemNameJa": "カニのぬいぐるみ",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_016",
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "zujB8mhxjY",
+                "cost": {},
+                "itemGuid": "4a7FBf31jp",
+                "itemName": "Quest 10",
+                "itemNameJa": "クエスト10",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "U11yzNJK8O",
+                "cost": {},
+                "itemGuid": "4B5cAwYmjl",
+                "itemName": "Trail",
+                "itemNameJa": "トレイル",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "Z-hLvl-U_c",
+                "cost": {
+                    "h": 17
+                },
+                "itemGuid": "TV24ErY4KC",
+                "itemName": "Remembrance Manta Plush",
+                "itemNameJa": "マンタのぬいぐるみ",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_017",
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "no5jU88Ajm",
+                "cost": {},
+                "itemGuid": "Hgv4K5wpAl",
+                "itemName": "Trail",
+                "itemNameJa": "トレイル",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "DPspPCXE1w",
+                "cost": {},
+                "itemGuid": "7l65NNSJgu",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "P2qOpSJX96",
+                "cost": {},
+                "itemGuid": "YU30BrQAM1",
+                "itemName": "Remembrance Ultimate Pendant",
+                "itemNameJa": "追慕のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_016",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "PhQTB1_FIi",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "IKrJLeNVIL",
+                "itemName": "Remembrance Ultimate Sash",
+                "itemNameJa": "追慕の究極　ネックレス",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_037",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "ePwOq1TrlQ",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "x-JyLNAyBY",
+                "itemName": "Remembrance Ultimate Manta Projector",
+                "itemNameJa": null,
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_020",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "追慕の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "O1olUBrkJ5",
@@ -34801,353 +34330,300 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "zMb4Br_Xjk"
     },
     {
-        "guid":  "0Ab0zVwBa0",
-        "name":  "Hopeful Steward",
-        "type":  "Guide",
-        "season":  "Season of Revival",
-        "seasonOrderIndex":  0,
-        "area":  "Aviary Village",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/c/c1/Hopeful-Steward-Revival-Guide.png",
-        "treeGuid":  "tzCvlmC_Oc",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  22,
-        "nodes":  [
-                      {
-                          "guid":  "SqgpIRZYPo",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ueFGjjCL-f",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "eJ8DUOwjmI",
-                          "n":  "5P-YD46er8",
-                          "ne":  "TBbnCj-1EG",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "TBbnCj-1EG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "9giKaCTtFV",
-                          "itemName":  "Revival Ultimate Pendant",
-                          "itemNameJa":  "復古のペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "_JCjS6YPaL",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_019"
-                      },
-                      {
-                          "guid":  "_JCjS6YPaL",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "MhNSP7HiqL",
-                          "itemName":  "Revival Ultimate Hair",
-                          "itemNameJa":  "復古の究極ヘア",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "lTjGn2SRZi",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_116"
-                      },
-                      {
-                          "guid":  "lTjGn2SRZi",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "Du0Ciu8WX7",
-                          "itemName":  "Revival Ultimate Cape",
-                          "itemNameJa":  "復古の究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_090"
-                      },
-                      {
-                          "guid":  "5P-YD46er8",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "5pM1uL5euH",
-                          "itemName":  "High Five",
-                          "itemNameJa":  "ハイタッチ",
-                          "itemType":  "Special",
-                          "nw":  "xw8QS2IQ3i",
-                          "n":  "yPDj9Nzra2",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "yPDj9Nzra2",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "UtjY-O5GfN",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "02jLOEWgL4",
-                          "n":  "qA8hUgNd_3",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qA8hUgNd_3",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Hg2xNwPq_9",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "qppPvGxysH",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qppPvGxysH",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "RrWXNJ8_8U",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "7som6eEg9Q",
-                          "n":  "zsHiXFV6-J",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zsHiXFV6-J",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "LPhMFiY1Gn",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "uqUmwjtZHr",
-                          "n":  "awAVjwpnLV",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "awAVjwpnLV",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "2htYztTTLh",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "f098XoIlTv",
-                          "n":  "U0uXmgAWHz",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "U0uXmgAWHz",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "7NBQOMY8Os",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  "PtNSaTv8T6",
-                          "n":  "kazCCn5l81",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kazCCn5l81",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "LKCSYIoEKs",
-                          "itemName":  "Quest 7",
-                          "itemNameJa":  "クエスト7",
-                          "itemType":  "Quest",
-                          "nw":  "NuB6nNH_xB",
-                          "n":  "axm6cIGH9g",
-                          "ne":  "GvQYmrm3I4",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "GvQYmrm3I4",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "6J0eF-rleF",
-                          "itemName":  "Quest 9",
-                          "itemNameJa":  "クエスト9",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "axm6cIGH9g",
-                          "cost":  {
-                                       "c":  46
-                                   },
-                          "itemGuid":  "xB3Auq2DFR",
-                          "itemName":  "Hopeful Steward Hair",
-                          "itemNameJa":  "希望の番人　ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_117"
-                      },
-                      {
-                          "guid":  "NuB6nNH_xB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "C2QyP140Rm",
-                          "itemName":  "Quest 8",
-                          "itemNameJa":  "クエスト8",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PtNSaTv8T6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "N2BbtfMv-4",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "f098XoIlTv",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "_5Z1Ee33iH",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "uqUmwjtZHr",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "9ZSG_CwRwt",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "7som6eEg9Q",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-O5kRr08TU",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "02jLOEWgL4",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "x9W_UOZ61W",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "xw8QS2IQ3i",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BXWuIYsB6a",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "eJ8DUOwjmI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iPKhdXjEDN",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "希望の番人",
-        "rootNodeGuid":  "SqgpIRZYPo"
+        "guid": "0Ab0zVwBa0",
+        "name": "Hopeful Steward",
+        "type": "Guide",
+        "season": "Season of Revival",
+        "seasonOrderIndex": 0,
+        "area": "Aviary Village",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/c/c1/Hopeful-Steward-Revival-Guide.png",
+        "treeGuid": "tzCvlmC_Oc",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 20,
+        "nodes": [
+            {
+                "guid": "SqgpIRZYPo",
+                "cost": {},
+                "itemGuid": "ueFGjjCL-f",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 7,
+                "col": 0
+            },
+            {
+                "guid": "yPDj9Nzra2",
+                "cost": {},
+                "itemGuid": "UtjY-O5GfN",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "qppPvGxysH",
+                "cost": {},
+                "itemGuid": "RrWXNJ8_8U",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "5P-YD46er8",
+                "cost": {},
+                "itemGuid": "5pM1uL5euH",
+                "itemName": "High Five",
+                "itemNameJa": "ハイタッチ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 1
+            },
+            {
+                "guid": "PtNSaTv8T6",
+                "cost": {},
+                "itemGuid": "N2BbtfMv-4",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 2
+            },
+            {
+                "guid": "zsHiXFV6-J",
+                "cost": {},
+                "itemGuid": "LPhMFiY1Gn",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "f098XoIlTv",
+                "cost": {},
+                "itemGuid": "_5Z1Ee33iH",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "uqUmwjtZHr",
+                "cost": {},
+                "itemGuid": "9ZSG_CwRwt",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "awAVjwpnLV",
+                "cost": {},
+                "itemGuid": "2htYztTTLh",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "qA8hUgNd_3",
+                "cost": {},
+                "itemGuid": "Hg2xNwPq_9",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "7som6eEg9Q",
+                "cost": {},
+                "itemGuid": "-O5kRr08TU",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 2
+            },
+            {
+                "guid": "U0uXmgAWHz",
+                "cost": {},
+                "itemGuid": "7NBQOMY8Os",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "02jLOEWgL4",
+                "cost": {},
+                "itemGuid": "x9W_UOZ61W",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "kazCCn5l81",
+                "cost": {},
+                "itemGuid": "LKCSYIoEKs",
+                "itemName": "Quest 7",
+                "itemNameJa": "クエスト7",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "axm6cIGH9g",
+                "cost": {
+                    "c": 46
+                },
+                "itemGuid": "xB3Auq2DFR",
+                "itemName": "Hopeful Steward Hair",
+                "itemNameJa": "希望の番人　ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_117",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "xw8QS2IQ3i",
+                "cost": {},
+                "itemGuid": "BXWuIYsB6a",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "NuB6nNH_xB",
+                "cost": {},
+                "itemGuid": "C2QyP140Rm",
+                "itemName": "Quest 8",
+                "itemNameJa": "クエスト8",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "TBbnCj-1EG",
+                "cost": {},
+                "itemGuid": "9giKaCTtFV",
+                "itemName": "Revival Ultimate Pendant",
+                "itemNameJa": "復古のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_019",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "_JCjS6YPaL",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "MhNSP7HiqL",
+                "itemName": "Revival Ultimate Hair",
+                "itemNameJa": "復古の究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_116",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "lTjGn2SRZi",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "Du0Ciu8WX7",
+                "itemName": "Revival Ultimate Cape",
+                "itemNameJa": "復古の究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_090",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "希望の番人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "53sRWu-bTI",
@@ -36934,248 +36410,246 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "0IoADuWn1P",
-        "name":  "Sanctuary Guide",
-        "type":  "Guide",
-        "season":  "Season of Sanctuary",
-        "seasonOrderIndex":  0,
-        "area":  "Sanctuary Islands",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/d/db/Sanctuary-Guide-Spirit.png",
-        "treeGuid":  "yZlWqKpS7C",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  15,
-        "nodes":  [
-                      {
-                          "guid":  "Fv3eD2B046",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "agaCWhY93E",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "_xTJlnDVzG",
-                          "n":  "Zk9eCLRTna",
-                          "ne":  "QjNWkVWexy",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "QjNWkVWexy",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Lqnd-vg9Lk",
-                          "itemName":  "Sanctuary Ultimate Pendant",
-                          "itemNameJa":  "楽園のペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "sc-l5plcYF",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_006"
-                      },
-                      {
-                          "guid":  "sc-l5plcYF",
-                          "cost":  {
-                                       "sh":  3
-                                   },
-                          "itemGuid":  "Hvq52gCeih",
-                          "itemName":  "Sanctuary Ultimate Handpan",
-                          "itemNameJa":  "楽園の究極ハンドパン",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  "z9iDVc4j9_",
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_015"
-                      },
-                      {
-                          "guid":  "z9iDVc4j9_",
-                          "cost":  {
-                                       "sh":  3
-                                   },
-                          "itemGuid":  "OPjLSqWOhA",
-                          "itemName":  "Sanctuary Ultimate Cape",
-                          "itemNameJa":  "楽園の究極ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_039"
-                      },
-                      {
-                          "guid":  "Zk9eCLRTna",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "nB-bu8Dml0",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "8UiiG4hYWb",
-                          "n":  "r1SuFXOTKI",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "r1SuFXOTKI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "MxHThCBuGJ",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "kwY2yK1Rgg",
-                          "n":  "C-ERILXx0M",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "C-ERILXx0M",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "5lW7La3717",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "eg-xsVt-IN",
-                          "n":  "KXhv-vvKw1",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "KXhv-vvKw1",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-_zTpwlBr-",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "T7MWczn8QH",
-                          "n":  "qvLXXhiD0D",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qvLXXhiD0D",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "t9AbIPO4jo",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "0rd7RA7Dfj",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0rd7RA7Dfj",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "0neQ_KmCQE",
-                          "itemName":  "Hug",
-                          "itemNameJa":  "ハグ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "T7MWczn8QH",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cDVCedX6lo",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "eg-xsVt-IN",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WbyWZ1nIWr",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kwY2yK1Rgg",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "yTRhbDwIwd",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8UiiG4hYWb",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "_o94DS24O-",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_xTJlnDVzG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "u41vT7BJmi",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "楽園の季節の案内人",
-        "rootNodeGuid":  "Fv3eD2B046"
+        "guid": "0IoADuWn1P",
+        "name": "Sanctuary Guide",
+        "type": "Guide",
+        "season": "Season of Sanctuary",
+        "seasonOrderIndex": 0,
+        "area": "Sanctuary Islands",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/d/db/Sanctuary-Guide-Spirit.png",
+        "treeGuid": "yZlWqKpS7C",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 16,
+        "nodes": [
+            {
+                "guid": "Fv3eD2B046",
+                "cost": {},
+                "itemGuid": "agaCWhY93E",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "Zk9eCLRTna",
+                "cost": {},
+                "itemGuid": "nB-bu8Dml0",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "T7MWczn8QH",
+                "cost": {},
+                "itemGuid": "cDVCedX6lo",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "r1SuFXOTKI",
+                "cost": {},
+                "itemGuid": "MxHThCBuGJ",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "eg-xsVt-IN",
+                "cost": {},
+                "itemGuid": "WbyWZ1nIWr",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "C-ERILXx0M",
+                "cost": {},
+                "itemGuid": "5lW7La3717",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "kwY2yK1Rgg",
+                "cost": {},
+                "itemGuid": "yTRhbDwIwd",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "8UiiG4hYWb",
+                "cost": {},
+                "itemGuid": "_o94DS24O-",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "KXhv-vvKw1",
+                "cost": {},
+                "itemGuid": "-_zTpwlBr-",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "_xTJlnDVzG",
+                "cost": {},
+                "itemGuid": "u41vT7BJmi",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "qvLXXhiD0D",
+                "cost": {},
+                "itemGuid": "t9AbIPO4jo",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "0rd7RA7Dfj",
+                "cost": {},
+                "itemGuid": "0neQ_KmCQE",
+                "itemName": "Hug",
+                "itemNameJa": "ハグ",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "ip24mDcgeP",
+                "cost": {},
+                "itemGuid": "cDVCedX6lo",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "QjNWkVWexy",
+                "cost": {},
+                "itemGuid": "Lqnd-vg9Lk",
+                "itemName": "Sanctuary Ultimate Pendant",
+                "itemNameJa": "楽園のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_006",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "sc-l5plcYF",
+                "cost": {
+                    "sh": 3
+                },
+                "itemGuid": "Hvq52gCeih",
+                "itemName": "Sanctuary Ultimate Handpan",
+                "itemNameJa": "楽園の究極ハンドパン",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_015",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "z9iDVc4j9_",
+                "cost": {
+                    "sh": 3
+                },
+                "itemGuid": "OPjLSqWOhA",
+                "itemName": "Sanctuary Ultimate Cape",
+                "itemNameJa": "楽園の究極ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_039",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "楽園の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "jx7koL5guD",
@@ -38346,263 +37820,233 @@ export const SPIRIT_TREE_DATA = [
                   ]
     },
     {
-        "guid":  "q8g57aJV8r",
-        "name":  "The Void of Shattering",
-        "type":  "Guide",
-        "season":  "Season of Shattering",
-        "seasonOrderIndex":  0,
-        "area":  "Void of Shattering",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/7/71/Shattering-Guide-The-Void-of-Shattering.png",
-        "treeGuid":  "BK8jQyPH_n",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  16,
-        "nodes":  [
-                      {
-                          "guid":  "jodai-lqNE",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "vfm49a5KVd",
-                          "itemName":  "Void Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "jNqy_nUaIN",
-                          "ne":  "kuxWvLYTxO",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kuxWvLYTxO",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "bpUKMY2cpm",
-                          "itemName":  "Shattering Ultimate Pendant",
-                          "itemNameJa":  null,
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "6_DftEd25-",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_014"
-                      },
-                      {
-                          "guid":  "6_DftEd25-",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "FjxHIvszIu",
-                          "itemName":  "Shattering Ultimate Manta Cape",
-                          "itemNameJa":  "砕ケル闇の究極のマンタケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "jBcre0EABI",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_071"
-                      },
-                      {
-                          "guid":  "jBcre0EABI",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "1IhlCcq61j",
-                          "itemName":  "Shattering Ultimate Krill Cape",
-                          "itemNameJa":  null,
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_068"
-                      },
-                      {
-                          "guid":  "jNqy_nUaIN",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "AGUEuqLXVv",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "8PSdBNbNS7",
-                          "n":  "5Gr9y71xnR",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5Gr9y71xnR",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WaDZqenOgo",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "FOPEiTlvGB",
-                          "n":  "ccUOKSILLX",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ccUOKSILLX",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "B2K9a5WdCy",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "wRR3oHW0O0",
-                          "n":  "-f2JJLLSh5",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "-f2JJLLSh5",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "YVHc6de8iq",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "BiEyfuBifp",
-                          "n":  "c4n17S3ulT",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "c4n17S3ulT",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "TU0elaQAVo",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "PwJKX3OX6G",
-                          "n":  "a9xMoZ8LeO",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "a9xMoZ8LeO",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "DWsvdTqFbu",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  null,
-                          "n":  "7E8GrY4mae",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "7E8GrY4mae",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "PdjVIHk-se",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PwJKX3OX6G",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Cj2mrFPX05",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BiEyfuBifp",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "BMDADUXao1",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "wRR3oHW0O0",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "dCBKJ_449f",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "FOPEiTlvGB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "_jM3X_wWt9",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8PSdBNbNS7",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "4h1Cqzgtsd",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "砕ける闇の虚",
-        "rootNodeGuid":  "jodai-lqNE"
+        "guid": "q8g57aJV8r",
+        "name": "The Void of Shattering",
+        "type": "Guide",
+        "season": "Season of Shattering",
+        "seasonOrderIndex": 0,
+        "area": "Void of Shattering",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/7/71/Shattering-Guide-The-Void-of-Shattering.png",
+        "treeGuid": "BK8jQyPH_n",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 15,
+        "nodes": [
+            {
+                "guid": "jNqy_nUaIN",
+                "cost": {},
+                "itemGuid": "AGUEuqLXVv",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "5Gr9y71xnR",
+                "cost": {},
+                "itemGuid": "WaDZqenOgo",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "7E8GrY4mae",
+                "cost": {},
+                "itemGuid": "PdjVIHk-se",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "ccUOKSILLX",
+                "cost": {},
+                "itemGuid": "B2K9a5WdCy",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "PwJKX3OX6G",
+                "cost": {},
+                "itemGuid": "Cj2mrFPX05",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "-f2JJLLSh5",
+                "cost": {},
+                "itemGuid": "YVHc6de8iq",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "BiEyfuBifp",
+                "cost": {},
+                "itemGuid": "BMDADUXao1",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "wRR3oHW0O0",
+                "cost": {},
+                "itemGuid": "dCBKJ_449f",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "c4n17S3ulT",
+                "cost": {},
+                "itemGuid": "TU0elaQAVo",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "FOPEiTlvGB",
+                "cost": {},
+                "itemGuid": "_jM3X_wWt9",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "a9xMoZ8LeO",
+                "cost": {},
+                "itemGuid": "DWsvdTqFbu",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "8PSdBNbNS7",
+                "cost": {},
+                "itemGuid": "4h1Cqzgtsd",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "kuxWvLYTxO",
+                "cost": {},
+                "itemGuid": "bpUKMY2cpm",
+                "itemName": "Shattering Ultimate Pendant",
+                "itemNameJa": null,
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_014",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "6_DftEd25-",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "FjxHIvszIu",
+                "itemName": "Shattering Ultimate Manta Cape",
+                "itemNameJa": "砕ケル闇の究極のマンタケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_071",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "jBcre0EABI",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "1IhlCcq61j",
+                "itemName": "Shattering Ultimate Krill Cape",
+                "itemNameJa": null,
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_068",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "砕ける闇の虚",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "KqGJfPvqrM",
@@ -39191,308 +38635,293 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "NGIqIDi28X"
     },
     {
-        "guid":  "HfafU7Pfui",
-        "name":  "The Rose",
-        "type":  "Guide",
-        "season":  "Season of The Little Prince",
-        "seasonOrderIndex":  0,
-        "area":  "Starlight Desert",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/05/Little-Prince-Guide-Spirit.png",
-        "treeGuid":  "oL3CS56h9y",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  19,
-        "nodes":  [
-                      {
-                          "guid":  "2D-adfJXBK",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "wR4TWPuEyR",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "BSElG1_Z9t",
-                          "n":  "o4aGEZcBdG",
-                          "ne":  "pWEvjLMAaN",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "pWEvjLMAaN",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "TQUcvFL8k7",
-                          "itemName":  "The Little Prince Ultimate Pendant",
-                          "itemNameJa":  "星の王子さまのペンダント",
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "Cpnr3X3E4D",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_010"
-                      },
-                      {
-                          "guid":  "Cpnr3X3E4D",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "dTnb7tLoOB",
-                          "itemName":  "Little Prince Ultimate Hair",
-                          "itemNameJa":  "星の王子さまの究極ヘア",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "wRsM_2F1fZ",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_082"
-                      },
-                      {
-                          "guid":  "wRsM_2F1fZ",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "BD7KBFgGf0",
-                          "itemName":  "Little Prince Ultimate Outfit",
-                          "itemNameJa":  null,
-                          "itemType":  "OutfitShoes",
-                          "nw":  null,
-                          "n":  "D1tl2QKs9P",
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_078"
-                      },
-                      {
-                          "guid":  "D1tl2QKs9P",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "mABAiqym_P",
-                          "itemName":  "Little Prince Ultimate Rose",
-                          "itemNameJa":  "星の王子さまキーホルダー",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_012"
-                      },
-                      {
-                          "guid":  "o4aGEZcBdG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "JfTzg2wE_D",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Quest",
-                          "nw":  "5fvfeLSVDi",
-                          "n":  "syktJ8DnYQ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "syktJ8DnYQ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "xPgHPO9vgx",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Quest",
-                          "nw":  "Do-75q1qwM",
-                          "n":  "xvpGznEp1n",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "xvpGznEp1n",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "9TVb-6wg42",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Quest",
-                          "nw":  "R_I3tLJTyK",
-                          "n":  "Sjc9lsTJGy",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Sjc9lsTJGy",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ew2cXMYp1M",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Quest",
-                          "nw":  "L3q4L11yXJ",
-                          "n":  "Fe-l8H5jZh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Fe-l8H5jZh",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cam2MsfMpk",
-                          "itemName":  "Quest 6",
-                          "itemNameJa":  "クエスト6",
-                          "itemType":  "Quest",
-                          "nw":  "Zp1bs0fcwE",
-                          "n":  "4BZd4yUPpW",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "4BZd4yUPpW",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "YMx3PU8Czn",
-                          "itemName":  "Quest 7",
-                          "itemNameJa":  "クエスト7",
-                          "itemType":  "Quest",
-                          "nw":  "_m05Qv859t",
-                          "n":  "Y9SrBn6mV5",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Y9SrBn6mV5",
-                          "cost":  {
-                                       "c":  200
-                                   },
-                          "itemGuid":  "l_C7GM60an",
-                          "itemName":  "Sword Outfit",
-                          "itemNameJa":  "王子さまの剣士服",
-                          "itemType":  "OutfitShoes",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_077"
-                      },
-                      {
-                          "guid":  "_m05Qv859t",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "_CEnvJtQzT",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Zp1bs0fcwE",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "8_bPz_N5kV",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "L3q4L11yXJ",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iBG67eXsB9",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "R_I3tLJTyK",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "NdZ0GDulKh",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Do-75q1qwM",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "i2T9NGVRNZ",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5fvfeLSVDi",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "RI2z16tiOG",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BSElG1_Z9t",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "G-7YZ7TpPi",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "バラ",
-        "rootNodeGuid":  "2D-adfJXBK"
+        "guid": "HfafU7Pfui",
+        "name": "The Rose",
+        "type": "Guide",
+        "season": "Season of The Little Prince",
+        "seasonOrderIndex": 0,
+        "area": "Starlight Desert",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/05/Little-Prince-Guide-Spirit.png",
+        "treeGuid": "oL3CS56h9y",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 19,
+        "nodes": [
+            {
+                "guid": "2D-adfJXBK",
+                "cost": {},
+                "itemGuid": "wR4TWPuEyR",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
+            },
+            {
+                "guid": "o4aGEZcBdG",
+                "cost": {},
+                "itemGuid": "JfTzg2wE_D",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "syktJ8DnYQ",
+                "cost": {},
+                "itemGuid": "xPgHPO9vgx",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "_m05Qv859t",
+                "cost": {},
+                "itemGuid": "_CEnvJtQzT",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "Zp1bs0fcwE",
+                "cost": {},
+                "itemGuid": "8_bPz_N5kV",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 2
+            },
+            {
+                "guid": "xvpGznEp1n",
+                "cost": {},
+                "itemGuid": "9TVb-6wg42",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "Sjc9lsTJGy",
+                "cost": {},
+                "itemGuid": "ew2cXMYp1M",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "L3q4L11yXJ",
+                "cost": {},
+                "itemGuid": "iBG67eXsB9",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "R_I3tLJTyK",
+                "cost": {},
+                "itemGuid": "NdZ0GDulKh",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 2
+            },
+            {
+                "guid": "Fe-l8H5jZh",
+                "cost": {},
+                "itemGuid": "cam2MsfMpk",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "Do-75q1qwM",
+                "cost": {},
+                "itemGuid": "i2T9NGVRNZ",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "4BZd4yUPpW",
+                "cost": {},
+                "itemGuid": "YMx3PU8Czn",
+                "itemName": "Quest 7",
+                "itemNameJa": "クエスト7",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "5fvfeLSVDi",
+                "cost": {},
+                "itemGuid": "RI2z16tiOG",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "BSElG1_Z9t",
+                "cost": {},
+                "itemGuid": "G-7YZ7TpPi",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "pWEvjLMAaN",
+                "cost": {},
+                "itemGuid": "TQUcvFL8k7",
+                "itemName": "The Little Prince Ultimate Pendant",
+                "itemNameJa": "星の王子さまのペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_010",
+                "tier": 1,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "Cpnr3X3E4D",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "dTnb7tLoOB",
+                "itemName": "Little Prince Ultimate Hair",
+                "itemNameJa": "星の王子さまの究極ヘア",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_082",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "wRsM_2F1fZ",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "BD7KBFgGf0",
+                "itemName": "Little Prince Ultimate Outfit",
+                "itemNameJa": null,
+                "itemType": "OutfitShoes",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_078",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "D1tl2QKs9P",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "mABAiqym_P",
+                "itemName": "Little Prince Ultimate Rose",
+                "itemNameJa": "星の王子さまキーホルダー",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_012",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "Y9SrBn6mV5",
+                "cost": {
+                    "c": 200
+                },
+                "itemGuid": "l_C7GM60an",
+                "itemName": "Sword Outfit",
+                "itemNameJa": "王子さまの剣士服",
+                "itemType": "OutfitShoes",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_077",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "バラ",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "0": {
+                "ja": "季節の間だけの品",
+                "en": "Season-only items"
+            },
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "JOCCkr0TlW",
@@ -40602,248 +40031,222 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "QcAl6Ibw1T"
     },
     {
-        "guid":  "gy_EzmMKxF",
-        "name":  "Vault Elder\u0027s Lantern",
-        "type":  "Guide",
-        "season":  "Season of The Two Embers - Part 1",
-        "seasonOrderIndex":  0,
-        "area":  "Sky Cinema",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/d/df/Vault-Elder-Lantern-Ultimate-Guide-cutout.png",
-        "treeGuid":  "lHlnmVDICn",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  15,
-        "nodes":  [
-                      {
-                          "guid":  "7NYZEkjI3A",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "WYN8NCNM3x",
-                          "itemName":  "Warp",
-                          "itemNameJa":  "ワープ",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "L5e_qiRgOD",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "L5e_qiRgOD",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "KRB8s8fxSC",
-                          "itemName":  "Quest 1",
-                          "itemNameJa":  "クエスト1",
-                          "itemType":  "Quest",
-                          "nw":  "wpRxW2OZO2",
-                          "n":  "F76niRD4U2",
-                          "ne":  "tW8tBytlnX",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "tW8tBytlnX",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "vh_pk3wU0A",
-                          "itemName":  "The Two Embers - Part 1 Ultimate Pendant",
-                          "itemNameJa":  null,
-                          "itemType":  "Necklace",
-                          "nw":  null,
-                          "n":  "Gd4gn3SMX-",
-                          "ne":  null,
-                          "itemCatKey":  "necklace",
-                          "itemCostId":  "necklace_026"
-                      },
-                      {
-                          "guid":  "Gd4gn3SMX-",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "8z8SeKQRk8",
-                          "itemName":  "Two Embers - Part 1 Ultimate Hair Accessory",
-                          "itemNameJa":  null,
-                          "itemType":  "HairAccessory",
-                          "nw":  null,
-                          "n":  "llRyyb4IzA",
-                          "ne":  null,
-                          "itemCatKey":  "hair_accessory",
-                          "itemCostId":  "hair_accessory_025"
-                      },
-                      {
-                          "guid":  "llRyyb4IzA",
-                          "cost":  {
-                                       "sh":  2
-                                   },
-                          "itemGuid":  "5om2HL6eRw",
-                          "itemName":  "Two Embers - Part 1 Ultimate Cape",
-                          "itemNameJa":  null,
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_111"
-                      },
-                      {
-                          "guid":  "F76niRD4U2",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "HAmMhK2wEA",
-                          "itemName":  "Quest 2",
-                          "itemNameJa":  "クエスト2",
-                          "itemType":  "Special",
-                          "nw":  "aN6Uh91VMM",
-                          "n":  "0fLRunRaat",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0fLRunRaat",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "1xt66A1og9",
-                          "itemName":  "Quest 3",
-                          "itemNameJa":  "クエスト3",
-                          "itemType":  "Special",
-                          "nw":  "-7mzd9H_W6",
-                          "n":  "d_AW59_th_",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "d_AW59_th_",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "rCjkMHHCz3",
-                          "itemName":  "Quest 4",
-                          "itemNameJa":  "クエスト4",
-                          "itemType":  "Special",
-                          "nw":  "By1cVF2PA6",
-                          "n":  "Ms-iz0Fl5d",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Ms-iz0Fl5d",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "mzR2yfcMzf",
-                          "itemName":  "Quest 5",
-                          "itemNameJa":  "クエスト5",
-                          "itemType":  "Special",
-                          "nw":  "CooOSXEL7X",
-                          "n":  "p_2hRho4Up",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "p_2hRho4Up",
-                          "cost":  {
-                                       "c":  27
-                                   },
-                          "itemGuid":  "8F6QxN0IsD",
-                          "itemName":  "Two Embers - Part 1 Movie Poster",
-                          "itemNameJa":  "ふたつの灯火の季節　前編　ポスター",
-                          "itemType":  "Prop",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "small_placeable",
-                          "itemCostId":  "small_placeable_028"
-                      },
-                      {
-                          "guid":  "CooOSXEL7X",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Pnwp-K4w06",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "By1cVF2PA6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "YH8MCFzTcf",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "-7mzd9H_W6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ZqbtSzrvGp",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "aN6Uh91VMM",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "d1rx4S5IP3",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "wpRxW2OZO2",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "3wr_nQ1GpD",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "ふたつの灯火の季節　前編の案内人",
-        "rootNodeGuid":  "7NYZEkjI3A"
+        "guid": "gy_EzmMKxF",
+        "name": "Vault Elder's Lantern",
+        "type": "Guide",
+        "season": "Season of The Two Embers - Part 1",
+        "seasonOrderIndex": 0,
+        "area": "Sky Cinema",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/d/df/Vault-Elder-Lantern-Ultimate-Guide-cutout.png",
+        "treeGuid": "lHlnmVDICn",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 14,
+        "nodes": [
+            {
+                "guid": "L5e_qiRgOD",
+                "cost": {},
+                "itemGuid": "KRB8s8fxSC",
+                "itemName": "Quest 1",
+                "itemNameJa": "クエスト1",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "F76niRD4U2",
+                "cost": {},
+                "itemGuid": "HAmMhK2wEA",
+                "itemName": "Quest 2",
+                "itemNameJa": "クエスト2",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "CooOSXEL7X",
+                "cost": {},
+                "itemGuid": "Pnwp-K4w06",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 1
+            },
+            {
+                "guid": "0fLRunRaat",
+                "cost": {},
+                "itemGuid": "1xt66A1og9",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "By1cVF2PA6",
+                "cost": {},
+                "itemGuid": "YH8MCFzTcf",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "d_AW59_th_",
+                "cost": {},
+                "itemGuid": "rCjkMHHCz3",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "-7mzd9H_W6",
+                "cost": {},
+                "itemGuid": "ZqbtSzrvGp",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "aN6Uh91VMM",
+                "cost": {},
+                "itemGuid": "d1rx4S5IP3",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "Ms-iz0Fl5d",
+                "cost": {},
+                "itemGuid": "mzR2yfcMzf",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "p_2hRho4Up",
+                "cost": {
+                    "c": 27
+                },
+                "itemGuid": "8F6QxN0IsD",
+                "itemName": "Two Embers - Part 1 Movie Poster",
+                "itemNameJa": "ふたつの灯火の季節　前編　ポスター",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_028",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "wpRxW2OZO2",
+                "cost": {},
+                "itemGuid": "3wr_nQ1GpD",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "tW8tBytlnX",
+                "cost": {},
+                "itemGuid": "vh_pk3wU0A",
+                "itemName": "The Two Embers - Part 1 Ultimate Pendant",
+                "itemNameJa": null,
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_026",
+                "tier": 1,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "Gd4gn3SMX-",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "8z8SeKQRk8",
+                "itemName": "Two Embers - Part 1 Ultimate Hair Accessory",
+                "itemNameJa": null,
+                "itemType": "HairAccessory",
+                "itemCatKey": "hair_accessory",
+                "itemCostId": "hair_accessory_025",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "llRyyb4IzA",
+                "cost": {
+                    "sh": 2
+                },
+                "itemGuid": "5om2HL6eRw",
+                "itemName": "Two Embers - Part 1 Ultimate Cape",
+                "itemNameJa": null,
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_111",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "ふたつの灯火の季節　前編の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid":  "aO0n7dAWvc",
@@ -41604,61 +41007,151 @@ export const SPIRIT_TREE_DATA = [
         "nodes": [
             {
                 "guid": "5Cs7xdYkyT",
-                "tier": 0,
-                "row": 1,
-                "col": 0,
                 "cost": {},
                 "itemGuid": "butrbd8g_m",
                 "itemName": "Quest 1",
                 "itemNameJa": "クエスト1",
                 "itemType": "Quest",
                 "itemCatKey": null,
-                "itemCostId": null
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 0
             },
             {
                 "guid": "ijvs77GnHT",
-                "tier": 0,
-                "row": 1,
-                "col": 1,
                 "cost": {},
                 "itemGuid": "apFaWB-Mji",
                 "itemName": "Pearl Village Warp",
                 "itemNameJa": "ワープ",
                 "itemType": "Special",
                 "itemCatKey": null,
-                "itemCostId": null
-            },
-            {
-                "guid": "dZT3lcfiBX",
-                "tier": 0,
-                "row": 1,
-                "col": 2,
-                "cost": {},
-                "itemGuid": "_bdueAJEDx",
-                "itemName": "Pearl Ultimate Pendant",
-                "itemNameJa": "遥かなる真珠のペンダント",
-                "itemType": "Necklace",
-                "itemCatKey": "necklace",
-                "itemCostId": "necklace_061"
+                "itemCostId": null,
+                "tier": 2,
+                "row": 6,
+                "col": 1
             },
             {
                 "guid": "nLhMlqv2Nn",
-                "tier": 0,
-                "row": 0,
-                "col": 0,
                 "cost": {},
                 "itemGuid": "rZ-0R6DX_0",
                 "itemName": "Quest 2",
                 "itemNameJa": "クエスト2",
                 "itemType": "Quest",
                 "itemCatKey": null,
-                "itemCostId": null
+                "itemCostId": null,
+                "tier": 2,
+                "row": 5,
+                "col": 0
+            },
+            {
+                "guid": "JVfSTZCtCx",
+                "cost": {},
+                "itemGuid": "sTr3UijKgQ",
+                "itemName": "Quest 3",
+                "itemNameJa": "クエスト3",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 0
+            },
+            {
+                "guid": "AojrqNQLDb",
+                "cost": {},
+                "itemGuid": "ADs0mBOXnN",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 4,
+                "col": 1
+            },
+            {
+                "guid": "EJTaLxBQ27",
+                "cost": {},
+                "itemGuid": "091OOns7k9",
+                "itemName": "Quest 4",
+                "itemNameJa": "クエスト4",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 3,
+                "col": 0
+            },
+            {
+                "guid": "C3UgAtTVBT",
+                "cost": {},
+                "itemGuid": "vbGplcah0R",
+                "itemName": "Quest 5",
+                "itemNameJa": "クエスト5",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 0
+            },
+            {
+                "guid": "U6l6oLD3YB",
+                "cost": {},
+                "itemGuid": "LPutMRQZ6h",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 2,
+                "col": 1
+            },
+            {
+                "guid": "KUPXLonQNH",
+                "cost": {},
+                "itemGuid": "JA4u5ePnT1",
+                "itemName": "Quest 6",
+                "itemNameJa": "クエスト6",
+                "itemType": "Quest",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "Aq3jSTveXS",
+                "cost": {
+                    "c": 32
+                },
+                "itemGuid": "gT6un3Ej3d",
+                "itemName": "Pearl Prop",
+                "itemNameJa": "ボトルシップ",
+                "itemType": "Prop",
+                "itemCatKey": "small_placeable",
+                "itemCostId": "small_placeable_135",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "dZT3lcfiBX",
+                "cost": {},
+                "itemGuid": "_bdueAJEDx",
+                "itemName": "Pearl Ultimate Pendant",
+                "itemNameJa": "遥かなる真珠のペンダント",
+                "itemType": "Necklace",
+                "itemCatKey": "necklace",
+                "itemCostId": "necklace_061",
+                "tier": 1,
+                "row": 3,
+                "col": 1
             },
             {
                 "guid": "5COKdSwPjH",
-                "tier": 0,
-                "row": 0,
-                "col": 2,
                 "cost": {
                     "sh": 1
                 },
@@ -41667,39 +41160,13 @@ export const SPIRIT_TREE_DATA = [
                 "itemNameJa": "遥かなる真珠の究極ヘアアクセサリー",
                 "itemType": "HairAccessory",
                 "itemCatKey": "hair_accessory",
-                "itemCostId": "hair_accessory_082"
-            },
-            {
-                "guid": "JVfSTZCtCx",
+                "itemCostId": "hair_accessory_082",
                 "tier": 1,
-                "row": 1,
-                "col": 0,
-                "cost": {},
-                "itemGuid": "sTr3UijKgQ",
-                "itemName": "Quest 3",
-                "itemNameJa": "クエスト3",
-                "itemType": "Quest",
-                "itemCatKey": null,
-                "itemCostId": null
-            },
-            {
-                "guid": "AojrqNQLDb",
-                "tier": 1,
-                "row": 1,
-                "col": 1,
-                "cost": {},
-                "itemGuid": "ADs0mBOXnN",
-                "itemName": "Heart",
-                "itemNameJa": "ハート",
-                "itemType": "Special",
-                "itemCatKey": null,
-                "itemCostId": null
+                "row": 2,
+                "col": 1
             },
             {
                 "guid": "5ny38lgRPX",
-                "tier": 1,
-                "row": 1,
-                "col": 2,
                 "cost": {
                     "sh": 1
                 },
@@ -41708,52 +41175,13 @@ export const SPIRIT_TREE_DATA = [
                 "itemNameJa": "真珠の究極チェア",
                 "itemType": "Prop",
                 "itemCatKey": "small_placeable",
-                "itemCostId": "small_placeable_136"
-            },
-            {
-                "guid": "EJTaLxBQ27",
+                "itemCostId": "small_placeable_136",
                 "tier": 1,
-                "row": 0,
-                "col": 0,
-                "cost": {},
-                "itemGuid": "091OOns7k9",
-                "itemName": "Quest 4",
-                "itemNameJa": "クエスト4",
-                "itemType": "Quest",
-                "itemCatKey": null,
-                "itemCostId": null
-            },
-            {
-                "guid": "C3UgAtTVBT",
-                "tier": 2,
                 "row": 1,
-                "col": 0,
-                "cost": {},
-                "itemGuid": "vbGplcah0R",
-                "itemName": "Quest 5",
-                "itemNameJa": "クエスト5",
-                "itemType": "Quest",
-                "itemCatKey": null,
-                "itemCostId": null
-            },
-            {
-                "guid": "U6l6oLD3YB",
-                "tier": 2,
-                "row": 1,
-                "col": 1,
-                "cost": {},
-                "itemGuid": "LPutMRQZ6h",
-                "itemName": "Heart",
-                "itemNameJa": "ハート",
-                "itemType": "Special",
-                "itemCatKey": null,
-                "itemCostId": null
+                "col": 1
             },
             {
                 "guid": "OWRIU44btr",
-                "tier": 2,
-                "row": 1,
-                "col": 2,
                 "cost": {
                     "sh": 2
                 },
@@ -41762,36 +41190,25 @@ export const SPIRIT_TREE_DATA = [
                 "itemNameJa": "遥かなる真珠の究極ケープ",
                 "itemType": "Cape",
                 "itemCatKey": "cape",
-                "itemCostId": "cape_184"
-            },
-            {
-                "guid": "KUPXLonQNH",
-                "tier": 2,
+                "itemCostId": "cape_184",
+                "tier": 1,
                 "row": 0,
-                "col": 0,
-                "cost": {},
-                "itemGuid": "JA4u5ePnT1",
-                "itemName": "Quest 6",
-                "itemNameJa": "クエスト6",
-                "itemType": "Quest",
-                "itemCatKey": null,
-                "itemCostId": null
-            },
-            {
-                "guid": "Aq3jSTveXS",
-                "tier": 3,
-                "row": 0,
-                "col": 1,
-                "cost": {},
-                "itemGuid": "gT6un3Ej3d",
-                "itemName": "Pearl Prop",
-                "itemNameJa": "ボトルシップ",
-                "itemType": "Prop",
-                "itemCatKey": "small_placeable",
-                "itemCostId": "small_placeable_135"
+                "col": 1
             }
         ],
-        "nameJa": "遥かなる真珠の季節の案内人"
+        "nameJa": "遥かなる真珠の季節の案内人",
+        "tiersIndependent": true,
+        "gridCols": 3,
+        "tierLabels": {
+            "1": {
+                "ja": "シーズンパスのツリー",
+                "en": "Season Pass tree"
+            },
+            "2": {
+                "ja": "クエストツリー",
+                "en": "Quest Tree"
+            }
+        }
     },
     {
         "guid": "YITwEj1MrT",

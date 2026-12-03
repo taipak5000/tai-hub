@@ -890,15 +890,27 @@ function renderTieredTree(spirit) {
   const tierKeys = tierKeysAsc.slice().sort((a, b) => b - a);
   return tierKeys.map((tierNum) => {
     const tierIdx = tierKeysAsc.indexOf(tierNum);
-    const prereqSatisfied = tierIdx === 0 || tierComplete[tierKeysAsc[tierIdx - 1]];
+    // 案内人の3列のツリー（tiersIndependent）は、クエストツリー・シーズンパスのツリーなどが別々の木なので、前の段を待たない
+    const prereqSatisfied = spirit.tiersIndependent || tierIdx === 0 || tierComplete[tierKeysAsc[tierIdx - 1]];
     const byRow = {};
     byTier[tierNum].forEach((n) => { (byRow[n.row] = byRow[n.row] || []).push(n); });
     const rowKeys = Object.keys(byRow).map(Number).sort((a, b) => a - b);
+    const cols = spirit.gridCols || 0; // 列の位置（col）を保って並べる。空いた列は空けておく
     const rowsHtml = rowKeys.map((r) => {
       const rowNodes = byRow[r].slice().sort((a, b) => (a.col || 0) - (b.col || 0));
+      if (cols) {
+        const cells = [];
+        for (let c = 0; c < cols; c++) {
+          const n = rowNodes.find((x) => (x.col || 0) === c);
+          cells.push(n ? treeNodeHtml(spirit, n, '', prereqSatisfied) : '<div class="tier-grid-empty" aria-hidden="true"></div>');
+        }
+        return `<div class="tier-grid-row is-cols" style="--tier-cols:${cols}">${cells.join('')}</div>`;
+      }
       return `<div class="tier-grid-row">${rowNodes.map((n) => treeNodeHtml(spirit, n, '', prereqSatisfied)).join('')}</div>`;
     }).join('');
-    return `<div class="tier-block"><div class="tier-label">${escapeHtml(t('detail.tierLabelTemplate', { n: tierNum + 1 }))}</div>${rowsHtml}</div>`;
+    const named = spirit.tierLabels && spirit.tierLabels[tierNum];
+    const label = named ? (CURRENT_LANG === 'en' ? named.en : named.ja) : t('detail.tierLabelTemplate', { n: tierNum + 1 });
+    return `<div class="tier-block"><div class="tier-label">${escapeHtml(label)}</div>${rowsHtml}</div>`;
   }).join('');
 }
 

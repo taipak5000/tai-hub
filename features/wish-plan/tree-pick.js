@@ -56,6 +56,8 @@ export function costText(cost) {
 
 // あるノードを解放するのに先に要るノード（自分は含まない）。枝分かれのツリーは根までの親、段のあるツリーは下の段すべて
 function prereqGuids(S, spirit, node) {
+  // 案内人の3列のツリー: 同じ木の、その段までのクエスト（左の列）を通る（クエストは費用0）
+  if (spirit.tiersIndependent) return spirit.nodes.filter(n => n !== node && (n.tier || 0) === (node.tier || 0) && (n.col || 0) === 0 && (n.row || 0) >= (node.row || 0) && S.isQuestNode(n)).map(n => n.guid);
   if (spirit.isTiered) return spirit.nodes.filter(n => (n.tier || 0) < (node.tier || 0)).map(n => n.guid);
   const layout = S.computeTreeLayout(spirit);
   const out = [];
@@ -216,8 +218,16 @@ function treeHtml(S, spirit, targets) {
     return tiers.map(tier => {
       const inTier = spirit.nodes.filter(n => (n.tier || 0) === tier);
       const rowKeys = [...new Set(inTier.map(n => n.row || 0))].sort((a, b) => a - b);
-      return `<div class="wp-tp-tier"><p class="wp-tp-label">${t(`${tier + 1}段目`, `Tier ${tier + 1}`)}</p>${rowKeys.map(r =>
-        `<div class="wp-tp-tier-row">${inTier.filter(n => (n.row || 0) === r).sort((a, b) => (a.col || 0) - (b.col || 0)).map(n => nodeHtml(S, spirit, n, stateOf(n), '')).join('')}</div>`).join('')}</div>`;
+      const named = spirit.tierLabels && spirit.tierLabels[tier];
+      const cols = spirit.gridCols || 0;
+      const rowHtml = r => {
+        const inRow = inTier.filter(n => (n.row || 0) === r).sort((a, b) => (a.col || 0) - (b.col || 0));
+        if (!cols) return `<div class="wp-tp-tier-row">${inRow.map(n => nodeHtml(S, spirit, n, stateOf(n), '')).join('')}</div>`;
+        const cells = [];
+        for (let c = 0; c < cols; c++) { const n = inRow.find(x => (x.col || 0) === c); cells.push(n ? nodeHtml(S, spirit, n, stateOf(n), '') : '<div class="wp-tn-wrap" aria-hidden="true"></div>'); }
+        return `<div class="wp-tp-tier-row">${cells.join('')}</div>`;
+      };
+      return `<div class="wp-tp-tier"><p class="wp-tp-label">${escapeHtml(named ? t(named.ja, named.en) : t(`${tier + 1}段目`, `Tier ${tier + 1}`))}</p>${rowKeys.map(rowHtml).join('')}</div>`;
     }).join('');
   }
   const layout = S.computeTreeLayout(spirit);

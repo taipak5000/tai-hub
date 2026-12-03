@@ -349,6 +349,9 @@
 .spirit-catalog-view .tier-block + .tier-block { border-top: 1px solid var(--sc-sep); padding-top: 4px; }
 .spirit-catalog-view .tier-grid-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
 .spirit-catalog-view .tier-grid-row .tree-node-wrap { position: static; }
+/* 案内人の3列のツリー（左＝クエスト・中・右）。空いた列も幅を取って、列の位置をそろえる */
+.spirit-catalog-view .tier-grid-row.is-cols { display: grid; grid-template-columns: repeat(var(--tier-cols, 3), minmax(0, 96px)); justify-content: center; justify-items: center; gap: 10px; }
+.spirit-catalog-view .tier-grid-empty { min-height: 1px; }
 
 /* ── トースト通知 ── */
 .spirit-catalog-view .sc-toast {

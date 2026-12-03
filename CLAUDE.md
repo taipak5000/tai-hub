@@ -257,6 +257,10 @@ const landingPoint = currentY + project(v);
   `LAB_TOOLS`（`lab-common.js`）が空の間は枠ごと出さない。公開する時は`hidden`を外して`site-links.js`へ足し、`LAB_TOOLS`から外す。
 - **アイテム所持管理の季節・イベントの絞り込み**: カテゴリ一覧・全アイテム・検索の3か所とも`features/item/event-multi.js`で複数選択にしている
   （元の`<select>`は隠して残し、選び直すと`change`を起こす。値は`eventSet(selectEl)`で受け取る。空＝すべて）。
+- **案内人の3列のツリー**（2026-12-03〜。`spirit-tree-data.js`の Guide 27人）: 英語版 Sky Wiki の各案内人の Quest Tree（`friendship_update = 1` の表。`nodeL3`＝下から3段目の左）と
+  Friendship Tree から作った。`isTiered`＋`tiersIndependent`（段は別々の木で前の段を待たない）＋`gridCols: 3`（`col` 0=左のクエスト・1=中・2=右。空いた列も空けて並べる）＋`tierLabels`。
+  段は 2=クエストツリー・1=シーズンパスのツリー・0=季節の間だけの品。`row`は0が一番上。直す時は既存ノードの`guid`を変えない（解放の記録が`guid`に付いている）。
+  ほしいもの計画の通り道は、同じ段のその行までのクエストだけ（`tree-pick.js`の`prereqGuids()`）。
 - **精霊ツリーの楽譜ノード**: `spirit-catalog-state.js`の`linkMusicNodes()`が実行時に楽譜（`gameItems_music_sheet`）へ紐づける。
   楽譜だけ旧キー`musicSheets`にしかデータが無い場合があるので、読み書きは`readMusicOwnedRaw()`を通す。
 - **手持ちアイテムの共有リンク**（`features/item/share/closet-link.js`、`#/item/closet=<code>`）: 所持アイテムの一覧をURLの`#`以降に詰める（サーバーは使わない）。
