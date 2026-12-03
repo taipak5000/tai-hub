@@ -12,11 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.03.2',
+    version: '2026.12.03.3',
     title: { ja: '案内人のツリーを3列の新しい形に', en: 'Guide trees in the new three-column layout' },
     date: '2026-12-03',
     items: [
-      { type: 'improve', ja: '精霊ツリー管理の案内人（27人）のツリーを、アップデートで変わった3列のクエストツリーに差し替えました。左の列がクエストで、下から上へ番号が上がります。シーズンパスの品は「シーズンパスのツリー」に、今のツリーに無い季節限定の品は「季節の間だけの品」に分けて残しています。これまでに付けた解放の印はそのまま引き継ぎます。', en: 'Guide trees (27 guides) in the Spirit Tree Catalog now use the new three-column Quest Tree from the update: quests run up the left column from the bottom. Season Pass items are kept in a separate "Season Pass tree", and season-only items that are no longer in the tree are listed under "Season-only items". Your unlocked marks carry over.', route: 'spirit-catalog' },
+      { type: 'improve', ja: '精霊ツリー管理の案内人（27人）のツリーを、アップデートで変わった3列のクエストツリーに差し替えました。左の列がクエストで、下から上へ番号が上がります。シーズンパスの品は「シーズンパスのツリー」に、今のツリーに無い季節限定の品は「季節の間だけの品」に分けて残しています。これまでに付けた解放の印はそのまま引き継ぎます。終わった季節のクエストツリーのハートは、ゲームと同じく1つ3キャンドルで数えます。', en: 'Guide trees (27 guides) in the Spirit Tree Catalog now use the new three-column Quest Tree from the update: quests run up the left column from the bottom. Season Pass items are kept in a separate "Season Pass tree", and season-only items that are no longer in the tree are listed under "Season-only items". Your unlocked marks carry over. Quest Tree hearts from past seasons now cost 3 candles each, as in the game.', route: 'spirit-catalog' },
       { type: 'improve', ja: 'ダッシュボードの「翌日」の闇の破片を「リセット後」にしました。日付ではなく、デイリーが切り替わった後の闇の破片です。', en: 'The dashboard\'s "Next day" shard is now labeled "After reset", since it shows the shard after the daily reset rather than the next calendar day.' },
     ],
   },
