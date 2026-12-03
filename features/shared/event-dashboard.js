@@ -641,9 +641,9 @@ function buildHtml(data) {
     const colorLabel = tomorrowShard.isRed ? t('赤闇', 'Red Shard') : t('黒闇', 'Black Shard');
     const where = `${srLabel(tomorrowShard.realm)}・${t(tomorrowShard.location.ja, tomorrowShard.location.en)}`;
     const times = tomorrowShard.occurrences.map(occ => `<span class="dash-shard-time">${formatShardRange(occ)}</span>`).join('');
-    dailyRows.push('shardNext', item({ dot: shardDot(tomorrowShard.isRed, true), name: `${t('翌日', 'Next day')}：${colorLabel} <span class="dash-item-sub">${where}</span>`, note: `<span class="dash-shard-times">${times}</span>` }));
+    dailyRows.push('shardNext', item({ dot: shardDot(tomorrowShard.isRed, true), name: `${t('リセット後', 'After reset')}：${colorLabel} <span class="dash-item-sub">${where}</span>`, note: `<span class="dash-shard-times">${times}</span>` }));
   } else {
-    dailyRows.push('shardNext', item({ dot: shardDot(false, true), name: t('翌日：闇の破片なし', 'Next day: no shards') }));
+    dailyRows.push('shardNext', item({ dot: shardDot(false, true), name: t('リセット後：闇の破片なし', 'After reset: no shards') }));
   }
   // 大キャンドルとクエストキャンドルは同じ時刻に切り替わるので、残り時間は見出しに1回だけ出す
   dailyRows.push('grand', item({ name: `${t('大キャンドル', 'Grand Candle')} <b>${srLabel(grandCandleRealm())}</b>` }));
@@ -747,7 +747,7 @@ const SECTION_DEFS = [
 // 項目を足す時は、ここと buildHtml() の dailyRows.push('<id>', …) の両方に足す。
 const DAILY_DEFS = [
   { id: 'shard', ja: '今日の闇の破片', en: 'Today’s shard' },
-  { id: 'shardNext', ja: '翌日の闇の破片', en: 'Next day’s shard' },
+  { id: 'shardNext', ja: 'リセット後の闇の破片', en: 'Shard after reset' },
   { id: 'grand', ja: '大キャンドル', en: 'Grand Candle' },
   { id: 'quest', ja: 'クエスト・シーズンキャンドル', en: 'Quest & Season Candle' },
   { id: 'geyser', ja: 'ウニ焼き', en: 'Geyser' },

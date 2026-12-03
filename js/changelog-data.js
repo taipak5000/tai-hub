@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.03',
+    title: { ja: 'ダッシュボードの闇の破片を「リセット後」に', en: '"After reset" shards on the dashboard' },
+    date: '2026-12-03',
+    items: [
+      { type: 'improve', ja: 'ダッシュボードの「翌日」の闇の破片を「リセット後」にしました。日付ではなく、デイリーが切り替わった後の闇の破片です。', en: 'The dashboard\'s "Next day" shard is now labeled "After reset", since it shows the shard after the daily reset rather than the next calendar day.' },
+    ],
+  },
+  {
     version: '2026.12.02.3',
     title: { ja: '次の旅の精霊はダブルタッチの光採取者', en: 'Next Traveling Spirit: Doublefive Light Catcher' },
     date: '2026-12-02',
