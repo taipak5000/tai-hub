@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.05',
+    title: { ja: '分かち合いの日々・光に染まるイベントの予定', en: 'Days of Giving and Event of Radiant Light' },
+    date: '2026-12-05',
+    items: [
+      { type: 'improve', ja: '「分かち合いの日々」と「光に染まるイベント」（どちらも日本時間 12/4 17:00〜12/18 16:59）をダッシュボードとお知らせに載せました。コーデ日記のシーズンアルバムにも分かち合いの日々を足しています。', en: 'Added Days of Giving and the Event of Radiant Light (both Dec 4, 17:00 to Dec 18, 16:59 JST) to the dashboard and notices. Days of Giving is also in the season album of the Outfit Diary.' },
+    ],
+  },
+  {
     version: '2026.12.03.3',
     title: { ja: '案内人のツリーを3列の新しい形に', en: 'Guide trees in the new three-column layout' },
     date: '2026-12-03',
