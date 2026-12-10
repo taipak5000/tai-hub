@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.11.2',
-    title: { ja: 'アイテム所持管理の操作を少ない手数に・精霊ツリー管理を正式公開', en: 'Fewer taps in the Item Collection Tracker, Spirit Tree Catalog out of testing' },
+    version: '2026.12.11.3',
+    title: { ja: 'アイテム所持管理の操作を少ない手数に・精霊ツリー管理を正式公開・光の翼管理に改名', en: 'Fewer taps in the Item Collection Tracker, Spirit Tree Catalog out of testing, new Japanese name for the Wing Tracker' },
     date: '2026-12-11',
     items: [
+      { type: 'improve', ja: '光の翼を記録するツールの名前を「光の翼管理」に変えました。ゲーム内の呼び方に合わせ、ほかのツールの名前とも揃えています。開くアドレスと記録はそのままです。', en: 'The Japanese name of the Wing Tracker is now 「光の翼管理」, matching the in-game term and the other tool names. Its address and your records are unchanged.', route: 'wings' },
       { type: 'improve', ja: 'アイテム所持管理のカテゴリ画面で、絞り込み欄を小さくしました。名前検索と「すべて・未所持・所持」の切り替えだけを常に出し、ほかの条件と並び替えは「詳しい絞り込み・並び替え」に畳んでいます。開いたままにしておくこともでき、畳んでいても使っている条件の数が出ます。スマホでも開いてすぐアイテムが見えます。', en: 'Category pages in the Item Collection Tracker now have a compact filter area: name search and an All / Not owned / Owned switch stay visible, and the other filters and sorting fold into "More filters & sort", which shows how many are in use. Items now show on the first screen on phones.', route: 'item' },
       { type: 'improve', ja: 'アイテムの名前を押して開く詳細で、所持にする・外すを切り替えられるようにしました。全アイテム一覧の「詳細な絞り込み・並び替え」にも、使っている条件の数を出します。', en: 'You can now mark an item as owned, or undo it, from the item detail sheet. The "More Filters & Sort" button in All Items also shows how many of its filters are in use.', route: 'item' },
       { type: 'improve', ja: 'アイテム所持管理のトップの「条件別の達成率」を、最初は閉じた状態にしました。カテゴリ一覧までのスクロールが短くなります（開くと次からも開いたままです）。', en: 'The "Completion Rate by Condition" section on the Item Collection top page now starts folded, so the category list is closer to the top. Once you open it, it stays open.', route: 'item' },
@@ -218,13 +219,13 @@ export const CHANGELOG = [
   },
   {
     version: '2026.11.13.7',
-    title: { ja: 'キャンドル計算機に節目の目安、羽トラッカーを見やすく', en: 'Candle calculator milestones, easier-to-read Wing Tracker' },
+    title: { ja: 'キャンドル計算機に節目の目安、光の翼管理を見やすく', en: 'Candle calculator milestones, easier-to-read Wing Tracker' },
     date: '2026-11-13',
     items: [
       { type: 'fix', ja: 'ノマキャン計算機の目標日の判定が、ハートを送る分を差し引かずに「間に合う」と出ていたのを直しました。「今のペースだと何日頃に届くか」も出るようになり、「ペースを設定に反映」ボタンもハートの分を上乗せした本数を入れます。', en: 'Candle Calculator: the target-date check now accounts for hearts you send, shows when you would reach the goal at your current pace, and the “apply pace” button includes the heart cost.', route: 'tai-nomacan' },
       { type: 'new', ja: 'ノマキャン計算機と星のキャンドル計算機に、25%・50%・75%・達成の節目まで「あと何本・いつ頃か」の目安を出すようにしました（星のキャンドルは羽のペースだけで計算します）。', en: 'Candle Calculator and Ascended Candle Calculator now show when you’ll reach 25%, 50%, 75% and your goal.', route: 'tai-nomacan' },
       { type: 'new', ja: '星のキャンドル計算機の目標日に、シーズン終了日・イベント終了日・1週間後などをワンタップで入れるボタンを付けました。', en: 'Ascended Candle Calculator: quick buttons for the target date (season end, event end, in 1 week, etc.).', route: 'star-candle' },
-      { type: 'improve', ja: '羽トラッカーを見やすくしました。取得済みの精霊は行の色と✓で分かるようにし、季節・地方ごとと全体に進捗バーを付けました。恒常精霊と光の子も地方ごとに折りたためるようになり、開閉は次に開いた時も残ります（コンプリート済みの所は最初から畳んでおきます）。上の説明と共有ボタンもコンパクトにしました。', en: 'Wing Tracker is easier to scan: owned spirits are marked, progress bars per season/realm and overall, collapsible Regular Spirit and Children of Light sections that remember their state, and a more compact top.', route: 'wings' },
+      { type: 'improve', ja: '光の翼管理を見やすくしました。取得済みの精霊は行の色と✓で分かるようにし、季節・地方ごとと全体に進捗バーを付けました。恒常精霊と光の子も地方ごとに折りたためるようになり、開閉は次に開いた時も残ります（コンプリート済みの所は最初から畳んでおきます）。上の説明と共有ボタンもコンパクトにしました。', en: 'Wing Tracker is easier to scan: owned spirits are marked, progress bars per season/realm and overall, collapsible Regular Spirit and Children of Light sections that remember their state, and a more compact top.', route: 'wings' },
       { type: 'improve', ja: 'コーデ日記で着ていたアイテムを選ぶ時、アイテム所持管理でお気に入り（☆）にしたアイテムを各カテゴリの先頭に並べ、星の印を付けました。', en: 'Outfit Diary: your favorite (☆) items from the Item Tracker now come first when picking what you wore.', route: 'coord-diary' },
       { type: 'improve', ja: 'アイテム所持管理の「達成率の推移」のグラフを、見出しを押して開け閉めできるようにしました。最初は閉じていて、開いておくと次に来た時も開いたままになります。', en: 'Item Tracker: the Completion Over Time graph now starts collapsed; tap the heading to open it (your choice is remembered).', route: 'item' },
       { type: 'fix', ja: '累計消費コスト・実額の共有ボタンを押してから画像ができるまで、十数秒かかって止まったように見えていたのを直しました（1秒かからなくなりました）。アイテム所持管理のほかの共有も速くなっています。画像を作っている間は「画像を作っています…」と表示します。', en: 'Sharing from Total Spent & Real Money no longer takes 10+ seconds; other Item Tracker shares are faster too, and a “Creating image…” indicator shows while it works.', route: 'item', sub: 'cost' },
@@ -247,7 +248,7 @@ export const CHANGELOG = [
       { type: 'new', ja: 'よく使うツールを4つまでピン留めして、画面の上からすぐ開けるようにしました（「他のツール」の一覧のピンから）。', en: 'Pin up to four tools to the top of the screen from the Other Tools list.' },
       { type: 'new', ja: '着せ替えに、草原・雨林・峡谷・捨てられた地・書庫・天界をイメージした見本を追加しました。', en: 'New realm-inspired themes: Prairie, Forest, Valley, Wasteland, Vault and Heaven.' },
       { type: 'improve', ja: 'しばらくバックアップしていない時に、ダッシュボードでお知らせするようにしました。', en: 'The dashboard now reminds you when you haven’t backed up for a while.' },
-      { type: 'fix', ja: '着せ替えの色によって読みにくかったボタンや文字（星紡ぎカードの投稿ボタン・ノマキャン計算機プロのボタン・羽トラッカーのボタン・デイリーチェックシートの日付など）を、読める濃さにしました。', en: 'Buttons and labels that were hard to read with some themes (Star-Spun Card, Candle Calculator Pro, Wing Tracker, Daily Checklist) are now readable.' },
+      { type: 'fix', ja: '着せ替えの色によって読みにくかったボタンや文字（星紡ぎカードの投稿ボタン・ノマキャン計算機プロのボタン・光の翼管理のボタン・デイリーチェックシートの日付など）を、読める濃さにしました。', en: 'Buttons and labels that were hard to read with some themes (Star-Spun Card, Candle Calculator Pro, Wing Tracker, Daily Checklist) are now readable.' },
     ],
   },
   {

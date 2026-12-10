@@ -18,7 +18,7 @@ const t = (ja, en) => (CURRENT_LANG === 'en' ? en : ja);
 export const TITLE_TOOLS = [
   { key: 'item', route: 'item', icon: 'i-folder', ja: 'アイテム所持管理', en: 'Item Collection Tracker' },
   { key: 'emote', route: 'emote', icon: 'i-masks', ja: 'エモート所持率管理', en: 'Emote Collection Tracker' },
-  { key: 'wings', route: 'wings', icon: 'i-wing', ja: '羽トラッカー', en: 'Wing Tracker' },
+  { key: 'wings', route: 'wings', icon: 'i-wing', ja: '光の翼管理', en: 'Wing Tracker' },
   { key: 'spirit', route: 'spirit-catalog', icon: 'i-tree', ja: '精霊ツリー管理', en: 'Spirit Tree Catalog' },
   { key: 'nomacan', route: 'tai-nomacan', icon: 'i-candle', ja: 'ノマキャン計算機', en: 'Candle Calculator' },
   { key: 'starcandle', route: 'star-candle', icon: 'i-star-candle', ja: '星のキャンドル計算機', en: 'Star Candle Calculator' },

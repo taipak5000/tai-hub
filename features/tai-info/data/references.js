@@ -32,7 +32,7 @@ export const REFERENCE_SOURCES = [
   },
   {
     id: 'wings',
-    group: '羽トラッカー',
+    group: '光の翼管理',
     groupEn: 'Wing Tracker',
     items: [
       { title: 'Traveling Spirit | Sky Wiki', url: 'https://sky-children-of-the-light.fandom.com/wiki/Traveling_Spirit', note: '放浪精霊の初期羽枚数などのデータ', noteEn: `Data such as initial wing counts for Traveling Spirits` },

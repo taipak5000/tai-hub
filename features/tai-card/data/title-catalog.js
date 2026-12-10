@@ -58,7 +58,7 @@ export const TITLE_CATALOG = {
     },
   },
   wings: {
-    storageKey: 'wingsTitles_v1', namespaced: true, source: '羽トラッカー', sourceEn: 'Wing Tracker',
+    storageKey: 'wingsTitles_v1', namespaced: true, source: '光の翼管理', sourceEn: 'Wing Tracker',
     extract: d => Object.keys(d || {}),
     titles: {
       cape_lv5: { icon: '🪶', name: '羽ばたきの証', nameEn: 'Budding Wings', desc: 'ケープレベル5に到達（光の翼20枚）', descEn: 'Reached Cape Level 5 (20 Wings of Light)' },

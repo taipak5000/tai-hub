@@ -333,7 +333,7 @@ export function saveTitleStore(store) {
 // そのまま複製している（storageKeyとnamespacedの対応はそちらと1対1）。
 export const CROSS_TOOL_TITLE_CATALOG = {
   emote: { storageKey: 'emoteTitles_v1', namespaced: true, source: 'エモート所持率管理', sourceEn: 'Emote Ownership Tracker', extract: d => Object.keys(d || {}) },
-  wings: { storageKey: 'wingsTitles_v1', namespaced: true, source: '羽トラッカー', sourceEn: 'Wings Tracker', extract: d => Object.keys(d || {}) },
+  wings: { storageKey: 'wingsTitles_v1', namespaced: true, source: '光の翼管理', sourceEn: 'Wings Tracker', extract: d => Object.keys(d || {}) },
   spirit: { storageKey: 'spiritCatalogTitles_v1', namespaced: true, source: '精霊ツリー管理', sourceEn: 'Spirit Tree Catalog', extract: d => Object.keys(d || {}) },
   score: { storageKey: 'taiScoreTitles_v1', namespaced: true, source: '楽譜づくり', sourceEn: 'Sheet Music Maker', extract: d => ((d && d.earned) || []).map(e => e.id) },
   share: { storageKey: 'shareTitles_v1', namespaced: true, source: '創作物管理ツール', sourceEn: 'Creation Manager', extract: d => ((d && d.earned) || []).map(e => e.id) },

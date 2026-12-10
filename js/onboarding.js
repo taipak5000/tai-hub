@@ -47,7 +47,7 @@ export function shouldWelcome() {
 const TOOLS = [
   { route: 'item', icon: 'i-folder', ja: 'アイテム所持管理', en: 'Item Tracker', subJa: '持っている服や家具にチェック', subEn: 'Check off cosmetics you own' },
   { route: 'tai-nomacan', icon: 'i-candle', ja: 'ノマキャン計算機', en: 'Candle Calculator', subJa: 'キャンドル集めの記録と予想', subEn: 'Log candles and forecast your goal' },
-  { route: 'wings', icon: 'i-wing', ja: '羽トラッカー', en: 'Wing Tracker', subJa: '光の翼を季節・精霊ごとに記録', subEn: 'Track Winged Light by season and spirit' },
+  { route: 'wings', icon: 'i-wing', ja: '光の翼管理', en: 'Wing Tracker', subJa: '光の翼を季節・精霊ごとに記録', subEn: 'Track Winged Light by season and spirit' },
 ];
 
 const STYLE_ID = 'hub-welcome-styles';

@@ -428,7 +428,7 @@ export function isPrereqNodeSatisfied(parentNode) {
 }
 
 /* ================================================================
-   wings（羽トラッカー）と自動同期（Wing Buffノードのみ）
+   wings（光の翼管理）と自動同期（Wing Buffノードのみ）
    ================================================================ */
 export function syncWingBuff(spirit, node, nowUnlocked) {
   if (!spirit.nameJa || !node || node.itemType !== 'WingBuff') return;
