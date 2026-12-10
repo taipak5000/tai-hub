@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.10',
+    title: { ja: '楽譜づくりの練習の表示を修正', en: 'Fixed the practice display in the Sheet Music Maker' },
+    date: '2026-12-10',
+    items: [
+      { type: 'fix', ja: '楽譜づくりの練習で、押せた音の緑がマスを進んでも消えずに残り、どんどん増えていくのを直しました。緑は今のマスで押せた音だけに付きます。試験で間違えてマスをやり直す時も、そのマスの緑を消すようにしました。', en: 'Fixed the Sheet Music Maker practice screen, where the green marks for notes you hit stayed on as you moved to the next tile and kept piling up. Only notes hit on the current tile are green now, and a wrong note in a test clears the tile\'s green marks when it restarts.', route: 'tai-score' },
+    ],
+  },
+  {
     version: '2026.12.05',
     title: { ja: '分かち合いの日々・光に染まるイベントの予定', en: 'Days of Giving and Event of Radiant Light' },
     date: '2026-12-05',

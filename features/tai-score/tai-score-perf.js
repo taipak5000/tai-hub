@@ -224,6 +224,7 @@ export function onPerfKeyPress(idx) {
     // ミスとして数え、そのマスをもう一度最初からやり直させる
     RT.perfMistakeCount++;
     RT.perfHitSet = new Set();
+    syncHitMarks(); // やり直しなので、このマスで押せていた分の緑も消す
     if (el) {
       el.classList.add('miss-flash');
       setTimeout(() => el.classList.remove('miss-flash'), 250);
@@ -264,9 +265,15 @@ function goToNextPerfFrame() {
   }
 }
 // お手本の光らせ方は、練習モードのヒントの段階で変える（3＝全部・2＝全部をうすく・1＝最初の1音だけをうすく・0＝光らせない）。
-// 押せた音（.hit）はそのまま残す（段階を切り替えても、押せたことが分かるように）
+// 押せた音（.hit）は今のマスで押せた分だけ残す（段階を切り替えても、押せたことが分かるように）。
+// 前のマスで押せた分は消す（消さないと、マスを進むたびに緑が積み重なっていた。2026-12-10）
+function syncHitMarks() {
+  const hits = RT.perfHitSet || new Set();
+  document.querySelectorAll('#perfGrid .perf-key').forEach(el => el.classList.toggle('hit', hits.has(parseInt(el.dataset.idx, 10))));
+}
 function highlightPerfTargets() {
   document.querySelectorAll('#perfGrid .perf-key').forEach(el => el.classList.remove('target', 'target-weak'));
+  syncHitMarks();
   const frame = RT.currentSong.frames[RT.perfFrameIndex] || [];
   const level = RT.perfMode === 'practice' ? S.practiceHintLevel(RT.currentSong) : 3;
   const shown = level === 3 || level === 2 ? frame : level === 1 ? frame.slice(0, 1) : [];
