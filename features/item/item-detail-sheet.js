@@ -7,6 +7,8 @@
      その旨と「ほしいもの計画を開く」を出し、二重には登録しない。
    ・キャンドル・ハートで交換するものは、ほしいもの計画の所持数（wishOwnCurrency）と比べて不足分を出す。
    ・以前は名前を押すと「名前＋Sky」をGoogleで検索していた。その操作はシートの中のボタンに移した。
+   ・2026-12-11: 所持の行に「所持にする／所持を外す」ボタンを付けた（以前は一覧に戻ってカードを押し直す必要があった）。
+     切り替えは呼び出し側の onToggleOwned（一覧と同じ処理＝獲得ログ・称号・達成率の記録もそのまま）に任せる。
    ・シートは他と同じ .modal-overlay ＋ .modal-card（全幅のボトムシート。下へ引いて閉じられる＝js/sheet-engine.js）。
    ================================================================ */
 import { CURRENT_LANG, escapeHtml } from '../../js/i18n.js';
@@ -33,6 +35,10 @@ function injectStyles() {
 .ids-row + .ids-row { border-top: 0.5px solid var(--hub-sep); }
 .ids-row span:first-child { color: var(--hub-text-2); }
 .ids-row b { font-weight: 600; text-align: right; }
+.ids-row.is-own { align-items: center; padding: 6px 0; }
+.ids-own-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 6px 14px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; background: var(--hub-accent); color: #fff; }
+.ids-own-btn.is-owned { background: var(--hub-accent-bg); color: var(--hub-accent-ink, var(--hub-accent)); }
+.ids-own-btn:active { transform: scale(0.97); }
 .ids-short { font-size: 12.5px; color: var(--hub-text-2); margin: -6px 2px 14px; }
 .ids-short.is-ok { color: var(--hub-accent-ink, var(--hub-accent)); }
 .ids-actions { display: flex; flex-direction: column; gap: 8px; }
@@ -42,7 +48,7 @@ function injectStyles() {
 .ids-btn.is-plain { background: var(--hub-bg); color: var(--hub-text); }
 .ids-btn.is-done { background: var(--hub-accent-bg); color: var(--hub-accent-ink, var(--hub-accent)); }
 .ids-note { margin: 0 2px; font-size: 12.5px; color: var(--hub-text-2); text-align: center; }
-@media (prefers-reduced-motion: reduce) { .ids-btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ids-btn:active, .ids-own-btn:active { transform: none; } }
 @media (prefers-contrast: more) { .ids-rows, .ids-btn.is-plain { outline: 1px solid var(--hub-text-2); } }
 `;
   document.head.appendChild(st);
@@ -88,7 +94,7 @@ function shortageHtml(c) {
  * 詳細シートを開く。item はアイテムのデータ（id・name・nameEn・event・img）、label は表示名、eventLabel は登場元の表示名。
  * onChange は所持・欲しいものが変わった時に呼ぶ（一覧の見た目を合わせるため）
  */
-export async function openItemDetail({ catKey, item, label, eventLabel, imgSrc, onChange }) {
+export async function openItemDetail({ catKey, item, label, eventLabel, imgSrc, onChange, onToggleOwned }) {
   injectStyles();
   document.getElementById(OVERLAY_ID)?.remove();
   const id = String(item.id);
@@ -105,7 +111,7 @@ export async function openItemDetail({ catKey, item, label, eventLabel, imgSrc, 
     const owned = !!getCategoryState(catKey).owned[id];
     const wish = isWishItem(catKey, id);
     let action;
-    if (owned) action = `<p class="ids-note">${t('所持しています', 'You own this item')}</p>`;
+    if (owned) action = onToggleOwned ? '' : `<p class="ids-note">${t('所持しています', 'You own this item')}</p>`;
     else if (wish) action = `<button type="button" class="ids-btn is-done" data-act="open-plan">${t('ほしいもの計画に入っています・開く', 'In your Wishlist Plan · Open')}</button>`;
     else action = `<button type="button" class="ids-btn is-primary" data-act="add"><svg class="inline-icon" width="16" height="16" aria-hidden="true"><use href="#i-cart"/></svg>${t('ほしいもの計画に追加', 'Add to Wishlist Plan')}</button>`;
     card.innerHTML = `
@@ -116,7 +122,11 @@ export async function openItemDetail({ catKey, item, label, eventLabel, imgSrc, 
       </div>
       <div class="ids-rows">
         <div class="ids-row"><span>${t('価格', 'Price')}</span><b>${escapeHtml(priceLabel(cost))}</b></div>
-        <div class="ids-row"><span>${t('所持', 'Owned')}</span><b>${owned ? t('所持', 'Yes') : t('未所持', 'No')}</b></div>
+        ${onToggleOwned
+          ? `<div class="ids-row is-own"><span>${t('所持', 'Owned')}</span><button type="button" class="ids-own-btn${owned ? ' is-owned' : ''}" data-act="toggle-owned" aria-pressed="${owned}">${owned
+              ? `<svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-check"/></svg>${t('所持しています・外す', 'Owned · Undo')}`
+              : t('所持にする', 'Mark as owned')}</button></div>`
+          : `<div class="ids-row"><span>${t('所持', 'Owned')}</span><b>${owned ? t('所持', 'Yes') : t('未所持', 'No')}</b></div>`}
       </div>
       ${owned ? '' : shortageHtml(cost)}
       <div class="ids-actions">
@@ -134,6 +144,11 @@ export async function openItemDetail({ catKey, item, label, eventLabel, imgSrc, 
     const act = btn.dataset.act;
     if (act === 'close') close();
     else if (act === 'open-plan') { close(); navigate('wish-plan'); }
+    else if (act === 'toggle-owned' && onToggleOwned) {
+      onToggleOwned();
+      render();
+      if (onChange) onChange();
+    }
     else if (act === 'add') {
       // 押した後に他の画面で登録された場合も、二重には入れない
       if (isWishItem(catKey, id)) { toast(t('すでにほしいもの計画に入っています', 'Already in your Wishlist Plan')); render(); return; }

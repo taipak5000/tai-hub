@@ -104,6 +104,8 @@ export async function mount(container, catConfig) {
   window.__catViewSetGridCols = handleSetGridCols;
   window.__catViewFilterAndRender = filterAndRender;
   window.__catViewResetFilters = handleResetFilters;
+  window.__catViewSetStatus = handleSetStatus;
+  window.__catViewToggleMore = handleToggleMore;
 
   updateViewToggleUI();
   applyGridCols();
@@ -126,6 +128,8 @@ export function unmount() {
   delete window.__catViewSetGridCols;
   delete window.__catViewFilterAndRender;
   delete window.__catViewResetFilters;
+  delete window.__catViewSetStatus;
+  delete window.__catViewToggleMore;
   containerEl = null;
   categoryConfig = null;
   categoryItems = [];
@@ -179,19 +183,33 @@ function renderShell(cfg) {
         </div>
         ${nestingLinkHtml(cfg)}
 
+        <!-- 🧭 2026-12-11: 絞り込み欄がスマホの1画面を占め、アイテムまでスクロールが要った。
+             名前検索と所持状態（すべて／未所持／所持）だけを常に出し、ほかは「詳しい絞り込み・並び替え」に畳む
+             （エモート所持率管理・全アイテム一覧と同じ考え方）。開閉は端末ごとに覚える（CAT_FILTERS_OPEN_KEY）。 -->
         <div class="cv-control-panel">
-          <div class="cv-control-row">
-            <span class="cv-control-label">${en ? 'Name Search' : '名前検索'}</span>
-            <svg class="inline-icon" width="16" height="16"><use href="#i-search"/></svg>
-            <input type="text" class="cv-select-box cv-search-input" id="searchName" placeholder="${en ? 'Filter by item name...' : 'アイテム名で絞り込み...'}" oninput="window.__catViewFilterAndRender()">
+          <div class="cv-control-row cv-search-row">
+            <svg class="inline-icon cv-search-icon" width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" class="cv-select-box cv-search-input" id="searchName" aria-label="${en ? 'Filter by item name' : 'アイテム名で絞り込み'}" placeholder="${en ? 'Filter by item name...' : 'アイテム名で絞り込み...'}" oninput="window.__catViewFilterAndRender()">
           </div>
+          <div class="cv-status-seg" role="group" aria-label="${en ? 'Ownership' : '所持状態'}">
+            <button type="button" class="cv-status-seg-btn" data-status="all" aria-pressed="true" onclick="window.__catViewSetStatus('all')">${en ? 'All' : 'すべて'}</button>
+            <button type="button" class="cv-status-seg-btn" data-status="notOwned" aria-pressed="false" onclick="window.__catViewSetStatus('notOwned')">${en ? 'Not owned' : '未所持'}</button>
+            <button type="button" class="cv-status-seg-btn" data-status="owned" aria-pressed="false" onclick="window.__catViewSetStatus('owned')">${en ? 'Owned' : '所持'}</button>
+          </div>
+          <select class="cv-select-box" id="filterStatus" hidden aria-hidden="true" tabindex="-1" onchange="window.__catViewFilterAndRender()">
+            <option value="all">${en ? 'All ownership states' : 'すべての所持状態'}</option>
+            <option value="owned">${en ? 'Owned only' : '所持中のみ'}</option>
+            <option value="notOwned">${en ? 'Not owned only' : '未所持のみ'}</option>
+          </select>
+          <button type="button" class="cv-more-btn" id="cvMoreBtn" aria-expanded="${filtersOpen() ? 'true' : 'false'}" aria-controls="cvMoreBody" onclick="window.__catViewToggleMore()">
+            <svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span>${en ? 'More filters &amp; sort' : '詳しい絞り込み・並び替え'}</span>
+            <span class="cv-more-badge" id="cvMoreBadge" hidden></span>
+            <svg class="inline-icon cv-more-chev" width="12" height="12" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
+          <div class="cv-more-body" id="cvMoreBody"${filtersOpen() ? '' : ' hidden'}>
           <div class="cv-control-row">
-            <span class="cv-control-label">${en ? 'Filter' : '絞り込み'}</span>
-            <select class="cv-select-box" id="filterStatus" onchange="window.__catViewFilterAndRender()">
-              <option value="all">${en ? 'All ownership states' : 'すべての所持状態'}</option>
-              <option value="owned">${en ? 'Owned only' : '所持中のみ'}</option>
-              <option value="notOwned">${en ? 'Not owned only' : '未所持のみ'}</option>
-            </select>
+            <span class="cv-control-label">${en ? 'Favorites' : 'お気に入り'}</span>
             <select class="cv-select-box" id="filterFav" onchange="window.__catViewFilterAndRender()">
               <option value="all">${en ? 'All favorites' : 'すべてのお気に入り'}</option>
               <option value="fav">${en ? 'Favorites only' : 'お気に入り指定のみ'}</option>
@@ -234,7 +252,8 @@ function renderShell(cfg) {
               ${hasTypeData ? `<option value="type">${en ? 'By Type' : 'タイプ順'}</option>` : ''}
             </select>
           </div>
-          <div class="cv-control-row cv-control-reset-row">
+          </div>
+          <div class="cv-control-row cv-control-reset-row" id="cvResetRow" hidden>
             <button type="button" class="cv-control-reset-btn" onclick="window.__catViewResetFilters()">
               <svg class="inline-icon" width="16" height="16"><use href="#i-close"/></svg> <span>${en ? 'Clear All Filters' : 'フィルターを全てクリア'}</span>
             </button>
@@ -395,6 +414,7 @@ function handleOpenDetail(id) {
   import('./item-detail-sheet.js').then(m => m.openItemDetail({
     catKey: categoryConfig.key, item, label: trItem(item), eventLabel: trEvent(item.event),
     imgSrc: item.img || `images/${categoryConfig.key}/${item.id}.png`,
+    onToggleOwned: () => { if (containerEl) handleToggleOwned(item.id); },
     onChange: () => {
       const card = containerEl && containerEl.querySelector(`#card_${CSS.escape(String(id))}`);
       const scope = card && (card.closest('.cv-item-tile') || card);
@@ -455,6 +475,40 @@ function handleResetFilters() {
   resetFilterPanel('.cv-control-panel', filterAndRender);
 }
 
+// 「詳しい絞り込み・並び替え」の開閉（端末ごとに覚える）
+const CAT_FILTERS_OPEN_KEY = 'itemCatFiltersOpen_v1';
+function filtersOpen() {
+  try { return localStorage.getItem(CAT_FILTERS_OPEN_KEY) === '1'; } catch (e) { return false; }
+}
+function handleToggleMore() {
+  const body = containerEl && containerEl.querySelector('#cvMoreBody');
+  const btn = containerEl && containerEl.querySelector('#cvMoreBtn');
+  if (!body || !btn) return;
+  const open = body.hidden;
+  body.hidden = !open;
+  btn.setAttribute('aria-expanded', String(open));
+  try { localStorage.setItem(CAT_FILTERS_OPEN_KEY, open ? '1' : '0'); } catch (e) { /* noop */ }
+}
+
+// 所持状態の切替（すべて／未所持／所持）。値は隠した #filterStatus に入れ、リセットと同じ経路で読む
+function handleSetStatus(value) {
+  const sel = containerEl && containerEl.querySelector('#filterStatus');
+  if (!sel) return;
+  sel.value = value;
+  filterAndRender();
+}
+
+// 絞り込みの見た目（所持状態のボタン・畳んだ条件の数・クリアボタン）を今の値に合わせる
+function syncFilterChrome({ fStatus, fFav, fCost, fDye, fReprint, fEvents, fColor, fType, sOrder, fName }) {
+  containerEl.querySelectorAll('.cv-status-seg-btn').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.status === fStatus)));
+  const hiddenActive = [fFav !== 'all', fCost !== 'all', fDye !== 'all', fReprint !== 'all', fEvents.size > 0,
+    fColor !== 'all', fType !== 'all', sOrder !== 'default'].filter(Boolean).length;
+  const badge = containerEl.querySelector('#cvMoreBadge');
+  if (badge) { badge.hidden = hiddenActive === 0; badge.textContent = String(hiddenActive); }
+  const resetRow = containerEl.querySelector('#cvResetRow');
+  if (resetRow) resetRow.hidden = !(hiddenActive > 0 || fStatus !== 'all' || fName);
+}
+
 /* ================================================================
    フィルター・ソートを適用してレンダリング
    ================================================================ */
@@ -471,6 +525,7 @@ function filterAndRender() {
   const fType = containerEl.querySelector('#filterType')?.value ?? 'all';
   const sOrder = containerEl.querySelector('#sortOrder').value;
   const fName = containerEl.querySelector('#searchName').value.trim().toLowerCase();
+  syncFilterChrome({ fStatus, fFav, fCost, fDye, fReprint, fEvents, fColor, fType, sOrder, fName });
 
   // 1. 絞り込み (Filter)
   let filtered = categoryItems.filter(item => {
@@ -690,6 +745,39 @@ function injectStyles() {
   display: inline-flex; align-items: center; gap: 4px; cursor: pointer; font-family: inherit;
 }
 .item-view .cv-control-reset-btn:active { background: var(--sep); }
+.item-view .cv-search-row { position: relative; flex-wrap: nowrap; }
+.item-view .cv-search-row .cv-search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text-3); pointer-events: none; }
+.item-view .cv-search-row .cv-search-input { padding-left: 36px; min-height: 40px; -webkit-appearance: none; appearance: none; }
+.item-view .cv-status-seg { display: flex; background: var(--bg); border-radius: 999px; padding: 3px; gap: 2px; }
+.item-view .cv-status-seg-btn {
+  flex: 1; min-height: 34px; border: 0; background: none; border-radius: 999px; cursor: pointer; font-family: inherit;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-2); transition: background 0.15s, color 0.15s;
+}
+.item-view .cv-status-seg-btn[aria-pressed="true"] { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+.item-view .cv-status-seg-btn:active { transform: scale(0.97); }
+.item-view .cv-more-btn {
+  display: flex; align-items: center; gap: 6px; width: 100%; min-height: 38px; padding: 8px 12px;
+  background: var(--bg); border: 0; border-radius: var(--r-sm); cursor: pointer; font-family: inherit;
+  font-size: 13px; font-weight: 700; color: var(--blue); text-align: left;
+}
+.item-view .cv-more-btn > span:first-of-type { flex: 1; }
+.item-view .cv-more-btn:active { transform: scale(0.99); }
+.item-view .cv-more-badge {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--blue); color: #fff;
+  font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+.item-view .cv-more-badge[hidden] { display: none; }
+.item-view .cv-more-chev { color: var(--text-3); transition: transform 0.15s ease; }
+.item-view .cv-more-btn[aria-expanded="true"] .cv-more-chev { transform: rotate(90deg); }
+.item-view .cv-more-body { display: flex; flex-direction: column; gap: 12px; }
+.item-view .cv-more-body[hidden], .item-view .cv-control-reset-row[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .item-view .cv-status-seg-btn:active, .item-view .cv-more-btn:active { transform: none; }
+  .item-view .cv-more-chev { transition: none; }
+}
+@media (prefers-contrast: more) {
+  .item-view .cv-status-seg-btn[aria-pressed="true"] { outline: 1px solid var(--text-2); }
+}
 
 .item-view .cv-list-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 4px 8px; }
 .item-view .cv-sec-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-2); margin: 0; }

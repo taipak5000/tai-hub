@@ -19,8 +19,10 @@ const STYLE_ID = 'item-condition-rates-styles';
 // 開閉状態は端末ごとの表示設定（旧サイトと同じキー。折りたたみ=1）
 const COLLAPSED_KEY = 'itemCondRatesCollapsed_v1';
 const CHEVRON_PATH = '<use href="#i-chevron-right"/>';
+// 2026-12-11: 既定を閉じた状態にした（9行ぶん開いているとカテゴリ一覧が画面のずっと下になり、
+// 毎回スクロールが要った）。一度開いた人（'0'）は開いたまま。
 function readCollapsed() {
-  try { return localStorage.getItem(COLLAPSED_KEY) === '1'; } catch (e) { return false; }
+  try { return localStorage.getItem(COLLAPSED_KEY) !== '0'; } catch (e) { return true; }
 }
 const GRID_CAT_KEYS = CATEGORY_REGISTRY.filter(c => c.section === 'grid').map(c => c.key);
 

@@ -12,6 +12,17 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.11',
+    title: { ja: 'アイテム所持管理の操作を少ない手数に', en: 'Fewer taps in the Item Collection Tracker' },
+    date: '2026-12-11',
+    items: [
+      { type: 'improve', ja: 'アイテム所持管理のカテゴリ画面で、絞り込み欄を小さくしました。名前検索と「すべて・未所持・所持」の切り替えだけを常に出し、ほかの条件と並び替えは「詳しい絞り込み・並び替え」に畳んでいます。開いたままにしておくこともでき、畳んでいても使っている条件の数が出ます。スマホでも開いてすぐアイテムが見えます。', en: 'Category pages in the Item Collection Tracker now have a compact filter area: name search and an All / Not owned / Owned switch stay visible, and the other filters and sorting fold into "More filters & sort", which shows how many are in use. Items now show on the first screen on phones.', route: 'item' },
+      { type: 'improve', ja: 'アイテムの名前を押して開く詳細で、所持にする・外すを切り替えられるようにしました。全アイテム一覧の「詳細な絞り込み・並び替え」にも、使っている条件の数を出します。', en: 'You can now mark an item as owned, or undo it, from the item detail sheet. The "More Filters & Sort" button in All Items also shows how many of its filters are in use.', route: 'item' },
+      { type: 'improve', ja: 'アイテム所持管理のトップの「条件別の達成率」を、最初は閉じた状態にしました。カテゴリ一覧までのスクロールが短くなります（開くと次からも開いたままです）。', en: 'The "Completion Rate by Condition" section on the Item Collection top page now starts folded, so the category list is closer to the top. Once you open it, it stays open.', route: 'item' },
+      { type: 'improve', ja: '精霊ツリー管理の「コスト表示」を、最初からオンにしました。ツリーの各ノードの価格と残りのコストがすぐ見えます（オフにした方はオフのままです）。', en: 'The Spirit Tree Catalog\'s cost display is now on by default, so node prices and remaining costs show right away. If you turned it off, it stays off.', route: 'spirit-catalog' },
+    ],
+  },
+  {
     version: '2026.12.10.4',
     title: { ja: '無課金アイテムを通貨で絞り込み・楽譜づくりの修正', en: 'Filter free items by currency, Sheet Music Maker fix' },
     date: '2026-12-10',
