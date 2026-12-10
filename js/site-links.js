@@ -39,11 +39,59 @@ export async function refreshSiteLinks() {
   return false;
 }
 
-/** 描画用の一覧（ハブ専用ツール込み）。未取得ならnull。
-    testの印が付いたツールは、作者プロフィールより下（一覧の最後）にまとめる（元の順番は保つ）。
-    ただし child（ほかのツールの兄弟機能）は、testの印があっても親のすぐ下に置く */
-export function getSiteLinks() {
-  if (!tools) return null;
+/* ── ↕️ 並び替え（2026-12-11）──
+   関連ツール一覧の並びは、利用者が好きな順に変えられる（js/chrome/tools-drawer.js の「並び替え」）。
+   ・保存は端末ごと（sky_hub_tools_order_v1＝ツールのルート名の配列）。ピン留め・ダッシュボードの並びと同じく、
+     プロフィールにもデータ引継ぎにも入れない表示の設定。
+   ・並べる単位は「ツール＋その兄弟機能（child）」のまとまり。兄弟機能は親のすぐ下に付いて一緒に動く。
+   ・「テスト中のツール」は一覧の最後のまとまりのままで、並び替えの対象にしない。
+   ・保存した並びに無いツール（後から増えたツール）は、既定の並びで直前にあるツールのすぐ後ろに出す（消えない）。
+     保存した並びにあって今は無いツールは読み飛ばす。 */
+export const TOOLS_ORDER_KEY = 'sky_hub_tools_order_v1';
+
+/** 保存した並び（ルート名の配列）。未設定・壊れている時は null */
+export function getToolOrder() {
+  try {
+    const v = JSON.parse(localStorage.getItem(TOOLS_ORDER_KEY));
+    return Array.isArray(v) ? v.filter(x => typeof x === 'string') : null;
+  } catch (e) { return null; }
+}
+/** 並びを保存する。null で「最初の並びに戻す」 */
+export function setToolOrder(ids) {
+  try {
+    if (ids) localStorage.setItem(TOOLS_ORDER_KEY, JSON.stringify(ids));
+    else localStorage.removeItem(TOOLS_ORDER_KEY);
+  } catch (e) { /* noop */ }
+}
+
+// 一覧を「ツール＋兄弟機能」のまとまりに分ける（兄弟機能は直前の親のまとまりに入る）
+function toGroups(list) {
+  const groups = [];
+  list.forEach(t => {
+    if (t.child && groups.length) groups[groups.length - 1].children.push(t);
+    else groups.push({ id: t.id, tool: t, children: [] });
+  });
+  return groups;
+}
+
+// 既定の並びのまとまりに、保存した並びを当てはめる
+function applyOrder(groups, saved) {
+  if (!saved || !saved.length) return groups;
+  const byId = new Map(groups.map(g => [g.id, g]));
+  const out = [];
+  saved.forEach(id => { const g = byId.get(id); if (g && !out.includes(g)) out.push(g); });
+  // 保存した並びに無いまとまり: 既定の並びで直前にあるまとまりのすぐ後ろへ（先頭なら先頭へ）
+  groups.forEach((g, i) => {
+    if (out.includes(g)) return;
+    const prev = i > 0 ? groups[i - 1] : null;
+    const at = prev ? out.indexOf(prev) + 1 : 0;
+    out.splice(at, 0, g);
+  });
+  return out;
+}
+
+// 既定の並び（ハブ専用ツール込み）を、ふつうのツールとテスト中のツールに分けたもの
+function defaultParts() {
   const list = [];
   // afterIdで親の直後に差し込む（差し込んだツールの直後にさらに差し込めるよう、再帰的にたどる）
   const pushWithFollowers = (t) => {
@@ -52,7 +100,30 @@ export function getSiteLinks() {
   };
   tools.forEach(pushWithFollowers);
   const isTestGroup = t => t.badgeTest && !t.child;
-  return [...list.filter(t => !isTestGroup(t)), ...list.filter(isTestGroup)];
+  return { main: list.filter(t => !isTestGroup(t)), test: list.filter(isTestGroup) };
+}
+
+/** 並び替えの画面に出すまとまり（今の並び）。未取得なら[] */
+export function getReorderGroups() {
+  if (!tools) return [];
+  return applyOrder(toGroups(defaultParts().main), getToolOrder());
+}
+
+/** 保存した並びが既定と違うか（「最初の並びに戻す」を押せるかどうか） */
+export function isToolOrderCustom() {
+  if (!tools) return false;
+  const now = getReorderGroups().map(g => g.id).join(',');
+  return now !== toGroups(defaultParts().main).map(g => g.id).join(',');
+}
+
+/** 描画用の一覧（ハブ専用ツール込み・利用者の並び替えを反映）。未取得ならnull。
+    testの印が付いたツールは、作者プロフィールより下（一覧の最後）にまとめる（元の順番は保つ）。
+    ただし child（ほかのツールの兄弟機能）は、testの印があっても親のすぐ下に置く */
+export function getSiteLinks() {
+  if (!tools) return null;
+  const { main, test } = defaultParts();
+  const ordered = applyOrder(toGroups(main), getToolOrder()).flatMap(g => [g.tool, ...g.children]);
+  return [...ordered, ...test];
 }
 
 /** リンク先: ハブ内ルートがあれば #/<id>、無ければ外部URL */

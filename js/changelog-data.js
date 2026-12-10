@@ -12,16 +12,18 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.11.3',
-    title: { ja: 'アイテム所持管理の操作を少ない手数に・精霊ツリー管理を正式公開・光の翼管理に改名', en: 'Fewer taps in the Item Collection Tracker, Spirit Tree Catalog out of testing, new Japanese name for the Wing Tracker' },
+    version: '2026.12.11.4',
+    title: { ja: 'ツール一覧を好きな順に・アイテム所持管理の操作を少ない手数に・精霊ツリー管理を正式公開', en: 'Reorder the tool list, fewer taps in the Item Collection Tracker, Spirit Tree Catalog out of testing' },
     date: '2026-12-11',
     items: [
+      { type: 'new', ja: '関連ツール一覧を、好きな順に並べ替えられるようにしました。一覧の上の「並び替え」を押し、左のつまみを上下にドラッグするか、矢印で1つずつ動かします。コーデ日記・ほしいもの計画のような兄弟の機能は、元のツールと一緒に動きます。並びはこの端末に保存され、「最初の並びに戻す」でいつでも戻せます。', en: 'You can now put the Related Tools list in any order. Tap "Reorder" above the list, then drag the handle on the left or use the arrows. Companion features such as the Outfit Diary move together with their tool. The order is saved on this device, and "Reset to default" brings back the original order.' },
+      { type: 'improve', ja: 'ダッシュボードの一番下の「表示を編集」を「並び替え・表示を編集」に変え、矢印に加えてドラッグでも欄を並べ替えられるようにしました。', en: 'The dashboard\'s "Customize" at the bottom is now "Reorder & customize", and you can drag sections as well as use the arrows.' },
       { type: 'improve', ja: '光の翼を記録するツールの名前を「光の翼管理」に変えました。ゲーム内の呼び方に合わせ、ほかのツールの名前とも揃えています。開くアドレスと記録はそのままです。', en: 'The Japanese name of the Wing Tracker is now 「光の翼管理」, matching the in-game term and the other tool names. Its address and your records are unchanged.', route: 'wings' },
       { type: 'improve', ja: 'アイテム所持管理のカテゴリ画面で、絞り込み欄を小さくしました。名前検索と「すべて・未所持・所持」の切り替えだけを常に出し、ほかの条件と並び替えは「詳しい絞り込み・並び替え」に畳んでいます。開いたままにしておくこともでき、畳んでいても使っている条件の数が出ます。スマホでも開いてすぐアイテムが見えます。', en: 'Category pages in the Item Collection Tracker now have a compact filter area: name search and an All / Not owned / Owned switch stay visible, and the other filters and sorting fold into "More filters & sort", which shows how many are in use. Items now show on the first screen on phones.', route: 'item' },
       { type: 'improve', ja: 'アイテムの名前を押して開く詳細で、所持にする・外すを切り替えられるようにしました。全アイテム一覧の「詳細な絞り込み・並び替え」にも、使っている条件の数を出します。', en: 'You can now mark an item as owned, or undo it, from the item detail sheet. The "More Filters & Sort" button in All Items also shows how many of its filters are in use.', route: 'item' },
       { type: 'improve', ja: 'アイテム所持管理のトップの「条件別の達成率」を、最初は閉じた状態にしました。カテゴリ一覧までのスクロールが短くなります（開くと次からも開いたままです）。', en: 'The "Completion Rate by Condition" section on the Item Collection top page now starts folded, so the category list is closer to the top. Once you open it, it stays open.', route: 'item' },
       { type: 'improve', ja: '精霊ツリー管理の「コスト表示」を、最初からオンにしました。ツリーの各ノードの価格と残りのコストがすぐ見えます（オフにした方はオフのままです）。', en: 'The Spirit Tree Catalog\'s cost display is now on by default, so node prices and remaining costs show right away. If you turned it off, it stays off.', route: 'spirit-catalog' },
-      { type: 'improve', ja: '精霊ツリー管理の「テスト中」の印を外し、正式なツールにしました。関連ツール一覧では「テスト中のツール」から通常の並びに移っています。', en: 'The Spirit Tree Catalog is no longer marked as in testing. It now appears with the regular tools in the tool list.', route: 'spirit-catalog' },
+      { type: 'improve', ja: '精霊ツリー管理の「テスト中」の印を外し、正式なツールにしました。関連ツール一覧では「テスト中のツール」から通常の並びに移り、エモート所持率管理のすぐ上に並びます。', en: 'The Spirit Tree Catalog is no longer marked as in testing. It now appears with the regular tools in the tool list, just above the Emote Collection Tracker.', route: 'spirit-catalog' },
     ],
   },
   {

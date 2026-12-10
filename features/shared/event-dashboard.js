@@ -82,6 +82,7 @@
    ================================================================ */
 
 import { CURRENT_LANG } from '../../js/i18n.js';
+import { attachReorder } from '../../js/chrome/reorder-list.js';
 import { mountBackupReminder } from '../../js/backup-reminder.js';
 import { mountWelcome } from '../../js/onboarding.js';
 import { collectNotices, isSeen } from '../../js/notices.js';
@@ -799,22 +800,28 @@ function recapWidgetHtml() {
     + `<button type="button" class="edb-plain-btn" data-dash-open="recap">${t('ふりかえりを開く', 'Open Recap')}</button>`;
 }
 
-// 「表示を編集」の欄（一覧は1秒ごとに描き直すが、こちらは押した時だけ描き直す）
+// 「並び替え・表示を編集」の欄（一覧は1秒ごとに描き直すが、こちらは押した時だけ描き直す）。
+// 並び替えは関連ツール一覧と同じ部品（js/chrome/reorder-list.js）: 左のつまみでドラッグするか、矢印で1つずつ動かす。
+// デイリーの項目のチェックは、デイリーの行の中に入れてあり、行と一緒に動く。
 function layoutEditorHtml(open) {
   const layout = dashLayout();
   return `<div class="dash-section edb-layout${open ? ' is-open' : ''}">
     <button type="button" class="edb-layout-toggle" data-layout="toggle" aria-expanded="${open}">
-      <svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-settings"/></svg>${t('表示を編集', 'Customize')}
+      <svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-down"/></svg>${t('並び替え・表示を編集', 'Reorder & customize')}
     </button>
-    ${open ? `<ul class="edb-layout-list">${layout.order.map((id, i) => {
+    ${open ? `<p class="edb-layout-hint">${t('左のつまみを上下にドラッグするか、矢印で1つずつ動かします。チェックを外した欄は隠れます。', 'Drag the handle on the left or use the arrows to reorder. Unchecked sections are hidden.')}</p>
+    <ul class="edb-layout-list" aria-label="${escapeHtml(t('ダッシュボードの欄の並び', 'Dashboard section order'))}">${layout.order.map(id => {
       const d = SECTION_DEFS.find(x => x.id === id);
       const on = !layout.hidden.includes(id);
       const label = t(d.ja, d.en);
-      return `<li class="edb-layout-row">
-        <label class="edb-layout-name"><input type="checkbox" data-layout="show" data-id="${id}"${on ? ' checked' : ''}> ${escapeHtml(label)}</label>
-        <button type="button" class="edb-layout-move" data-layout="up" data-id="${id}"${i === 0 ? ' disabled' : ''} aria-label="${escapeHtml(t(`${label}を上へ`, `Move ${label} up`))}"><svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
-        <button type="button" class="edb-layout-move" data-layout="down" data-id="${id}"${i === layout.order.length - 1 ? ' disabled' : ''} aria-label="${escapeHtml(t(`${label}を下へ`, `Move ${label} down`))}"><svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
-      </li>${id === 'daily' ? `<li class="edb-layout-sub${on ? '' : ' is-off'}"><ul class="edb-layout-sublist" aria-label="${escapeHtml(t('デイリーに出す項目', 'Items shown in Daily'))}">${DAILY_DEFS.map(x => `<li><label class="edb-layout-name"><input type="checkbox" data-layout="daily" data-id="${x.id}"${layout.dailyHidden.includes(x.id) ? '' : ' checked'}${on ? '' : ' disabled'}> ${escapeHtml(t(x.ja, x.en))}</label></li>`).join('')}</ul></li>` : ''}`;
+      return `<li class="edb-layout-row" data-reorder-id="${id}">
+        <div class="edb-layout-line">
+          <span class="edb-layout-grip" data-reorder-handle aria-hidden="true"><svg class="inline-icon" width="16" height="16"><use href="#i-grip"/></svg></span>
+          <label class="edb-layout-name"><input type="checkbox" data-layout="show" data-id="${id}"${on ? ' checked' : ''}> ${escapeHtml(label)}</label>
+          <button type="button" class="edb-layout-move" data-reorder-move="up" aria-label="${escapeHtml(t(`${label}を上へ`, `Move ${label} up`))}"><svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-up"/></svg></button>
+          <button type="button" class="edb-layout-move" data-reorder-move="down" aria-label="${escapeHtml(t(`${label}を下へ`, `Move ${label} down`))}"><svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+        </div>${id === 'daily' ? `<div class="edb-layout-sub${on ? '' : ' is-off'}"><ul class="edb-layout-sublist" aria-label="${escapeHtml(t('デイリーに出す項目', 'Items shown in Daily'))}">${DAILY_DEFS.map(x => `<li><label class="edb-layout-name"><input type="checkbox" data-layout="daily" data-id="${x.id}"${layout.dailyHidden.includes(x.id) ? '' : ' checked'}${on ? '' : ' disabled'}> ${escapeHtml(t(x.ja, x.en))}</label></li>`).join('')}</ul></div>` : ''}
+      </li>`;
     }).join('')}</ul>
     <button type="button" class="edb-plain-btn" data-layout="reset">${t('最初の並びに戻す', 'Reset to default')}</button>` : ''}
   </div>`;
@@ -1026,16 +1033,26 @@ function injectStyles() {
 .dash-cal-bar.half-start { width: 50%; justify-self: end; }
 .edb-layout-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 6px 2px; border: 0; background: none; color: var(--hub-text-2); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; }
 .edb-layout-toggle .inline-icon { stroke: currentColor; }
+.edb-layout-hint { margin: 4px 2px 6px; font-size: 12px; line-height: 1.6; letter-spacing: 0.02em; color: var(--hub-text-2); }
 .edb-layout-list { list-style: none; margin: 4px 0 0; padding: 0; }
-.edb-layout-row { display: flex; align-items: center; gap: 4px; padding: 4px 0; border-bottom: 0.5px solid var(--hub-sep); }
+.edb-layout-row { position: relative; padding: 4px 0; border-bottom: 0.5px solid var(--hub-sep); background: var(--hub-card); }
+.edb-layout-row.is-dragging, .edb-layout-row.is-settling { z-index: 2; border-radius: 10px; border-bottom-color: transparent; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18), 0 0 0 1px var(--hub-sep); }
+.edb-layout-list.is-reordering { -webkit-user-select: none; user-select: none; }
+.edb-layout-line { display: flex; align-items: center; gap: 4px; }
+.edb-layout-grip { flex-shrink: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; width: 32px; min-height: 36px; color: var(--hub-text-2); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.edb-layout-grip .inline-icon { fill: currentColor; stroke: currentColor; }
+.edb-layout-row.is-dragging .edb-layout-grip { cursor: grabbing; color: var(--hub-accent-ink, var(--hub-accent)); }
 .edb-layout-name { flex: 1; display: flex; align-items: center; gap: 8px; min-height: 36px; font-size: 13px; color: var(--hub-text); cursor: pointer; }
 .edb-layout-name input { width: 18px; height: 18px; accent-color: var(--hub-accent); margin: 0; }
 .edb-layout-move { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; padding: 0; border: 0; border-radius: 8px; background: var(--hub-bg); color: var(--hub-text); cursor: pointer; }
 .edb-layout-move:disabled { opacity: 0.3; cursor: default; }
-.edb-layout-sub { padding: 0 0 4px 26px; border-bottom: 0.5px solid var(--hub-sep); }
+.edb-layout-move:active:not(:disabled) { transform: scale(0.9); }
+.edb-layout-sub { padding: 0 0 2px 58px; }
 .edb-layout-sub.is-off { opacity: 0.45; }
 .edb-layout-sublist { list-style: none; margin: 0; padding: 0; }
 .edb-layout-sublist .edb-layout-name { min-height: 32px; font-size: 12.5px; letter-spacing: 0.02em; color: var(--hub-text-2); }
+@media (prefers-reduced-motion: reduce) { .edb-layout-move:active:not(:disabled) { transform: none; opacity: 0.7; } }
+@media (prefers-contrast: more) { .edb-layout-grip, .edb-layout-hint { color: var(--hub-text); } .edb-layout-move { border: 1px solid var(--hub-text-2); } }
 .edb-layout-move .inline-icon { stroke: currentColor; }
 .edb-reminder-row { align-items: center; flex-wrap: nowrap; cursor: pointer; }
 .edb-select { flex-shrink: 0; padding: 4px 8px; border: 0.5px solid var(--hub-sep); border-radius: 8px; background: var(--hub-card); color: var(--hub-text); font: inherit; font-size: 12.5px; }
@@ -1286,24 +1303,41 @@ function rerenderBody(body, html) {
 // IDはすべてroot内でのquerySelectorで引くので、2か所に同時に出ても干渉しない）
 function renderInto(root, withIcs) {
   root.innerHTML = `<div id="edbBody">${buildHtml(getData())}</div>${withIcs ? icsExportSectionHtml() : ''}${reminderSectionHtml()}<div class="edb-layout-host">${layoutEditorHtml(false)}</div>`;
-  // 表示を編集（並び替え・表示切替）。変えたら、出ているダッシュボード（モーダルと常設パネル）をすべて描き直す
+  // 並び替え・表示を編集。変えたら、出ているダッシュボード（モーダルと常設パネル）をすべて描き直す
   const host = root.querySelector('.edb-layout-host');
+  const redraw = () => [containerEl, persistentEl].forEach(tickInto);
+  let reorder = null;
+  // 編集欄を描き直す（開いている時は並び替えの動きを付け直す）
+  const renderEditor = open => {
+    if (reorder) { reorder.destroy(); reorder = null; }
+    host.innerHTML = layoutEditorHtml(open);
+    const list = open && host.querySelector('.edb-layout-list');
+    if (list) {
+      reorder = attachReorder(list, {
+        onChange: ids => {
+          const layout = dashLayout();
+          layout.order = ids;
+          saveDashLayout(layout);
+          redraw();
+        },
+      });
+    }
+  };
   host.addEventListener('click', e => {
     const b = e.target.closest('[data-layout]');
     if (!b || b.dataset.layout === 'show' || b.dataset.layout === 'daily') return;
-    const layout = dashLayout();
     const act = b.dataset.layout;
-    if (act === 'toggle') { host.innerHTML = layoutEditorHtml(!host.querySelector('.edb-layout.is-open')); return; }
-    if (act === 'reset') { try { localStorage.removeItem(LAYOUT_KEY); } catch (err) { /* noop */ } }
-    if (act === 'up' || act === 'down') {
-      const i = layout.order.indexOf(b.dataset.id), j = act === 'up' ? i - 1 : i + 1;
-      if (i < 0 || j < 0 || j >= layout.order.length) return;
-      [layout.order[i], layout.order[j]] = [layout.order[j], layout.order[i]];
-      saveDashLayout(layout);
+    if (act === 'toggle') {
+      renderEditor(!host.querySelector('.edb-layout.is-open'));
+      host.querySelector('[data-layout="toggle"]')?.focus({ preventScroll: true });
+      return;
     }
-    host.innerHTML = layoutEditorHtml(true);
-    host.querySelector(`[data-layout="${act}"][data-id="${b.dataset.id}"]`)?.focus();
-    [containerEl, persistentEl].forEach(tickInto);
+    if (act === 'reset') {
+      try { localStorage.removeItem(LAYOUT_KEY); } catch (err) { /* noop */ }
+      renderEditor(true);
+      host.querySelector('[data-layout="reset"]')?.focus({ preventScroll: true });
+      redraw();
+    }
   });
   host.addEventListener('change', e => {
     const c = e.target.closest('[data-layout="show"], [data-layout="daily"]');
@@ -1312,12 +1346,15 @@ function renderInto(root, withIcs) {
     const key = c.dataset.layout === 'daily' ? 'dailyHidden' : 'hidden';
     layout[key] = c.checked ? layout[key].filter(x => x !== c.dataset.id) : [...layout[key], c.dataset.id];
     saveDashLayout(layout);
-    // デイリーの欄そのものを出す・隠すと、その下の項目のチェックが選べる・選べないに変わるので編集欄を描き直す
+    // デイリーの欄そのものを出す・隠すと、その下の項目のチェックが選べる・選べないに変わるので、そこだけ切り替える
     if (c.dataset.id === 'daily' && key === 'hidden') {
-      host.innerHTML = layoutEditorHtml(true);
-      host.querySelector('[data-layout="show"][data-id="daily"]')?.focus();
+      const sub = c.closest('.edb-layout-row')?.querySelector('.edb-layout-sub');
+      if (sub) {
+        sub.classList.toggle('is-off', !c.checked);
+        sub.querySelectorAll('input').forEach(i => { i.disabled = !c.checked; });
+      }
     }
-    [containerEl, persistentEl].forEach(tickInto);
+    redraw();
   });
   // お知らせ・ふりかえりの欄のボタン
   root.addEventListener('click', e => {

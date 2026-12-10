@@ -297,6 +297,11 @@ const landingPoint = currentY + project(v);
   `SITE_CATALOG`にキーを足せば、自動バックアップにも入る（日ごとの達成率 `collectionHistory_v1`・`spiritCatalogHistory_v1` も2026-11-22から対象）。「全データを削除」はこのDBも消す。
 - **バックアップのリマインド**（`js/backup-reminder.js`）・**はじめての案内**（`js/onboarding.js`）: どちらもダッシュボードの先頭に出す。案内は記録が何も無いプロフィールにだけ。
 - **ピン留め**（`js/chrome/pin-bar.js`、`sky_hub_pinned_tools`、最大4つ）: 「他のツール」の一覧のピンで留め、`#app-root`の上に並べる。
+- **関連ツール一覧の並び替え**（`js/site-links.js`の`getReorderGroups()`/`setToolOrder()`、`sky_hub_tools_order_v1`＝ルート名の配列、端末ごと・データ引継ぎの対象外）:
+  一覧の上の「並び替え」で、`tools-drawer.js`の`renderReorderInto()`がその一覧の中を並び替えの画面に切り替える。並べる単位は「ツール＋兄弟機能（child）」のまとまりで、
+  「テスト中のツール」は対象外（一覧の最後のまま）。保存した並びに無いツール（新しく足したツール）は、既定の並び（`site-links-data.js`）で直前にあるツールのすぐ後ろに出る。
+  ドラッグ・矢印の動きは`js/chrome/reorder-list.js`の`attachReorder()`（ダッシュボードの「並び替え・表示を編集」と共通）。行に`data-reorder-id`、つまみに`data-reorder-handle`、
+  矢印に`data-reorder-move="up|down"`を付けて呼ぶ。つまみは`touch-action: none`にする（無いとスマホでドラッグがスクロールに取られる）。
 - アクセント色を**文字**に使う時は`--hub-accent`ではなく`--hub-accent-ink`を使う（着せ替え中は背景に対して4.5:1を保証した色が入る）。
 
 ## 更新履歴と「新しいバージョンがあります」
