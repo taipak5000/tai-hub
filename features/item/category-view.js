@@ -27,6 +27,7 @@ import {
 import { CURRENT_LANG, trEvent, trItem, escapeHtml, resetFilterPanel } from '../../js/i18n.js';
 import { checkAndUnlockTitles } from './titles-panel.js';
 import { enhanceEventSelect, eventSet } from './event-multi.js';
+import { costFilterOptionsHtml, matchCostFilter } from './cost-currency-filter.js';
 import { isSeasonLikeEvent } from './data/season-data.js';
 import { appendItemFooter } from './item-footer.js';
 import { nestingWeekAt } from './nesting-week.js';
@@ -199,9 +200,7 @@ function renderShell(cfg) {
           <div class="cv-control-row">
             <span class="cv-control-label">${en ? 'Attributes' : '属性・条件'}</span>
             <select class="cv-select-box" id="filterCost" onchange="window.__catViewFilterAndRender()">
-              <option value="all">${en ? 'All acquisition methods (paid/free)' : 'すべての入手方法（課金/無課金）'}</option>
-              <option value="free">${en ? 'Free items' : '無課金アイテム'}</option>
-              <option value="premium">${en ? 'Paid items' : '課金アイテム'}</option>
+              ${costFilterOptionsHtml({ allLabel: en ? 'All acquisition methods (paid/free)' : 'すべての入手方法（課金/無課金）', freeLabel: en ? 'Free items' : '無課金アイテム', premiumLabel: en ? 'Paid items' : '課金アイテム' })}
             </select>
             <select class="cv-select-box" id="filterDye" onchange="window.__catViewFilterAndRender()">
               <option value="all">${en ? 'All dye options' : 'すべての染色可否'}</option>
@@ -482,7 +481,7 @@ function filterAndRender() {
     if (fStatus === 'owned' && !isOwned) return false;
     if (fStatus === 'notOwned' && isOwned) return false;
     if (fFav === 'fav' && !isFav) return false;
-    if (fCost !== 'all' && item.cost !== fCost) return false;
+    if (!matchCostFilter(item, fCost, filterAndRender)) return false;
     if (fDye === 'dye-o' && !item.dye) return false;
     if (fDye === 'dye-x' && item.dye) return false;
     if (fReprint === 'noReprint' && !item.noReprint) return false;

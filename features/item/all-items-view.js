@@ -43,6 +43,7 @@ import { CURRENT_LANG, trEvent, trCat, trItem, escapeHtml, resetFilterPanel } fr
 import { CATEGORY_REGISTRY } from './data/categories.js';
 import { isSeasonLikeEvent } from './data/season-data.js';
 import { enhanceEventSelect, eventSet } from './event-multi.js';
+import { costFilterOptionsHtml, matchCostFilter } from './cost-currency-filter.js';
 import { ITEM_YOMI } from './data/yomi-data.js';
 import { checkAndUnlockTitles } from './titles-panel.js';
 import { appendItemFooter } from './item-footer.js';
@@ -210,9 +211,7 @@ function renderShell() {
           <div class="cv-control-row" id="avAdvRow" style="display:none;">
             <span class="cv-control-label">${en ? 'Attributes' : '属性・条件'}</span>
             <select class="cv-select-box" id="avCostType">
-              <option value="all">${en ? 'All (Free/Paid)' : 'すべて（無課金・課金）'}</option>
-              <option value="free">${en ? 'Free Only' : '無課金のみ'}</option>
-              <option value="premium">${en ? 'Paid Only' : '課金のみ'}</option>
+              ${costFilterOptionsHtml({ allLabel: en ? 'All (Free/Paid)' : 'すべて（無課金・課金）', freeLabel: en ? 'Free Only' : '無課金のみ', premiumLabel: en ? 'Paid Only' : '課金のみ' })}
             </select>
             <select class="cv-select-box" id="avReprint">
               <option value="all">${en ? 'All (Reprint)' : 'すべて（復刻）'}</option>
@@ -404,7 +403,7 @@ function getFiltered() {
       if (fOwned === 'notOwned' && isOwned) return false;
     }
     if (fFav === 'fav' && !st(item.catKey).fav[item.id]) return false;
-    if (fCost !== 'all' && item.cost !== fCost) return false;
+    if (!matchCostFilter(item, fCost, renderAll)) return false;
     if (fReprint === 'reprint' && item.noReprint) return false;
     if (fReprint === 'noReprint' && !item.noReprint) return false;
     if (fDye === 'dye' && !item.dye) return false;
