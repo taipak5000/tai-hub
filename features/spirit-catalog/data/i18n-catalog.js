@@ -40,7 +40,7 @@ export const I18N = {
     remainingCostZero: { ja: '0', en: '0' },
     revisitOnlyBtn: { ja: '再訪ツリーのみ', en: 'Revisit Trees Only' },
     costDisplayLabel: { ja: 'コスト表示', en: 'Cost Display' },
-    costDisplayHint: { ja: 'ツリーの各ノードの価格と、絞り込み中・グループごとの残りコストを表示します。数値はゲーム内の表示と違うことがあるので目安にしてください。既定ではオフです。', en: 'Shows the price of each node and the remaining cost for the current filter and each group. Figures may differ from the game, so treat them as estimates. Off by default.' },
+    costDisplayHint: { ja: 'ツリーの各ノードの価格と、絞り込み中・グループごとの残りコストを表示します。数値はゲーム内の表示と違うことがあるので目安にしてください。既定ではオンです。', en: 'Shows the price of each node and the remaining cost for the current filter and each group. Figures may differ from the game, so treat them as estimates. On by default.' },
   },
   share: {
     twitterBtn: { ja: 'Xで画像を共有', en: 'Share image on X' },

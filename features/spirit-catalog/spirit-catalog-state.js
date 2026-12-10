@@ -1096,11 +1096,13 @@ export function getCostTierBadge(spirit, node) {
 }
 
 /* ================================================================
-   コスト表示（テスト機能・既定オフ）: 残りコスト集計
+   コスト表示（テスト機能・既定オン）: 残りコスト集計
    ================================================================ */
 export const COST_DISPLAY_KEY = 'sky_catalog_cost_display_enabled';
+// 2026-12-11: 既定をオンにした（オフのままだとツリーの価格や印が隠れ、何も出ないように見えて分かりにくかった）。
+// 一度でもオフにした人（'0'）はオフのまま。
 export function getCostDisplayEnabled() {
-  try { return localStorage.getItem(COST_DISPLAY_KEY) === '1'; } catch (_) { return false; }
+  try { return localStorage.getItem(COST_DISPLAY_KEY) !== '0'; } catch (_) { return true; }
 }
 export function setCostDisplayEnabled(on) {
   try { localStorage.setItem(COST_DISPLAY_KEY, on ? '1' : '0'); } catch (_) { /* noop */ }

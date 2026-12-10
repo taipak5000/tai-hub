@@ -205,6 +205,7 @@ function renderShell() {
           <div class="cv-control-row">
             <button type="button" class="av-adv-btn" id="avAdvToggle" data-act="toggle-advanced" aria-expanded="false">
               <span>${en ? 'More Filters &amp; Sort' : '詳細な絞り込み・並び替え'}</span>
+              <span class="av-adv-badge" id="avAdvBadge" hidden></span>
               <svg class="inline-icon av-adv-chevron" id="avAdvChevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
             </button>
           </div>
@@ -352,6 +353,16 @@ function onClick(e) {
   else if (act === 'bulk') bulkOwnFiltered();
   else if (act === 'reset') resetFilterPanel('#avControlPanel', renderAll);
   else if (act === 'toggle-advanced') toggleAdvanced();
+}
+
+// 畳んだ「詳細な絞り込み・並び替え」に効いている条件の数を、ボタンに出す（閉じていても絞り込み中だと分かるように）
+function syncAdvBadge() {
+  const badge = q('#avAdvBadge');
+  if (!badge) return;
+  const n = [['avCostType', 'all'], ['avReprint', 'all'], ['avDye', 'all'], ['avSort', 'default']]
+    .filter(([id, def]) => q('#' + id) && q('#' + id).value !== def).length;
+  badge.hidden = n === 0;
+  badge.textContent = String(n);
 }
 
 function toggleAdvanced() {
@@ -582,6 +593,7 @@ function renderChunk() {
 /* 絞り込み・並び替え・表示切替のたびに、一覧を先頭から描き直す */
 function renderAll() {
   if (!containerEl || !allItemsCache) return;
+  syncAdvBadge();
   states = {};
   avGroupKind = groupKindNow();
   avItems = getFiltered();
@@ -670,6 +682,7 @@ function openDetail(entry) {
   if (!item) return;
   openItemDetail({
     catKey: item.catKey, item, label: trItem(item), eventLabel: trEvent(item.event), imgSrc: item.img || '',
+    onToggleOwned: () => toggleOwned(item.catKey, entry.dataset.id, entry),
     onChange: () => entry.querySelectorAll('.cv-tile-wish-btn, .cv-wish-btn').forEach(b => b.classList.toggle('is-wish', isWishItem(item.catKey, item.id))),
   });
 }
@@ -735,6 +748,11 @@ function injectStyles() {
   background: var(--bg); border: none; border-radius: var(--r-sm); padding: 10px;
   font-size: 13px; font-weight: 700; color: var(--blue); cursor: pointer; font-family: inherit;
 }
+.item-view .av-adv-badge {
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--blue); color: #fff;
+  font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+}
+.item-view .av-adv-badge[hidden] { display: none; }
 .item-view .av-adv-chevron { transition: transform 0.15s ease; }
 .item-view .av-adv-chevron.open { transform: rotate(90deg); }
 
