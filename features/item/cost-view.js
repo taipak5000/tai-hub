@@ -276,6 +276,8 @@ function costHtml(cost, quantity) {
   }
   // 季節キャンドルの価格（季節の開催中の価格。キャンドル・星のキャンドルとは別の通貨なので、合計には入れない）
   if (cost.type === 'seasonCandle') return `<svg class="inline-icon" width="15" height="15"><use href="#i-star-candle"/></svg> ${en ? `${cost.value} Season Candles` : `季節キャンドル ${cost.value}本`}`;
+  // シーズンハート（究極の贈り物の交換に使う。季節パスで集める通貨なので合計には入れない）
+  if (cost.type === 'seasonHeart') return `<svg class="inline-icon" width="15" height="15"><use href="#i-heart"/></svg> ${en ? `${cost.value} Season Hearts` : `シーズンハート ${cost.value}個`}`;
   // ロイヤリティクラブ（ウェブショップ）のポイント。キャンドルとは別の通貨として合計する
   if (cost.type === 'point') return `<svg class="inline-icon" width="15" height="15"><use href="#i-gem"/></svg> ${en ? `${cost.value} Loyalty Club points` : `ロイヤリティクラブ ${cost.value}ポイント`}`;
   // 季節パスの報酬・精霊ツリーで無料（価格が無いことが分かっているもの。合計には入れない）
@@ -304,6 +306,7 @@ const PRICE_CURRENCIES = {
   starCandle: { icon: 'i-star', unit: '本' },
   heart: { icon: 'i-heart', unit: '個' },
   seasonCandle: { icon: 'i-star-candle', unit: '本' },
+  seasonHeart: { icon: 'i-heart', unit: '個' },
   point: { icon: 'i-gem', unit: 'pt' },
 };
 // 数値でない価格は小さなグレーのピルにする（数値の列の揃いを崩さない）
@@ -326,7 +329,7 @@ function priceCellHtml(cost, quantity) {
   }
   const cur = PRICE_CURRENCIES[cost.type];
   if (cur && typeof cost.value === 'number') {
-    const v = (cost.type !== 'seasonCandle' && cost.value > 0) ? cost.value * qty : cost.value;
+    const v = (cost.type !== 'seasonCandle' && cost.type !== 'seasonHeart' && cost.value > 0) ? cost.value * qty : cost.value;
     return `<span class="cost-price cur-${cost.type}"><svg class="inline-icon" width="14" height="14"><use href="#${cur.icon}"/></svg><span class="cost-price-num">${v.toLocaleString()}</span>${en ? '' : `<span class="cost-price-unit">${cur.unit}</span>`}</span>`;
   }
   return `<span class="cost-pill">${pricePillLabel(cost.type)}</span>`;
@@ -343,7 +346,7 @@ const NOTE_BADGES = [
   [/未確認/, () => ['未確認', 'Unconfirmed']],
 ];
 const NOTE_SILENT = [
-  /究極の贈り物」のため/, /での交換アイテムです（キャンドル等の通常価格はありません）/, /季節パス（アドベンチャーパス）の報酬で/,
+  /究極の贈り物」のため/, /シーズンハート\d+個と交換する「究極の贈り物」/, /無料で受け取れた「究極の贈り物」/, /ベータテストの参加者に配られた/, /での交換アイテムです（キャンドル等の通常価格はありません）/, /季節パス（アドベンチャーパス）の報酬で/,
   /精霊ツリーで無料で受け取れる/, /ポイントで引き換えるアイテムです/, /完全無料アイテム/, /星のキャンドルでの価格です/, /無償配布されたアイテム/, /^元表記は/, /App Store価格帯換算/,
 ];
 function noteBadgeText(noteJa) {
@@ -1485,7 +1488,7 @@ function renderShell() {
             </div>
           </div>
           <details class="cost-sum-details">
-            <summary><span class="cost-sum-excl">${t('季節キャンドル・チケット交換はこの合計に含まれません', 'Season Candles and ticket exchanges are not included in these totals')}</span><span class="cost-sum-more">${t('内訳', 'Details')}<span class="cost-summary-toggle-icon">${ICON_CHEVRON}</span></span></summary>
+            <summary><span class="cost-sum-excl">${t('季節キャンドル・シーズンハート・チケット交換はこの合計に含まれません', 'Season Candles, Season Hearts and ticket exchanges are not included in these totals')}</span><span class="cost-sum-more">${t('内訳', 'Details')}<span class="cost-summary-toggle-icon">${ICON_CHEVRON}</span></span></summary>
             <p class="cost-summary-hint" id="costSummaryHint">${t('読み込み中…', 'Loading…')}</p>
             <p class="cost-summary-hint" id="costSummaryHintRemain"></p>
           </details>
@@ -1527,6 +1530,7 @@ function renderShell() {
               <option value="starCandle">${t('星のキャンドル', 'Star Candles')}</option>
               <option value="heart">${t('ハート', 'Hearts')}</option>
               <option value="seasonCandle">${t('季節キャンドル', 'Season Candles (seasonal price)')}</option>
+              <option value="seasonHeart">${t('シーズンハート', 'Season Hearts (Ultimate Gifts)')}</option>
               <option value="point">${t('ロイヤリティクラブのポイント', 'Loyalty Club points')}</option>
               <option value="reward">${t('報酬', 'Rewards')}</option>
               <option value="free">${t('無料', 'Free')}</option>
@@ -1549,6 +1553,7 @@ function renderShell() {
           <span><svg class="inline-icon" width="13" height="13"><use href="#i-star"/></svg>${t('星のキャンドル', 'Star Candles')}</span>
           <span><svg class="inline-icon" width="13" height="13"><use href="#i-heart"/></svg>${t('ハート', 'Hearts')}</span>
           <span class="is-season"><svg class="inline-icon" width="13" height="13"><use href="#i-star-candle"/></svg>${t('季節キャンドル', 'Season Candles')}</span>
+          <span class="is-season"><svg class="inline-icon" width="13" height="13"><use href="#i-heart"/></svg>${t('シーズンハート', 'Season Hearts')}</span>
           <span><svg class="inline-icon" width="13" height="13"><use href="#i-gem"/></svg>${t('ポイント', 'Points')}</span>
           <span class="is-money">¥ ${t('実額', 'Real money')}</span>
           <span class="cost-legend-hint">${t('行を押すと詳細', 'Tap a row for details')}</span>
@@ -1912,7 +1917,8 @@ function injectStyles() {
 .item-view .cost-row-price { width: 78px; text-align: right; font-variant-numeric: tabular-nums; }
 .item-view .cost-price { display: inline-flex; align-items: center; justify-content: flex-end; gap: 2px; font-size: 15px; font-weight: 800; color: var(--cost-orange-ink); white-space: nowrap; letter-spacing: -0.01em; }
 .item-view .cost-price.money { color: var(--cost-money); }
-.item-view .cost-price.cur-seasonCandle { color: var(--cost-sub); font-weight: 700; }
+.item-view .cost-price.cur-seasonCandle,
+.item-view .cost-price.cur-seasonHeart { color: var(--cost-sub); font-weight: 700; }
 .item-view .cost-price-unit { font-size: 11.5px; font-weight: 700; margin-left: 1px; }
 .item-view .cost-pill { display: inline-block; max-width: 78px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11.5px; font-weight: 700; color: var(--cost-sub); background: var(--bg); border-radius: 999px; padding: 2px 8px; letter-spacing: 0.02em; }
 .item-view .cost-row-wrap.owned .cost-pill { background: var(--card); }

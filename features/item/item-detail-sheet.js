@@ -60,6 +60,7 @@ function priceLabel(c) {
   if (c.type === 'heart') return t(`ハート ${c.value}`, `${c.value} hearts`);
   if (c.type === 'starCandle') return t(`星のキャンドル ${c.value}`, `${c.value} ascended candles`);
   if (c.type === 'seasonCandle') return t(`季節キャンドル ${c.value}`, `${c.value} season candles`);
+  if (c.type === 'seasonHeart') return t(`シーズンハート ${c.value}`, `${c.value} season hearts`);
   if (c.type === 'money') return c.value ? t(`課金 ${Number(c.value).toLocaleString()}円`, `Paid ¥${Number(c.value).toLocaleString()}`) : t('課金', 'Paid');
   if (c.type === 'ticket') return t('チケット', 'Tickets');
   if (c.type === 'reward') return t('報酬', 'Reward');

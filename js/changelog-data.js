@@ -12,12 +12,13 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.10.3',
+    version: '2026.12.10.4',
     title: { ja: '無課金アイテムを通貨で絞り込み・楽譜づくりの修正', en: 'Filter free items by currency, Sheet Music Maker fix' },
     date: '2026-12-10',
     items: [
       { type: 'improve', ja: 'アイテム所持管理の検索・全アイテム・カテゴリ一覧の「課金・無課金」の絞り込みで、無課金の中をさらに通貨で選べるようにしました（キャンドル・ハート・星のキャンドル・チケット・季節キャンドル・シーズンパスの報酬・無料〈精霊ツリーの無料の品・初期装備・配布品〉）。通貨は「累計消費コスト・実額」と同じ価格データから見ています。', en: 'The Free/Paid filter in the Item Collection search, All Items and category lists can now narrow free items by currency: candles, hearts, ascended candles, event tickets, season candles, Season Pass rewards or free. Currencies come from the same price data as the cost summary.', route: 'item' },
       { type: 'improve', ja: '価格が「不明」「なし」になっていた48件を埋めました（巣づくり工房のアルルの家具8点のキャンドル価格、凱旋の大競技会のスケートヘア＝チケット12枚、過去の季節の小物など）。初期装備と記念の配布品は「無料」、アドベンチャーパスの品は「報酬」として絞り込めます。', en: 'Filled in prices for 48 items that were unknown or unset, including candle prices for the eight Arles furniture pieces in the Nesting Workshop, 12 tickets for the Tournament Sleek Skating Hair, and props from past seasons. Starter and anniversary gift items now count as free, and Adventure Pass items as rewards.', route: 'item', sub: 'cost' },
+      { type: 'improve', ja: '価格が「なし」だった季節の案内人の「究極の贈り物」71件に、交換に要るシーズンハートの数を入れました（例: 楽園の究極ケープ＝3個、想いを編む季節の焚き火＝6個）。累計消費コスト・実額の通貨の絞り込みに「シーズンハート」を足しています。季節パスで集める通貨なので、キャンドルの合計には入りません。シーズンハートが要らなかった感謝・光の探求者の季節の品は「報酬」、ベータケープは「無料」にしました。', en: 'Added the Season Heart cost to 71 Ultimate Gifts from season guides that had no price (e.g. 3 for the Sanctuary Ultimate Cape, 6 for the Belonging bonfire). The cost summary\'s currency filter now has Season Hearts. They are earned through the Season Pass, so they are not added to the candle totals. Gratitude and Lightseekers items that needed no Season Hearts are now rewards, and the Beta Cape is free.', route: 'item', sub: 'cost' },
       { type: 'fix', ja: '楽譜づくりの練習で、押せた音の緑がマスを進んでも消えずに残り、どんどん増えていくのを直しました。緑は今のマスで押せた音だけに付きます。試験で間違えてマスをやり直す時も、そのマスの緑を消すようにしました。', en: 'Fixed the Sheet Music Maker practice screen, where the green marks for notes you hit stayed on as you moved to the next tile and kept piling up. Only notes hit on the current tile are green now, and a wrong note in a test clears the tile\'s green marks when it restarts.', route: 'tai-score' },
     ],
   },
