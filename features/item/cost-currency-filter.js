@@ -14,7 +14,7 @@ export const FREE_CURRENCIES = [
   { type: 'ticket', ja: 'チケット', en: 'Event Tickets' },
   { type: 'seasonCandle', ja: '季節キャンドル', en: 'Season Candles' },
   { type: 'reward', ja: 'シーズンパスの報酬', en: 'Season Pass rewards' },
-  { type: 'free', ja: '無料（精霊ツリー）', en: 'Free (spirit tree)' },
+  { type: 'free', ja: '無料', en: 'Free' },
 ];
 
 let typeById = null;

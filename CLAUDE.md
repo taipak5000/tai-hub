@@ -314,7 +314,7 @@ const landingPoint = currentY + project(v);
 ## 累計消費コスト・実額の価格データ（`features/item/data/cost-data.js`）
 
 - `cost.type`は`candle`／`heart`／`starCandle`（星のキャンドル）／`money`（円）／`ticket`／`seasonCandle`（季節キャンドル）／`reward`（季節パスの報酬＝「報酬」）／
-  `free`（精霊ツリーで無料＝「無料」）／`point`（ロイヤリティクラブ＝ウェブショップのポイント）／`na`／`unknown`。`seasonCandle`・`reward`・`free`はキャンドルの合計に入れない（表示とフィルターだけ）。
+  `free`（精霊ツリーで無料・初期装備・無償配布＝「無料」）／`point`（ロイヤリティクラブ＝ウェブショップのポイント）／`na`／`unknown`。`seasonCandle`・`reward`・`free`はキャンドルの合計に入れない（表示とフィルターだけ）。
   `point`は4通貨とは別に合計し、サマリーの下の1行（`setPointRow()`。0の時は隠す）と季節ごとの小計に出す。
 - 「不明」を埋める時は SkyGame-Data（npm `skygame-data`）の`nodes`（精霊ツリー）・`itemLists`（ショップ）・`iaps`（課金パック）と英語名で突き合わせる。
   対応: `c`→candle、`h`→heart、`ac`→starCandle、`ec`→ticket、`sc`→seasonCandle。価格の無いノードは、アイテムの`group`が`SeasonPass`なら`reward`、それ以外は`free`。
