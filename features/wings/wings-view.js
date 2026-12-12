@@ -1080,7 +1080,7 @@ function renderLightChildren() {
         const label = lcChildLabel(child, realm);
         if (spiritSearchQuery && !spiritMatchesSearch(label)) return '';
         const thumb = child.img
-          ? `<img src="${escapeAttr(child.img)}" alt="${escapeHtml(label)}" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">`
+          ? `<img src="${escapeAttr(child.img)}" alt="${escapeHtml(label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('img-fallback')">`
           : '';
         return `
           <label class="light-child-opt ${checked ? 'checked' : ''}" tabindex="0" role="checkbox" aria-checked="${checked ? 'true' : 'false'}">

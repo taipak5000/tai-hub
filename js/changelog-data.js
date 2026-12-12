@@ -12,14 +12,15 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.12',
-    title: { ja: 'アイテム所持管理の絞り込みを使いやすく', en: 'Easier filtering in the Item Collection Tracker' },
+    version: '2026.12.12.2',
+    title: { ja: 'アイテム所持管理の絞り込みを使いやすく・精霊と光の翼の画像の修正', en: 'Easier filtering in the Item Collection Tracker, spirit and wing image fix' },
     date: '2026-12-12',
     items: [
       { type: 'new', ja: 'アイテム所持管理の検索欄に「未所持」「染色」「課金」「復刻なし」「お気に入り」などを打つと、その条件で絞り込めるようにしました。スペースで区切るとすべてを満たすものだけが残り、前に「-」を付けるとその条件を除きます（例「未所持 -課金 魔法」）。カテゴリ画面・全アイテム・アイテム検索で共通です。', en: 'In the Item Collection Tracker, you can now type keywords such as "missing", "dye", "paid", "nr" or "fav" in the search box to filter by them. Words separated by spaces must all match, and a leading "-" excludes a condition (e.g. "missing -paid"). This works on category pages, All Items and the item search.', route: 'item' },
       { type: 'improve', ja: 'カテゴリ画面の名前検索で、ひらがな・よみがな・季節や日々の名前でも探せるようにしました（全アイテム・アイテム検索と同じ探し方です）。', en: 'Name search on category pages now also matches hiragana readings and season or event names, like All Items and the item search.', route: 'item' },
       { type: 'improve', ja: '「詳しい絞り込み・並び替え」を閉じていても、使っている条件がチップで並ぶようにしました。チップの×で1つずつ外せます。「すべて・未所持・所持」の切り替えと全アイテムの所持状態には、それぞれ何件あるかを出します。カテゴリ画面の一覧の見出しにも件数を出し、並び替えに「未所持を先に」「所持済みを先に」を足しました。', en: 'Filters in use now show as chips even when "More filters & sort" is folded, and each chip has an × to remove it. The All / Not owned / Owned switch and the ownership filter in All Items show how many items each has. Category pages also show the count above the list and can sort not-owned or owned items first.', route: 'item' },
       { type: 'improve', ja: '絞り込みで1件も無い時は、どの条件を外すと何件見つかるかを出し、押すとその条件だけ外れるようにしました。', en: 'When no items match, the list now suggests which condition to remove and how many items that would show. Tap a suggestion to remove just that condition.', route: 'item' },
+      { type: 'fix', ja: '精霊ツリー管理の精霊の一覧と詳細で、精霊の画像が灰色の仮の画像になっていたのを直しました。光の翼管理の子どもの画像も同じように直しています。', en: 'Fixed spirit pictures in the Spirit Tree Catalog list and details showing as grey placeholders. Pictures of the children in the Wing Tracker are fixed the same way.', route: 'spirit-catalog' },
     ],
   },
   {
