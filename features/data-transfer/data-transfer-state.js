@@ -116,9 +116,9 @@ export const SITE_CATALOG = [
   { id: 'daily-check', label: 'デイリーチェックシート', labelEn: 'Daily Checklist', namespaced: true, keys: [
     'dailyCheckSheets_v1', 'dailyCheckState_v1', 'dailyCheckLog_v1',
   ] },
-  // 🌳 精霊ツリー管理はまだ一般公開していないため hidden:true（チェックリストには
-  // 出さないが、既存データを静かに落とさないよう対象キーとしては常に処理する）
-  { id: 'spirit-catalog', label: '精霊ツリー管理', labelEn: 'Spirit Tree Manager', namespaced: true, hidden: true, keys: [
+  // 🌳 精霊ツリー管理（2026-12-11に正式公開したので、2026-12-12からチェックリストにも出す。
+  // それまでは hidden:true で、選ばなくても常に引き継いでいた）
+  { id: 'spirit-catalog', label: '精霊ツリー管理', labelEn: 'Spirit Tree Manager', namespaced: true, keys: [
     'spiritCatalogUnlocked_v1',
     'catalogShareCustomize_v1',
     'spiritCatalogTitles_v1',

@@ -52,7 +52,7 @@ export const SC_I18N = {
     predictCountPrefix: { ja: '今後7日間で赤闇が来る日数：', en: 'Red Shard days in the next 7 days: ' },
     predictCountSuffix: { ja: '日', en: '' },
     calendarBtn: { ja: 'カレンダーで1か月分見る', en: 'View a Full Month in the Calendar' },
-    note: { ja: 'コミュニティ観測による非公式の推測ルールです。実際とズレる場合があります。赤闇の報酬は着地場所ごとに最大値が決まっており(2〜3.5本)、闇の花をどれだけ燃やせたかによって最大値より少なくなることもあります。1日の報酬は1回までのため、候補時刻は「どれか1つで報酬確定」という意味です。', en: 'This is an unofficial rule inferred from community observation, and may not exactly match what happens in-game. Red Shard rewards have a maximum set by each landing spot (2–3.5 candles), and you may get less than that maximum depending on how much of the Dark Flower you managed to burn. Since you can only receive the reward once per day, the candidate times mean "any one of them confirms the reward."' },
+    note: { ja: 'コミュニティの観測から推測した非公式の予測で、実際とずれることがあります。報酬の上限は着地場所ごとに決まっていて（2〜3.5本）、闇の花を燃やしきれないと少なくなります。報酬は1日1回までなので、候補時刻のどれか1回で受け取れます。', en: 'This is an unofficial rule inferred from community observation, and may not exactly match what happens in-game. Red Shard rewards have a maximum set by each landing spot (2–3.5 candles), and you may get less than that maximum depending on how much of the Dark Flower you managed to burn. Since you can only receive the reward once per day, the candidate times mean "any one of them confirms the reward."' },
     unaddedNote: { ja: '<svg class="inline-icon warn" width="14" height="14"><use href="#i-warning"/></svg> 前回の加算({lastDate})から{weeks}週間分、加算し忘れているかもしれません(目安 約{amount}本)', en: '<svg class="inline-icon warn" width="14" height="14"><use href="#i-warning"/></svg> It\'s been {weeks} week(s) since your last add ({lastDate}) — about {amount} candles may not be added yet' },
   },
   consumption: {
@@ -94,7 +94,7 @@ export const SC_I18N = {
     shardSub: { ja: '着地の10分前にブラウザ通知でお知らせします', en: "We'll send a browser notification 10 minutes before it lands" },
     goalTitle: { ja: '達成予定日が近づいたら通知', en: 'Notify as the goal date approaches' },
     goalSub: { ja: '目標日(設定時)、または赤闇をすべて回収した場合の達成予定日の前日にお知らせします', en: "We'll notify you the day before your target date (if set), or before the estimated goal date assuming you collect every Red Shard" },
-    note: { ja: '通知はこのタブ(ウィンドウ)を開いたままにしている間だけ届きます。閉じている・他のタブに切り替えている間の分は届きません。ブラウザで通知がブロックされている場合は、ブラウザ側のサイト設定から通知を許可してください。', en: "Notifications only arrive while this tab stays open — none will arrive while it's closed or backgrounded. If your browser is blocking notifications, allow them from your browser's site settings." },
+    note: { ja: '通知は、このタブを開いて表示している間だけ届きます。届かないときは、ブラウザのサイト設定で通知を許可してください。', en: "Notifications only arrive while this tab stays open — none will arrive while it's closed or backgrounded. If your browser is blocking notifications, allow them from your browser's site settings." },
     unsupported: { ja: 'お使いのブラウザは通知に対応していません。', en: "Your browser doesn't support notifications." },
     blocked: { ja: '<svg class="inline-icon warn" width="14" height="14"><use href="#i-warning"/></svg> ブラウザの通知がブロックされています。ブラウザ側のサイト設定から許可してください。', en: '<svg class="inline-icon warn" width="14" height="14"><use href="#i-warning"/></svg> Notifications are blocked by your browser. Allow them from your site settings.' },
     granted: { ja: '通知は許可されています。', en: 'Notifications are allowed.' },

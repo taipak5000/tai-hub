@@ -265,7 +265,7 @@ function renderShell() {
             </div>
             <p class="field-hint">${t('goal.fillVsFinishHint')}</p>
             <div class="adjust-amount-row">
-              <input type="number" id="nmSubtractAmount" inputmode="decimal" min="0" step="1" class="adjust-amount-input" placeholder="${t('goal.subtractAmountPlaceholder')}">
+              <input type="number" id="nmSubtractAmount" inputmode="decimal" min="0" step="1" class="adjust-amount-input" placeholder="${t('goal.subtractAmountPlaceholder')}" aria-label="${t('goal.subtractAmountLabel')}">
               <button type="button" class="subtract-amount-btn" id="nmSubtractAmountBtn">${t('goal.subtractAmountBtn')}</button>
             </div>
           </div>
