@@ -195,6 +195,7 @@
 }
 .tai-score-view .lib-sort-row select:focus { outline: none; border-color: var(--pink); }
 .tai-score-view .lib-sort-row .mini-btn { flex-shrink: 0; }
+.tai-score-view .lib-sort-row[hidden], .tai-score-view .lib-toolbar-sub .mini-btn[hidden], .tai-score-view .lib-sort-row .mini-btn[hidden] { display: none; }
 .tai-score-view .song-list { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 .tai-score-view .song-card { background: var(--card); border-radius: var(--r); padding: 14px; box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); }
 .tai-score-view .song-card { cursor: pointer; }

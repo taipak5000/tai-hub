@@ -789,6 +789,7 @@ function clearLibraryFilters() {
   librarySort = 'updated';
   S.saveLibrarySort(librarySort);
   renderLibrary();
+  if (searchInput) searchInput.focus(); // 押したボタンが隠れるので、検索欄へフォーカスを移す
 }
 function getSortedFilteredSongs() {
   const q = (document.getElementById('librarySearch').value || '').trim().toLowerCase();
@@ -803,6 +804,15 @@ function renderLibrary() {
   const songs = getSortedFilteredSongs();
   const container = document.getElementById('songList');
   if (!container) return;
+  // 曲が無いうちは並び替え・一括書き出しを出さない。絞り込み・並び替えを変えていない間は「クリア」も出さない
+  const searchEl = document.getElementById('librarySearch');
+  const filtered = !!(searchEl && searchEl.value.trim()) || librarySort !== 'updated';
+  const sortRow = document.querySelector('.tai-score-view .lib-sort-row');
+  if (sortRow) sortRow.hidden = !hasAnySongs;
+  const clearBtn = document.querySelector('.tai-score-view [data-act="clear-library-filters"]');
+  if (clearBtn) clearBtn.hidden = !filtered;
+  const exportBtn = document.querySelector('.tai-score-view [data-act="export-library-text"]');
+  if (exportBtn) exportBtn.hidden = !hasAnySongs;
   if (songs.length === 0) {
     container.innerHTML = hasAnySongs
       ? `<div class="empty-state">${escapeHtml(t('noSearchResultsText'))}</div>`
