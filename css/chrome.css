@@ -58,6 +58,10 @@
   animation: rt-spin 0.7s linear infinite;
 }
 @keyframes rt-spin { to { transform: rotate(360deg); } }
+/* 読み込みに失敗したときの案内（router-registry.jsのloadErrorHtml） */
+.rt-load-error { flex-direction: column; gap: 14px; padding: 0 24px; text-align: center; color: var(--hub-text-2); font-size: 14px; line-height: 1.6; }
+.rt-load-error p { margin: 0; }
+.rt-retry-btn { min-height: 44px; padding: 0 20px; border: 1px solid var(--hub-sep); border-radius: 999px; background: var(--hub-card, var(--hub-bg)); color: var(--hub-accent-ink, var(--hub-accent)); font: inherit; font-weight: 600; cursor: pointer; }
 
 /* 🩹 #app-rootの静的スピナー(index.html参照)と全く同じ理由で、#dock-root
    (下部クイックアクセスドック)もJS起動前は空のまま——site-dock.jsのrender()

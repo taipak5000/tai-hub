@@ -230,6 +230,9 @@ async function renderPanel(container) {
   // 「何か1つでも所持しているか」に置き換える（達成率の計算式自体は変更しない）。
   const hasAnyOwned = sumOwned > 0;
   const pct = hasAnyOwned ? Math.round((sumOwned / sumTotal) * 100) : null;
+  // 10%未満は小数1桁まで出す（1つ持っているのに「0%」と出て、記録されていないように見えたため。2026-12-12）
+  const rawPct = hasAnyOwned ? (sumOwned / sumTotal) * 100 : null;
+  const pctLabel = rawPct === null ? null : (rawPct < 10 ? (Math.round(rawPct * 10) / 10).toFixed(1) : String(pct));
   const earnedCount = TITLES.filter(t => store.earned[t.id]).length;
 
   container.innerHTML = `
@@ -241,7 +244,7 @@ async function renderPanel(container) {
           <circle class="titp-g-fill" cx="48" cy="48" r="38"/>
         </svg>
         <div class="titp-gauge-center">
-          <div class="titp-gauge-pct">${pct !== null ? `${pct}<span class="titp-gauge-pct-unit">%</span>` : '--%'}</div>
+          <div class="titp-gauge-pct">${pctLabel !== null ? `${pctLabel}<span class="titp-gauge-pct-unit">%</span>` : '--%'}</div>
         </div>
       </div>
       <div class="titp-gauge-text">
@@ -279,7 +282,7 @@ async function renderPanel(container) {
     fillEl.style.strokeDasharray = GAUGE_CIRC;
     fillEl.style.strokeDashoffset = GAUGE_CIRC;
     requestAnimationFrame(() => {
-      fillEl.style.strokeDashoffset = pct !== null ? GAUGE_CIRC * (1 - pct / 100) : GAUGE_CIRC;
+      fillEl.style.strokeDashoffset = rawPct !== null ? GAUGE_CIRC * (1 - rawPct / 100) : GAUGE_CIRC;
     });
   }
 }

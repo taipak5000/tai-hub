@@ -980,7 +980,7 @@ function injectStyles() {
   --blue: #007AFF; --blue-bg: rgba(0,122,255,0.08);
   --own-all-blue: #0062CC; --blue-solid: #0062CC; --focus-ring: #CC4B00;
   --green: #34C759; --green-bg: rgba(52,199,89,0.10); --red: #FF3B30;
-  --text: #1C1C1E; --text-2: #8E8E93; --text-3: #C7C7CC;
+  --text: #1C1C1E; --text-2: #6B6B73; --text-3: #C7C7CC;
   --r: 16px; --r-sm: 10px;
   /* 🩹 このルート要素自身に必ずbackgroundを持たせる。#app-root/bodyは
      ハブ共通の--hub-bgトークンなので、ここで明示しないとカード間の

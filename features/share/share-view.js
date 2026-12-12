@@ -460,7 +460,9 @@ function ensureVue() {
       script.onload = () => resolve();
       script.onerror = () => reject(new Error('[share] Vueの読み込みに失敗しました'));
       document.head.appendChild(script);
-    });
+      // 通信が止まったままだとonerrorも来ないので、20秒で諦めて案内を出す（2026-12-12）
+      setTimeout(() => reject(new Error('[share] Vueの読み込みが時間切れになりました')), 20000);
+    }).catch(e => { vueLoadPromise = null; throw e; }); // 次に開いたときにもう一度読み込めるように
   }
   return vueLoadPromise;
 }

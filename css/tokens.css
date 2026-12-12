@@ -16,7 +16,7 @@
   --hub-accent-ink: #5B52C9; /* アクセント色の文字（淡い背景の上でも読める濃さ。着せ替え中はjs/theme.jsが計算して入れる） */
   --hub-accent-bg: rgba(108, 99, 216, 0.10);
   --hub-text: #1C1C1E;
-  --hub-text-2: #8E8E93;
+  --hub-text-2: #6B6B73; /* 白・#F2F2F7の上で4.5:1以上（以前の#8E8E93は約3.3:1で薄かった。2026-12-12） */
   --hub-text-3: #C7C7CC;
   --hub-r: 16px;
   --hub-r-sm: 10px;

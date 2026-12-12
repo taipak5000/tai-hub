@@ -25,6 +25,14 @@ import { CURRENT_LANG } from './i18n.js';
 export const DEFAULT_ROUTE = 'item';
 
 const LOADING_HTML = '<div class="rt-loading"><div class="rt-spinner"></div></div>';
+// 読み込みに失敗したとき（通信が切れた・外部のライブラリが届かない など）。
+// 以前はくるくるが回り続けるだけで、待てばよいのか分からなかった（2026-12-12）
+function loadErrorHtml() {
+  return `<div class="rt-loading rt-load-error" role="alert">
+    <p>${CURRENT_LANG === 'en' ? 'This page could not be loaded. Check your connection and try again.' : 'このページを読み込めませんでした。通信状態を確かめて、もう一度お試しください。'}</p>
+    <button type="button" class="rt-retry-btn" onclick="location.reload()">${CURRENT_LANG === 'en' ? 'Reload' : '読み込み直す'}</button>
+  </div>`;
+}
 
 /* ── item専用エントリ：dashboard/category/cost/music_sheetの4サブビューを
    それぞれ独立して遅延読み込み・キャッシュする ── */
@@ -149,12 +157,25 @@ function lazyToolEntry(importFn, nameJa, nameEn) {
       const myToken = ++token;
       if (!mod) {
         container.innerHTML = LOADING_HTML;
-        mod = await importFn();
+        try {
+          mod = await importFn();
+        } catch (e) {
+          console.error('[router] failed to load view', e);
+          if (myToken === token) container.innerHTML = loadErrorHtml();
+          return;
+        }
       }
       if (myToken !== token) return; // 読み込み待ち中に別ルートへ遷移済み
       const before = new Set(document.querySelectorAll('link[rel="stylesheet"]'));
-      mod.mount(container, sub);
+      const result = mod.mount(container, sub);
       reveal = holdUntilStylesLoaded(container, before);
+      // mount()が非同期で失敗した（Vueなど外部のライブラリが届かなかった）ときも、案内を出す
+      if (result && typeof result.catch === 'function') {
+        result.catch(e => {
+          console.error('[router] failed to mount view', e);
+          if (myToken === token) { reveal(); container.innerHTML = loadErrorHtml(); }
+        });
+      }
     },
     unmount() {
       token++; // 進行中のmount()（動的import待ち）を無効化

@@ -404,7 +404,12 @@ function fandomThumbUrl(url, width) {
 
 function spiritMetaLine(s) {
   if (s.season) return escapeHtml(S.seasonLabel(s.season));
-  if (s.area) return escapeHtml(s.area);
+  if (s.area) {
+    // 日本語表示では、英語のエリア名より先に分かる地方名（草原・雨林など）を出す。細かいエリア名はエリア別表示のタグに残る（2026-12-12）
+    const realmKey = S.spiritRealmKey(s);
+    if (CURRENT_LANG !== 'en' && realmKey !== S.OTHER_AREA_KEY) return escapeHtml(S.realmOrderLabel(realmKey));
+    return escapeHtml(s.area);
+  }
   return '';
 }
 function spiritAreaTagHtml(s, areaTagMode) {
