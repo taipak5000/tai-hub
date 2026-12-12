@@ -54,7 +54,7 @@ export const SITE_CATALOG = [
     // 🩹 2026-11-22に追加: 日ごとの達成率の記録（js/collection-history.js）。機種変更でグラフが途切れないように
     'collectionHistory_v1',
   ] },
-  { id: 'wings', label: '羽トラッカー', labelEn: 'Wing Tracker', namespaced: true, keys: [
+  { id: 'wings', label: '光の翼管理', labelEn: 'Wing Tracker', namespaced: true, keys: [
     'wingTracker_v1', 'permWingTracker_v1', 'lightChildrenTracker_v1',
     'wingsShareCustomize_v1',
     'wingsTitles_v1',
@@ -91,7 +91,7 @@ export const SITE_CATALOG = [
   { id: 'emote', label: 'エモート所持率管理', labelEn: 'Emote Collection', namespaced: true, keys: [
     'emoteOwned_v1', 'emoteShareCustomize_v1', 'emoteViewMode_v1',
     'emoteAcquireLog_v1', 'emoteTitles_v1',
-    // 🩹 2026-11-05に追加: 達成率の推移（羽トラッカーと共有していた completionHistory_v1 から分けた。旧キーも引き継ぐ）
+    // 🩹 2026-11-05に追加: 達成率の推移（光の翼管理と共有していた completionHistory_v1 から分けた。旧キーも引き継ぐ）
     'emoteCompletionHistory_v1', 'emoteCompletion_v1', 'emoteCompletion_history_v1', 'completionHistory_v1',
     // 🩹 2026-11-29に追加: グリッドの列数・積み上げ入力の設定。どちらも端末ごとのキー（プロフィールの印が付かない）で、
     // 表示モード（emoteViewMode_v1）と同じく、書き出したキー名のまま取り込み先に書き戻される

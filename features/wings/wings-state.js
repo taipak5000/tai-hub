@@ -1,5 +1,5 @@
 /* ================================================================
-   wings-state.js — 羽トラッカー機能の永続化レイヤー
+   wings-state.js — 光の翼管理機能の永続化レイヤー
 
    移植元: C:\Users\user\Downloads\skyツール\wings\index.html
    （精霊の羽/恒常精霊/光の子トラッカー・称号・コンプリート率推移まわりの
@@ -147,8 +147,8 @@ export function checkAndUnlockTitles() {
    ================================================================ */
 const MAX_COMPLETION_HISTORY = 180;
 // 🩹 以前はエモート所持率管理と同じ completionHistory_v1 に書いていた（ハブでは保存先を共有するため、
-// 互いの記録を上書きしていた）。今は羽トラッカー専用のキーに書き、新しいキーがまだ無い時だけ、
-// 古いキーから羽トラッカーの形（totalAllを持つ）の記録だけを拾って引き継ぐ。
+// 互いの記録を上書きしていた）。今は光の翼管理専用のキーに書き、新しいキーがまだ無い時だけ、
+// 古いキーから光の翼管理の形（totalAllを持つ）の記録だけを拾って引き継ぐ。
 function completionHistoryKey() { return nsKey('wingsCompletionHistory_v1'); } // [{date,pct,totalAll}]（古い→新しい順）
 const LEGACY_SHARED_HISTORY_KEY = () => nsKey('completionHistory_v1');
 

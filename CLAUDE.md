@@ -270,6 +270,10 @@ const landingPoint = currentY + project(v);
   今が第何週かは`nesting-week.js`の`nestingWeekAt()`（トップとカテゴリ画面の入口も使う）。運営が順番を変えたら表を直す。どの週にも無い工房の品（`event: '巣づくり工房'`）は「今の週替わりに無い品」に出る。
 - **課金・無課金の絞り込みの内訳**（`features/item/cost-currency-filter.js`）: 検索・全アイテム・カテゴリ一覧の3か所で共通。値は`all`／`free`／`premium`／`free:<cost.type>`。
   通貨は`cost-data.js`の`cost.type`から引く（大きいので内訳を選んだ時に初めて読み、読み終えたら各画面の描き直しを1回呼ぶ）。内訳の並びは`FREE_CURRENCIES`。
+- **アイテム所持管理の検索欄・絞り込みの共通部品**（`features/item/filter-kit.js`、2026-12-12〜）: カテゴリ一覧・全アイテム・横断検索の3か所で共通。
+  検索欄は`parseQuery()`→`matchQuery(parsed, item, { owned, fav, wish, eventLabel })`で読む（名前・英語名・よみがな・季節/日々・色・タイプを探す。スペース区切りはAND、先頭の`-`は除外）。
+  「未所持」「染色」「課金」などのキーワードは`KEYWORDS`（完全一致の語だけ。部分一致にすると「課金」が「無課金」にも当たる）。`wish`は`isWishItem`がlocalStorageを読むのでgetterで渡す。
+  畳んだ欄の条件のチップは`chipsHtml()`、0件の時の提案は`emptyHelpHtml()`（各画面の`passesFilter`/`passesAv`に「この条件だけ見ない」`skip`を渡して件数を出す）。保存データには何も足していない。
 - **アイテムの詳細シート**（`features/item/item-detail-sheet.js`）: カテゴリ一覧・全アイテムでアイテム名を押すと開く。ほしいもの計画への追加は既存の`wish_<cat>`に書くだけ。
 - **累計消費コスト・実額**（旧アイテム別コスト。`features/item/cost-view.js`、`#/item/cost`）: サマリー（残り＝塗りの面／かかった＝淡い面）→stickyなフィルターバー→季節ごとの一覧→課金の記録→「この集計について」の順。
   一覧の行は名前と価格だけで、入手経緯の切替などは行を押すと開く詳細（開いた行だけ中身を描く。`openItems`）。集計は`computeOwnedBreakdown()`／`computeRemainBreakdown()`が
@@ -297,6 +301,11 @@ const landingPoint = currentY + project(v);
   `SITE_CATALOG`にキーを足せば、自動バックアップにも入る（日ごとの達成率 `collectionHistory_v1`・`spiritCatalogHistory_v1` も2026-11-22から対象）。「全データを削除」はこのDBも消す。
 - **バックアップのリマインド**（`js/backup-reminder.js`）・**はじめての案内**（`js/onboarding.js`）: どちらもダッシュボードの先頭に出す。案内は記録が何も無いプロフィールにだけ。
 - **ピン留め**（`js/chrome/pin-bar.js`、`sky_hub_pinned_tools`、最大4つ）: 「他のツール」の一覧のピンで留め、`#app-root`の上に並べる。
+- **関連ツール一覧の並び替え**（`js/site-links.js`の`getReorderGroups()`/`setToolOrder()`、`sky_hub_tools_order_v1`＝ルート名の配列、端末ごと・データ引継ぎの対象外）:
+  一覧の上の「並び替え」で、`tools-drawer.js`の`renderReorderInto()`がその一覧の中を並び替えの画面に切り替える。並べる単位は「ツール＋兄弟機能（child）」のまとまりで、
+  「テスト中のツール」は対象外（一覧の最後のまま）。保存した並びに無いツール（新しく足したツール）は、既定の並び（`site-links-data.js`）で直前にあるツールのすぐ後ろに出る。
+  ドラッグ・矢印の動きは`js/chrome/reorder-list.js`の`attachReorder()`（ダッシュボードの「並び替え・表示を編集」と共通）。行に`data-reorder-id`、つまみに`data-reorder-handle`、
+  矢印に`data-reorder-move="up|down"`を付けて呼ぶ。つまみは`touch-action: none`にする（無いとスマホでドラッグがスクロールに取られる）。
 - アクセント色を**文字**に使う時は`--hub-accent`ではなく`--hub-accent-ink`を使う（着せ替え中は背景に対して4.5:1を保証した色が入る）。
 
 ## 更新履歴と「新しいバージョンがあります」

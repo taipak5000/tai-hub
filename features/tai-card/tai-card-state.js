@@ -2,7 +2,7 @@
    tai-card-state.js — 星紡ぎカードの永続化層・静的データ・クロスツール
    同期ロジック。移植元: tai-card/index.html の該当ブロック
    （THEMES/DETAIL_GROUPS/ECO_STATS/TREND_GRAPHS/CAPE_LEVELS の各定数、
-   state初期値、loadState/saveState、sync*Stat()各関数、羽トラッカー
+   state初期値、loadState/saveState、sync*Stat()各関数、光の翼管理
    集計、computeCape、時計ダイヤルの純粋計算関数）。
 
    ── データ互換性 ──────────────────────────────────────────────
@@ -269,13 +269,13 @@ export function syncEarnedTitles(profileId) {
 }
 
 /* ================================================================
-   光の翼 合計枚数：羽トラッカーの実データ連携（羽トラッカー自身のrender()
+   光の翼 合計枚数：光の翼管理の実データ連携（光の翼管理自身のrender()
    と同じ集計式をミラーする）
    ================================================================ */
 const WING_REBIRTH_BONUS = 1;
 
-// 🩹 羽トラッカー側で精霊名が未確定→後から差し替えになった旧キー（重なる音色の季節・
-// 砕ケル闇ノ季節）は、tai-card側の集計に紛れ込むと羽トラッカー本体の表示より
+// 🩹 光の翼管理側で精霊名が未確定→後から差し替えになった旧キー（重なる音色の季節・
+// 砕ケル闇ノ季節）は、tai-card側の集計に紛れ込むと光の翼管理本体の表示より
 // +1多く出てしまうため明示的に除外する（元実装のコメント参照）。
 const LEGACY_ORPHANED_SEASON_SPIRIT_KEYS = {
   '重なる音色の季節': ['未確認（再訪の有無・精霊名は要確認）'],
@@ -324,7 +324,7 @@ export function syncWingTotalStat() {
 }
 
 /* ================================================================
-   ケープレベル（羽トラッカーのrenderCapeLevels()と同じ閾値・tier分けロジック）
+   ケープレベル（光の翼管理のrenderCapeLevels()と同じ閾値・tier分けロジック）
    ================================================================ */
 export function computeCape(total) {
   const reachedLevel = CAPE_LEVELS.filter(need => total >= need).length;

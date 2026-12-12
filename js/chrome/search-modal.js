@@ -138,7 +138,7 @@ function render() {
     box.innerHTML = `<p class="hub-search-note">${t('名前の一部や読みがなで探せます。例:「まんた」「ケープ」「おじぎ」', 'Type part of a name, e.g. “manta”, “cape”, “bow”.')}</p>`;
     return;
   }
-  const tools = (getSiteLinks() || []).filter(s => norm(`${s.ja} ${s.en}`).includes(q));
+  const tools = (getSiteLinks() || []).filter(s => norm(`${s.ja} ${s.en} ${s.searchJa || ''}`).includes(q));
   let html = groupHtml(t('ツール', 'Tools'), tools, s => `<li><button type="button" class="hub-search-hit" data-route="${escapeHtml(s.id)}">${thumb(null, s.icon)}<span class="hub-search-name">${escapeHtml(siteLinkName(s, CURRENT_LANG))}</span></button></li>`, tools.length);
   if (!index) {
     box.innerHTML = html + `<p class="hub-search-note"><span class="rt-spinner hub-search-spin"></span>${t('データを読み込んでいます…', 'Loading data…')}</p>`;

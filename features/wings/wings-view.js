@@ -1,5 +1,5 @@
 /* ================================================================
-   wings（羽トラッカー）のtai-hub移植版。公開面は mount(container, sub)/
+   wings（光の翼管理）のtai-hub移植版。公開面は mount(container, sub)/
    unmount() の2関数のみ（js/router.js からマウントされる。wingsは元々
    サブルートを持たない単一ページのため sub は無視する）。
 
@@ -195,7 +195,7 @@ function renderShell() {
   return `
   <div class="wings-view">
    <div class="wg-wrap">
-    <header class="tool-nav-head"><h1><svg class="inline-icon" width="19" height="19"><use href="#i-wing"/></svg> ${t('羽トラッカー', 'Wing Tracker')}</h1></header>
+    <header class="tool-nav-head"><h1><svg class="inline-icon" width="19" height="19"><use href="#i-wing"/></svg> ${t('光の翼管理', 'Wing Tracker')}</h1></header>
     <div class="wg-dash-trigger-row">
       <button type="button" class="wg-dash-trigger-btn" id="wgOpenDashBtn">
         <svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg>
@@ -1080,7 +1080,7 @@ function renderLightChildren() {
         const label = lcChildLabel(child, realm);
         if (spiritSearchQuery && !spiritMatchesSearch(label)) return '';
         const thumb = child.img
-          ? `<img src="${escapeAttr(child.img)}" alt="${escapeHtml(label)}" loading="lazy" onerror="this.parentElement.classList.add('img-fallback')">`
+          ? `<img src="${escapeAttr(child.img)}" alt="${escapeHtml(label)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.classList.add('img-fallback')">`
           : '';
         return `
           <label class="light-child-opt ${checked ? 'checked' : ''}" tabindex="0" role="checkbox" aria-checked="${checked ? 'true' : 'false'}">

@@ -50,7 +50,7 @@ import { getCategoryState, saveCategoryState, recordItemAcquire, removeItemAcqui
 import { CATEGORY_REGISTRY } from './data/categories.js';
 import { isSeasonLikeEvent, getCurrentEventNames, REVISIT_SPIRIT_SCHEDULES, isRevisitScheduleActive } from './data/season-data.js';
 import { REGULAR_ITEM_AREA, REGULAR_ELDER_IDS, REGULAR_AREA_ORDER, REGULAR_AREA_JA, REGULAR_AREA_EN } from './data/regular-areas.js';
-import { ITEM_YOMI } from './data/yomi-data.js';
+import { parseQuery, matchQuery } from './filter-kit.js';
 import { checkAndUnlockTitles } from './titles-panel.js';
 
 // 12種のウェアラブルカテゴリのみが検索対象（section:'special' の楽譜は対象外。
@@ -128,11 +128,6 @@ function loadAllItemsOnce() {
   return allItemsPromise;
 }
 
-/* 検索用にひらがなをカタカナへ正規化する（item/index.htmlのnormalizeSearchText
-   と同一。ひらがな入力でもカタカナ表記のアイテム名にヒットさせるため） */
-function normalizeSearchText(str) {
-  return String(str).toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
-}
 
 // イベント名が「季節」系か「日々」系かを判定（季節・イベント欄のoptgroup分け、
 // 「現在開催中のみ」判定で共通利用。item/index.htmlのisSeasonLikeEvent/
@@ -218,7 +213,7 @@ function renderModalHtml() {
           <div class="sm-search-box">
             <svg class="inline-icon" width="15" height="15" style="flex-shrink:0;color:var(--hub-text-2)"><use href="#i-search"/></svg>
             <input type="text" class="sm-input" id="smName" autocomplete="off"
-                   placeholder="${en ? 'Search by item name, season, or day...' : 'アイテム名・季節/日々で検索...'}">
+                   placeholder="${en ? 'Name, season, or keyword (e.g. missing dye)' : '名前・よみ・季節（例: 未所持 染色）'}">
           </div>
         </div>
         <div class="sm-row">
@@ -468,7 +463,7 @@ function getFilteredItems(stateCache) {
   if (!overlayEl || !allItemsCache) return [];
   const q = sel => overlayEl.querySelector(sel);
 
-  const fName = normalizeSearchText(q('#smName').value.trim());
+  const fQuery = parseQuery(q('#smName').value.trim()); // 名前・よみ・季節に加え「未所持」「染色」などのキーワードも効く（filter-kit.js）
   const fEvents = eventSet(q('#smEvent')); // 空＝すべて（複数選択）
   const fEvent = fEvents.size === 1 ? [...fEvents][0] : 'all'; // 恒常精霊のエリア絞り込みは1つだけ選んだ時に出す
   const fCat = q('#smCat').value;
@@ -486,12 +481,10 @@ function getFilteredItems(stateCache) {
   const currentEventNames = getCurrentEventNames();
 
   const filtered = allItemsCache.filter(item => {
-    if (fName
-      && !normalizeSearchText(item.name).includes(fName)
-      && !(item.nameEn && normalizeSearchText(item.nameEn).includes(fName))
-      && !normalizeSearchText(item.event).includes(fName)
-      && !normalizeSearchText(trEvent(item.event)).includes(fName)
-      && !(ITEM_YOMI[item.id] && normalizeSearchText(ITEM_YOMI[item.id]).includes(fName))) return false;
+    if (!fQuery.empty && !matchQuery(fQuery, item, {
+      owned: !!stateCache[item.catKey].owned[item.id], fav: !!stateCache[item.catKey].fav[item.id],
+      get wish() { return isWishItem(item.catKey, item.id); }, eventLabel: trEvent(item.event),
+    })) return false;
     if (fEvents.size && !fEvents.has(item.event)) return false;
     if (fCurrentOnly) {
       const isRevisitItem = isRevisitSpiritItem(item);
