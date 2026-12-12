@@ -552,6 +552,10 @@ function renderGrid() {
   }
 
   els.filterStats.textContent = t('filter.statsTemplate', { filtered: filtered.length, total: S.SPIRIT_TREE_DATA.length });
+  // 何も絞り込んでいないときは「全てクリア」を出さない（押しても何も起きないため。2026-12-12）
+  const anyFilter = els.searchInput.value.trim() !== '' || els.typeFilter.value !== 'all' || els.seasonFilter.value !== 'all'
+    || els.progressFilter.value !== 'all' || els.sortFilter.value !== 'default' || revisitOnlyFilter;
+  els.clearFiltersBtn.style.display = anyFilter ? '' : 'none';
   renderFilterRemainingCost(filtered);
 
   if (browseMode === 'grid') {

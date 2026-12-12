@@ -72,6 +72,7 @@ function injectStyles() {
 }
 .item-view .cond-chev { transition: transform 0.2s; transform: rotate(90deg); }
 .item-view .cond-toggle[aria-expanded="false"] .cond-chev { transform: rotate(0deg); }
+@media (prefers-reduced-motion: reduce) { .item-view .cond-chev { transition: none; } }
 .item-view .cond-section.collapsed .cond-card { display: none; }
 .item-view .cond-card {
   background: var(--card); border-radius: var(--r); padding: 10px 16px 6px;
@@ -119,7 +120,7 @@ export async function mount(container) {
     <div class="cond-section${collapsed ? ' collapsed' : ''}">
       <button type="button" class="cond-toggle" aria-expanded="${!collapsed}">
         <span>${en ? 'Completion Rate by Condition' : '条件別の達成率'}</span>
-        <svg class="inline-icon cond-chev" width="14" height="14" viewBox="0 0 24 24">${CHEVRON_PATH}</svg>
+        <svg class="inline-icon cond-chev" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">${CHEVRON_PATH}</svg>
       </button>
       <div class="cond-card"><div class="cond-loading">${en ? 'Loading…' : '読み込み中…'}</div></div>
     </div>`;

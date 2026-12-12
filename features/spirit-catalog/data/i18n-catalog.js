@@ -40,7 +40,7 @@ export const I18N = {
     remainingCostZero: { ja: '0', en: '0' },
     revisitOnlyBtn: { ja: '再訪ツリーのみ', en: 'Revisit Trees Only' },
     costDisplayLabel: { ja: 'コスト表示', en: 'Cost Display' },
-    costDisplayHint: { ja: 'ツリーの各ノードの価格と、絞り込み中・グループごとの残りコストを表示します。数値はゲーム内の表示と違うことがあるので目安にしてください。既定ではオンです。', en: 'Shows the price of each node and the remaining cost for the current filter and each group. Figures may differ from the game, so treat them as estimates. On by default.' },
+    costDisplayHint: { ja: '各ノードの価格と残りコストを出します。数値は目安です。', en: 'Shows node prices and remaining cost. Figures are estimates.' },
   },
   share: {
     twitterBtn: { ja: 'Xで画像を共有', en: 'Share image on X' },
@@ -66,9 +66,9 @@ export const I18N = {
     overallPctLabel: { ja: '全体の達成率', en: 'Overall Completion Rate' },
     unlockedNodes: { ja: '解放済みノード', en: 'Unlocked Nodes' },
     completeSpirits: { ja: 'コンプリート済み精霊', en: 'Completed Spirits' },
-    candleHeartUsed: { ja: '使用したキャンドル/ハート（全ツリー合計）', en: 'Candles/Hearts used (all trees)' },
-    seasonCandleHeartUsed: { ja: '使用したシーズンキャンドル/ハート（全ツリー合計）', en: 'Season Candles/Hearts used (all trees)' },
-    syncRefreshBtn: { ja: 'アイテム所持管理・光の翼管理との同期を更新', en: 'Refresh sync with Item Collection & Wing Tracker' },
+    candleHeartUsed: { ja: '使ったキャンドル/ハート', en: 'Candles/Hearts used (all trees)' },
+    seasonCandleHeartUsed: { ja: '使った季節キャンドル/ハート', en: 'Season Candles/Hearts used (all trees)' },
+    syncRefreshBtn: { ja: '他のツールの記録を読み直す', en: 'Refresh sync with Item Collection & Wing Tracker' },
     syncRefreshHint: { ja: 'アイテム所持管理・エモート所持率管理・光の翼管理を別タブで操作した直後は、ここを押すと最新の状態に反映されます', en: 'If you just made changes in Item Collection, Emote Collection, or Wing Tracker in another tab, tap this to pull in the latest state' },
   },
   summary: {

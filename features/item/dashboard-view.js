@@ -113,7 +113,7 @@ function catTileHtml(cat, owned, total) {
     <a class="cat-card" href="#/item/${cat.key}">
       <div class="cat-top">
         <div class="cat-icon-wrap">
-          <span class="cat-icon"><img src="${cat.img}" alt="${escapeHtml(name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></span>
+          <span class="cat-icon"><img src="${cat.img}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'"></span>
           <span class="cat-name">${escapeHtml(name)}</span>
         </div>
         <span class="cat-pct ${pctCls}">${pctText}</span>
@@ -121,7 +121,7 @@ function catTileHtml(cat, owned, total) {
       <div class="cat-bar"><div class="cat-fill ${high ? 'high' : ''}" style="width:${p ?? 0}%"></div></div>
       <div class="cat-bottom">
         <span class="cat-count">${countText}</span>
-        <span class="cat-chevron"><svg class="inline-icon" width="14" height="14">${CHEVRON_RIGHT_PATH}</svg></span>
+        <span class="cat-chevron"><svg class="inline-icon" width="14" height="14" aria-hidden="true">${CHEVRON_RIGHT_PATH}</svg></span>
       </div>
     </a>`;
 }
@@ -161,8 +161,8 @@ function renderFirstVisitHint() {
   return `
     <div class="pf-hint-banner" id="dashFirstVisitHint">
       <span class="pf-hint-banner-text"><svg class="inline-icon" width="18" height="18">${LIGHTBULB_PATH}</svg> ${en
-        ? 'New here from a shared link? Switch between multiple save-slot profiles, and use Data Transfer to move your data to another device — no cloud account needed.'
-        : '共有リンクから来た方へ：プロフィール切替で複数の保存枠を使い分けたり、データ引継ぎでクラウド不要のまま別端末にデータを移せます。'}</span>
+        ? 'Tip: use profiles to keep separate save slots, and Data Transfer to move your data to another device (no account needed).'
+        : 'プロフィール切替で保存枠を分けたり、データ引継ぎで別の端末へ移したりできます（アカウント登録は不要です）。'}</span>
       <button type="button" class="pf-hint-banner-close" id="dashFirstVisitHintClose" aria-label="${en ? 'Dismiss' : '閉じる'}"><svg class="inline-icon" width="18" height="18"><use href="#i-close"/></svg></button>
     </div>`;
 }
@@ -176,8 +176,8 @@ function renderWelcomeCard() {
         <span class="welcome-toggle-icon" id="dashWelcomeToggleIcon"><svg class="inline-icon" width="14" height="14">${CHEVRON_RIGHT_PATH}</svg></span>
       </button>
       <div class="welcome-text" id="dashWelcomeText" style="display:none;">${en
-        ? 'This tool lets you track your Sky dress-up item collection by category.<br>Use the Random Coord feature to discover new combinations, save favorites with My Coord, and share your completion rate as an image on X.<br>Start by registering items in a category you\'re interested in!<br>Tap an item\'s name to see its price, add it to your Wishlist Plan, or search the web for it!<br>Please report any bugs or issues to @Skyzztai!'
-        : 'このツールでは、Skyのドレスアップアイテムの所持状況をカテゴリ別にチェックできます。<br>ランダムコーデ機能で新しい組み合わせを発見したり、マイコーデでお気に入りを保存したりできるほか、達成率を画像にしてXでシェアすることも可能です。<br>まずは気になるカテゴリからアイテムを登録してみてください！<br>アイテムの名前を押すと、価格の確認やほしいもの計画への追加、「アイテム名+Sky」での検索ができます！<br>不具合やミスは@Skyzztaiまでお知らせください！'}</div>
+        ? 'Track the Sky dress-up items you own, by category.<br>Open a category and tap the items you have. Tap an item\'s name to see its price, add it to your wishlist, or search for it.<br>Report bugs to @Skyzztai.'
+        : 'Skyのドレスアップアイテムを、持っているかどうかカテゴリ別に記録できます。<br>カテゴリを開き、持っているアイテムを押してチェックします。アイテム名を押すと、価格の確認、ほしいもの計画への追加、検索ができます。<br>不具合やミスは@Skyzztaiまでお知らせください。'}</div>
     </div>`;
 }
 
@@ -206,7 +206,7 @@ function renderShell() {
 
       <!-- 達成率の推移はグラフが大きいので、既定は閉じておく（開いた/閉じたは端末ごとに覚える） -->
       <details class="dash-history-fold" id="dashHistoryFold"${historyFoldOpen() ? ' open' : ''}>
-        <summary class="sec-label dash-history-summary">${en ? 'Completion Over Time' : '達成率の推移'}<svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+        <summary class="sec-label dash-history-summary">${en ? 'Completion Over Time' : '達成率の推移'}<svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg></summary>
         <div id="dashHistoryChart"></div>
       </details>
 
@@ -267,11 +267,11 @@ function renderShell() {
         })}
       </div>
 
-      <p class="sec-label">${en ? 'Share Achievement Rate' : '達成率をシェア'}</p>
+      <p class="sec-label">${en ? 'Share' : 'シェア'}</p>
       <div class="dash-feature-row">
         ${featureBtnHtml({
           id: 'dashShareOnXBtn', icon: 'i-upload', variant: 'twitter',
-          label: en ? 'Share Image to X' : 'Xで画像を共有',
+          label: en ? 'Post Completion Rate to X' : 'Xに達成率を投稿',
           desc: en ? 'Turn your achievement rate into an image and post it to X (also saves the image)'
                    : '達成率を画像にしてXへ投稿できます（画像の保存も同時にできます）',
         })}
@@ -281,18 +281,16 @@ function renderShell() {
         })}
         ${featureBtnHtml({
           id: 'dashCustomizeShareBtn', icon: 'i-palette',
-          label: en ? 'Customize & Share' : 'カスタマイズして共有',
+          label: en ? 'Custom Completion Image' : '達成率の画像を自分好みに作る',
           desc: en ? 'Choose which categories to show, a background theme, and a comment before saving/sharing'
                    : '表示するカテゴリ・背景テーマ・コメントを自分好みに設定してから保存/共有できます',
         })}
+        ${featureBtnHtml({
+          id: 'dashFavShareBtn', icon: 'i-star',
+          label: en ? 'Share Favorite Items' : 'お気に入りアイテムの画像',
+          desc: en ? 'Save and share your favorited items as an image with a comment' : 'お気に入り登録したアイテムをコメント付きの画像で保存・共有できます',
+        })}
       </div>
-
-      <p class="sec-label">${en ? 'Share Your Favorites' : 'お気に入りをシェア'}</p>
-      ${featureBtnHtml({
-        id: 'dashFavShareBtn', icon: 'i-star',
-        label: en ? 'Share Favorite Items' : 'お気に入りアイテムを共有',
-        desc: en ? 'Save and share your favorited items as an image with a comment' : 'お気に入り登録したアイテムをコメント付きの画像で保存・共有できます',
-      })}
 
       <p class="sec-label">${en ? 'Coord Features' : 'コーデ機能'}</p>
       <div class="dash-feature-row">
@@ -332,14 +330,7 @@ async function renderCategoryGrid(token) {
   const gridEl = hostEl.querySelector('#dashCatGrid');
   if (gridEl) gridEl.innerHTML = results.map(r => catTileHtml(r.cat, r.ownedCount, r.total)).join('');
 
-  const labelEl = hostEl.querySelector('#dashCatLabel');
-  if (labelEl) {
-    const totalOwned = results.reduce((s, r) => s + r.ownedCount, 0);
-    const totalAll = results.reduce((s, r) => s + r.total, 0);
-    labelEl.textContent = CURRENT_LANG === 'en'
-      ? `Categories (${totalOwned}/${totalAll} owned)`
-      : `カテゴリ一覧（${totalOwned}/${totalAll} 所持）`;
-  }
+  // カテゴリ見出しの所持数は「全体の達成率」と重なるので出さない（2026-12-12）
 }
 
 // ダッシュボード上の各「開く」ボタンとサブ機能モジュールの対応表。

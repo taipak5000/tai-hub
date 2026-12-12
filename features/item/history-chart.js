@@ -87,7 +87,7 @@ function render() {
     const first = points[0];
     const diff = last.v - first.v;
     body = `${chartSvg(points)}
-      <p class="hc-summary">${t(`${md(first.date)} ${fmt(first.v)}% → ${md(last.date)} ${fmt(last.v)}%（${diff >= 0 ? '+' : ''}${fmt(diff)}ポイント）`, `${md(first.date)} ${fmt(first.v)}% → ${md(last.date)} ${fmt(last.v)}% (${diff >= 0 ? '+' : ''}${fmt(diff)} pts)`)}</p>`;
+      <p class="hc-summary">${Math.abs(diff) < 0.05 ? t(`${fmt(last.v)}%（変化なし）`, `${fmt(last.v)}% (no change)`) : t(`${md(first.date)} ${fmt(first.v)}% → ${md(last.date)} ${fmt(last.v)}%（${diff >= 0 ? '+' : ''}${fmt(diff)}ポイント）`, `${md(first.date)} ${fmt(first.v)}% → ${md(last.date)} ${fmt(last.v)}% (${diff >= 0 ? '+' : ''}${fmt(diff)} pts)`)}</p>`;
   }
   hostEl.innerHTML = `<div class="hc-card">
     <div class="hc-head">

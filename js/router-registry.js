@@ -111,6 +111,31 @@ const itemEntry = {
   },
 };
 
+// 🎨 ツールの多くはmount()の中で自分のCSSを<link>で足す。初めて開いたときは
+// CSSが届く前に中身が描かれ、整っていない画面が一瞬見えていた（2026-12-12）。
+// mount()で新しく足された<link>がまだ読み込み中なら、届くまで中身を見えなくする。
+// 読み込みに失敗しても、遅くても1.5秒で必ず見せる（何も出ないままにはしない）。
+function holdUntilStylesLoaded(container, before) {
+  const pending = [...document.querySelectorAll('link[rel="stylesheet"]')]
+    .filter(l => !before.has(l) && !l.sheet);
+  if (!pending.length) return () => {};
+  container.style.visibility = 'hidden';
+  let left = pending.length;
+  let shown = false;
+  const show = () => {
+    if (shown) return;
+    shown = true;
+    container.style.visibility = '';
+  };
+  pending.forEach(l => {
+    const done = () => { if (--left <= 0) show(); };
+    l.addEventListener('load', done, { once: true });
+    l.addEventListener('error', done, { once: true });
+  });
+  setTimeout(show, 1500);
+  return show;
+}
+
 // 単一ページ系ツール共通のROUTESエントリ。ビューモジュールは初回mount時に
 // 動的import()で遅延読み込みし、以後は使い回す。subは常にそのままビューへ渡す
 // （サブルートを持たないビューのmount(container)はJSの仕様上、余分な第2引数を
@@ -118,6 +143,7 @@ const itemEntry = {
 function lazyToolEntry(importFn, nameJa, nameEn) {
   let mod = null;
   let token = 0;
+  let reveal = () => {};
   return {
     async mount(container, sub) {
       const myToken = ++token;
@@ -126,10 +152,13 @@ function lazyToolEntry(importFn, nameJa, nameEn) {
         mod = await importFn();
       }
       if (myToken !== token) return; // 読み込み待ち中に別ルートへ遷移済み
+      const before = new Set(document.querySelectorAll('link[rel="stylesheet"]'));
       mod.mount(container, sub);
+      reveal = holdUntilStylesLoaded(container, before);
     },
     unmount() {
       token++; // 進行中のmount()（動的import待ち）を無効化
+      reveal(); // CSS待ちで隠したまま別のページへ移るときは、隠したままにしない
       if (mod) mod.unmount();
     },
     title() { return `${CURRENT_LANG === 'en' ? nameEn : nameJa} - tai-hub`; },

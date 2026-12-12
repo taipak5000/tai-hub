@@ -236,17 +236,15 @@ async function renderPanel(container) {
     <p class="sec-label">${en ? 'Overall Completion Rate' : '全体の達成率'}</p>
     <div class="titp-gauge-card">
       <div class="titp-gauge-wrap">
-        <svg class="titp-gauge-svg" viewBox="0 0 96 96">
+        <svg class="titp-gauge-svg" viewBox="0 0 96 96" aria-hidden="true">
           <circle class="titp-g-track" cx="48" cy="48" r="38"/>
           <circle class="titp-g-fill" cx="48" cy="48" r="38"/>
         </svg>
         <div class="titp-gauge-center">
           <div class="titp-gauge-pct">${pct !== null ? `${pct}<span class="titp-gauge-pct-unit">%</span>` : '--%'}</div>
-          <div class="titp-gauge-lbl">TOTAL</div>
         </div>
       </div>
       <div class="titp-gauge-text">
-        <div class="titp-gauge-title">${en ? 'Collection Completion Rate' : 'コレクション達成率'}</div>
         <div class="titp-gauge-nums">
           <div>
             <div class="titp-gauge-num">${hasAnyOwned ? sumOwned : '--'}</div>

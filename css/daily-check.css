@@ -603,6 +603,8 @@ html.dc-capturing .daily-check-view .dc-paper { -webkit-print-color-adjust: exac
 
 /* ── 目標の案内（どのシートにも目標が無い間だけ） ── */
 .daily-check-view .dc-goal-nudge { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 10px; font-size: 13px; color: var(--hub-text-2); line-height: 1.5; }
+/* 操作の欄を開いている間は、同じ「目標を決める」が下にもあるので、案内の行のボタンは隠す（2026-12-12） */
+.daily-check-view .dc-bar:not(.is-collapsed) .dc-goal-nudge .dc-btn { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .daily-check-view .dc-hide-track, .daily-check-view .dc-hide-track::after { transition: none; }
 }

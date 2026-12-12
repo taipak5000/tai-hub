@@ -580,6 +580,8 @@ function toolbarHtml(sheet) {
   const pct = p.total ? Math.round((p.done / p.total) * 100) : 0;
   // 目標を一度も使っていない（どのシートにも目標の行が無い）間だけ、目標の案内を1行出す。新しい印は保存しない
   const anyGoal = doc.sheets.some(s => s.sections.some(sec => sec.rows.some(r => r.goal)));
+  // 操作ボタン・連続記録・リセットの案内は折りたためる（端末に覚える）。目標決め・編集・着せ替えの最中は、終えるボタンが要るので開いておく
+  const open = barOpen() || goaling || editing || styling;
   const progressHtml = p.total ? `
       <div class="dc-progress">
         <span class="dc-progress-num">${escapeHtml(t('今日の目標', "Today's goals"))} <b>${p.done}</b> / ${p.total}</span>
@@ -589,8 +591,6 @@ function toolbarHtml(sheet) {
         <span>${escapeHtml(t('目標を決めると、ここに進み具合が出ます', 'Set goals to see your progress here'))}</span>
         <button type="button" class="dc-btn dc-btn-sm" data-act="toggle-goal">${btnIcon('star')}${escapeHtml(t('目標を決める', 'Set goals'))}</button>
       </div>` : '');
-  // 操作ボタン・連続記録・リセットの案内は折りたためる（端末に覚える）。目標決め・編集・着せ替えの最中は、終えるボタンが要るので開いておく
-  const open = barOpen() || goaling || editing || styling;
   const goalHint = goaling ? `<p class="dc-goal-hint">${escapeHtml(t('達成したい項目の「目標」をタップしてください。選んだ項目のうち、チェックした数が上に出ます。', 'Tap "Goal" on the items you want to finish. The count of checked goals appears above.'))}</p>` : '';
   return `
     <div class="dc-bar${open ? '' : ' is-collapsed'}">${progressHtml}
@@ -621,7 +621,7 @@ function toolbarHtml(sheet) {
       <div class="dc-reset">
         ${sheet.autoReset ? `<span class="dc-reset-next">${escapeHtml(resetInfoText())}</span>` : ''}
         <span class="dc-reset-note">${escapeHtml(sheet.autoReset
-    ? t('毎日 日本時間16時（サマータイム中）・17時（それ以外）にチェックが外れます', 'Checks clear daily at the in-game reset (4 pm JST in daylight time, 5 pm otherwise)')
+    ? t('毎日、ゲームの日付が変わる時刻（日本時間16時か17時）にチェックが外れます', 'Checks clear daily at the in-game reset (4 pm JST in daylight time, 5 pm otherwise)')
     : t('このシートは自動リセットしません', 'Auto reset is off for this sheet'))}</span>
         <button type="button" class="dc-link" data-act="clear-today">${escapeHtml(t('今日のチェックを全部外す', 'Clear today'))}</button>
       </div>

@@ -589,9 +589,10 @@ function item({ name, state = '', time = '', note = '', dot = '', ics = null }) 
     const payload = escapeHtml(JSON.stringify({ id: ics.id, summary: ics.summary, description: ics.description || '', date: icsDateOf(ics) }));
     cal = `<button type="button" class="dash-item-cal" data-ics="${payload}" aria-label="${escapeHtml(t(`「${ics.summary}」をカレンダーに追加`, `Add "${ics.summary}" to calendar`))}" title="${t('カレンダーに追加', 'Add to calendar')}"><svg class="inline-icon" width="15" height="15" aria-hidden="true"><use href="#i-calendar"/></svg></button>`;
   }
+  // 残り時間とカレンダーのボタンは1つにまとめ、幅が狭いときも離れ離れにならないようにする（2026-12-12）
+  const timeHtml = time ? `<span class="dash-item-time">${state ? `<span class="dash-item-state">${state}</span>` : ''}${time}</span>` : '';
   return `<div class="dash-item${ics ? ' has-cal' : ''}">${dot}<span class="dash-item-name">${name}</span>`
-    + (time ? `<span class="dash-item-time">${state ? `<span class="dash-item-state">${state}</span>` : ''}${time}</span>` : '')
-    + cal
+    + (timeHtml || cal ? `<span class="dash-item-end">${timeHtml}${cal}</span>` : '')
     + (note ? `<span class="dash-item-note">${note}</span>` : '')
     + '</div>';
 }
@@ -976,7 +977,8 @@ function injectStyles() {
 .dash-item-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; background: #8e8e93; align-self: center; }
 .dash-item-dot.is-red { background: #ff453a; }
 .dash-item-dot.is-dim { opacity: 0.45; }
-.dash-item-name { flex: 1 1 auto; min-width: 0; }
+.dash-item-name { flex: 1 1 9em; min-width: 0; }
+.dash-item-end { display: inline-flex; align-items: baseline; gap: 8px; margin-left: auto; flex-shrink: 0; }
 .dash-item-name b { font-weight: 600; color: var(--hub-accent-ink, var(--hub-accent)); }
 .dash-item-sub { color: var(--hub-text-2); font-size: 12px; }
 .dash-item-time { flex-shrink: 0; margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }

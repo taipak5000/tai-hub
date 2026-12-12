@@ -159,7 +159,7 @@ function renderShell(cfg) {
   const en = CURRENT_LANG === 'en';
   const catName = en ? cfg.nameEn : cfg.name;
   const iconHtml = cfg.img
-    ? `<img src="${cfg.img}" alt="${escapeHtml(catName)}" loading="lazy" referrerpolicy="no-referrer">`
+    ? `<img src="${cfg.img}" alt="" loading="lazy" referrerpolicy="no-referrer">`
     : `<svg class="inline-icon" width="22" height="22"><use href="#i-wing"/></svg>`;
   // 元実装（item/cape.html）では「色」絞り込み・並び替えはケープカテゴリだけに
   // あるオプション（cape.htmlのitem.colorはケープの色そのもの）で、他の11カテゴリの
@@ -180,8 +180,8 @@ function renderShell(cfg) {
           <div class="cv-header-info">
             <div class="cv-header-icon" id="catIcon">${iconHtml}</div>
             <div>
-              <div class="cv-header-name" id="catName">${escapeHtml(catName)}</div>
-              <div class="cv-header-count" id="catCount">-- / -- ${en ? 'owned' : '所持'}</div>
+              <div class="cv-header-name" id="catCount">-- / --</div>
+              <div class="cv-header-count">${en ? 'Owned' : '所持数'}</div>
             </div>
           </div>
           <div class="cv-header-pct" id="catPct">--%</div>
@@ -309,11 +309,10 @@ function refreshHeaderScore() {
 }
 
 function updateHeaderScore(owned, total) {
-  const en = CURRENT_LANG === 'en';
   const pct = total > 0 ? Math.round((owned / total) * 100) : 0;
   const countEl = containerEl.querySelector('#catCount');
   const pctEl = containerEl.querySelector('#catPct');
-  if (countEl) countEl.textContent = en ? `${owned} / ${total} owned` : `${owned} / ${total} 所持`;
+  if (countEl) countEl.textContent = `${owned} / ${total}`; // カテゴリ名は見出しにあるので、ここは数だけ（2026-12-12）
   if (pctEl) pctEl.textContent = `${pct}%`;
 }
 
@@ -639,8 +638,8 @@ function setResultCount(list) {
   const countEl = containerEl && containerEl.querySelector('#cvResultCount');
   if (!countEl) return;
   const en = CURRENT_LANG === 'en';
-  const ownedN = list.filter(item => userStates.owned[item.id]).length;
-  countEl.textContent = en ? `${list.length} (${ownedN} owned)` : `${list.length}件（所持 ${ownedN}）`;
+  // 所持・未所持の数は上の切替ボタンにも出ているので、ここは件数だけ（2026-12-12）
+  countEl.textContent = en ? `${list.length}` : `${list.length}件`;
 }
 
 // 所持を切り替えた後: 一覧は描き直さず（押したカードが消えないように）、件数だけ合わせる
@@ -907,7 +906,7 @@ function injectStyles() {
 }
 
 .item-view .cv-list-header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 4px 8px; }
-.item-view .cv-sec-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-2); margin: 0; }
+.item-view .cv-sec-label { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.6px; color: var(--text-2); margin: 0; white-space: nowrap; }
 .item-view .cv-view-toggle { display: flex; background: var(--bg); border-radius: 999px; padding: 3px; gap: 2px; flex-shrink: 0; }
 .item-view .cv-view-toggle-btn {
   display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; color: var(--text-2);

@@ -805,11 +805,14 @@ function renderHistoryChart() {
   const points = loadCompletionHistory()
     .filter(r => r && typeof r.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.date) && typeof r.pct === 'number')
     .map(r => ({ date: r.date, v: r.pct }));
-  if (points.length < 2) { slot.innerHTML = ''; return; }
+  // 2日分たまるまで・ずっと0%のまま（まだ記録を始めていない）の間は、推移を出さない（2026-12-12）
+  if (points.length < 2 || points.every(p => p.v === 0)) { slot.innerHTML = ''; return; }
   const first = points[0], last = points[points.length - 1];
   const diff = Math.round((last.v - first.v) * 10) / 10;
   const f1 = v => (Math.round(v * 10) / 10).toFixed(1);
-  const summary = tpl(t('{d1} {v1}% → {d2} {v2}%（{sign}{diff}ポイント）', '{d1} {v1}% → {d2} {v2}% ({sign}{diff} pts)'), { d1: histMd(first.date), v1: f1(first.v), d2: histMd(last.date), v2: f1(last.v), sign: diff >= 0 ? '+' : '', diff: f1(diff) });
+  const summary = diff === 0
+    ? tpl(t('{v2}%（変化なし）', '{v2}% (no change)'), { v2: f1(last.v) })
+    : tpl(t('{d1} {v1}% → {d2} {v2}%（{sign}{diff}ポイント）', '{d1} {v1}% → {d2} {v2}% ({sign}{diff} pts)'), { d1: histMd(first.date), v1: f1(first.v), d2: histMd(last.date), v2: f1(last.v), sign: diff >= 0 ? '+' : '', diff: f1(diff) });
   slot.innerHTML = `
     <details class="em-history">
       <summary><svg class="inline-icon" width="15" height="15"><use href="#i-calendar"/></svg><span class="em-history-title">${t('達成率の推移', 'Completion trend')}</span><span class="em-history-sum">${escapeHtml(summary)}</span></summary>
