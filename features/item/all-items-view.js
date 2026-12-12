@@ -44,7 +44,7 @@ import { CATEGORY_REGISTRY } from './data/categories.js';
 import { isSeasonLikeEvent } from './data/season-data.js';
 import { enhanceEventSelect, eventSet } from './event-multi.js';
 import { costFilterOptionsHtml, matchCostFilter } from './cost-currency-filter.js';
-import { ITEM_YOMI } from './data/yomi-data.js';
+import { parseQuery, matchQuery, keywordSummary, chipsHtml, emptyHelpHtml, injectFilterKitStyles } from './filter-kit.js';
 import { checkAndUnlockTitles } from './titles-panel.js';
 import { appendItemFooter } from './item-footer.js';
 import { injectCategoryViewStyles, showCatViewToast, EVENT_ORDER } from './category-view.js';
@@ -102,10 +102,6 @@ function st(catKey) { return states[catKey] || (states[catKey] = getCategoryStat
 function catOf(catKey) { return GRID_CATEGORIES.find(c => c.key === catKey); }
 function q(sel) { return containerEl.querySelector(sel); }
 
-/* 検索用にひらがなをカタカナへ正規化する（search-modal.js / item/index.html と同一） */
-function normalizeSearchText(str) {
-  return String(str).toLowerCase().replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60));
-}
 function isDayLikeEvent(e) { return !isSeasonLikeEvent(e) && (e.includes('日々') || e === 'Skyアニバーサリー'); }
 
 /* ================================================================
@@ -115,6 +111,7 @@ export async function mount(container) {
   const myToken = ++mountToken;
   injectCategoryViewStyles();
   injectStyles();
+  injectFilterKitStyles();
   container.innerHTML = '<div class="rt-loading"><div class="rt-spinner"></div></div>';
 
   try {
@@ -178,8 +175,9 @@ function renderShell() {
           <div class="cv-control-row">
             <span class="cv-control-label">${en ? 'Name Search' : '名前検索'}</span>
             <svg class="inline-icon" width="16" height="16"><use href="#i-search"/></svg>
-            <input type="text" class="cv-select-box cv-search-input" id="avName" autocomplete="off" placeholder="${en ? 'Search by item name, season, or day...' : 'アイテム名・季節/日々で検索...'}">
+            <input type="text" class="cv-select-box cv-search-input" id="avName" autocomplete="off" placeholder="${en ? 'Name, season, or keyword (e.g. missing dye)' : '名前・よみ・季節（例: 未所持 染色）'}">
           </div>
+          <p class="ifk-hint" id="avKwHint" hidden></p>
           <div class="cv-control-row">
             <span class="cv-control-label">${en ? 'Season' : '季節・イベント'}</span>
             <select class="cv-select-box" id="avEvent">
@@ -209,6 +207,7 @@ function renderShell() {
               <svg class="inline-icon av-adv-chevron" id="avAdvChevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
             </button>
           </div>
+          <div class="ifk-chips" id="avChips" aria-label="${en ? 'Active filters' : '使っている条件'}" hidden></div>
           <div class="cv-control-row" id="avAdvRow" style="display:none;">
             <span class="cv-control-label">${en ? 'Attributes' : '属性・条件'}</span>
             <select class="cv-select-box" id="avCostType">
@@ -314,6 +313,10 @@ function wireControls() {
     }
   });
   listen(containerEl, 'click', onClick);
+  listen(containerEl, 'click', e => {
+    const btn = e.target.closest('[data-ifk-chip]');
+    if (btn && containerEl.contains(btn)) removeAvCond(btn.dataset.ifkChip);
+  });
   listen(containerEl, 'keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
     const actEl = e.target.closest?.('[data-act="toggle-owned"]');
@@ -355,14 +358,72 @@ function onClick(e) {
   else if (act === 'toggle-advanced') toggleAdvanced();
 }
 
-// 畳んだ「詳細な絞り込み・並び替え」に効いている条件の数を、ボタンに出す（閉じていても絞り込み中だと分かるように）
-function syncAdvBadge() {
+// チップ（使っている条件）・0件の時の提案の「外す」ボタン
+const AV_DEFAULTS = { avName: '', avCat: 'all', avOwned: 'all', avFav: 'all', avCostType: 'all', avReprint: 'all', avDye: 'all', avSort: 'default' };
+function removeAvCond(key) {
+  if (key === '__all') { resetFilterPanel('#avControlPanel', renderAll); return; }
+  if (key === 'avEvent') {
+    const sel = q('#avEvent');
+    sel?._evm?.box.querySelectorAll('.evm-item input:checked').forEach(i => { i.checked = false; });
+    if (sel) sel.value = 'all';
+  } else if (key in AV_DEFAULTS && q('#' + key)) {
+    q('#' + key).value = AV_DEFAULTS[key];
+  }
+  renderAll();
+}
+
+// 選んでいる<option>の文字（チップの文言）
+function optText(id) {
+  const el = q('#' + id);
+  return el && el.selectedOptions[0] ? el.selectedOptions[0].textContent.replace(/（\d+）$|\s\(\d+\)$/, '').trim() : '';
+}
+
+// 使っている条件 [{ key, label }]。advOnly=true なら畳んだ「詳細な絞り込み」の中のものだけ（チップ用）
+function activeAvConds(f, advOnly) {
+  const en = CURRENT_LANG === 'en';
+  const out = [];
+  if (!advOnly) {
+    if (f.raw) out.push({ key: 'avName', label: en ? `Search "${f.raw}"` : `検索「${f.raw}」` });
+    if (f.fEvents.size) {
+      const span = q('#avEvent')?._evm?.box.querySelector('.evm-btn span');
+      out.push({ key: 'avEvent', label: span ? span.textContent : (en ? 'Seasons' : '季節・イベント') });
+    }
+    if (f.fCat !== 'all') out.push({ key: 'avCat', label: optText('avCat') });
+    if (f.fOwned !== 'all') out.push({ key: 'avOwned', label: optText('avOwned') });
+    if (f.fFav !== 'all') out.push({ key: 'avFav', label: optText('avFav') });
+  }
+  if (f.fCost !== 'all') out.push({ key: 'avCostType', label: optText('avCostType') });
+  if (f.fReprint !== 'all') out.push({ key: 'avReprint', label: optText('avReprint') });
+  if (f.fDye !== 'all') out.push({ key: 'avDye', label: optText('avDye') });
+  if (advOnly && f.fSort !== 'default') out.push({ key: 'avSort', label: optText('avSort') });
+  return out;
+}
+
+// 畳んだ「詳細な絞り込み・並び替え」に効いている条件の数をボタンに、中身を閉じている間はチップで出す。
+// あわせて所持状態の選択肢に件数を、検索欄の下にキーワードのヒントを出す
+function syncAdvBadge(f = readAvState()) {
+  const adv = activeAvConds(f, true);
   const badge = q('#avAdvBadge');
-  if (!badge) return;
-  const n = [['avCostType', 'all'], ['avReprint', 'all'], ['avDye', 'all'], ['avSort', 'default']]
-    .filter(([id, def]) => q('#' + id) && q('#' + id).value !== def).length;
-  badge.hidden = n === 0;
-  badge.textContent = String(n);
+  if (badge) { badge.hidden = adv.length === 0; badge.textContent = String(adv.length); }
+  const chips = q('#avChips');
+  if (chips) {
+    const show = adv.length > 0 && q('#avAdvRow').style.display === 'none';
+    chips.hidden = !show;
+    chips.innerHTML = show ? chipsHtml(adv) : '';
+  }
+  const hint = q('#avKwHint');
+  if (hint) { const txt = keywordSummary(f.query); hint.hidden = !txt; hint.textContent = txt; }
+  // 所持状態の選択肢に件数（ほかの条件はそのまま）
+  const ownedSel = q('#avOwned');
+  if (ownedSel) {
+    const base = allItemsCache.filter(item => passesAv(item, f, 'avOwned'));
+    const ownedN = base.filter(item => st(item.catKey).owned[item.id]).length;
+    const n = { all: base.length, owned: ownedN, notOwned: base.length - ownedN };
+    [...ownedSel.options].forEach(o => {
+      if (!o.dataset.base) o.dataset.base = o.textContent;
+      o.textContent = CURRENT_LANG === 'en' ? `${o.dataset.base} (${n[o.value]})` : `${o.dataset.base}（${n[o.value]}）`;
+    });
+  }
 }
 
 function toggleAdvanced() {
@@ -371,6 +432,7 @@ function toggleAdvanced() {
   row.style.display = open ? '' : 'none';
   q('#avAdvToggle').setAttribute('aria-expanded', String(open));
   q('#avAdvChevron').classList.toggle('open', open);
+  syncAdvBadge(); // 閉じたらチップを出し、開いたら隠す
 }
 
 /* ================================================================
@@ -392,36 +454,45 @@ function groupLabel(item) {
   return escapeHtml(trEvent(item.event));
 }
 
-function getFiltered() {
+function readAvState() {
   const v = id => q('#' + id).value;
-  const fName = normalizeSearchText(v('avName').trim());
-  const fEvents = eventSet(q('#avEvent')); // 空＝すべて（複数選択）
-  const fCat = v('avCat'), fOwned = v('avOwned'), fFav = v('avFav');
-  const fCost = v('avCostType'), fReprint = v('avReprint'), fDye = v('avDye'), fSort = v('avSort');
+  const raw = v('avName').trim();
+  return {
+    raw, query: parseQuery(raw),
+    fEvents: eventSet(q('#avEvent')), // 空＝すべて（複数選択）
+    fCat: v('avCat'), fOwned: v('avOwned'), fFav: v('avFav'),
+    fCost: v('avCostType'), fReprint: v('avReprint'), fDye: v('avDye'), fSort: v('avSort'),
+  };
+}
 
-  const filtered = allItemsCache.filter(item => {
-    if (fName
-      && !normalizeSearchText(item.name).includes(fName)
-      && !(item.nameEn && normalizeSearchText(item.nameEn).includes(fName))
-      && !normalizeSearchText(item.event).includes(fName)
-      && !normalizeSearchText(trEvent(item.event)).includes(fName)
-      && !(ITEM_YOMI[item.id] && normalizeSearchText(ITEM_YOMI[item.id]).includes(fName))) return false;
-    if (fEvents.size && !fEvents.has(item.event)) return false;
-    if (fCat !== 'all' && item.catKey !== fCat) return false;
-    if (fOwned !== 'all') {
-      const isOwned = !!st(item.catKey).owned[item.id];
-      if (fOwned === 'owned' && !isOwned) return false;
-      if (fOwned === 'notOwned' && isOwned) return false;
-    }
-    if (fFav === 'fav' && !st(item.catKey).fav[item.id]) return false;
-    if (!matchCostFilter(item, fCost, renderAll)) return false;
-    if (fReprint === 'reprint' && item.noReprint) return false;
-    if (fReprint === 'noReprint' && !item.noReprint) return false;
-    if (fDye === 'dye' && !item.dye) return false;
-    if (fDye === 'noDye' && item.dye) return false;
-    return true;
-  });
-  return sortItems(filtered, fSort);
+// item が条件に当てはまるか。skip に欄のidを渡すと、その条件だけ見ない（件数・0件の時の提案用）
+function passesAv(item, f, skip = '') {
+  const s = st(item.catKey);
+  const isOwned = !!s.owned[item.id];
+  if (skip !== 'avName' && !f.query.empty && !matchQuery(f.query, item, {
+    owned: isOwned, fav: !!s.fav[item.id], get wish() { return isWishItem(item.catKey, item.id); }, eventLabel: trEvent(item.event),
+  })) return false;
+  if (skip !== 'avEvent' && f.fEvents.size && !f.fEvents.has(item.event)) return false;
+  if (skip !== 'avCat' && f.fCat !== 'all' && item.catKey !== f.fCat) return false;
+  if (skip !== 'avOwned') {
+    if (f.fOwned === 'owned' && !isOwned) return false;
+    if (f.fOwned === 'notOwned' && isOwned) return false;
+  }
+  if (skip !== 'avFav' && f.fFav === 'fav' && !s.fav[item.id]) return false;
+  if (skip !== 'avCostType' && !matchCostFilter(item, f.fCost, renderAll)) return false;
+  if (skip !== 'avReprint') {
+    if (f.fReprint === 'reprint' && item.noReprint) return false;
+    if (f.fReprint === 'noReprint' && !item.noReprint) return false;
+  }
+  if (skip !== 'avDye') {
+    if (f.fDye === 'dye' && !item.dye) return false;
+    if (f.fDye === 'noDye' && item.dye) return false;
+  }
+  return true;
+}
+
+function getFiltered(f = readAvState()) {
+  return sortItems(allItemsCache.filter(item => passesAv(item, f)), f.fSort);
 }
 
 function sortItems(items, mode) {
@@ -593,16 +664,20 @@ function renderChunk() {
 /* 絞り込み・並び替え・表示切替のたびに、一覧を先頭から描き直す */
 function renderAll() {
   if (!containerEl || !allItemsCache) return;
-  syncAdvBadge();
   states = {};
+  const f = readAvState();
+  syncAdvBadge(f);
   avGroupKind = groupKindNow();
-  avItems = getFiltered();
+  avItems = getFiltered(f);
   avRendered = 0;
   avLastGroup = null;
   applyViewUi();
   const list = q('#avList');
   if (avItems.length === 0) {
-    list.innerHTML = `<div class="cv-empty-message">${CURRENT_LANG === 'en' ? 'No matching items found.' : '該当するアイテムが見つかりません。'}</div>`;
+    // 0件: 条件を1つ外すと何件になるかを出す（押すとその条件だけ外す）
+    const suggestions = activeAvConds(f, false)
+      .map(c => ({ ...c, count: allItemsCache.filter(item => passesAv(item, f, c.key)).length }));
+    list.innerHTML = emptyHelpHtml(CURRENT_LANG === 'en' ? 'No matching items found.' : '該当するアイテムが見つかりません。', suggestions);
     q('#avMoreBtn').style.display = 'none';
     refreshCounts();
     return;
