@@ -241,6 +241,7 @@ export const NOMA_PRO_I18N = {
         timed: { ja: "時間が決まっているイベント", en: "Timed Events" },
         efficiency: { ja: "効率の内訳", en: "Efficiency Breakdown" },
         stopwatch: { ja: "実測ストップウォッチ", en: "Stopwatch" },
+        plan: { ja: "道順の見積りと比較", en: "Route Estimate & Compare" },
         resetInputBtn: { ja: "入力数値をリセット", en: "Reset Entered Values" },
         timeMultLabel: { ja: "所要時間の倍率（慣れ具合）", en: "Time multiplier (experience)" },
         timeMultDefault: { ja: "（既定）", en: " (default)" },
