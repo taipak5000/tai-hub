@@ -27,22 +27,22 @@ export const INFO_I18N = {
 
   settings: {
     label: { ja: `設定について`, en: `About Settings` },
-    sub: { ja: `taipak5000.github.io系のSkyツール群に共通する設定・機能の説明です。実際の操作は各サイト側の画面で行ってください。`, en: `This explains settings and features shared across the taipak5000.github.io family of Sky tools. Please perform the actual operations on each site's own screen.` },
+    sub: { ja: `このサイト全体に共通する設定・機能の説明です。`, en: `This explains settings and features shared across the whole site.` },
     profile: {
       title: { ja: `プロフィール（保存枠）切替`, en: `Profile (Save Slot) Switching` },
-      body: { ja: `ほとんどのサイトのヘッダー・サイドバーから開ける「プロフィール切替」メニューで、複数のセーブデータ（サブ垢など）を切り替えられます。プロフィールを切り替えると、所持アイテム・マイコーデ・お気に入り・精霊ツリーの解放状況などが、切り替え先のプロフィールのものに入れ替わります。データはすべてこのブラウザ内に保存されます。`, en: `The "Profile Switch" menu, available from the header or sidebar on most sites, lets you switch between multiple save data sets (e.g. sub-accounts). Switching profiles swaps in that profile's owned items, my outfits, favorites, spirit tree unlock progress, and more. All data is stored within this browser.` },
+      body: { ja: `画面下の左端にあるプロフィール名のボタンから「プロフィール切替」を開くと、複数の保存枠（サブ垢など）を切り替えられます。切り替えると、所持アイテム・マイコーデ・お気に入り・精霊ツリーの解放状況などが、その保存枠のものに入れ替わります。データはすべてこのブラウザ内に保存されます。`, en: `Tap the profile-name button at the bottom left to open "Switch Profile" and switch between multiple save slots (e.g. sub-accounts). Switching swaps in that slot's owned items, my outfits, favorites, spirit tree progress, and more. All data is stored within this browser.` },
     },
     currency: {
       title: { ja: `所持通貨（6種統一管理）`, en: `Owned Currency (Unified Across 6 Types)` },
-      body: { ja: `プロフィール切替メニュー内の「所持通貨」セクションで、キャンドル・ハート・昇華キャンドル・シーズンキャンドル・シーズンハート・イベント通貨をどのサイトからでも編集できます。編集した内容は全サイトで共通して反映されます。`, en: `In the "Owned Currency" section inside the Profile Switch menu, you can edit your candles, hearts, ascended candles, season candles, season hearts, and event currency from any site. Edits are reflected consistently across all sites.` },
+      body: { ja: `「プロフィール切替」の「所持通貨」で、キャンドル・ハート・昇華キャンドル・シーズンキャンドル・シーズンハート・イベント通貨を編集できます。どのツールにも同じ値が反映されます。`, en: `In "Owned Currency" inside "Switch Profile", you can edit your candles, hearts, ascended candles, season candles, season hearts, and event currency. The same values are used by every tool.` },
     },
     backup: {
       title: { ja: `データのバックアップ・復元・削除`, en: `Data Backup, Restore & Deletion` },
-      body: { ja: `プロフィール切替メニュー内の「データのバックアップ・復元・削除」から、このブラウザに保存されているデータ全体をファイルに書き出し・読み込み・削除できます。別の端末へ引き継ぎたい場合は<a href="#/data-transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> データ引継ぎ</a>で、サイトを選んでコードの形で引き継ぐこともできます。`, en: `From "Data Backup, Restore & Deletion" inside the Profile Switch menu, you can export, import, or delete all of the data stored in this browser. To move your data to another device, you can also use <a href="#/data-transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> Data Transfer</a> to choose which sites' data to carry over as a code.` },
+      body: { ja: `画面下の「表示設定」の「データのバックアップ」から、このブラウザのデータ全体をファイルに書き出し・読み込みできます。「全データを削除」もここにあります。別の端末へ移すときは<a href="#/data-transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> データ引継ぎ</a>も使えます。`, en: `From "Data Backup" in "Display Settings" (bottom menu), you can export or import all of the data stored in this browser as a file. "Erase all data" is there too. To move to another device, you can also use <a href="#/data-transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> Data Transfer</a>.` },
     },
     lang: {
-      title: { ja: `言語切替（EN/JA）`, en: `Language Toggle (EN/JA)` },
-      body: { ja: `多くのサイトでは、ヘッダーの「EN」ボタンから日本語・英語の表示を切り替えられます。対応は順次拡大中で、一部のサイトはまだ非対応です。`, en: `Most sites let you switch the display between Japanese and English using the "EN" button in the header. Support is being rolled out across the tool family, so a few sites may not have it yet.` },
+      title: { ja: `言語切替`, en: `Language` },
+      body: { ja: `画面下の「表示設定」の「言語」で切り替えられます。日本語と英語はほぼすべてのツールに対応しています。繁體中文・한국어に対応しているのは一部のツールだけです。`, en: `Switch it from "Language" in "Display Settings" (bottom menu). Japanese and English are supported in almost every tool; Traditional Chinese and Korean only in some.` },
     },
     icon: {
       title: { ja: `ホーム画面アイコンのカスタマイズ`, en: `Customizing the Home Screen Icon` },
@@ -151,13 +151,13 @@ export const INFO_I18N = {
     },
     compatTable: {
       title: { ja: `サイト別機能対応表`, en: `Feature Compatibility Table` },
-      sub: { ja: `公開中の姉妹サイト間での、共通機能の対応状況です。`, en: `Shows how shared features compare across the published sister sites.` },
+      sub: { ja: `ツールごとの、共通機能の対応状況です。`, en: `Shows which shared features each tool supports.` },
       colTool: { ja: `ツール`, en: `Tool` },
       colDark: { ja: `ダーク`, en: `Dark` },
       colProfile: { ja: `複数プロフィール`, en: `Multi-Profile` },
       colLang: { ja: `言語数`, en: `Languages` },
       colTest: { ja: `注記`, en: `Note` },
-      footnote: { ja: `※「複数プロフィール」欄が「—」の3サイト（設定・クレジット／楽譜づくり／作者プロフィール）は、所持アイテムなどのセーブデータそのものを扱わないため、姉妹サイト共通のプロフィール切替システムの対象外です。「言語数」は日本語・英語の2言語が基本で、精霊同行ツールのみ日本語・英語・繁體中文・한국어の4言語に対応しています。`, en: `*The three sites showing "—" under "Multi-Profile" (Settings &amp; Credits, Sheet Music Maker, Creator Profile) don't manage any owned-item save data of their own, so they fall outside the shared profile-switching system. "Languages" is 2 (Japanese/English) by default; only Spirit Companion Tool supports 4 (Japanese, English, Traditional Chinese, Korean).` },
+      footnote: { ja: `※「複数プロフィール」欄が「—」の3サイト（設定・クレジット／楽譜づくり／作者プロフィール）は、所持アイテムなどのセーブデータそのものを扱わないため、プロフィール切替の対象外です。「言語数」は日本語・英語の2言語が基本で、精霊同行ツールのみ日本語・英語・繁體中文・한국어の4言語に対応しています。`, en: `*The three sites showing "—" under "Multi-Profile" (Settings &amp; Credits, Sheet Music Maker, Creator Profile) don't manage any owned-item save data of their own, so they fall outside the shared profile-switching system. "Languages" is 2 (Japanese/English) by default; only Spirit Companion Tool supports 4 (Japanese, English, Traditional Chinese, Korean).` },
     },
   },
 };

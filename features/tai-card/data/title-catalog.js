@@ -69,7 +69,7 @@ export const TITLE_CATALOG = {
     },
   },
   spirit: {
-    storageKey: 'spiritCatalogTitles_v1', namespaced: true, source: '姉妹サイト', sourceEn: 'Sibling Site',
+    storageKey: 'spiritCatalogTitles_v1', namespaced: true, source: '精霊ツリー管理', sourceEn: 'Spirit Tree Catalog',
     extract: d => Object.keys(d || {}),
     titles: {
       pct1: { icon: '🌱', name: '芽吹きの精霊使い', nameEn: 'Budding Spirit Keeper', desc: '精霊ツリーのノードを1%以上解放した', descEn: 'Unlocked 1%+ of all spirit tree nodes' },
@@ -83,7 +83,7 @@ export const TITLE_CATALOG = {
   // に切り替わったため、元実装の namespaced:false ではなく true にする
   // （ファイル冒頭コメント参照）。
   score: {
-    storageKey: 'taiScoreTitles_v1', namespaced: true, sharedFallback: true, source: '姉妹サイト', sourceEn: 'Sibling Site',
+    storageKey: 'taiScoreTitles_v1', namespaced: true, sharedFallback: true, source: '楽譜づくり', sourceEn: 'Sheet Music Maker',
     extract: d => ((d && d.earned) || []).map(e => e.id),
     titles: {
       firstSong: { icon: '🎼', name: 'はじめの一歩', nameEn: 'First Step', desc: 'はじめての1曲をライブラリに加えた', descEn: 'Added your first song to the library' },
