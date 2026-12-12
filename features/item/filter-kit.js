@@ -115,7 +115,7 @@ export function emptyHelpHtml(baseMessage, suggestions) {
   return `<div class="cv-empty-message ifk-empty">
     <div>${baseMessage}</div>
     <div class="ifk-empty-sub">${t('条件を1つ外すと見つかります', 'Try removing one condition')}</div>
-    <div class="ifk-empty-list">${list.map(s => `<button type="button" class="ifk-relax" data-ifk-chip="${escapeHtml(s.key)}">${escapeHtml(t(`「${s.label}」を外す`, `Remove "${s.label}"`))}<b>${t(`${s.count}件`, `${s.count}`)}</b></button>`).join('')}</div>
+    <div class="ifk-empty-list">${list.map(s => `<button type="button" class="ifk-relax" data-ifk-chip="${escapeHtml(s.key)}">${escapeHtml(t(`${s.label} を外す`, `Remove ${s.label}`))}<b>${t(`${s.count}件`, `${s.count}`)}</b></button>`).join('')}</div>
   </div>`;
 }
 

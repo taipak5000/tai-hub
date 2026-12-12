@@ -270,6 +270,10 @@ const landingPoint = currentY + project(v);
   今が第何週かは`nesting-week.js`の`nestingWeekAt()`（トップとカテゴリ画面の入口も使う）。運営が順番を変えたら表を直す。どの週にも無い工房の品（`event: '巣づくり工房'`）は「今の週替わりに無い品」に出る。
 - **課金・無課金の絞り込みの内訳**（`features/item/cost-currency-filter.js`）: 検索・全アイテム・カテゴリ一覧の3か所で共通。値は`all`／`free`／`premium`／`free:<cost.type>`。
   通貨は`cost-data.js`の`cost.type`から引く（大きいので内訳を選んだ時に初めて読み、読み終えたら各画面の描き直しを1回呼ぶ）。内訳の並びは`FREE_CURRENCIES`。
+- **アイテム所持管理の検索欄・絞り込みの共通部品**（`features/item/filter-kit.js`、2026-12-12〜）: カテゴリ一覧・全アイテム・横断検索の3か所で共通。
+  検索欄は`parseQuery()`→`matchQuery(parsed, item, { owned, fav, wish, eventLabel })`で読む（名前・英語名・よみがな・季節/日々・色・タイプを探す。スペース区切りはAND、先頭の`-`は除外）。
+  「未所持」「染色」「課金」などのキーワードは`KEYWORDS`（完全一致の語だけ。部分一致にすると「課金」が「無課金」にも当たる）。`wish`は`isWishItem`がlocalStorageを読むのでgetterで渡す。
+  畳んだ欄の条件のチップは`chipsHtml()`、0件の時の提案は`emptyHelpHtml()`（各画面の`passesFilter`/`passesAv`に「この条件だけ見ない」`skip`を渡して件数を出す）。保存データには何も足していない。
 - **アイテムの詳細シート**（`features/item/item-detail-sheet.js`）: カテゴリ一覧・全アイテムでアイテム名を押すと開く。ほしいもの計画への追加は既存の`wish_<cat>`に書くだけ。
 - **累計消費コスト・実額**（旧アイテム別コスト。`features/item/cost-view.js`、`#/item/cost`）: サマリー（残り＝塗りの面／かかった＝淡い面）→stickyなフィルターバー→季節ごとの一覧→課金の記録→「この集計について」の順。
   一覧の行は名前と価格だけで、入手経緯の切替などは行を押すと開く詳細（開いた行だけ中身を描く。`openItems`）。集計は`computeOwnedBreakdown()`／`computeRemainBreakdown()`が
