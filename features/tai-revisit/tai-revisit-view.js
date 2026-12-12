@@ -164,9 +164,10 @@ function seasonDisplay(season) {
   return trEvent(season);
 }
 
+// データの日付は日本時間の'YYYY-MM-DD'。Dateに通すと端末の時間帯で日がずれる（海外の端末で1日前になる）ので、文字列のまま書く
 function formatDate(d) {
-  const dt = new Date(d + 'T00:00:00+09:00');
-  return `${dt.getFullYear()}/${dt.getMonth() + 1}/${dt.getDate()}`;
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || '');
+  return m ? `${m[1]}/${Number(m[2])}/${Number(m[3])}` : '';
 }
 
 function getTodayStr() {

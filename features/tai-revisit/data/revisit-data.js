@@ -14,4 +14,5 @@ export const NEVER_REVISITED_DATA = [{"nameJa":"神聖な祖たる賢者","nameE
 // 公式に確定したら、ここから消して、その精霊の visits 末尾に { date, endDate, type: 'TS' } を足す（endDate を書くと「進行中・次回」に出る）
 // （あわせて features/item/data/season-data.js の旅の精霊の周期も、その精霊・アイテムに書き換える）。
 export const PREDICTED_VISITS = [
+  { nameJa: '引っ込み思案な読書家', date: '2026-12-17', endDate: '2026-12-21', type: 'TS', confirmDate: '2026-12-16' },
 ];

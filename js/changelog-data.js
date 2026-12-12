@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.12',
+    title: { ja: '次の旅の精霊の予想', en: 'Next Traveling Spirit prediction' },
+    date: '2026-12-12',
+    items: [
+      { type: 'improve', ja: '再訪精霊データベースの「進行中・次回の特別来訪」に、次の旅の精霊の最有力候補として「引っ込み思案な読書家」（12/17〜12/21の予想）を載せました。12/16の公式発表で確定する予定です。あわせて、日本以外の時間帯の端末で来訪日が1日前に表示されていたのを直しました。', en: 'The Revisit Database now shows Timid Bookworm as the most likely next Traveling Spirit (predicted for Dec 17-21), to be confirmed by the official announcement on Dec 16. Visit dates no longer show one day early on devices outside Japan time.', route: 'tai-revisit' },
+    ],
+  },
+  {
     version: '2026.12.10.4',
     title: { ja: '無課金アイテムを通貨で絞り込み・楽譜づくりの修正', en: 'Filter free items by currency, Sheet Music Maker fix' },
     date: '2026-12-10',
