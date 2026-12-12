@@ -421,7 +421,7 @@ function spiritCardHtml(s, areaTagMode) {
   const pct = total > 0 ? Math.round((done / total) * 100) : 0;
   const name = S.spiritName(s);
   const thumb = s.imageUrl
-    ? `<img src="${fandomThumbUrl(s.imageUrl, 400)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='<span class=spirit-thumb-fallback>${iconUnquoted('i-sparkle', 20)}</span>'">`
+    ? `<img src="${fandomThumbUrl(s.imageUrl, 400)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='<span class=spirit-thumb-fallback>${iconUnquoted('i-sparkle', 20)}</span>'">`
     : `<span class="spirit-thumb-fallback">${icon('i-sparkle', 20)}</span>`;
   const isComplete = total > 0 && done === total;
   return `
@@ -920,7 +920,7 @@ function renderDetail(guid) {
   const { done, total } = S.spiritProgress(s);
   const name = S.spiritName(s);
   const thumb = s.imageUrl
-    ? `<img src="${fandomThumbUrl(s.imageUrl, 150)}" alt="" loading="lazy" onerror="this.parentElement.innerHTML='${iconUnquoted('i-sparkle', 26)}'">`
+    ? `<img src="${fandomThumbUrl(s.imageUrl, 150)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.innerHTML='${iconUnquoted('i-sparkle', 26)}'">`
     : icon('i-sparkle', 26);
 
   const bodyHtml = s.isTiered ? renderTieredTree(s) : renderTreeDiagram(s);
