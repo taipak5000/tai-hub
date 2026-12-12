@@ -25,6 +25,9 @@ export const CHANGELOG = [
       { type: 'improve', ja: 'ダッシュボードの予定で、残り時間と「カレンダーに追加」のボタンが別の行に分かれないようにしました。パソコンの横の欄で崩れて見えていました。', en: 'Dashboard events keep the countdown and the calendar button together, which used to split across lines in the side panel on computers.' },
       { type: 'improve', ja: 'データ引継ぎの一覧に精霊ツリー管理を出しました。これまでも自動で引き継いでいましたが、引き継ぐかどうかを選べるようになります。', en: 'Data Transfer now lists the Spirit Tree Catalog so you can choose whether to include it (it was always included before).', route: 'data-transfer' },
       { type: 'improve', ja: 'ノマキャン計算機と星のキャンドル計算機の長い説明を短くしました。エモート所持率管理の「達成率の推移」は、0%のままの間は出さず、変化が無い日は「変化なし」とだけ出します。', en: 'Shorter notes in the Candle and Star Candle calculators. The emote completion trend is hidden while it stays at 0% and says "no change" when nothing changed.' },
+      { type: 'improve', ja: '楽譜づくりで、曲がまだ無いうちは並び替えと「全曲をテキスト譜面で書き出す」を隠し、絞り込んでいないときは「フィルターを全てクリア」を出さないようにしました。', en: 'In Sheet Music Maker, sorting and "Export all as text" stay hidden until you have a song, and "Clear all filters" only shows while a filter is on.', route: 'tai-score' },
+      { type: 'improve', ja: '星紡ぎカードの連携まわりの説明を短くしました。精霊ツリー管理と楽譜づくりも読み込み先として書いています。', en: 'Shorter sync explanations in the Self-Intro Card Maker, now also naming Spirit Tree Catalog and Sheet Music Maker as sources.', route: 'tai-card' },
+      { type: 'fix', ja: '設定・クレジットの「設定について」が、サイトが分かれていた頃の操作方法のままだったのを、今の画面（画面下のボタン）に合わせて直しました。称号の入手元が「姉妹サイト」と出ていたのもツール名にしました。', en: '"About Settings" in Settings & Credits now describes the current bottom-menu controls instead of the old separate sites. Titles now name their tool instead of "Sibling Site".', route: 'tai-info' },
     ],
   },
   {
