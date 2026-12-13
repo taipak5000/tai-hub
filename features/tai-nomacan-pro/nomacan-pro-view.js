@@ -393,6 +393,8 @@ function doOptimize() {
   const before = S.captureSelections(areas);
   Top.runOptimize(targetCandlesForOptimization);
   persist(true);
+  Extras.renderEfficiency();
+  Plan.renderPlan();
   const changed = S.countSelectionDiff(before, S.captureSelections(areas));
   optimizeUndo = null;
   if (changed === 0) { showToast(t('optimize.noChangeToast'), 'success'); return; }

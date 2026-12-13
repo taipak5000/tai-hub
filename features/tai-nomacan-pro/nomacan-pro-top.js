@@ -25,6 +25,8 @@ import { t } from './data/i18n-nomacan-pro.js';
 import { displayAreaName as displayAreaNameRaw } from './data/area-names-en.js';
 import * as S from './nomacan-pro-state.js';
 import * as N from './nomacan-pro-notify.js';
+import * as P from './nomacan-pro-plan.js';
+import { readPlanSettings } from './nomacan-pro-plan-view.js';
 import { takeWishHandoff } from '../shared/wish-handoff.js';
 
 const CANDLE_PROJECTION_MAX_DAYS = 60;
@@ -477,7 +479,9 @@ export function runOptimize(targetCandles) {
   const target = Math.max(1, Math.min(Math.round(targetCandles) || 1, S.THRESHOLDS.length));
   const bonusLight = (Number(v.dailyBonusArea) || 0) * 50 + (v.dailyShard === 'black' ? 200 : 0);
   const targetLightNeeded = S.THRESHOLDS[target - 1] - v.carryOverGap * (v.carryOverPercent / 100) - bonusLight;
-  S.optimize(v.areas, targetLightNeeded);
+  // 目標の火種にいちばん短い時間で届く組み合わせ（nomacan-pro-plan.js。移動時間・使うエリアは「道順の見積りと比較」の設定）
+  const ps = readPlanSettings();
+  P.optimizeSelection(v.areas, targetLightNeeded, ps.moveSec, ps.skipAreas);
   ctx.onAreasChanged();
   update();
 }

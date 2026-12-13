@@ -121,7 +121,7 @@ export const NOMA_PRO_I18N = {
         autoSelectBtn: { ja: "高効率エリアを自動選択", en: "Auto-Select High-Efficiency Areas" },
         sectionHeader: { ja: "効率自動最適化", en: "Auto-Optimize Efficiency" },
         targetLabel: { ja: "目標本数:", en: "Target Amount:" },
-        doneToast: { ja: "効率の高い順に選び直しました", en: "Re-selected by efficiency" },
+        doneToast: { ja: "目標にいちばん短い時間で届く組み合わせを選びました", en: "Selected the fastest combination for your goal" },
         noChangeToast: { ja: "今の選択のままで目標に届きます（変更なし）", en: "Your current selection already fits (no change)" },
         undoBtn: { ja: "元に戻す", en: "Undo" },
         undoneToast: { ja: "最適化の前の選択に戻しました", en: "Restored the selection from before" },

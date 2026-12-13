@@ -337,13 +337,11 @@ export function applyPlanUnits(areas, units) {
   });
 }
 
-// 既存の自動選択（貪欲法）の結果を、選択を変えずに見積る
-export function greedyEstimate(areas, need, base, moveSec) {
-  const snap = S.captureSelections(areas);
-  try {
-    S.optimize(areas, need);
-    return estimateSelection(areas, base, moveSec);
-  } finally {
-    S.restoreSelections(areas, snap);
-  }
+// 「高効率エリアを自動選択」ボタン: 目標の火種にいちばん短い時間で届く組み合わせを選ぶ。
+// 使うエリアの中では届かない時だけ、以前の貪欲法（取れるだけ効率の良い順に選ぶ）にする
+export function optimizeSelection(areas, need, moveSec, skipAreas) {
+  const plan = minTimePlan(buildCandidates(areas, skipAreas), need, moveSec);
+  if (plan.ok) { applyPlanUnits(areas, plan.units); return true; }
+  S.optimize(areas, need);
+  return false;
 }

@@ -21,7 +21,9 @@ const TIMED_SUBS = ['間欠泉（ウニ）', '先祖の食楽（パン）', 'ウ
 
 let ctx = null;
 let rootEl = null;
-let settings = { moveSec: 0, basis: 'measured', skipAreas: [], target: 0 };
+// 移動・読み込みの既定は2秒（ホームのゲートから各エリアまで、かかっても2秒・ジャンプダッシュなら1秒以内）
+export const DEFAULT_MOVE_SEC = 2;
+let settings = { moveSec: DEFAULT_MOVE_SEC, basis: 'measured', skipAreas: [], target: 0 };
 let undoSnap = null;
 
 const en = () => CURRENT_LANG === 'en';
@@ -41,12 +43,18 @@ function fmtSec(sec) {
 }
 const fmtRate = (v) => (v > 0 ? v.toFixed(1) : '–');
 
+// 自動選択（nomacan-pro-top.js）からも読むので、描画していなくても読めるようにしておく
+export function readPlanSettings() {
+  loadSettings();
+  return { moveSec: settings.moveSec, skipAreas: new Set(settings.skipAreas) };
+}
 function loadSettings() {
+  settings = { moveSec: DEFAULT_MOVE_SEC, basis: 'measured', skipAreas: [], target: 0 };
   try {
     const raw = JSON.parse(localStorage.getItem(SETTINGS_KEY()) || 'null');
     if (raw && typeof raw === 'object') {
       settings = {
-        moveSec: Math.max(0, Number(raw.moveSec) || 0),
+        moveSec: raw.moveSec == null || raw.moveSec === '' ? DEFAULT_MOVE_SEC : Math.max(0, Number(raw.moveSec) || 0),
         basis: raw.basis === 'estimate' ? 'estimate' : 'measured',
         skipAreas: Array.isArray(raw.skipAreas) ? raw.skipAreas.filter((x) => typeof x === 'string') : [],
         target: Math.max(0, Math.min(20, Number(raw.target) || 0)),
@@ -106,12 +114,12 @@ function shellHtml() {
       <summary>${esc(L('見積りの設定', 'Estimate settings'))}</summary>
       <label class="nmp-pl-row">
         <span>${esc(L('エリアをまたぐ移動・読み込み（1回あたり）', 'Travel and loading between realms (each)'))}</span>
-        <span><input type="number" id="nmpPlMove" min="0" max="600" step="5" value="${settings.moveSec}"> ${esc(L('秒', 's'))}</span>
+        <span><input type="number" id="nmpPlMove" min="0" max="600" step="1" value="${settings.moveSec}"> ${esc(L('秒', 's'))}</span>
       </label>
-      <p class="nmp-pl-note">${esc(L('ホームのゲートから各エリアへ入る時間などです。0のままだと、エリアの時間だけで計算します。', 'Time to reach each realm from the home gates. Leave 0 to count area times only.'))}</p>
+      <p class="nmp-pl-note">${esc(L('ホームのゲートから各エリアへ入る時間です（既定は2秒）。0にすると、エリアの時間だけで計算します。この設定は「高効率エリアを自動選択」にも使います。', 'Time to reach each realm from the home gates (2s by default). Set 0 to count area times only. Also used by Auto-Select.'))}</p>
       <div class="nmp-pl-subtitle">${esc(L('組み合わせに使うエリア', 'Realms to use in the fastest combination'))}</div>
       <div id="nmpPlAreas" class="nmp-pl-areas"></div>
-      <p class="nmp-pl-note">${esc(L('ソロで取れないものや、今日は行かないエリアは外してください。', 'Untick realms you can\'t do solo or won\'t visit today.'))}</p>
+      <p class="nmp-pl-note">${esc(L('今日は行かないエリアは外してください。「高効率エリアを自動選択」もここで選んだエリアだけを使います。', 'Untick realms you won\'t visit today. Auto-Select uses only the ticked realms too.'))}</p>
     </details>
     <p class="nmp-pl-note">${esc(L('時間は「エリア管理」の所要時間（実測で置き換えたものはその値）を足した目安です。⏰は決まった時刻にしか取れないものです。', 'Times add up the durations in Area Management (your measured times where saved). ⏰ marks things available only at set times.'))}</p>`;
 }
@@ -201,14 +209,9 @@ function renderBest(areas, base) {
     return;
   }
   const cur = P.estimateSelection(areas, base, settings.moveSec);
-  const greedy = P.greedyEstimate(areas, need, base, settings.moveSec);
   const listHtml = plan.units.map((u) => `<li><span>${esc(unitLabel(u))}</span><span class="num">${esc(fmtSec(u.time))}</span></li>`).join('');
   const moveNote = settings.moveSec > 0 ? L(`（移動${plan.areas.length}回を含む）`, ` (incl. ${plan.areas.length} trips)`) : '';
   const cmp = [];
-  if (greedy.candles >= goal && greedy.time > plan.time + 0.5) {
-    cmp.push(L(`今の「自動選択」ボタンだと${fmtSec(greedy.time)}かかる組み合わせになります（${fmtSec(greedy.time - plan.time)}長い）。`,
-      `The current Auto-select picks a ${fmtSec(greedy.time)} set (${fmtSec(greedy.time - plan.time)} longer).`));
-  }
   if (cur.light > 0 && cur.candles >= goal && cur.time > plan.time + 0.5) {
     cmp.push(L(`今の選択より${fmtSec(cur.time - plan.time)}短くなります。`, `${fmtSec(cur.time - plan.time)} shorter than your current selection.`));
   }

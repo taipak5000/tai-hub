@@ -284,8 +284,8 @@ const landingPoint = currentY + project(v);
   入力欄（`#scTarget`・`#scTargetDate`）は今の目標を映し、`saveState()`が目標へ書き戻す。所持本数・羽・履歴・赤闇のチェック・称号は共通。キーが無い時だけ`skyStarCandleCalc_v1`の
   target/targetDateから1つ目を作る（Calc側のtarget/targetDateは以前の版のために残し、以後は読み書きしない）。精霊ツリー管理からの受け渡しは`kind:'spirit-tree'`の目標に入れる。
 - **ノマキャン計算機の集めペース**は0.5本刻み（2026-11-29〜）。ペースは必ず`nomacan-state.js`の`parseRate()`で読む（`parseInt`で読むとその画面だけ切り捨てられて食い違う）。
-- **ノマキャン計算機プロの「道順の見積りと比較」**（`nomacan-pro-plan.js`＝計算だけ、`nomacan-pro-plan-view.js`＝カード）: 時間＝選んだサブエリアの時間＋エリアをまたぐ移動（1回あたりの秒×回数。既定0）。
-  「いちばん短い組み合わせ」は貪欲法ではなく動的計画法（メインエリアごとにパレート点を出してから全体で組む）。テンプレートのエリアと所要時間0の場所は使わない。
+- **ノマキャン計算機プロの「道順の見積りと比較」**（`nomacan-pro-plan.js`＝計算だけ、`nomacan-pro-plan-view.js`＝カード）: 時間＝選んだサブエリアの時間＋エリアをまたぐ移動（1回あたりの秒×回数。既定2秒＝利用者の実感「かかっても2秒」）。
+  「いちばん短い組み合わせ」と「高効率エリアを自動選択」（`optimizeSelection()`、2026-12-13〜。届かない時だけ旧`S.optimize`の貪欲法）は動的計画法（メインエリアごとにパレート点を出してから全体で組む）。テンプレートのエリアと所要時間0の場所は使わない。
   パンとウミガメは上限を分け合うので片方だけ（`SHARED_CAP_SETS`）。設定は`skyNomacanProPlan_v1`（プロフィールごと）。
 - **ほしいもの計画→ノマキャン計算機プロ**（`features/shared/wish-handoff.js`、`taiHubWishHandoff_v1`）: 先頭の「キャンドルが足りない」行のボタンで
   `{ kind:'wish-goal', targetTotal, needCandle, itemName, at }`を書いて移る。Proはマウント時に読んで消し、キャンドル管理の先頭に到達予定日を出す（表示だけ・10分で無効）。
