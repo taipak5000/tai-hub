@@ -1021,6 +1021,72 @@ export function routeSplitSubTimes(areas, route) {
   return { rows, skipped: [...bad.values()] };
 }
 
+/* ---------- 区間ごとの自己ベスト（LiveSplitの「区間ベスト」「自己ベストとの差」の考え方） ---------- */
+// 区間＝そのスポットの記録の経過秒 − 1つ前のスポットの記録の経過秒（最初のスポットはスタートから）。
+// 1つ前のスポットに記録が無い時は、どこからの時間か分からないので区間にしない。
+// 区間ベストは「1つ前のスポット」と組で覚え、経由順を入れ替えたら、その区間は測り直しになる
+function splitAt(splits, id) {
+  const v = splits && splits[id] != null ? Number(splits[id]) : NaN;
+  return Number.isFinite(v) ? v : null;
+}
+export function routeSegments(route) {
+  const ids = (route && Array.isArray(route.selectedSpotIds)) ? route.selectedSpotIds : [];
+  const sp = (route && route.splitTimes) || {};
+  return ids.map((id, i) => {
+    const at = splitAt(sp, id);
+    const prevId = i ? ids[i - 1] : '';
+    const prevAt = i ? splitAt(sp, prevId) : 0;
+    const seg = at != null && prevAt != null && at > prevAt ? at - prevAt : null;
+    return { id, prevId, at, seg };
+  });
+}
+// 計測を止めた時に呼ぶ。区間ベストを更新し、最後のスポットまで記録した通しなら自己ベストも更新する
+export function updateRouteBests(route) {
+  if (!route) return { pb: false, golds: 0 };
+  const segs = routeSegments(route);
+  const best = (route.bestSegments && typeof route.bestSegments === 'object') ? route.bestSegments : {};
+  let golds = 0;
+  segs.forEach((s) => {
+    if (s.seg == null) return;
+    const cur = best[s.id];
+    const same = cur && cur.prev === s.prevId;
+    if (!same || s.seg < cur.sec) {
+      if (same) golds++;
+      best[s.id] = { prev: s.prevId, sec: s.seg };
+    }
+  });
+  route.bestSegments = best;
+  const last = segs[segs.length - 1];
+  if (last && last.at != null && last.at > 0 && (!route.pb || !(route.pb.seconds <= last.at))) {
+    route.pb = { seconds: last.at, splits: { ...(route.splitTimes || {}) }, time: Date.now() };
+    return { pb: true, golds };
+  }
+  return { pb: false, golds };
+}
+// 表示用: スポットごとの区間・区間ベスト・自己ベストとの差、区間ベストの合計
+export function routeSplitCompare(route) {
+  const segs = routeSegments(route);
+  const best = (route && route.bestSegments) || {};
+  const pbSplits = (route && route.pb && route.pb.splits) || {};
+  let sob = 0;
+  let sobOk = segs.length > 0;
+  const rows = segs.map((s) => {
+    const b = best[s.id] && best[s.id].prev === s.prevId ? Number(best[s.id].sec) : null;
+    if (b == null || !Number.isFinite(b)) sobOk = false; else sob += b;
+    const pbAt = splitAt(pbSplits, s.id);
+    return {
+      ...s,
+      best: b,
+      pbAt,
+      delta: s.at != null && pbAt != null ? s.at - pbAt : null,
+      gold: s.seg != null && b != null && s.seg <= b + 1e-6,
+    };
+  });
+  const pbSeconds = route && route.pb ? Number(route.pb.seconds) || null : null;
+  const sumOfBest = sobOk ? sob : null;
+  return { rows, pbSeconds, sumOfBest, possibleSave: sumOfBest != null && pbSeconds != null ? Math.max(0, pbSeconds - sumOfBest) : null };
+}
+
 export function getSpotNameById(areas, id, displayName, unknownLabel) {
   for (const area of areas) {
     if (!area) continue;

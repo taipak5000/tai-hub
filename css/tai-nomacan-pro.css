@@ -430,3 +430,14 @@
 .nomacan-pro-view .nmp-detour-label { margin-left: 4px; }
 .nomacan-pro-view .nmp-detour-input { width: 50px; }
 .nomacan-pro-view .nmp-at-spot-detour { flex-shrink: 0; font-size: .8em; color: var(--npb-text-2); font-variant-numeric: tabular-nums; }
+/* 区間ごとの自己ベスト */
+.nomacan-pro-view .nmp-split-delta { font-family: monospace; font-size: 10px; font-weight: 700; margin-left: 4px; font-variant-numeric: tabular-nums; }
+.nomacan-pro-view .nmp-split-delta.ahead { color: #1a7f37; }
+.nomacan-pro-view .nmp-split-delta.behind { color: #c62828; }
+.nomacan-pro-view .nmp-split-delta.even { color: var(--npb-text-2); }
+[data-theme="dark"] .nomacan-pro-view .nmp-split-delta.ahead { color: #4CD964; }
+[data-theme="dark"] .nomacan-pro-view .nmp-split-delta.behind { color: #FF6B6B; }
+.nomacan-pro-view .nmp-split-gold { color: #b8860b; font-size: 11px; margin-left: 3px; }
+[data-theme="dark"] .nomacan-pro-view .nmp-split-gold { color: #FFD60A; }
+.nomacan-pro-view .nmp-best-stats { margin-top: 6px; font-size: 11px; color: var(--npb-text); }
+.nomacan-pro-view .nmp-best-note { margin-top: 2px; color: var(--npb-text-2); }

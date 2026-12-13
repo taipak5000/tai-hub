@@ -97,6 +97,8 @@ function renderRouteCard(route) {
   const areaNames = S.getRouteAreaNames(getAreas(), route, displayName);
   const isRunning = runningRouteId === route.id;
   const hist = getRunHistoryStats(route);
+  const cmp = S.routeSplitCompare(route);
+  const cmpById = new Map(cmp.rows.map((r) => [r.id, r]));
 
   if (deletingRouteId === route.id) {
     return `<div class="nmp-route-card">
@@ -139,6 +141,7 @@ function renderRouteCard(route) {
             <span>${escT(t('route.historyBestLabel'))} <b>${fmtSeconds(hist.best)}</b> ／ ${escT(t('route.historyAvgLabel'))} ${fmtSeconds(hist.avg)} (${t('route.historyCountLabel', { n: hist.count })})</span>
             <span class="nmp-hist-clear" onclick="__nmpRouteHistoryClearReq('${route.id}')">${escT(t('route.historyClearBtn'))}</span>
           </div>` : ''}
+          ${bestsHtml(cmp)}
         </div>
         <div class="nmp-reorder-label">${escT(t('route.reorderLabel'))}</div>
         <div class="nmp-reorder-list">
@@ -146,7 +149,7 @@ function renderRouteCard(route) {
             <div class="nmp-reorder-row">
               <span class="nmp-reorder-name">${escapeHtml(S.getSpotNameById(getAreas(), spotId, displayName, t('area.unknownSpot')))}</span>
               <div class="nmp-reorder-actions">
-                ${(route.splitTimes || {})[spotId] != null ? `<span class="nmp-split-time">${fmtSeconds(route.splitTimes[spotId])}</span>` : ''}
+                ${(route.splitTimes || {})[spotId] != null ? `<span class="nmp-split-time">${fmtSeconds(route.splitTimes[spotId])}</span>${deltaHtml(cmpById.get(spotId))}` : ''}
                 ${isRunning ? `<button type="button" class="nmp-btn nmp-btn-green nmp-btn-xs" onclick="__nmpRouteLap('${route.id}', '${spotId}')">${escT(t('route.lapBtn'))}</button>` : ''}
                 <button type="button" class="nmp-icon-btn nmp-icon-btn-xs" ${idx === 0 ? 'disabled' : ''} onclick="__nmpRouteSpotMove('${route.id}', ${idx}, -1)"><svg class="inline-icon" width="10" height="10" style="transform:rotate(180deg)"><use href="#i-chevron-down"/></svg></button>
                 <button type="button" class="nmp-icon-btn nmp-icon-btn-xs" ${idx === route.selectedSpotIds.length - 1 ? 'disabled' : ''} onclick="__nmpRouteSpotMove('${route.id}', ${idx}, 1)"><svg class="inline-icon" width="10" height="10"><use href="#i-chevron-down"/></svg></button>
@@ -311,6 +314,9 @@ function pauseTimer(id, silent) {
     r.runHistory = Array.isArray(r.runHistory) ? r.runHistory : [];
     r.runHistory.push({ seconds: runningSeconds, time: Date.now() });
     if (r.runHistory.length > 20) r.runHistory = r.runHistory.slice(-20);
+    const res = S.updateRouteBests(r);
+    if (res.pb) showToast(t('route.pbUpdated', { time: fmtSeconds(r.pb.seconds) }), 'success');
+    else if (res.golds) showToast(t('route.goldUpdated', { n: res.golds }), 'success');
   }
   runningRouteId = null;
   onChanged(true);
@@ -376,8 +382,44 @@ function requestClearRunHistory(id) {
   const r = findRoute(id);
   if (!r) return;
   r.runHistory = [];
+  delete r.pb;
+  delete r.bestSegments;
   onChanged(true);
   renderRoutes();
+}
+
+// 自己ベストとの差（速ければ緑の−、遅ければ赤の＋）。区間ベスト以下の区間には★
+function deltaHtml(row) {
+  if (!row) return '';
+  const star = row.gold ? `<span class="nmp-split-gold" title="${escT(t('route.goldTitle'))}" aria-label="${escT(t('route.goldTitle'))}">★</span>` : '';
+  if (row.delta == null) return star;
+  const d = row.delta;
+  const cls = d < -0.05 ? 'ahead' : d > 0.05 ? 'behind' : 'even';
+  return `<span class="nmp-split-delta ${cls}" title="${escT(t('route.deltaTitle'))}">${escT(fmtDelta(d))}</span>${star}`;
+}
+// 自己ベスト・区間ベストの合計・縮められる見込み
+function bestsHtml(cmp) {
+  if (cmp.pbSeconds == null && cmp.sumOfBest == null) return '';
+  const parts = [];
+  if (cmp.pbSeconds != null) parts.push(`${escT(t('route.pbLabel'))} <b>${fmtSeconds(cmp.pbSeconds)}</b>`);
+  if (cmp.sumOfBest != null) parts.push(`${escT(t('route.sobLabel'))} <b>${fmtSeconds(cmp.sumOfBest)}</b>`);
+  const save = cmp.possibleSave != null && cmp.possibleSave >= 0.5
+    ? `<div class="nmp-best-note">${escT(t('route.possibleSave', { time: fmtDeltaAbs(cmp.possibleSave) }))}</div>` : '';
+  return `<div class="nmp-best-stats"><div>${parts.join(' ／ ')}</div>${save}</div>`;
+}
+function fmtDeltaAbs(s) {
+  const v = Math.abs(s);
+  if (v < 60) return CURRENT_LANG === 'en' ? `${v.toFixed(1)}s` : `${v.toFixed(1)}秒`;
+  const m = Math.floor(v / 60);
+  const r = v - m * 60;
+  return CURRENT_LANG === 'en' ? `${m}m ${r.toFixed(1)}s` : `${m}分${r.toFixed(1)}秒`;
+}
+function fmtDelta(s) {
+  const v = Math.abs(s);
+  const sign = s < -0.05 ? '−' : s > 0.05 ? '+' : '±';
+  if (v < 60) return `${sign}${v.toFixed(1)}`;
+  const m = Math.floor(v / 60);
+  return `${sign}${m}:${(v - m * 60).toFixed(1).padStart(4, '0')}`;
 }
 
 /* ================================================================
