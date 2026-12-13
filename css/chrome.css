@@ -58,6 +58,15 @@
   animation: rt-spin 0.7s linear infinite;
 }
 @keyframes rt-spin { to { transform: rotate(360deg); } }
+/* ツールの見た目（CSS）が届くまでの間。中身を隠し、同じくるくるを中央の列に出す（router-registry.jsのholdUntilStylesLoaded） */
+.rt-style-pending { position: relative; }
+.rt-style-pending > * { visibility: hidden; }
+.rt-style-pending::after {
+  content: ""; position: absolute; top: 30vh; left: 50%; margin-left: -17px;
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 3px solid var(--hub-sep); border-top-color: var(--hub-accent);
+  animation: rt-spin 0.7s linear infinite;
+}
 /* 読み込みに失敗したときの案内（router-registry.jsのloadErrorHtml） */
 .rt-load-error { flex-direction: column; gap: 14px; padding: 0 24px; text-align: center; color: var(--hub-text-2); font-size: 14px; line-height: 1.6; }
 .rt-load-error p { margin: 0; }

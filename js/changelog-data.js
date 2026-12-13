@@ -12,14 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.13',
+    version: '2026.12.13.2',
     title: { ja: 'サイト全体を見やすく：重なっていた表示の整理・薄い文字・読み込み中の表示', en: 'Easier to read across the site: less repetition, darker gray text, better loading' },
     date: '2026-12-13',
     items: [
       { type: 'improve', ja: 'アイテム所持管理のトップを整理しました。達成率のカードから重なっていた見出しを外し、10%未満は小数1桁まで出します（1つ持っていても0%と出ていました）。「達成率をシェア」と「お気に入りをシェア」は「シェア」の1つにまとめ、「はじめての方へ」の説明は今の機能に合わせて短くしました。', en: 'Tidied the Item Collection Tracker top page. The completion card drops its repeated labels and shows one decimal below 10% (owning one item used to show 0%). The two share sections are now one, and the first-time guide is shorter and up to date.', route: 'item' },
       { type: 'improve', ja: 'カテゴリ画面の上のカードは所持数を、一覧の見出しは件数だけを出すようにしました。カテゴリ名や所持数が二重に並んでいました。', en: 'On category pages, the top card now shows just the owned count and the list header just the number of items, instead of repeating the category name and counts.', route: 'item', sub: 'cape' },
       { type: 'improve', ja: '説明などに使っている薄い灰色の文字を少し濃くし、明るい背景でも読みやすくしました。', en: 'Gray secondary text is a little darker so it is easier to read on light backgrounds.' },
-      { type: 'fix', ja: 'ツールを初めて開いたときに、見た目が整う前の画面が一瞬見えていたのを直しました。通信の具合で読み込めなかったときは、読み込み中の表示が回り続けるのではなく「読み込み直す」ボタンを出します。', en: 'Fixed a brief flash of an unstyled page when opening a tool for the first time. If a page cannot load, a Reload button now appears instead of an endless spinner.' },
+      { type: 'fix', ja: 'ツールを初めて開いたときに、見た目が整う前の画面が一瞬見えていたのを直しました。整うまでの間は読み込み中の表示を出します。通信の具合で読み込めなかったときは、読み込み中の表示が回り続けるのではなく「読み込み直す」ボタンを出します。', en: 'Fixed a brief flash of an unstyled page when opening a tool for the first time; a spinner shows until it is ready. If a page cannot load, a Reload button now appears instead of an endless spinner.' },
       { type: 'improve', ja: '精霊ツリー管理で、何も絞り込んでいないときは「フィルターを全てクリア」を出さないようにしました。コスト表示の説明や集計の見出しも短くし、恒常精霊の一覧には草原・雨林などの地方名を出します。', en: 'The Spirit Tree Catalog hides "Clear All Filters" when no filter is set, uses shorter labels, and shows the realm for regular spirits.', route: 'spirit-catalog' },
       { type: 'improve', ja: 'デイリーチェックシートで「目標を決める」が2か所に並んでいたのを1つにし、リセットの時刻の説明を短くしました。', en: 'The Daily Checklist no longer shows "Set goals" twice, and the reset note is shorter.', route: 'daily-check' },
       { type: 'improve', ja: 'ダッシュボードの予定で、残り時間と「カレンダーに追加」のボタンが別の行に分かれないようにしました。パソコンの横の欄で崩れて見えていました。', en: 'Dashboard events keep the countdown and the calendar button together, which used to split across lines in the side panel on computers.' },

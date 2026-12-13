@@ -127,13 +127,14 @@ function holdUntilStylesLoaded(container, before) {
   const pending = [...document.querySelectorAll('link[rel="stylesheet"]')]
     .filter(l => !before.has(l) && !l.sheet);
   if (!pending.length) return () => {};
-  container.style.visibility = 'hidden';
+  // 中身は隠し、代わりに読み込み中のくるくるを出す（真っ白な画面で待たせない。2026-12-13）
+  container.classList.add('rt-style-pending');
   let left = pending.length;
   let shown = false;
   const show = () => {
     if (shown) return;
     shown = true;
-    container.style.visibility = '';
+    container.classList.remove('rt-style-pending');
   };
   pending.forEach(l => {
     const done = () => { if (--left <= 0) show(); };
