@@ -25,6 +25,8 @@ let rootEl = null;
 export const DEFAULT_MOVE_SEC = 2;
 let settings = { moveSec: DEFAULT_MOVE_SEC, basis: 'measured', skipAreas: [], target: 0 };
 let undoSnap = null;
+let depSource = 'sel'; // 出発時刻を出す対象（'sel'＝今の選択／ルートのid）
+let depTimer = null;
 
 const en = () => CURRENT_LANG === 'en';
 const L = (ja, enText) => (en() ? enText : ja);
@@ -103,6 +105,13 @@ function shellHtml() {
     </div>
     <div class="nmp-pl-block">
       <div class="nmp-pl-title nmp-pl-title-row">
+        <span>${esc(L('出発時刻', 'When to leave'))}</span>
+        <select id="nmpPlDepSrc" class="nmp-pl-basis" aria-label="${esc(L('出発時刻を出す道順', 'Route to plan'))}"></select>
+      </div>
+      <div id="nmpPlDep"></div>
+    </div>
+    <div class="nmp-pl-block">
+      <div class="nmp-pl-title nmp-pl-title-row">
         <span>${esc(L('ルート比べ', 'Compare routes'))}</span>
         <select id="nmpPlBasis" class="nmp-pl-basis">
           <option value="measured"${settings.basis === 'measured' ? ' selected' : ''}>${esc(L('実測があれば実測で', 'Use my timings if any'))}</option>
@@ -137,6 +146,7 @@ export function renderPlan() {
   renderNow(areas, base);
   renderNext(areas, base);
   renderBest(areas, base);
+  renderDeparture(areas, v.myRoutes || []);
   renderCompare(areas, v.myRoutes || [], base);
 }
 
@@ -265,6 +275,103 @@ function renderCompare(areas, routes, base) {
     <p class="nmp-pl-note">${esc(L('実測は、マイルートのタイマーで止めた時の記録（直近20回）の中央値です。本数は今日の繰越・ボーナスを含みます。', 'Timings use the median of your route timer runs (last 20). Candle counts include today\'s carry-over and bonuses.'))}</p>`;
 }
 
+/* ---------- 出発時刻 ---------- */
+const clockFmt = new Intl.DateTimeFormat('ja-JP', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const clock = (ms) => clockFmt.format(new Date(ms));
+const stepName = (st) => (st.sub ? `${areaName(st.area.name)}・${areaName(st.sub.name)}` : areaName(st.area.name));
+const minsText = (ms) => fmtSec(Math.round(ms / 60000) * 60);
+let lastDepOptions = '';
+function renderDepSource(routes) {
+  const sel = rootEl.querySelector('#nmpPlDepSrc');
+  const list = routes.filter((r) => r && Array.isArray(r.selectedSpotIds) && r.selectedSpotIds.length);
+  if (depSource !== 'sel' && !list.some((r) => r.id === depSource)) depSource = 'sel';
+  const key = list.map((r) => `${r.id}\u0001${r.name}`).join('\u0002') + '|' + depSource;
+  if (key === lastDepOptions) return list;
+  lastDepOptions = key;
+  sel.innerHTML = `<option value="sel">${esc(L('今の選択', 'Current selection'))}</option>${list.map((r) => `<option value="${esc(r.id)}"${r.id === depSource ? ' selected' : ''}>${esc(r.name || L('名前なし', 'Untitled'))}</option>`).join('')}`;
+  sel.value = depSource;
+  return list;
+}
+function orderListHtml(sim) {
+  const stopBy = new Map(sim.stops.map((x) => [x.step, x]));
+  let t = sim.dep;
+  let prevArea = null;
+  const mv = Math.max(0, Number(settings.moveSec) || 0) * 1000;
+  const items = [];
+  sim.order.forEach((st) => {
+    if (st.area !== prevArea) t += mv;
+    prevArea = st.area;
+    const stop = stopBy.get(st);
+    let note = '';
+    if (stop) {
+      t = stop.start;
+      note = stop.wait >= 30000
+        ? L(`${clock(stop.start)}開始・待ち${minsText(stop.wait)}`, `starts ${clock(stop.start)}, wait ${minsText(stop.wait)}`)
+        : L(`${clock(stop.start)}開始`, `starts ${clock(stop.start)}`);
+    }
+    items.push(`<li${stop ? ' class="is-timed"' : ''}><span>${esc(clock(t))}</span><span>${esc(stepName(st))}${stop ? ' ⏰' : ''}${note ? `<small>${esc(note)}</small>` : ''}</span></li>`);
+    t += (Number(st.time) || 0) * 1000;
+  });
+  return `<ol class="nmp-pl-order">${items.join('')}</ol>`;
+}
+function leaveLine(dep, end, wait, nowMs) {
+  const until = dep - nowMs;
+  const head = until >= 60000
+    ? L(`${clock(dep)}に出発（あと${minsText(until)}）`, `Leave at ${clock(dep)} (in ${minsText(until)})`)
+    : L('今すぐ出発', 'Leave now');
+  const tail = L(`すると、${clock(end)}ごろに終わります。出てから終わるまで${minsText(end - dep)}、そのうち待ちは${minsText(wait)}です。`,
+    `, finish around ${clock(end)}: ${minsText(end - dep)} in all, ${minsText(wait)} of it waiting.`);
+  return `<p class="nmp-pl-line"><b>${esc(head)}</b>${esc(tail)}</p>`;
+}
+function renderDeparture(areas, routes) {
+  const el = rootEl.querySelector('#nmpPlDep');
+  const list = renderDepSource(routes);
+  const nowMs = Date.now();
+  const mv = settings.moveSec;
+  const route = depSource === 'sel' ? null : list.find((r) => r.id === depSource);
+  const steps = route ? P.routeSteps(areas, route) : P.selectionSteps(areas);
+  if (!steps.length) {
+    el.innerHTML = `<p class="nmp-pl-empty">${esc(route ? L('このルートには回る場所がありません。', 'This route has no places.') : L('エリア管理で回る場所を選ぶと、出る時刻をここで出します。', 'Pick places in Area Management to plan when to leave.'))}</p>`;
+    return;
+  }
+  if (!steps.some((s) => s.timed)) {
+    el.innerHTML = `<p class="nmp-pl-empty">${esc(L('時刻の決まった場所（ウニ・パン・ウミガメ）が入っていないので、いつ出ても同じです。', 'No timed places (geyser, bread, turtle), so any time works.'))}</p>`;
+    return;
+  }
+  const out = [];
+  let span;
+  if (route) {
+    const fx = P.bestDeparture(steps, nowMs, mv);
+    const b = fx.best;
+    span = b.end - b.dep;
+    out.push(leaveLine(b.dep, b.end, b.wait, nowMs));
+    out.push(orderListHtml({ ...b, order: steps }));
+    const re = P.planOrder(steps, nowMs, mv);
+    if (re && re.span < span - 60000) {
+      out.push(`<p class="nmp-pl-note">${esc(L(`順番を入れ替えると、出てから終わるまでが${minsText(span - re.span)}短くなります（${clock(re.dep)}に出て${re.order.map(stepName).join(' → ')}）。`,
+        `Reordering saves ${minsText(span - re.span)} (leave ${clock(re.dep)}: ${re.order.map(stepName).join(' → ')}).`))}</p>`);
+    }
+  } else {
+    const pl = P.planOrder(steps, nowMs, mv);
+    span = pl.span;
+    out.push(leaveLine(pl.dep, pl.sim.end, pl.wait, nowMs));
+    out.push(orderListHtml({ ...pl.sim, order: pl.order }));
+    if (pl.dep - nowMs >= 5 * 60000 && pl.now) {
+      out.push(`<p class="nmp-pl-note">${esc(L(`今すぐ出ると${clock(pl.now.sim.end)}ごろに終わり、待ちは${minsText(pl.now.wait)}です。`, `Leaving now, you finish around ${clock(pl.now.sim.end)} with ${minsText(pl.now.wait)} of waiting.`))}</p>`);
+    }
+  }
+  // パンとウミガメはどちらか一方しか数えないので、時刻の合う方を勧める
+  P.capSwapOptions(areas, steps).forEach((sw) => {
+    const alt = P.planOrder(sw.steps, nowMs, mv);
+    if (alt && alt.span < span - 60000) {
+      out.push(`<p class="nmp-pl-note">${esc(L(`「${areaName(sw.from.name)}」の代わりに「${areaName(sw.to.name)}」にすると、出てから終わるまでが${minsText(span - alt.span)}短くなります（${clock(alt.dep)}に出発）。`,
+        `Doing "${areaName(sw.to.name)}" instead of "${areaName(sw.from.name)}" saves ${minsText(span - alt.span)} (leave ${clock(alt.dep)}).`))}</p>`);
+    }
+  });
+  out.push(`<p class="nmp-pl-note">${esc(L('ウニ・パン・ウミガメは、始まる時刻ちょうどに着く前提です。時刻は日本時間です。', 'Assumes you arrive right when the geyser, bread or turtle starts. Times are Japan time.'))}</p>`);
+  el.innerHTML = out.join('');
+}
+
 let lastAreaNames = '';
 function renderAreaChecks(areas) {
   const box = rootEl.querySelector('#nmpPlAreas');
@@ -314,6 +421,12 @@ function onInput(e) {
   renderPlan();
 }
 function onChange(e) {
+  if (e.target.id === 'nmpPlDepSrc') {
+    depSource = e.target.value || 'sel';
+    lastDepOptions = '';
+    renderPlan();
+    return;
+  }
   if (e.target.id === 'nmpPlBasis') {
     settings.basis = e.target.value === 'estimate' ? 'estimate' : 'measured';
   } else if (e.target.dataset && e.target.dataset.plArea) {
@@ -333,12 +446,16 @@ export function mountPlan(el, context) {
   ctx = context;
   rootEl = el;
   lastAreaNames = '';
+  lastDepOptions = '';
   loadSettings();
   el.innerHTML = shellHtml();
   el.addEventListener('click', onClick);
   el.addEventListener('input', onInput);
   el.addEventListener('change', onChange);
   renderPlan();
+  // 出発までの残り時間が古くならないよう、1分ごとに出発時刻だけ描き直す
+  if (depTimer) clearInterval(depTimer);
+  depTimer = setInterval(() => { if (rootEl && ctx) { const v = ctx.get(); renderDeparture(v.areas || [], v.myRoutes || []); } }, 60000);
 }
 export function unmountPlan() {
   if (rootEl) {
@@ -346,5 +463,6 @@ export function unmountPlan() {
     rootEl.removeEventListener('input', onInput);
     rootEl.removeEventListener('change', onChange);
   }
-  ctx = null; rootEl = null; lastBest = null; undoSnap = null;
+  if (depTimer) { clearInterval(depTimer); depTimer = null; }
+  ctx = null; rootEl = null; lastBest = null; undoSnap = null; lastDepOptions = '';
 }

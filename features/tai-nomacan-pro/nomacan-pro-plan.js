@@ -15,6 +15,7 @@
    - 所要時間が0のエリア（時間が分からないものとして、既存の自動選択と同じく候補から外す）
    - 「20本ルート（ソロ・試練無し）」のテンプレートのエリア（中身が通常のエリアと重なり、火種を二重に数えるため）
    ================================================================ */
+import { ptParts, ptToReal } from '../../js/pacific-time.js';
 import * as S from './nomacan-pro-state.js';
 
 /* ---------- 本数 ---------- */
@@ -415,4 +416,219 @@ export function optimizeSelection(areas, need, moveSec, skipAreas) {
   if (plan.ok) { applyPlanUnits(areas, plan.units); return true; }
   S.optimize(areas, need);
   return false;
+}
+
+/* ---------- 出発時刻の逆算（時刻の決まった場所に、始まる時刻ちょうどに着くように） ---------- */
+// 太平洋時間の偶数時ちょうどから数えた分（nomacan-pro-extras.js の TIMED_EVENTS と同じ時刻・同じサブエリア名）
+export const TIMED_SLOTS = [
+  { sub: '間欠泉（ウニ）', minute: 5 },
+  { sub: '先祖の食楽（パン）', minute: 35 },
+  { sub: 'ウミガメの軌跡（パンと上限共有）', minute: 50 },
+];
+const timedSlotOf = (sub) => TIMED_SLOTS.find((x) => sub && x.sub === sub.name) || null;
+// ms 以降で最初に始まる回の開始時刻（ms）
+export function nextTimedStart(minute, ms) {
+  const p = ptParts(ms);
+  const baseHour = p.hour - (p.hour % 2);
+  for (let k = 0; k <= 3; k++) {
+    const st = ptToReal(p.year, p.month, p.day, baseHour + k * 2, minute, 0).getTime();
+    if (st >= ms) return st;
+  }
+  return ptToReal(p.year, p.month, p.day, baseHour + 8, minute, 0).getTime();
+}
+
+// 回る順の手順 [{ area, sub, time, timed }]（sub が null ならエリアを丸ごと）
+function locateId(areas, id) {
+  for (const area of areas || []) {
+    if (!area) continue;
+    if (area.id === id) return { area, sub: null };
+    for (const sub of area.subAreas || []) {
+      if (!sub) continue;
+      if (sub.id === id || (sub.spots || []).some((sp) => sp && sp.id === id)) return { area, sub };
+    }
+  }
+  return null;
+}
+export function routeSteps(areas, route) {
+  const ids = (route && route.selectedSpotIds) || [];
+  const idSet = new Set(ids);
+  const steps = [];
+  const seen = new Set();
+  ids.forEach((id) => {
+    const loc = locateId(areas, id);
+    if (!loc) return;
+    const key = loc.sub ? loc.sub.id : loc.area.id;
+    if (seen.has(key)) return; // サブエリアの時間は1回分（S.getRouteStats と同じ数え方）
+    seen.add(key);
+    let time;
+    if (!loc.sub) time = Number(loc.area.time) || 0;
+    else if (Array.isArray(loc.sub.spots) && loc.sub.spots.length && !idSet.has(loc.sub.id)) {
+      time = (Number(loc.sub.time) || 0) + loc.sub.spots.reduce((a, sp) => a + (sp && idSet.has(sp.id) ? S.spotDetour(sp) : 0), 0);
+    } else time = Number(loc.sub.time) || 0;
+    steps.push({ area: loc.area, sub: loc.sub, time, timed: timedSlotOf(loc.sub) });
+  });
+  return steps;
+}
+// 今の選択（順番はエリア管理の並び順）
+export function selectionSteps(areas) {
+  const steps = [];
+  (areas || []).forEach((area) => {
+    if (!area) return;
+    const st = S.getMainAreaStats(area);
+    if (st.light <= 0) return;
+    const subs = (area.subAreas || []).filter(Boolean);
+    const whole = S.getAreaMode(area) === 'main' || subs.every((s) => !(s.time > 0));
+    if (whole) { steps.push({ area, sub: null, time: st.time, timed: null }); return; }
+    subs.forEach((sub) => {
+      if (!S.subHasSelection(sub)) return;
+      steps.push({ area, sub, time: S.subSelectedTime(sub), timed: timedSlotOf(sub) });
+    });
+  });
+  return steps;
+}
+// depMs に出た時の流れ。エリアが変わるたびに移動を1回足す。時刻の決まった場所は、着いた後に最初に始まる回まで待つ
+// startOf(minute, ms) … ms 以降で最初に始まる回（省略時は nextTimedStart）
+export function simulateDeparture(steps, depMs, moveSec, startOf) {
+  const next = startOf || nextTimedStart;
+  let t = depMs;
+  let wait = 0;
+  let prevArea = null;
+  const stops = [];
+  const mv = Math.max(0, Number(moveSec) || 0) * 1000;
+  steps.forEach((st) => {
+    if (st.area !== prevArea) t += mv;
+    prevArea = st.area;
+    if (st.timed) {
+      const start = next(st.timed.minute, t);
+      stops.push({ step: st, arrive: t, start, wait: start - t });
+      wait += start - t;
+      t = start;
+    }
+    t += (Number(st.time) || 0) * 1000;
+  });
+  return { dep: depMs, end: t, wait, stops };
+}
+// 回の開始時刻を先にまとめて出しておき、二分探索で引く（同じ計算を何百回もするため）
+function cachedStarts(fromMs, toMs) {
+  const lists = new Map();
+  TIMED_SLOTS.forEach((slot) => {
+    const arr = [];
+    let t = nextTimedStart(slot.minute, fromMs);
+    while (t <= toMs && arr.length < 200) { arr.push(t); t = nextTimedStart(slot.minute, t + 60000); }
+    lists.set(slot.minute, arr);
+  });
+  return (minute, ms) => {
+    const arr = lists.get(minute);
+    if (!arr || !arr.length || ms > arr[arr.length - 1]) return nextTimedStart(minute, ms);
+    let lo = 0; let hi = arr.length - 1;
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (arr[mid] >= ms) hi = mid; else lo = mid + 1; }
+    return arr[lo] >= ms ? arr[lo] : nextTimedStart(minute, ms);
+  };
+}
+const totalMs = (steps, moveSec) => steps.reduce((a, s) => a + (Number(s.time) || 0) + Math.max(0, Number(moveSec) || 0), 0) * 1000;
+
+// 順番が決まっている時: 今から2時間（どの回も2時間ごと）の間で、待ち時間の合計がいちばん少ない出発時刻（同じなら早い方）。
+// 着くのが早すぎるほど待ちが増えるので、出発を遅らせて待ちが減る限り遅らせた時刻が選ばれる。15秒刻みで調べる
+export function bestDeparture(steps, nowMs, moveSec) {
+  if (!steps.some((s) => s.timed)) return null;
+  const startOf = cachedStarts(nowMs, nowMs + 5 * 3600000 + totalMs(steps, moveSec));
+  const now = simulateDeparture(steps, nowMs, moveSec, startOf);
+  let best = now;
+  const STEP = 15000;
+  for (let d = nowMs + STEP; d <= nowMs + 2 * 3600000; d += STEP) {
+    const r = simulateDeparture(steps, d, moveSec, startOf);
+    if (r.wait < best.wait - 500) best = r;
+  }
+  return { now, best };
+}
+
+// 順番を入れ替えてよい時: 今すぐ出て、いちばん早く終わる順番。
+// 時刻の決まった場所の順番は全部試し、始まるまでの待ちの間に、ほかの場所をできるだけ入れる（入りきるものの中で合計がいちばん長い組）。
+// 残った場所は最後に回す。待ちが最初の場所の前だけなら、その分遅く出ても終わりは同じ（latestDep）
+function permutations(list) {
+  if (list.length <= 1) return [list.slice()];
+  const out = [];
+  list.forEach((x, i) => permutations(list.slice(0, i).concat(list.slice(i + 1))).forEach((p) => out.push([x, ...p])));
+  return out;
+}
+function bestFill(items, gapMs, mvMs) {
+  const cost = (it) => (Number(it.time) || 0) * 1000 + mvMs;
+  if (items.length <= 14) {
+    let bestMask = 0; let bestSum = 0;
+    for (let m = 1; m < (1 << items.length); m++) {
+      let sum = 0;
+      for (let i = 0; i < items.length; i++) if (m & (1 << i)) sum += cost(items[i]);
+      if (sum <= gapMs && sum > bestSum) { bestSum = sum; bestMask = m; }
+    }
+    return items.filter((_, i) => bestMask & (1 << i));
+  }
+  const picked = [];
+  let left = gapMs;
+  items.slice().sort((a, b) => cost(b) - cost(a)).forEach((it) => { if (cost(it) <= left) { picked.push(it); left -= cost(it); } });
+  return picked;
+}
+function planOrderAt(timed, free, depMs, moveSec, startOf) {
+  const mvMs = Math.max(0, Number(moveSec) || 0) * 1000;
+  let best = null;
+  permutations(timed).forEach((perm) => {
+    let rest = free.slice();
+    const order = [];
+    let t = depMs;
+    perm.forEach((ts) => {
+      const start = startOf(ts.timed.minute, t + mvMs);
+      const fill = bestFill(rest, start - (t + mvMs), mvMs);
+      fill.forEach((f) => { order.push(f); t += (Number(f.time) || 0) * 1000 + mvMs; });
+      rest = rest.filter((r) => !fill.includes(r));
+      order.push(ts);
+      t = Math.max(t + mvMs, startOf(ts.timed.minute, t + mvMs)) + (Number(ts.time) || 0) * 1000;
+    });
+    order.push(...rest);
+    const sim = simulateDeparture(order, depMs, moveSec, startOf);
+    // 最初の時刻の場所より前に何も入っていない時だけ、その待ちの分だけ遅く出ても終わりは同じ
+    const slack = order[0] === sim.stops[0].step ? sim.stops[0].wait : 0;
+    const dep = depMs + slack;
+    const span = sim.end - dep;
+    if (!best || span < best.span - 500 || (Math.abs(span - best.span) <= 500 && sim.end < best.sim.end)) best = { order, sim, dep, span, wait: sim.wait - slack };
+  });
+  return best;
+}
+// 順番を入れ替えてよい時: 今から2時間のうちに出るとして、出てから終わるまでがいちばん短い順番と出発時刻
+// （同じなら早く終わる方）。時刻の決まった場所の順番は全部試し、始まるまでの待ちの間にほかの場所をできるだけ入れる。
+// 出発は5分刻みで調べ、最初の時刻の場所の前の待ちの分だけ遅らせる
+export function planOrder(steps, nowMs, moveSec) {
+  const timed = steps.filter((s) => s.timed);
+  if (!timed.length) return null;
+  const free = steps.filter((s) => !s.timed);
+  const startOf = cachedStarts(nowMs, nowMs + 8 * 3600000 + totalMs(steps, moveSec));
+  let best = null;
+  for (let d = nowMs; d <= nowMs + 2 * 3600000; d += 5 * 60000) {
+    const r = planOrderAt(timed, free, d, moveSec, startOf);
+    if (!best || r.span < best.span - 500 || (Math.abs(r.span - best.span) <= 500 && r.sim.end < best.sim.end)) best = r;
+  }
+  const now = planOrderAt(timed, free, nowMs, moveSec, startOf);
+  return { ...best, now };
+}
+
+// 上限を分け合う場所（パンとウミガメ）を、もう一方に替えた手順。替えた先で取れる火種が今より少なくなる時は出さない
+export function capSwapOptions(areas, steps) {
+  const out = [];
+  steps.forEach((st, i) => {
+    if (!st.sub) return;
+    const set = SHARED_CAP_SETS.find((x) => x.includes(st.sub.name));
+    if (!set) return;
+    set.forEach((name) => {
+      if (name === st.sub.name) return;
+      for (const area of areas || []) {
+        const alt = (area && area.subAreas || []).find((s) => s && s.name === name);
+        if (!alt || !(alt.time > 0)) continue;
+        const have = S.subHasSelection(st.sub) ? S.subSelectedLight(st.sub) : wholeSubLight(st.sub);
+        if (wholeSubLight(alt) < have) continue;
+        const swapped = steps.slice();
+        swapped[i] = { area, sub: alt, time: Number(alt.time) || 0, timed: timedSlotOf(alt) };
+        out.push({ from: st.sub, to: alt, toArea: area, steps: swapped });
+        break;
+      }
+    });
+  });
+  return out;
 }

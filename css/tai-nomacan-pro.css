@@ -441,3 +441,10 @@
 [data-theme="dark"] .nomacan-pro-view .nmp-split-gold { color: #FFD60A; }
 .nomacan-pro-view .nmp-best-stats { margin-top: 6px; font-size: 11px; color: var(--npb-text); }
 .nomacan-pro-view .nmp-best-note { margin-top: 2px; color: var(--npb-text-2); }
+/* 出発時刻（回る順と時刻） */
+.nomacan-pro-view .nmp-pl-order { list-style: none; margin: 4px 0 6px; padding: 0; font-size: 13px; }
+.nomacan-pro-view .nmp-pl-order li { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--npb-border); }
+.nomacan-pro-view .nmp-pl-order li > span:first-child { flex-shrink: 0; width: 3.2em; font-variant-numeric: tabular-nums; color: var(--npb-text-2); }
+.nomacan-pro-view .nmp-pl-order li > span:last-child { flex: 1; min-width: 0; }
+.nomacan-pro-view .nmp-pl-order small { display: block; color: var(--npb-text-2); font-size: 11.5px; }
+.nomacan-pro-view .nmp-pl-order li.is-timed > span:first-child { color: var(--npb-text); font-weight: 700; }
