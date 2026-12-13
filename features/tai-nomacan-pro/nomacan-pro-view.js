@@ -341,6 +341,7 @@ function addSpot(mIdx, sIdx) {
 function onSpotFieldInput(mIdx, sIdx, spIdx, field, val) {
   const spot = areas[mIdx].subAreas[sIdx].spots[spIdx];
   if (field === 'light') spot.light = Math.max(0, Number(val) || 0);
+  else if (field === 'time') spot.time = Math.max(0, Math.round(Number(val) || 0));
   else if (field === 'group') spot.group = val;
   persist(true);
   recomputeAndRenderTop();
@@ -701,7 +702,7 @@ function renderTreeSub(sub, mIdx, sIdx, bands) {
         ${checkboxHtml(state, `__nmpSubCheck(${mIdx}, ${sIdx})`, name)}
         <button type="button" class="nmp-at-sub-btn" ${canExpand ? `onclick="__nmpTreeOpen('${sub.id}')" aria-expanded="${open ? 'true' : 'false'}"` : `onclick="__nmpSubCheck(${mIdx}, ${sIdx})"`}>
           <span class="nmp-at-name">${escHtml(name)}${hasWeekday ? `<span class="nmp-at-tag">${escHtml(t('area.weekdayTag'))}</span>` : ''}</span>
-          <span class="nmp-at-sum">${state === 'some' ? `<b>${sel}</b>/` : ''}${total}<svg class="inline-icon" width="10" height="10"><use href="#i-flame"/></svg> · ${fmtSec(sub.time)}${sub.measured ? `<span class="nmp-at-measured" title="${escHtml(t('extras.swMeasured'))}">${escHtml(t('extras.swMeasured'))}</span>` : ''}</span>
+          <span class="nmp-at-sum">${state === 'some' ? `<b>${sel}</b>/` : ''}${total}<svg class="inline-icon" width="10" height="10"><use href="#i-flame"/></svg> · ${fmtSec(sub.time)}${S.subSelectedDetour(sub) > 0 ? escHtml(t('area.detourPlus', { time: fmtSec(S.subSelectedDetour(sub)) })) : ''}${sub.measured ? `<span class="nmp-at-measured" title="${escHtml(t('extras.swMeasured'))}">${escHtml(t('extras.swMeasured'))}</span>` : ''}</span>
           <span class="nmp-at-eff ${band}" title="${escHtml(t('area.perMinTitle'))}">${perMin > 0 ? perMin.toFixed(0) : '–'}<small>${escHtml(t('area.perMinUnit'))}</small></span>
           ${canExpand ? `<svg class="inline-icon nmp-at-chev ${open ? 'open' : ''}" width="11" height="11"><use href="#i-chevron-right"/></svg>` : '<span class="nmp-at-chev-space"></span>'}
         </button>
@@ -710,6 +711,7 @@ function renderTreeSub(sub, mIdx, sIdx, bands) {
         <label class="nmp-at-spot ${sp.isSelected ? 'is-on' : ''}">
           <input type="checkbox" ${sp.isSelected ? 'checked' : ''} onchange="__nmpSpotSelectToggle(${mIdx}, ${sIdx}, ${i})">
           <span class="nmp-at-spot-name">${escHtml(displayAreaName(sp.name))}${S.spotGroupKey(sp) === '範囲' ? `<span class="nmp-at-tag">${escHtml(t('area.rangeTag'))}</span>` : ''}</span>
+          ${S.spotDetour(sp) > 0 ? `<span class="nmp-at-spot-detour" title="${escHtml(t('area.detourTitle'))}">+${escHtml(fmtSec(S.spotDetour(sp)))}</span>` : ''}
           <span class="nmp-at-spot-light">${sp.light || 0}</span>
         </label>`).join('')}</div>` : ''}
     </div>`;
@@ -827,6 +829,7 @@ function renderSpotRow(spot, mIdx, sIdx, spIdx) {
     <input type="checkbox" ${spot.isSelected ? 'checked' : ''} onchange="__nmpSpotSelectToggle(${mIdx}, ${sIdx}, ${spIdx})">
     <input type="text" class="nmp-inline-name-input" value="${escHtml(displayAreaName(spot.name))}" oninput="__nmpSpotNameInput(${mIdx}, ${sIdx}, ${spIdx}, this.value)">
     <input type="number" class="nmp-inline-light-input" value="${spot.light}" title="${escHtml(t('area.fireLabel'))}" oninput="__nmpSpotFieldInput(${mIdx}, ${sIdx}, ${spIdx}, 'light', this.value)">
+    <span class="nmp-dim nmp-detour-label">${escHtml(t('area.detourLabel'))}</span><input type="number" class="nmp-inline-time-input nmp-detour-input" min="0" placeholder="0" value="${S.spotDetour(spot) || ''}" title="${escHtml(t('area.detourTitle'))}" aria-label="${escHtml(t('area.detourTitle'))}" oninput="__nmpSpotFieldInput(${mIdx}, ${sIdx}, ${spIdx}, 'time', this.value)"><span class="nmp-dim">${escHtml(t('area.secLabel'))}</span>
     ${spot.group ? `<span class="nmp-dim nmp-group-badge">${escHtml(spot.group)}</span>` : ''}
     <button type="button" class="nmp-icon-btn nmp-icon-btn-danger nmp-icon-btn-xs" onclick="__nmpRequestDeleteSpot(${mIdx}, ${sIdx}, ${spIdx})"><svg class="inline-icon" width="9" height="9"><use href="#i-close"/></svg></button>
   </div>`;

@@ -76,7 +76,8 @@ function targetCandles() {
 }
 function skipSet() { return new Set(settings.skipAreas); }
 function unitLabel(u) {
-  const name = u.kind === 'sub' ? `${areaName(u.area.name)}・${areaName(u.ref.name)}` : areaName(u.ref.name);
+  let name = u.kind === 'sub' ? `${areaName(u.area.name)}・${areaName(u.ref.name)}` : areaName(u.ref.name);
+  if (u.skipNames && u.skipNames.length) name += L(`（${u.skipNames.map(areaName).join('・')}は寄らない）`, ` (skip ${u.skipNames.map(areaName).join(', ')})`);
   return TIMED_SUBS.includes(u.ref.name) ? `${name} ⏰` : name;
 }
 

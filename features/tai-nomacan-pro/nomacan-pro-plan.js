@@ -8,6 +8,8 @@
    - 「目標の本数をいちばん短い時間で取る組み合わせ」は、近似の貪欲法ではなく動的計画法で厳密に解く
      （ArkPlannerが周回計画を線形計画で解くのと同じく、「必要量を満たしつつ合計コストを最小に」）。
      サブエリアの時間は中のスポットをいくつ取っても1回分なので、取る時はそのサブエリアを丸ごと取る。
+     ただし寄り道の秒数（スポットの time）が入っているスポットは、取るか取らないかも選ぶ
+     （同じサブエリアの取り方の中から1つ、という枠で比べる）。
 
    計算に入れないもの:
    - 所要時間が0のエリア（時間が分からないものとして、既存の自動選択と同じく候補から外す）
@@ -127,6 +129,48 @@ export function wholeSubLight(sub) {
   return light;
 }
 
+// サブエリアの取り方。寄り道の無いスポットは入れば必ず取る。組の無い寄り道スポットは取る・取らないを選べる
+// （組の中の寄り道は、組で選ばれたものの秒数をそのまま足す）。火種が多いほど時間も長い取り方だけを返す
+const MAX_DETOUR_SPOTS = 10;
+export function subVariants(sub) {
+  const whole = wholeSubLight(sub);
+  if (S.getSubMode(sub) === 'sub') return [{ light: whole, detour: 0, skip: [], skipNames: [] }];
+  const picked = new Set();
+  const probe = { ...sub, spots: (sub.spots || []).map((sp) => (sp ? { ...sp } : sp)) };
+  S.selectSubAll(probe);
+  probe.spots.forEach((sp, i) => { if (sp && sp.isSelected) picked.add(i); });
+  const optional = [];
+  let fixedDetour = 0;
+  (sub.spots || []).forEach((sp, i) => {
+    if (!sp || !picked.has(i)) return;
+    const d = S.spotDetour(sp);
+    if (d > 0 && !S.spotGroupKey(sp)) optional.push(sp);
+    else fixedDetour += d;
+  });
+  const optLight = optional.reduce((a, sp) => a + (sp.light || 0), 0);
+  const baseLight = whole - optLight;
+  if (!optional.length) return [{ light: whole, detour: fixedDetour, skip: [], skipNames: [] }];
+  const list = optional.slice(0, MAX_DETOUR_SPOTS);
+  const always = optional.slice(MAX_DETOUR_SPOTS); // 多すぎる分は取るものとして扱う
+  const alwaysLight = always.reduce((a, sp) => a + (sp.light || 0), 0);
+  const alwaysDetour = always.reduce((a, sp) => a + S.spotDetour(sp), 0);
+  const all = [];
+  for (let mask = 0; mask < (1 << list.length); mask++) {
+    let light = baseLight + alwaysLight; let detour = fixedDetour + alwaysDetour;
+    const skip = []; const skipNames = [];
+    list.forEach((sp, i) => {
+      if (mask & (1 << i)) { light += sp.light || 0; detour += S.spotDetour(sp); } else { skip.push(sp.id); skipNames.push(sp.name); }
+    });
+    if (light > 0) all.push({ light, detour, skip, skipNames });
+  }
+  // 同じ火種なら短い方、火種が多いのに時間が短くも同じでもない取り方だけ残す
+  all.sort((a, b) => b.light - a.light || a.detour - b.detour);
+  const out = [];
+  let best = Number.POSITIVE_INFINITY;
+  all.forEach((v) => { if (v.detour < best) { best = v.detour; out.push(v); } });
+  return out;
+}
+
 // メインエリアごとの候補一覧 [{ area, units:[{ ref, light, time, kind }] , skipped:[名前] }]
 // kind: 'main'（サブの無いエリア）/'whole'（サブの時間が全部0でエリアの時間で丸ごと）/'sub'
 // skipAreas … 使わないメインエリアの名前（Set）
@@ -155,8 +199,8 @@ export function buildCandidates(areas, skipAreas) {
         subs.forEach((sub) => {
           const light = wholeSubLight(sub);
           if (light <= 0) return;
-          if ((sub.time || 0) > 0) units.push({ ref: sub, area, light, time: sub.time, kind: 'sub' });
-          else skipped.push(`${area.name}・${sub.name}`);
+          if (!((sub.time || 0) > 0)) { skipped.push(`${area.name}・${sub.name}`); return; }
+          subVariants(sub).forEach((v) => units.push({ ref: sub, area, light: v.light, time: sub.time + v.detour, kind: 'sub', skipSpots: v.skip, skipNames: v.skipNames }));
         });
       }
     }
@@ -173,7 +217,8 @@ export const SHARED_CAP_SETS = [
 function altKey(u) {
   if (u.kind !== 'sub') return '';
   const i = SHARED_CAP_SETS.findIndex((set) => set.includes(u.ref.name));
-  return i >= 0 ? `cap${i}` : '';
+  if (i >= 0) return `cap${i}`;
+  return `sub:${u.ref.id}`; // 同じサブエリアの取り方は、どれか1つ
 }
 // メインエリアの中で「火種ちょうどL → 最短時間」をDPで出し、パレート点（火種を増やすと時間も増える点）だけ残す。
 // 上限を分け合うサブエリアは「どれか1つ」の枠にまとめる
@@ -272,6 +317,24 @@ export function minTimePlan(candidates, need, moveSec, opts) {
   return { ok: true, light, time: dp[T], units: units.reverse(), areas: usedAreas.reverse() };
 }
 
+// 選んでいるスポットはそのまま、寄り道の無いスポットだけを足した時の火種
+function freeFillLight(sub) {
+  if (S.getSubMode(sub) === 'sub') return S.subSelectedLight(sub);
+  const probe = { ...sub, spots: (sub.spots || []).map((sp) => (sp ? { ...sp } : sp)) };
+  S.selectSubAll(probe);
+  // 組の中ですでに選んでいるものがあれば、その組は元の選択のまま
+  const chosenGroups = new Set((sub.spots || []).filter((sp) => sp && sp.isSelected && S.spotGroupKey(sp)).map(S.spotGroupKey));
+  probe.spots.forEach((sp, i) => {
+    const orig = sub.spots[i];
+    if (!sp || !orig) return;
+    const g = S.spotGroupKey(orig);
+    if (orig.isSelected) sp.isSelected = true;
+    else if (g && chosenGroups.has(g)) sp.isSelected = false;
+    else if (S.spotDetour(orig) > 0) sp.isSelected = false;
+  });
+  return Math.max(S.subSelectedLight(sub), S.subSelectedLight(probe));
+}
+
 /* ---------- 今の選択から「次の1本」まで ---------- */
 // 1. 選んでいるサブエリアの取り残し（時間はもう払っているので0秒で増える）
 // 2. それでも足りなければ、まだ入っていないサブエリアから最短の組み合わせ
@@ -289,6 +352,7 @@ export function nextCandlePlan(areas, base, moveSec, skipAreas) {
   const freeNames = [];
   cands.groups.forEach((g) => {
     g.units.forEach((u) => {
+      if (paid.has(u.ref.id)) return;
       let selLight = 0;
       if (u.kind === 'sub') selLight = S.subSelectedLight(u.ref);
       else selLight = S.getMainAreaStats(u.ref).light;
@@ -296,7 +360,9 @@ export function nextCandlePlan(areas, base, moveSec, skipAreas) {
       if (!has) return;
       paid.add(u.ref.id);
       visited.add(g.area.id);
-      const left = u.light - selLight;
+      // 寄り道の無い取り残しだけを「0秒で増える」に数える
+      const full = u.kind === 'sub' ? freeFillLight(u.ref) : u.light;
+      const left = full - selLight;
       if (left > 0) { freeLight += left; freeNames.push(u.kind === 'sub' ? `${g.area.name}・${u.ref.name}` : g.area.name); }
     });
   });
@@ -317,11 +383,15 @@ export function removableUnits(areas, base) {
   const have = base + est.light;
   const cands = buildCandidates(areas);
   const out = [];
+  const seen = new Set();
   cands.groups.forEach((g) => {
     g.units.forEach((u) => {
+      if (seen.has(u.ref.id)) return;
+      seen.add(u.ref.id);
       const sel = u.kind === 'sub' ? S.subSelectedLight(u.ref) : S.getMainAreaStats(u.ref).light;
       if (sel <= 0) return;
-      if (candlesOf(have - sel) === est.candles) out.push({ name: u.kind === 'sub' ? `${g.area.name}・${u.ref.name}` : g.area.name, light: sel, time: u.time });
+      const time = u.kind === 'sub' ? S.subSelectedTime(u.ref) : u.time;
+      if (candlesOf(have - sel) === est.candles) out.push({ name: u.kind === 'sub' ? `${g.area.name}・${u.ref.name}` : g.area.name, light: sel, time });
     });
   });
   return out.sort((a, b) => b.time - a.time);
@@ -334,6 +404,7 @@ export function applyPlanUnits(areas, units) {
     if (u.kind === 'main') { u.ref.isSelected = true; return; }
     if (u.kind === 'whole') { (u.ref.subAreas || []).forEach((s) => S.selectSubAll(s)); return; }
     S.selectSubAll(u.ref);
+    if (u.skipSpots && u.skipSpots.length) (u.ref.spots || []).forEach((sp) => { if (sp && u.skipSpots.includes(sp.id)) sp.isSelected = false; });
   });
 }
 

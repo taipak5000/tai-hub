@@ -426,3 +426,7 @@
 @media (prefers-contrast: more) {
   .nomacan-pro-view .nmp-pl-table tr.is-best td { text-decoration: underline; }
 }
+/* 寄り道の秒数（スポットごと） */
+.nomacan-pro-view .nmp-detour-label { margin-left: 4px; }
+.nomacan-pro-view .nmp-detour-input { width: 50px; }
+.nomacan-pro-view .nmp-at-spot-detour { flex-shrink: 0; font-size: .8em; color: var(--npb-text-2); font-variant-numeric: tabular-nums; }

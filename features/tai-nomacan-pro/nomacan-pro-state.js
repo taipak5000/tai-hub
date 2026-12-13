@@ -144,15 +144,21 @@ export function enforceSpotGroupExclusivity(spots, keep) {
      （毎日選び直さなくても、その日の正しい火種になる）
    ・それ以外の組（最低値/最高値）は選んだものの値
    isSel(spot) で「選んでいるか」を決める（ルートの集計では route の id 一覧で判定する）
+   ・スポットの time は「寄り道の秒数」。サブエリアの時間（中を回る基本の時間）に、選んだスポットの分だけ足す
+     （既定は0なので、寄り道を入れていなければこれまでと同じ）
    ================================================================ */
+export function spotDetour(spot) {
+  const v = Number(spot && spot.time);
+  return Number.isFinite(v) && v > 0 ? v : 0;
+}
 function subSpotLight(sub, isSel) {
-  let light = 0; let any = false;
+  let light = 0; let any = false; let detour = 0;
   const groups = new Map();
   (sub.spots || []).forEach((sp) => {
     if (!sp) return;
     const g = spotGroupKey(sp);
     const sel = isSel(sp);
-    if (sel) any = true;
+    if (sel) { any = true; detour += spotDetour(sp); }
     if (!g) { if (sel) light += sp.light || 0; return; }
     if (!groups.has(g)) groups.set(g, { sel: [], all: [] });
     const e = groups.get(g);
@@ -168,7 +174,17 @@ function subSpotLight(sub, isSel) {
       light += Math.max(...e.sel.map((sp) => sp.light || 0));
     }
   });
-  return { light, any };
+  return { light, any, detour };
+}
+// 選んでいるスポットの寄り道の秒数の合計
+export function subSelectedDetour(sub) {
+  if (!sub || getSubMode(sub) === 'sub') return 0;
+  return subSpotLight(sub, (sp) => !!sp.isSelected).detour;
+}
+// サブエリアの今の時間（選んでいれば 基本の時間＋寄り道、選んでいなければ0）
+export function subSelectedTime(sub) {
+  if (!subHasSelection(sub)) return 0;
+  return (Number(sub.time) || 0) + subSelectedDetour(sub);
 }
 // 選んでいる分の火種
 export function subSelectedLight(sub) {
@@ -265,9 +281,11 @@ export function getMainAreaStats(mainArea) {
           if (sub.isSelected) light += sub.light || 0;
         } else if (Array.isArray(sub.spots)) {
           light += subSelectedLight(sub);
+          time += subSelectedDetour(sub);
         }
       });
-      if (light > 0) time = mainArea.time || 0;
+      if (light > 0) time += mainArea.time || 0;
+      else time = 0;
     } else {
       mainArea.subAreas.forEach((sub) => {
         const sMode = getSubMode(sub);
@@ -275,7 +293,7 @@ export function getMainAreaStats(mainArea) {
           if (sub && sub.isSelected) { light += sub.light || 0; time += sub.time || 0; }
         } else if (sub && Array.isArray(sub.spots)) {
           light += subSelectedLight(sub);
-          if (subHasSelection(sub)) time += sub.time || 0;
+          time += subSelectedTime(sub);
         }
       });
     }
@@ -320,9 +338,9 @@ export function getSubAreaStats(subArea) {
     if (subArea && subArea.isSelected) { light = subArea.light || 0; time = subArea.time || 0; }
   } else if (subArea && Array.isArray(subArea.spots)) {
     light = subSelectedLight(subArea);
-    if (subHasSelection(subArea)) time = subArea.time || 0;
+    time = subSelectedTime(subArea);
   }
-  return { light, eff: time > 0 ? (light / time) : 0.0 };
+  return { light, time, eff: time > 0 ? (light / time) : 0.0 };
 }
 
 /* ================================================================
@@ -431,7 +449,7 @@ export function optimize(areas, targetLightNeeded) {
           sub.spots.forEach((spot, spIdx) => {
             // 📅 曜日限定スポットは本日該当しないものを候補から除外する
             if (spot && isSpotActiveToday(spot)) {
-              const subTime = sub.time || 0;
+              const subTime = (sub.time || 0) + spotDetour(spot);
               refs.push({ type: 'spot', mIdx, sIdx, spIdx, eff: subTime > 0 ? spot.light / subTime : 0, light: spot.light });
             }
           });
@@ -916,7 +934,7 @@ export function getRouteStats(areas, route) {
           if (Array.isArray(sub.spots)) {
             const r = subSpotLight(sub, (s) => route.selectedSpotIds.includes(s.id));
             light += r.light;
-            if (r.any) time += (sub.time || 0);
+            if (r.any) time += (sub.time || 0) + r.detour;
           }
         });
       }
@@ -993,9 +1011,12 @@ export function routeSplitSubTimes(areas, route) {
     pending = [];
   });
   const rows = [];
+  const ids = new Set((route && route.selectedSpotIds) || []);
   sums.forEach((v, sid) => {
     if (bad.has(sid)) return;
-    rows.push({ area: v.area, sub: v.sub, oldTime: Number(v.sub.time) || 0, newTime: Math.max(1, Math.round(v.sec)) });
+    // 測った時間には寄り道も入っているので、ルートで寄ったスポットの寄り道を引いて「基本の時間」にする
+    const detour = Array.isArray(v.sub.spots) ? subSpotLight(v.sub, (sp) => ids.has(sp.id)).detour : 0;
+    rows.push({ area: v.area, sub: v.sub, oldTime: Number(v.sub.time) || 0, newTime: Math.max(1, Math.round(v.sec - detour)) });
   });
   return { rows, skipped: [...bad.values()] };
 }
