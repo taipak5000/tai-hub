@@ -11,7 +11,7 @@
    ヘッダーカード・フィルターパネル・タイル・リストの各 cv-* クラスと
    スタイルをそのまま再利用する（category-view.js が export する
    injectCategoryViewStyles() で注入）。このファイル固有のスタイルは
-   .av-* に限定している（グループ見出し・詳細フィルター開閉・一括ボタン・
+   .av-* に限定している（カテゴリのボタン列・グループ見出し・一括ボタン・「絞り込みへ」ボタン・
    「さらに表示」ボタンのみ）。
 
    データ読み込みは search-modal.js / dashboard-view.js と同じ方式
@@ -96,12 +96,14 @@ let avLastGroup = null;  // 直前に描画したグループ（カテゴリ／�
 let avGroupKind = null;  // 'cat' | 'event' | null（見出し無し）
 let states = {};         // catKey -> { owned, fav }（描画のたびに読み直す）
 let moreObserver = null;
+let jumpObserver = null;
 let listeners = [];      // [target, type, handler]（unmountで解除）
 
 function st(catKey) { return states[catKey] || (states[catKey] = getCategoryState(catKey)); }
 function catOf(catKey) { return GRID_CATEGORIES.find(c => c.key === catKey); }
 function q(sel) { return containerEl.querySelector(sel); }
 
+function catSearchText(catKey) { const c = catOf(catKey); return c ? `${c.name} ${c.nameEn}` : ''; }
 function isDayLikeEvent(e) { return !isSeasonLikeEvent(e) && (e.includes('日々') || e === 'Skyアニバーサリー'); }
 
 /* ================================================================
@@ -140,6 +142,7 @@ export function unmount() {
   listeners.forEach(([target, type, handler]) => target.removeEventListener(type, handler));
   listeners = [];
   if (moreObserver) { moreObserver.disconnect(); moreObserver = null; }
+  if (jumpObserver) { jumpObserver.disconnect(); jumpObserver = null; }
   containerEl = null;
   avItems = [];
   states = {};
@@ -171,67 +174,81 @@ function renderShell() {
           <div class="cv-header-pct" id="avHdrPct">--%</div>
         </div>
 
+        <!-- 🔎 2026-12-13: カテゴリ画面（category-view.js）と同じ形にそろえた。常に出すのは検索欄・カテゴリのボタン列・所持状態の切替だけで、
+             季節・お気に入り・属性・並び替えは「詳しい絞り込み・並び替え」に畳む（閉じている間は効いている条件をチップで見せる）。
+             カテゴリ・所持状態の値は隠した<select>（#avCat・#avOwned）に入れ、リセット・チップ・0件の時の提案と同じ経路で読む。 -->
         <div class="cv-control-panel" id="avControlPanel">
-          <div class="cv-control-row">
-            <span class="cv-control-label">${en ? 'Name Search' : '名前検索'}</span>
-            <svg class="inline-icon" width="16" height="16"><use href="#i-search"/></svg>
-            <input type="text" class="cv-select-box cv-search-input" id="avName" autocomplete="off" placeholder="${en ? 'Name, season, or keyword (e.g. missing dye)' : '名前・よみ・季節（例: 未所持 染色）'}">
+          <div class="cv-control-row cv-search-row">
+            <svg class="inline-icon cv-search-icon" width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg>
+            <input type="search" class="cv-select-box cv-search-input" id="avName" autocomplete="off" enterkeyhint="search" aria-label="${en ? 'Search by name, reading, season, or category' : 'アイテム名・よみがな・季節・カテゴリで絞り込み'}" placeholder="${en ? 'Name, season, category, or keyword' : '名前・よみ・季節・カテゴリ（例: ケープ 未所持）'}">
           </div>
           <p class="ifk-hint" id="avKwHint" hidden></p>
-          <div class="cv-control-row">
-            <span class="cv-control-label">${en ? 'Season' : '季節・イベント'}</span>
-            <select class="cv-select-box" id="avEvent">
-              <option value="all">${en ? 'All Seasons/Events' : 'すべての季節・イベント'}</option>
-            </select>
+          <div class="av-cat-chips" id="avCatChips" role="group" aria-label="${en ? 'Category' : 'カテゴリ'}">
+            ${[{ key: 'all', name: 'すべて', nameEn: 'All' }, ...GRID_CATEGORIES].map(c => `<button type="button" class="av-cat-chip" data-act="set-cat" data-v="${c.key}" aria-pressed="${c.key === 'all'}"><span>${escapeHtml(en ? c.nameEn : c.name)}</span><span class="ifk-seg-n" data-cat-n="${c.key}"></span></button>`).join('')}
           </div>
-          <div class="cv-control-row">
-            <span class="cv-control-label">${en ? 'Filter' : '絞り込み'}</span>
-            <select class="cv-select-box" id="avCat">
-              <option value="all">${en ? 'All Categories' : 'すべてのカテゴリ'}</option>
-              ${GRID_CATEGORIES.map(c => `<option value="${c.key}">${escapeHtml(en ? c.nameEn : c.name)}</option>`).join('')}
-            </select>
-            <select class="cv-select-box" id="avOwned">
-              <option value="all">${en ? 'All ownership states' : 'すべての所持状態'}</option>
-              <option value="owned">${en ? 'Owned only' : '所持中のみ'}</option>
-              <option value="notOwned">${en ? 'Not owned only' : '未所持のみ'}</option>
-            </select>
-            <select class="cv-select-box" id="avFav">
-              <option value="all">${en ? 'All favorites' : 'すべてのお気に入り'}</option>
-              <option value="fav">${en ? 'Favorites only' : 'お気に入り指定のみ'}</option>
-            </select>
+          <div class="cv-status-seg" role="group" aria-label="${en ? 'Ownership' : '所持状態'}">
+            <button type="button" class="cv-status-seg-btn" data-act="set-owned" data-v="all" aria-pressed="true"><span>${en ? 'All' : 'すべて'}</span><span class="ifk-seg-n" data-seg-n="all"></span></button>
+            <button type="button" class="cv-status-seg-btn" data-act="set-owned" data-v="notOwned" aria-pressed="false"><span>${en ? 'Not owned' : '未所持'}</span><span class="ifk-seg-n" data-seg-n="notOwned"></span></button>
+            <button type="button" class="cv-status-seg-btn" data-act="set-owned" data-v="owned" aria-pressed="false"><span>${en ? 'Owned' : '所持'}</span><span class="ifk-seg-n" data-seg-n="owned"></span></button>
           </div>
-          <div class="cv-control-row">
-            <button type="button" class="av-adv-btn" id="avAdvToggle" data-act="toggle-advanced" aria-expanded="false">
-              <span>${en ? 'More Filters &amp; Sort' : '詳細な絞り込み・並び替え'}</span>
-              <span class="av-adv-badge" id="avAdvBadge" hidden></span>
-              <svg class="inline-icon av-adv-chevron" id="avAdvChevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
-            </button>
-          </div>
+          <select class="cv-select-box" id="avCat" hidden aria-hidden="true" tabindex="-1">
+            <option value="all">${en ? 'All Categories' : 'すべてのカテゴリ'}</option>
+            ${GRID_CATEGORIES.map(c => `<option value="${c.key}">${escapeHtml(en ? c.nameEn : c.name)}</option>`).join('')}
+          </select>
+          <select class="cv-select-box" id="avOwned" hidden aria-hidden="true" tabindex="-1">
+            <option value="all">${en ? 'All ownership states' : 'すべての所持状態'}</option>
+            <option value="owned">${en ? 'Owned' : '所持'}</option>
+            <option value="notOwned">${en ? 'Not owned' : '未所持'}</option>
+          </select>
+          <button type="button" class="cv-more-btn" id="avAdvToggle" data-act="toggle-advanced" aria-expanded="false" aria-controls="avAdvRow">
+            <svg class="inline-icon" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            <span>${en ? 'More filters &amp; sort' : '詳しい絞り込み・並び替え'}</span>
+            <span class="cv-more-badge" id="avAdvBadge" hidden></span>
+            <svg class="inline-icon cv-more-chev" width="12" height="12" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+          </button>
           <div class="ifk-chips" id="avChips" aria-label="${en ? 'Active filters' : '使っている条件'}" hidden></div>
-          <div class="cv-control-row" id="avAdvRow" style="display:none;">
-            <span class="cv-control-label">${en ? 'Attributes' : '属性・条件'}</span>
-            <select class="cv-select-box" id="avCostType">
-              ${costFilterOptionsHtml({ allLabel: en ? 'All (Free/Paid)' : 'すべて（無課金・課金）', freeLabel: en ? 'Free Only' : '無課金のみ', premiumLabel: en ? 'Paid Only' : '課金のみ' })}
-            </select>
-            <select class="cv-select-box" id="avReprint">
-              <option value="all">${en ? 'All (Reprint)' : 'すべて（復刻）'}</option>
-              <option value="reprint">${en ? 'Reprintable Only' : '復刻ありのみ'}</option>
-              <option value="noReprint">${en ? 'No-Reprint Only' : '復刻なしのみ'}</option>
-            </select>
-            <select class="cv-select-box" id="avDye">
-              <option value="all">${en ? 'All (Dye)' : 'すべて（染色）'}</option>
-              <option value="dye">${en ? 'Dyeable Only' : '染色可のみ'}</option>
-              <option value="noDye">${en ? 'Not Dyeable Only' : '染色不可のみ'}</option>
-            </select>
-            <select class="cv-select-box" id="avSort">
-              <option value="default">${en ? 'Sort: Default (by Category)' : '並び替え：標準（カテゴリ別）'}</option>
-              <option value="name">${en ? 'Sort: Name (A-Z)' : '並び替え：名前順'}</option>
-              <option value="eventOrder">${en ? 'Sort: Season/Day Order' : '並び替え：季節・日々順'}</option>
-              <option value="notOwnedFirst">${en ? 'Sort: Not Owned First' : '並び替え：未所持を先に'}</option>
-              <option value="ownedFirst">${en ? 'Sort: Owned First' : '並び替え：所持済みを先に'}</option>
-            </select>
+          <div class="cv-more-body" id="avAdvRow" hidden>
+            <div class="cv-control-row">
+              <span class="cv-control-label">${en ? 'Season' : '季節・イベント'}</span>
+              <select class="cv-select-box" id="avEvent">
+                <option value="all">${en ? 'All Seasons/Events' : 'すべての季節・イベント'}</option>
+              </select>
+            </div>
+            <div class="cv-control-row">
+              <span class="cv-control-label">${en ? 'Favorites' : 'お気に入り'}</span>
+              <select class="cv-select-box" id="avFav">
+                <option value="all">${en ? 'All favorites' : 'すべてのお気に入り'}</option>
+                <option value="fav">${en ? 'Favorites only' : 'お気に入り指定のみ'}</option>
+              </select>
+            </div>
+            <div class="cv-control-row">
+              <span class="cv-control-label">${en ? 'Attributes' : '属性・条件'}</span>
+              <select class="cv-select-box" id="avCostType">
+                ${costFilterOptionsHtml({ allLabel: en ? 'All (Free/Paid)' : 'すべて（無課金・課金）', freeLabel: en ? 'Free Only' : '無課金のみ', premiumLabel: en ? 'Paid Only' : '課金のみ' })}
+              </select>
+              <select class="cv-select-box" id="avReprint">
+                <option value="all">${en ? 'All (Reprint)' : 'すべて（復刻）'}</option>
+                <option value="reprint">${en ? 'Reprintable Only' : '復刻ありのみ'}</option>
+                <option value="noReprint">${en ? 'No-Reprint Only' : '復刻なしのみ'}</option>
+              </select>
+              <select class="cv-select-box" id="avDye">
+                <option value="all">${en ? 'All (Dye)' : 'すべて（染色）'}</option>
+                <option value="dye">${en ? 'Dyeable Only' : '染色可のみ'}</option>
+                <option value="noDye">${en ? 'Not Dyeable Only' : '染色不可のみ'}</option>
+              </select>
+            </div>
+            <div class="cv-control-row">
+              <span class="cv-control-label">${en ? 'Sort' : '並び替え'}</span>
+              <select class="cv-select-box" id="avSort">
+                <option value="default">${en ? 'Sort: Default (by Category)' : '並び替え：標準（カテゴリ別）'}</option>
+                <option value="name">${en ? 'Sort: Name (A-Z)' : '並び替え：名前順'}</option>
+                <option value="eventOrder">${en ? 'Sort: Season/Day Order' : '並び替え：季節・日々順'}</option>
+                <option value="notOwnedFirst">${en ? 'Sort: Not Owned First' : '並び替え：未所持を先に'}</option>
+                <option value="ownedFirst">${en ? 'Sort: Owned First' : '並び替え：所持済みを先に'}</option>
+              </select>
+            </div>
           </div>
-          <div class="cv-control-row cv-control-reset-row">
+          <div class="cv-control-row cv-control-reset-row" id="avResetRow" hidden>
             <button type="button" class="cv-control-reset-btn" data-act="reset">
               <svg class="inline-icon" width="16" height="16"><use href="#i-close"/></svg> <span>${en ? 'Clear All Filters' : 'フィルターを全てクリア'}</span>
             </button>
@@ -268,6 +285,10 @@ function renderShell() {
         </div>
         <div class="cv-item-grid" id="avList"></div>
         <button type="button" class="av-more-btn" id="avMoreBtn" data-act="more" style="display:none;"></button>
+        <!-- 下へ進んで絞り込み欄が見えなくなったら出す。押すと絞り込み欄へ戻って検索欄にカーソルを置く -->
+        <button type="button" class="av-jump-btn" id="avJumpBtn" data-act="jump-search" hidden aria-label="${en ? 'Back to search and filters' : '検索・絞り込みへ戻る'}">
+          <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>${en ? 'Filters' : '絞り込みへ'}</span>
+        </button>
       </div>
     </div>`;
 }
@@ -331,6 +352,25 @@ function wireControls() {
     }, { rootMargin: '600px 0px' });
     moreObserver.observe(moreBtn);
   }
+
+  // 絞り込み欄より下へ進んだら「絞り込みへ」ボタンを出す（1,200件を見ていく途中で条件を変えたい時に、先頭まで戻らなくていいように）
+  const panel = q('#avControlPanel');
+  const jumpBtn = q('#avJumpBtn');
+  if (panel && jumpBtn && typeof IntersectionObserver !== 'undefined') {
+    jumpObserver = new IntersectionObserver(entries => {
+      const en = entries[entries.length - 1];
+      jumpBtn.hidden = en.isIntersecting || en.boundingClientRect.top > 0;
+    });
+    jumpObserver.observe(panel);
+  }
+}
+
+function jumpToFilters() {
+  const panel = q('#avControlPanel');
+  if (!panel) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const top = panel.getBoundingClientRect().top + window.scrollY - 12;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
 }
 
 function onClick(e) {
@@ -356,6 +396,10 @@ function onClick(e) {
   else if (act === 'bulk') bulkOwnFiltered();
   else if (act === 'reset') resetFilterPanel('#avControlPanel', renderAll);
   else if (act === 'toggle-advanced') toggleAdvanced();
+  else if (act === 'set-cat' || act === 'set-owned') {
+    const sel = q(act === 'set-cat' ? '#avCat' : '#avOwned');
+    if (sel && sel.value !== actEl.dataset.v) { sel.value = actEl.dataset.v; renderAll(); }
+  } else if (act === 'jump-search') jumpToFilters();
 }
 
 // チップ（使っている条件）・0件の時の提案の「外す」ボタン
@@ -378,20 +422,20 @@ function optText(id) {
   return el && el.selectedOptions[0] ? el.selectedOptions[0].textContent.replace(/（\d+）$|\s\(\d+\)$/, '').trim() : '';
 }
 
-// 使っている条件 [{ key, label }]。advOnly=true なら畳んだ「詳細な絞り込み」の中のものだけ（チップ用）
+// 使っている条件 [{ key, label }]。advOnly=true なら畳んだ「詳しい絞り込み・並び替え」の中のものだけ（チップ用）
 function activeAvConds(f, advOnly) {
   const en = CURRENT_LANG === 'en';
   const out = [];
   if (!advOnly) {
     if (f.raw) out.push({ key: 'avName', label: en ? `Search "${f.raw}"` : `検索「${f.raw}」` });
-    if (f.fEvents.size) {
-      const span = q('#avEvent')?._evm?.box.querySelector('.evm-btn span');
-      out.push({ key: 'avEvent', label: span ? span.textContent : (en ? 'Seasons' : '季節・イベント') });
-    }
     if (f.fCat !== 'all') out.push({ key: 'avCat', label: optText('avCat') });
     if (f.fOwned !== 'all') out.push({ key: 'avOwned', label: optText('avOwned') });
-    if (f.fFav !== 'all') out.push({ key: 'avFav', label: optText('avFav') });
   }
+  if (f.fEvents.size) {
+    const span = q('#avEvent')?._evm?.box.querySelector('.evm-btn span');
+    out.push({ key: 'avEvent', label: span ? span.textContent : (en ? 'Seasons' : '季節・イベント') });
+  }
+  if (f.fFav !== 'all') out.push({ key: 'avFav', label: en ? 'Favorites' : 'お気に入り' });
   if (f.fCost !== 'all') out.push({ key: 'avCostType', label: optText('avCostType') });
   if (f.fReprint !== 'all') out.push({ key: 'avReprint', label: optText('avReprint') });
   if (f.fDye !== 'all') out.push({ key: 'avDye', label: optText('avDye') });
@@ -399,39 +443,53 @@ function activeAvConds(f, advOnly) {
   return out;
 }
 
-// 畳んだ「詳細な絞り込み・並び替え」に効いている条件の数をボタンに、中身を閉じている間はチップで出す。
-// あわせて所持状態の選択肢に件数を、検索欄の下にキーワードのヒントを出す
+// 絞り込みの見た目を今の値に合わせる: カテゴリのボタン列と所持状態の切替（どちらも押す前に件数が分かるように、
+// ほかの条件はそのままで数える）、畳んだ欄に効いている条件の数とチップ、キーワードのヒント、クリアボタン
 function syncAdvBadge(f = readAvState()) {
   const adv = activeAvConds(f, true);
   const badge = q('#avAdvBadge');
   if (badge) { badge.hidden = adv.length === 0; badge.textContent = String(adv.length); }
   const chips = q('#avChips');
   if (chips) {
-    const show = adv.length > 0 && q('#avAdvRow').style.display === 'none';
+    const show = adv.length > 0 && q('#avAdvRow').hidden;
     chips.hidden = !show;
     chips.innerHTML = show ? chipsHtml(adv) : '';
   }
   const hint = q('#avKwHint');
   if (hint) { const txt = keywordSummary(f.query); hint.hidden = !txt; hint.textContent = txt; }
-  // 所持状態の選択肢に件数（ほかの条件はそのまま）
-  const ownedSel = q('#avOwned');
-  if (ownedSel) {
-    const base = allItemsCache.filter(item => passesAv(item, f, 'avOwned'));
-    const ownedN = base.filter(item => st(item.catKey).owned[item.id]).length;
-    const n = { all: base.length, owned: ownedN, notOwned: base.length - ownedN };
-    [...ownedSel.options].forEach(o => {
-      if (!o.dataset.base) o.dataset.base = o.textContent;
-      o.textContent = CURRENT_LANG === 'en' ? `${o.dataset.base} (${n[o.value]})` : `${o.dataset.base}（${n[o.value]}）`;
-    });
-  }
+
+  // 所持状態ごとの件数
+  const base = allItemsCache.filter(item => passesAv(item, f, 'avOwned'));
+  const ownedN = base.filter(item => st(item.catKey).owned[item.id]).length;
+  const n = { all: base.length, owned: ownedN, notOwned: base.length - ownedN };
+  containerEl.querySelectorAll('[data-act="set-owned"]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === f.fOwned)));
+  containerEl.querySelectorAll('[data-seg-n]').forEach(el => { el.textContent = String(n[el.dataset.segN] ?? ''); });
+
+  // カテゴリごとの件数（0件のカテゴリは薄く）
+  const byCat = { all: 0 };
+  allItemsCache.forEach(item => {
+    if (!passesAv(item, f, 'avCat')) return;
+    byCat.all++;
+    byCat[item.catKey] = (byCat[item.catKey] || 0) + 1;
+  });
+  containerEl.querySelectorAll('[data-act="set-cat"]').forEach(b => {
+    const on = b.dataset.v === f.fCat;
+    b.setAttribute('aria-pressed', String(on));
+    const c = byCat[b.dataset.v] || 0;
+    b.classList.toggle('is-zero', c === 0 && !on);
+    const nEl = b.querySelector('[data-cat-n]');
+    if (nEl) nEl.textContent = String(c);
+  });
+
+  const resetRow = q('#avResetRow');
+  if (resetRow) resetRow.hidden = !(f.raw || f.fCat !== 'all' || f.fOwned !== 'all' || adv.length > 0);
 }
 
 function toggleAdvanced() {
   const row = q('#avAdvRow');
-  const open = row.style.display === 'none';
-  row.style.display = open ? '' : 'none';
+  const open = row.hidden;
+  row.hidden = !open;
   q('#avAdvToggle').setAttribute('aria-expanded', String(open));
-  q('#avAdvChevron').classList.toggle('open', open);
   syncAdvBadge(); // 閉じたらチップを出し、開いたら隠す
 }
 
@@ -471,6 +529,7 @@ function passesAv(item, f, skip = '') {
   const isOwned = !!s.owned[item.id];
   if (skip !== 'avName' && !f.query.empty && !matchQuery(f.query, item, {
     owned: isOwned, fav: !!s.fav[item.id], get wish() { return isWishItem(item.catKey, item.id); }, eventLabel: trEvent(item.event),
+    extra: catSearchText(item.catKey), // カテゴリ名でも探せるように（「ケープ」「Cape」）
   })) return false;
   if (skip !== 'avEvent' && f.fEvents.size && !f.fEvents.has(item.event)) return false;
   if (skip !== 'avCat' && f.fCat !== 'all' && item.catKey !== f.fCat) return false;
@@ -818,18 +877,43 @@ function injectStyles() {
   const style = document.createElement('style');
   style.id = STYLE_ID;
   style.textContent = `
-.item-view .av-adv-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%;
-  background: var(--bg); border: none; border-radius: var(--r-sm); padding: 10px;
-  font-size: 13px; font-weight: 700; color: var(--blue); cursor: pointer; font-family: inherit;
+/* カテゴリのボタン列（スマホは横にすべらせる。幅に余裕があれば折り返す） */
+.item-view .av-cat-chips {
+  display: flex; gap: 6px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
 }
-.item-view .av-adv-badge {
-  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--blue); color: #fff;
-  font-size: 11.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+.item-view .av-cat-chips::-webkit-scrollbar { display: none; }
+@media (min-width: 720px) { .item-view .av-cat-chips { flex-wrap: wrap; overflow-x: visible; margin: 0; padding: 0; } }
+.item-view .av-cat-chip {
+  flex-shrink: 0; display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px;
+  border: 0; border-radius: 999px; background: var(--bg); color: var(--text-2); cursor: pointer; font-family: inherit;
+  font-size: 13px; font-weight: 600; letter-spacing: 0.02em; white-space: nowrap; transition: background 0.15s, color 0.15s;
 }
-.item-view .av-adv-badge[hidden] { display: none; }
-.item-view .av-adv-chevron { transition: transform 0.15s ease; }
-.item-view .av-adv-chevron.open { transform: rotate(90deg); }
+.item-view .av-cat-chip[aria-pressed="true"] { background: var(--blue); color: #fff; }
+.item-view .av-cat-chip.is-zero { opacity: 0.45; }
+.item-view .av-cat-chip:active { transform: scale(0.96); }
+
+/* 下へ進んだ時の「絞り込みへ」ボタン（ドックの上・右下） */
+.item-view .av-jump-btn {
+  position: fixed; right: 14px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 900;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--sep); border-radius: 999px; background: var(--card); color: var(--blue);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.18); font-family: inherit; font-size: 13.5px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer;
+  animation: avJumpIn 0.2s ease;
+}
+.item-view .av-jump-btn[hidden] { display: none; }
+.item-view .av-jump-btn .inline-icon { stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
+.item-view .av-jump-btn:active { transform: scale(0.95); }
+@keyframes avJumpIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (min-width: 1280px) { html.side-dash-on .item-view .av-jump-btn { right: calc(var(--side-right-w) + 14px); } }
+@media (prefers-reduced-motion: reduce) {
+  .item-view .av-cat-chip:active, .item-view .av-jump-btn:active { transform: none; }
+  .item-view .av-jump-btn { animation: none; }
+}
+@media (prefers-contrast: more) {
+  .item-view .av-cat-chip { outline: 1px solid var(--text-2); }
+  .item-view .av-cat-chip.is-zero { opacity: 0.7; }
+}
 
 .item-view .av-bulk-btn { margin-top: 12px; margin-bottom: 0; }
 

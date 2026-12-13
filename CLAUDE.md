@@ -274,6 +274,9 @@ const landingPoint = currentY + project(v);
   検索欄は`parseQuery()`→`matchQuery(parsed, item, { owned, fav, wish, eventLabel })`で読む（名前・英語名・よみがな・季節/日々・色・タイプを探す。スペース区切りはAND、先頭の`-`は除外）。
   「未所持」「染色」「課金」などのキーワードは`KEYWORDS`（完全一致の語だけ。部分一致にすると「課金」が「無課金」にも当たる）。`wish`は`isWishItem`がlocalStorageを読むのでgetterで渡す。
   畳んだ欄の条件のチップは`chipsHtml()`、0件の時の提案は`emptyHelpHtml()`（各画面の`passesFilter`/`passesAv`に「この条件だけ見ない」`skip`を渡して件数を出す）。保存データには何も足していない。
+- **全アイテム一覧の絞り込み**（`features/item/all-items-view.js`、`#/item/all`、2026-12-13〜）: 常に出すのは検索欄・カテゴリのボタン列（件数つき）・所持状態の切替だけで、
+  ほかは「詳しい絞り込み・並び替え」に畳む（カテゴリ画面と同じ形）。カテゴリと所持状態の値は隠した`#avCat`・`#avOwned`に入れ、リセット・チップ・0件の提案と同じ経路で読む。
+  検索はカテゴリ名も対象（`matchQuery`の`ctx.extra`）。下へ進むと右下に「絞り込みへ」（`#avJumpBtn`、右パネルの時は内側へ寄せる）。
 - **アイテムの詳細シート**（`features/item/item-detail-sheet.js`）: カテゴリ一覧・全アイテムでアイテム名を押すと開く。ほしいもの計画への追加は既存の`wish_<cat>`に書くだけ。
 - **累計消費コスト・実額**（旧アイテム別コスト。`features/item/cost-view.js`、`#/item/cost`）: サマリー（残り＝塗りの面／かかった＝淡い面）→stickyなフィルターバー→季節ごとの一覧→課金の記録→「この集計について」の順。
   一覧の行は名前と価格だけで、入手経緯の切替などは行を押すと開く詳細（開いた行だけ中身を描く。`openItems`）。集計は`computeOwnedBreakdown()`／`computeRemainBreakdown()`が

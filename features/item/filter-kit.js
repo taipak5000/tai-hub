@@ -5,7 +5,8 @@
    他のゲームのデータベースを参考にした工夫をまとめている。
    ・検索語の「キーワード」: Hearthstone のコレクションの「missing」や Destiny Item Manager の「is:」のように、
      検索欄に「未所持」「染色」「課金」などを打つと条件として効く。前に「-」を付けると除く（例「-課金」）。
-     スペースで区切った語はすべて満たすもの（AND）。キーワードでない語は名前・よみがな・季節/日々・色・タイプから探す。
+     スペースで区切った語はすべて満たすもの（AND）。キーワードでない語は名前・よみがな・季節/日々・色・タイプから探す
+     （全アイテム一覧ではカテゴリ名も。2026-12-13）。
    ・使っている条件のチップ: 畳んだ欄に入っている条件を、欄を閉じたままチップで見せて×で1つずつ外せる。
    ・0件の時の提案: 条件を1つ外すと何件になるかを出し、押すとその条件だけ外す。
    保存データ・ページのアドレスには何も足していない（画面の上だけの仕組み）。
@@ -62,11 +63,11 @@ export function parseQuery(raw) {
 
 // アイテムごとの検索対象の文字（名前・英語名・よみがな・季節/日々・色・タイプ）。一度作ったら使い回す
 const hayCache = new WeakMap();
-function haystack(item, eventLabel) {
+function haystack(item, eventLabel, extra) {
   let h = hayCache.get(item);
   if (h === undefined) {
     h = normalizeSearchText([
-      item.name, item.nameEn, ITEM_YOMI[item.id], item.event, eventLabel, item.color, item.type,
+      item.name, item.nameEn, ITEM_YOMI[item.id], item.event, eventLabel, item.color, item.type, extra,
     ].filter(Boolean).join(' '));
     hayCache.set(item, h);
   }
@@ -75,7 +76,8 @@ function haystack(item, eventLabel) {
 
 /**
  * item が検索欄の条件に当てはまるか。
- * ctx: { owned, fav, wish, eventLabel }（eventLabel は英語表示の季節名など、画面に出している季節名）
+ * ctx: { owned, fav, wish, eventLabel, extra }（eventLabel は英語表示の季節名など、画面に出している季節名。
+ *   extra はその画面だけで探せるようにする文字。全アイテム一覧はカテゴリ名を渡す＝「ケープ」でケープ全部が出る）
  */
 export function matchQuery(parsed, item, ctx = {}) {
   if (!parsed || parsed.empty) return true;
@@ -83,7 +85,7 @@ export function matchQuery(parsed, item, ctx = {}) {
     if (!!kw.test(item, ctx) === neg) return false;
   }
   if (parsed.terms.length) {
-    const h = haystack(item, ctx.eventLabel);
+    const h = haystack(item, ctx.eventLabel, ctx.extra);
     for (const { text, neg } of parsed.terms) {
       if (h.includes(text) === neg) return false;
     }
