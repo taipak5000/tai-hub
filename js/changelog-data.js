@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.13.5',
-    title: { ja: 'サイト全体を見やすく：重なっていた表示の整理・薄い文字・読み込み中の表示、ノマキャン計算機プロに道順の見積り・出発時刻・道順マップ、全アイテム一覧の検索', en: 'Easier to read across the site: less repetition, darker gray text, better loading; route estimates, departure times and a route map in Candle Calculator Pro; easier search in All Items' },
+    version: '2026.12.13.6',
+    title: { ja: 'サイト全体を見やすく：重なっていた表示の整理・薄い文字・読み込み中の表示、ノマキャン計算機プロに道順の見積り・出発時刻・道順マップ、全アイテム一覧の検索、ほしいもの計画の期限に再訪・イベント', en: 'Easier to read across the site: less repetition, darker gray text, better loading; route estimates, departure times and a route map in Candle Calculator Pro; easier search in All Items; event deadlines in Wishlist Plan' },
     date: '2026-12-13',
     items: [
+      { type: 'new', ja: 'ほしいもの計画の期限に「再訪」「日々イベント」「来訪団」を足しました。押すだけで、その精霊やイベントの最後にキャンドルを稼げる日が期限になります。期限はゲームの日付で数え、再訪は月曜日の更新で帰るので日曜日が期限です。日数は今日を含めて数えます。', en: 'Wishlist Plan can now set the deadline to the end of a Traveling Spirit, a Days event or a Spirit Troupe with one tap. Deadlines use game days and mark the last day you can earn candles (Sunday for Traveling Spirits, who leave at Monday\'s reset), counting today.', route: 'wish-plan' },
       { type: 'new', ja: 'ノマキャン計算機プロに「道順の見積りと比較」を足しました。選んだ場所を回るおおよその時間と1時間あたりの本数、次の1本までにいちばん短く足せる場所、目標の本数をいちばん短い時間で取れる組み合わせを出します。保存したルートは効率の順に並べて比べられ、タイマーの記録があれば速い時と遅い時の幅も出します。', en: 'Candle Calculator Pro has a new Route Estimate & Compare card: rough time and candles per hour for your selection, the quickest place to add for the next candle, the fastest combination for your goal, and saved routes ranked by efficiency (with your fastest and slowest timer runs).', route: 'tai-nomacan-pro' },
       { type: 'improve', ja: 'ノマキャン計算機プロの「高効率エリアを自動選択」を、目標の本数にいちばん短い時間で届く組み合わせを選ぶ計算に変えました。既定のデータで20本なら、これまでより12分ほど短い組み合わせになります。エリアをまたぐ移動（既定は1回2秒）も数え、選んだ後は効率の内訳もすぐ更新されます。', en: 'Auto-Select in Candle Calculator Pro now picks the combination that reaches your goal in the least time (about 12 minutes shorter for 20 candles with the default data). It counts travel between realms (2s each by default), and the efficiency breakdown updates right away.', route: 'tai-nomacan-pro' },
       { type: 'new', ja: 'ノマキャン計算機プロで、スポットごとに寄り道にかかる秒数を入れられるようにしました。見積りの時間に足し、いちばん短い組み合わせでは割に合わない寄り道を外した形も比べます。', en: 'Candle Calculator Pro lets you enter the detour seconds for each spot. They are added to the estimate, and the fastest combination also tries skipping detours that are not worth it.', route: 'tai-nomacan-pro' },
