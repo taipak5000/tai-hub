@@ -12,10 +12,12 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.13.2',
-    title: { ja: 'サイト全体を見やすく：重なっていた表示の整理・薄い文字・読み込み中の表示', en: 'Easier to read across the site: less repetition, darker gray text, better loading' },
+    version: '2026.12.13.3',
+    title: { ja: 'サイト全体を見やすく：重なっていた表示の整理・薄い文字・読み込み中の表示、ノマキャン計算機プロに道順の見積りと比較', en: 'Easier to read across the site: less repetition, darker gray text, better loading; route estimates in Candle Calculator Pro' },
     date: '2026-12-13',
     items: [
+      { type: 'new', ja: 'ノマキャン計算機プロに「道順の見積りと比較」を足しました。選んだ場所を回るおおよその時間と1時間あたりの本数、次の1本までにいちばん短く足せる場所、目標の本数をいちばん短い時間で取れる組み合わせを出します。保存したルートは効率の順に並べて比べられ、タイマーの記録があれば速い時と遅い時の幅も出します。', en: 'Candle Calculator Pro has a new Route Estimate & Compare card: rough time and candles per hour for your selection, the quickest place to add for the next candle, the fastest combination for your goal, and saved routes ranked by efficiency (with your fastest and slowest timer runs).', route: 'tai-nomacan-pro' },
+      { type: 'improve', ja: 'ノマキャン計算機プロの「高効率エリアを自動選択」を、目標の本数にいちばん短い時間で届く組み合わせを選ぶ計算に変えました。既定のデータで20本なら、これまでより12分ほど短い組み合わせになります。エリアをまたぐ移動（既定は1回2秒）も数え、選んだ後は効率の内訳もすぐ更新されます。', en: 'Auto-Select in Candle Calculator Pro now picks the combination that reaches your goal in the least time (about 12 minutes shorter for 20 candles with the default data). It counts travel between realms (2s each by default), and the efficiency breakdown updates right away.', route: 'tai-nomacan-pro' },
       { type: 'improve', ja: 'アイテム所持管理のトップを整理しました。達成率のカードから重なっていた見出しを外し、10%未満は小数1桁まで出します（1つ持っていても0%と出ていました）。「達成率をシェア」と「お気に入りをシェア」は「シェア」の1つにまとめ、「はじめての方へ」の説明は今の機能に合わせて短くしました。', en: 'Tidied the Item Collection Tracker top page. The completion card drops its repeated labels and shows one decimal below 10% (owning one item used to show 0%). The two share sections are now one, and the first-time guide is shorter and up to date.', route: 'item' },
       { type: 'improve', ja: 'カテゴリ画面の上のカードは所持数を、一覧の見出しは件数だけを出すようにしました。カテゴリ名や所持数が二重に並んでいました。', en: 'On category pages, the top card now shows just the owned count and the list header just the number of items, instead of repeating the category name and counts.', route: 'item', sub: 'cape' },
       { type: 'improve', ja: '説明などに使っている薄い灰色の文字を少し濃くし、明るい背景でも読みやすくしました。', en: 'Gray secondary text is a little darker so it is easier to read on light backgrounds.' },
