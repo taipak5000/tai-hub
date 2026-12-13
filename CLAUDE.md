@@ -290,6 +290,10 @@ const landingPoint = currentY + project(v);
 - **ノマキャン計算機プロの「道順の見積りと比較」**（`nomacan-pro-plan.js`＝計算だけ、`nomacan-pro-plan-view.js`＝カード）: 時間＝選んだサブエリアの時間＋エリアをまたぐ移動（1回あたりの秒×回数。既定2秒＝利用者の実感「かかっても2秒」）。
   「いちばん短い組み合わせ」と「高効率エリアを自動選択」（`optimizeSelection()`、2026-12-13〜。届かない時だけ旧`S.optimize`の貪欲法）は動的計画法（メインエリアごとにパレート点を出してから全体で組む）。テンプレートのエリアと所要時間0の場所は使わない。
   パンとウミガメは上限を分け合うので片方だけ（`SHARED_CAP_SETS`）。設定は`skyNomacanProPlan_v1`（プロフィールごと）。
+  2026-12-13〜: スポットの`time`は「寄り道の秒数」（サブエリアの時間に足す。0なら従来どおり）。最短の組み合わせでは寄り道のあるスポットを外した形も候補にする（`subVariants()`）。
+  出発時刻（`planOrder()`ほか）はウニ:05・パン:35・ウミガメ:50（太平洋時間の偶数時、窓10分）を始まる時刻ちょうどに着く前提で並べ、表示は日本時間。
+  マイルートの区間ベスト・自己ベストは各ルートの`bestSegments`（`{spotId:{prev,sec}}`）と`pb`に持つ（`S.updateRouteBests()`、タイマー停止時に更新）。
+  「道順マップ」（`nomacan-pro-map-view.js`）はホームを真ん中にした略図で、実際の位置ではない。20本ルートの型のサブエリアは名前の先頭のエリアの丸に載せる。
 - **ほしいもの計画→ノマキャン計算機プロ**（`features/shared/wish-handoff.js`、`taiHubWishHandoff_v1`）: 先頭の「キャンドルが足りない」行のボタンで
   `{ kind:'wish-goal', targetTotal, needCandle, itemName, at }`を書いて移る。Proはマウント時に読んで消し、キャンドル管理の先頭に到達予定日を出す（表示だけ・10分で無効）。
   `taiHubCalcHandoff_v1`（calc-handoff.js）とは混ぜない（あちらの受け手は知らない kind を消す）。
