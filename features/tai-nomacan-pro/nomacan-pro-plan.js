@@ -426,6 +426,7 @@ export const TIMED_SLOTS = [
   { sub: 'ウミガメの軌跡（パンと上限共有）', minute: 50 },
 ];
 const timedSlotOf = (sub) => TIMED_SLOTS.find((x) => sub && x.sub === sub.name) || null;
+export const timedSlotOfSub = timedSlotOf;
 // ms 以降で最初に始まる回の開始時刻（ms）
 export function nextTimedStart(minute, ms) {
   const p = ptParts(ms);

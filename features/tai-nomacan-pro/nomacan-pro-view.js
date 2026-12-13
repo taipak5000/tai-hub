@@ -36,6 +36,7 @@ import { initRoutes, renderRoutes, teardownRoutes, seedTemplateRoute } from './n
 import * as Top from './nomacan-pro-top.js';
 import * as Extras from './nomacan-pro-extras.js';
 import * as Plan from './nomacan-pro-plan-view.js';
+import * as MapView from './nomacan-pro-map-view.js';
 
 const STYLE_LINK_ID = 'nomacan-pro-view-styles';
 const ICON_SPRITE_ID = 'nomacan-pro-icon-sprite';
@@ -148,7 +149,7 @@ export function mount(container) {
   initRoutes(container, {
     getAreas: () => areas,
     getMyRoutes: () => myRoutes,
-    onChanged: (skipTopRerender) => { persist(true); if (!skipTopRerender) recomputeAndRenderTop(); else Plan.renderPlan(); },
+    onChanged: (skipTopRerender) => { persist(true); if (!skipTopRerender) recomputeAndRenderTop(); else Plan.renderPlan(); MapView.renderMap(); },
     displayName: displayAreaName,
     showToast,
     onAreaTimesChanged: () => { persist(true); renderAreaList(); recomputeAndRenderTop(); Extras.refreshStopwatchOptions(); },
@@ -175,6 +176,7 @@ export function mount(container) {
   Top.mountTop(document.getElementById('nmpRefineBody'), document.getElementById('nmpCandleBody'), topContext);
   Extras.mountExtras(document.getElementById('nmpTimedBody'), document.getElementById('nmpEffBody'), document.getElementById('nmpSwBody'), extrasContext);
   Plan.mountPlan(document.getElementById('nmpPlanBody'), planContext);
+  MapView.mountMap(document.getElementById('nmpMapBody'), mapContext);
 }
 
 // 「道順の見積りと比較」カード(nomacan-pro-plan-view.js)とのやり取り
@@ -182,6 +184,13 @@ const planContext = {
   get: () => ({ areas, myRoutes, carryOverPercent, carryOverGap, dailyBonusArea, dailyShard, targetCandles: targetCandlesForOptimization }),
   onSelectionChanged: () => { persist(true); renderAreaList(); recomputeAndRenderTop(); },
   showToast: (msg, type, action) => showToast(msg, type, action),
+};
+
+// 「道順マップ」カード(nomacan-pro-map-view.js)とのやり取り
+const mapContext = {
+  get: () => ({ areas, myRoutes, carryOverPercent, carryOverGap, dailyBonusArea, dailyShard }),
+  onSelectionChanged: () => { persist(true); renderAreaList(); recomputeAndRenderTop(); },
+  areaVisual: (area) => areaVisual(area),
 };
 
 // 追加カード（時間が決まっているイベント・効率の内訳・実測ストップウォッチ。nomacan-pro-extras.js）とのやり取り
@@ -217,6 +226,7 @@ export function unmount() {
   Top.unmountTop();
   Extras.unmountExtras();
   Plan.unmountPlan();
+  MapView.unmountMap();
   if (onCurrencyStorageListener) { window.removeEventListener('storage', onCurrencyStorageListener); onCurrencyStorageListener = null; }
   if (onVisibilityCommit) { document.removeEventListener('visibilitychange', onVisibilityCommit); onVisibilityCommit = null; }
   teardownRoutes();
@@ -251,7 +261,7 @@ function persist(skip) {
 // 👁️ 表示するカードのチェックボックスをトグルした直後、シェル全体を作り直さずに
 // 対象セクションのdisplayだけ切り替える（他セクションの入力中の値やスクロール位置を保持するため）
 function applyVisibleSections() {
-  const map = { candleManage: 'nmpSectionCandleManage', optimization: 'nmpSectionOptimization', myRoutes: 'nmpSectionMyRoutes', timed: 'nmpSectionTimed', efficiency: 'nmpSectionEfficiency', stopwatch: 'nmpSectionStopwatch', plan: 'nmpSectionPlan' };
+  const map = { candleManage: 'nmpSectionCandleManage', optimization: 'nmpSectionOptimization', myRoutes: 'nmpSectionMyRoutes', timed: 'nmpSectionTimed', efficiency: 'nmpSectionEfficiency', stopwatch: 'nmpSectionStopwatch', plan: 'nmpSectionPlan', map: 'nmpSectionMap' };
   Object.keys(map).forEach((key) => {
     const el = document.getElementById(map[key]);
     if (el) el.style.display = visibleSections[key] ? '' : 'none';
@@ -395,7 +405,7 @@ function doOptimize() {
   Top.runOptimize(targetCandlesForOptimization);
   persist(true);
   Extras.renderEfficiency();
-  Plan.renderPlan();
+  Plan.renderPlan(); MapView.renderMap();
   const changed = S.countSelectionDiff(before, S.captureSelections(areas));
   optimizeUndo = null;
   if (changed === 0) { showToast(t('optimize.noChangeToast'), 'success'); return; }
@@ -509,6 +519,7 @@ function renderShell() {
           <label class="nmp-visibility-opt"><input type="checkbox" ${visibleSections.efficiency ? 'checked' : ''} onchange="__nmpVisibleSectionToggle('efficiency', this.checked)"> ${escHtml(t('settings.efficiency'))}</label>
           <label class="nmp-visibility-opt"><input type="checkbox" ${visibleSections.stopwatch ? 'checked' : ''} onchange="__nmpVisibleSectionToggle('stopwatch', this.checked)"> ${escHtml(t('settings.stopwatch'))}</label>
           <label class="nmp-visibility-opt"><input type="checkbox" ${visibleSections.plan ? 'checked' : ''} onchange="__nmpVisibleSectionToggle('plan', this.checked)"> ${escHtml(t('settings.plan'))}</label>
+          <label class="nmp-visibility-opt"><input type="checkbox" ${visibleSections.map ? 'checked' : ''} onchange="__nmpVisibleSectionToggle('map', this.checked)"> ${escHtml(t('settings.map'))}</label>
           <div class="nmp-mult-row">
             <label class="nmp-mult-label" for="nmpTimeMult">${escHtml(t('settings.timeMultLabel'))}</label>
             <select id="nmpTimeMult" onchange="__nmpTimeMultChange(this.value)">${timeMultOptionsHtml()}</select>
@@ -529,6 +540,10 @@ function renderShell() {
           <section class="nmp-card" id="nmpSectionPlan" style="${visibleSections.plan ? '' : 'display:none;'}">
             <div class="nmp-card-header">${escHtml(t('settings.plan'))}</div>
             <div id="nmpPlanBody"></div>
+          </section>
+          <section class="nmp-card" id="nmpSectionMap" style="${visibleSections.map ? '' : 'display:none;'}">
+            <div class="nmp-card-header">${escHtml(t('settings.map'))}</div>
+            <div id="nmpMapBody"></div>
           </section>
           <section class="nmp-card" id="nmpSectionTimed" style="${visibleSections.timed ? '' : 'display:none;'}">
             <div class="nmp-card-header">${escHtml(t('extras.timedHeader'))}</div>
@@ -572,7 +587,7 @@ function recomputeAndRenderTop() {
   Top.syncInputs();
   Top.update();
   Extras.renderEfficiency();
-  Plan.renderPlan();
+  Plan.renderPlan(); MapView.renderMap();
 }
 
 /* ================================================================

@@ -675,7 +675,7 @@ export function predictUpcomingBlackShard(count) {
 /* ================================================================
    👁️ 表示するカード（ダッシュボードの各セクションの表示/非表示設定）
    ================================================================ */
-export const DEFAULT_VISIBLE_SECTIONS = { candleManage: true, optimization: true, myRoutes: true, timed: true, efficiency: true, stopwatch: true, plan: true };
+export const DEFAULT_VISIBLE_SECTIONS = { candleManage: true, optimization: true, myRoutes: true, timed: true, efficiency: true, stopwatch: true, plan: true, map: true };
 
 /* ================================================================
    💾 本体の保存/読込

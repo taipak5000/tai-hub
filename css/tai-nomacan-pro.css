@@ -448,3 +448,33 @@
 .nomacan-pro-view .nmp-pl-order li > span:last-child { flex: 1; min-width: 0; }
 .nomacan-pro-view .nmp-pl-order small { display: block; color: var(--npb-text-2); font-size: 11.5px; }
 .nomacan-pro-view .nmp-pl-order li.is-timed > span:first-child { color: var(--npb-text); font-weight: 700; }
+
+/* 道順マップ（nomacan-pro-map-view.js）。ホームを真ん中にした略図 */
+.nomacan-pro-view .nmp-map-sum { margin: 2px 0 4px; font-size: 14px; font-weight: 600; }
+.nomacan-pro-view .nmp-map-path { margin: 0 0 8px; font-size: 12.5px; line-height: 1.7; color: var(--npb-text-2); display: flex; flex-wrap: wrap; gap: 2px 6px; }
+.nomacan-pro-view .nmp-map-arrow { color: var(--npb-text-2); }
+.nomacan-pro-view .nmp-map-board { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1 / 1; margin: 4px auto 6px; }
+.nomacan-pro-view .nmp-map-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.nomacan-pro-view .nmp-map-lines line { stroke: var(--npb-border); stroke-width: 0.6; stroke-dasharray: 1.5 1.5; }
+.nomacan-pro-view .nmp-map-lines line.is-on { stroke: var(--npb-blue); stroke-width: 1.1; stroke-dasharray: none; }
+.nomacan-pro-view .nmp-map-node { position: absolute; transform: translate(-50%, -50%); width: 76px; min-height: 52px; padding: 5px 3px 4px; border: 1px solid var(--npb-border); border-radius: 14px; background: var(--npb-card); color: var(--npb-text); display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; cursor: pointer; opacity: 0.6; }
+.nomacan-pro-view .nmp-map-node.is-on { opacity: 1; border-color: var(--npb-blue); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.nomacan-pro-view .nmp-map-node.is-open { outline: 2px solid var(--npb-blue); outline-offset: 1px; opacity: 1; }
+.nomacan-pro-view .nmp-map-node.is-hub { width: 84px; opacity: 1; }
+.nomacan-pro-view .nmp-map-node.is-start { cursor: default; justify-content: center; }
+.nomacan-pro-view .nmp-map-board.is-dense .nmp-map-node:not(.is-hub) { width: 64px; }
+.nomacan-pro-view .nmp-map-node .nmp-area-icon-badge { width: 22px; height: 22px; }
+.nomacan-pro-view .nmp-map-name { font-size: 11px; line-height: 1.25; text-align: center; word-break: break-all; }
+.nomacan-pro-view .nmp-map-meta { font-size: 10px; color: var(--npb-text-2); }
+.nomacan-pro-view .nmp-map-badge { position: absolute; top: -8px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 10px; background: var(--npb-blue); color: #fff; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; }
+.nomacan-pro-view .nmp-map-timed { position: absolute; top: -8px; left: -6px; font-size: 13px; }
+.nomacan-pro-view .nmp-map-detail { margin-top: 6px; padding: 10px; border: 1px solid var(--npb-border); border-radius: 12px; }
+.nomacan-pro-view .nmp-map-detail-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; margin-bottom: 8px; }
+.nomacan-pro-view .nmp-map-close { border: none; background: none; color: var(--npb-text-2); font-size: 20px; line-height: 1; padding: 2px 6px; cursor: pointer; }
+.nomacan-pro-view .nmp-map-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.nomacan-pro-view .nmp-map-chip { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--npb-border); border-radius: 10px; background: var(--npb-card); color: var(--npb-text); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+.nomacan-pro-view .nmp-map-chip.is-static { cursor: default; }
+.nomacan-pro-view .nmp-map-chip:not(.is-on) { color: var(--npb-text-2); }
+.nomacan-pro-view .nmp-map-chip.is-on { border-color: var(--npb-blue); background: rgba(0,122,255,0.08); }
+.nomacan-pro-view .nmp-map-chip-text small { display: block; font-size: 11px; color: var(--npb-text-2); }
+.nomacan-pro-view .nmp-map-chip-num { flex-shrink: 0; min-width: 20px; height: 20px; border-radius: 10px; background: var(--npb-blue); color: #fff; font-size: 11px; font-weight: 700; line-height: 20px; text-align: center; }
