@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.16',
+    title: { ja: '次の旅の精霊は引っ込み思案な読書家', en: 'Next Traveling Spirit: Timid Bookworm' },
+    date: '2026-12-16',
+    items: [
+      { type: 'improve', ja: '次の旅の精霊（日本時間 12/17 17:00〜12/21 16:59）が「引っ込み思案な読書家」に確定したので、「最有力候補」から確定の予定に変えました。再訪精霊データベースの「進行中・次回の特別来訪」に出し、アイテム所持管理・精霊ツリー管理・ほしいもの計画・お知らせ・ダッシュボード・「待っている」の知らせも、この精霊とアイテム（ヘアスタイル・ケープ）に合わせています。', en: 'The next Traveling Spirit (Dec 17–21, JST) is confirmed as the Timid Bookworm, so it is no longer marked as a prediction. It appears under "Ongoing & upcoming special visits" in the Returning Spirits Database, and the Item Collection Tracker, Spirit Tree Catalog, Wish Plan, notices, the dashboard and "Waiting" alerts now use this spirit and its items (hair and cape).', route: 'tai-revisit' },
+    ],
+  },
+  {
     version: '2026.12.13.6',
     title: { ja: 'サイト全体を見やすく：重なっていた表示の整理・薄い文字・読み込み中の表示、ノマキャン計算機プロに道順の見積り・出発時刻・道順マップ、全アイテム一覧の検索、ほしいもの計画の期限に再訪・イベント', en: 'Easier to read across the site: less repetition, darker gray text, better loading; route estimates, departure times and a route map in Candle Calculator Pro; easier search in All Items; event deadlines in Wishlist Plan' },
     date: '2026-12-13',
