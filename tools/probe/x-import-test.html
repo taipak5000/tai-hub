@@ -1,28 +1,13 @@
-<!doctype html><meta charset="utf-8"><title>x test2</title>
+<!doctype html><meta charset="utf-8"><title>x test3</title>
 <pre id="out">running…</pre>
 <script>
 const out = document.getElementById('out');
 const log = s => { out.textContent += '\n' + s; };
 const id = '2067202411350171776';
-const token = ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
-function jsonp(name, src) {
-  return new Promise(res => {
-    const s = document.createElement('script');
-    const t = setTimeout(() => res(name + ' timeout'), 8000);
-    window[name] = d => { clearTimeout(t); res(name + ' OK ' + JSON.stringify(d).slice(0, 200)); };
-    s.onerror = () => { clearTimeout(t); res(name + ' script error'); };
-    s.src = src; document.body.appendChild(s);
-  });
-}
 (async () => {
-  for (const u of ['https://pbs.twimg.com/media/HLAtotmbkAAFTHL.jpg?name=small', 'https://pbs.twimg.com/media/HLAtotmbkAAFTHL?format=jpg&name=small']) {
-    try { const r = await fetch(u); const b = await r.blob(); log('PBS ' + u + ' status=' + r.status + ' type=' + b.type + ' size=' + b.size); } catch (e) { log('PBS FAIL ' + u + ' ' + e); }
+  for (const u of [`https://api.fxtwitter.com/status/${id}`, `https://api.vxtwitter.com/Twitter/status/${id}`]) {
+    try { const r = await fetch(u); const j = await r.json(); const tw = j.tweet || j; log('API ' + u + ' status=' + r.status + ' text=' + JSON.stringify(tw.text) + ' media=' + JSON.stringify((tw.media && (tw.media.photos || tw.media.all) || tw.mediaURLs || []).map ? (tw.media && (tw.media.photos || tw.media.all) || tw.mediaURLs || []).map(m => m.url || m) : tw.mediaURLs)); } catch (e) { log('API FAIL ' + u + ' ' + e); }
   }
-  await new Promise(res => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { try { const c = document.createElement('canvas'); c.width = 10; c.height = 10; c.getContext('2d').drawImage(i, 0, 0, 10, 10); c.toDataURL(); log('PBS img crossOrigin canvas OK'); } catch (e) { log('PBS canvas tainted ' + e); } res(); }; i.onerror = () => { log('PBS img crossOrigin load error'); res(); }; i.src = 'https://pbs.twimg.com/media/HLAtotmbkAAFTHL.jpg?name=small&x=1'; });
-  log(await jsonp('cbA', `https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=ja&token=${token}&callback=cbA`));
-  log(await jsonp('cbB', `https://cdn.syndication.twimg.com/tweet?id=${id}&lang=ja&callback=cbB`));
-  try { const r = await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=ja&token=${token}`, { mode: 'cors', credentials: 'omit' }); log('SYN2 ' + r.status); } catch (e) { log('SYN2 FAIL ' + e); }
-  try { const r = await fetch(`https://publish.twitter.com/oembed?url=${encodeURIComponent('https://x.com/skr_u_/status/' + id)}`); const j = await r.json(); log('OEMBED keys=' + Object.keys(j).join(',')); } catch (e) { log('OEMBED FAIL ' + e); }
   log('done');
 })();
 </script>
