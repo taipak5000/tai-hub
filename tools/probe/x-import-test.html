@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>x test</title>
+<pre id="out">running…</pre>
+<script>
+const out = document.getElementById('out');
+const log = s => { out.textContent += '\n' + s; };
+const id = new URLSearchParams(location.search).get('id') || '2067202411350171776';
+const token = ((Number(id) / 1e15) * Math.PI).toString(36).replace(/(0+|\.)/g, '');
+(async () => {
+  log('origin=' + location.origin + ' id=' + id);
+  let j = null;
+  try {
+    const r = await fetch(`https://cdn.syndication.twimg.com/tweet-result?id=${id}&lang=ja&token=${token}`);
+    log('SYN status=' + r.status + ' ctype=' + r.headers.get('content-type'));
+    j = await r.json();
+    log('SYN text=' + JSON.stringify(j.text).slice(0, 200));
+    log('SYN user=' + (j.user && j.user.screen_name) + ' created=' + j.created_at);
+    log('SYN media=' + JSON.stringify((j.mediaDetails || []).map(m => [m.type, m.media_url_https])));
+    log('SYN photos=' + JSON.stringify((j.photos || []).map(p => p.url)));
+    log('SYN keys=' + Object.keys(j).join(','));
+  } catch (e) { log('SYN FAIL ' + e); }
+  try {
+    const m = j && ((j.mediaDetails || [])[0]);
+    if (m) {
+      const r = await fetch(m.media_url_https + '?name=large');
+      const b = await r.blob();
+      log('IMG status=' + r.status + ' type=' + b.type + ' size=' + b.size);
+    }
+  } catch (e) { log('IMG FAIL ' + e); }
+  window.__cb = d => log('OEMBED jsonp ok html=' + String(d.html).slice(0, 300));
+  const s = document.createElement('script');
+  s.src = `https://publish.twitter.com/oembed?omit_script=1&callback=__cb&url=${encodeURIComponent('https://twitter.com/i/status/' + id)}`;
+  s.onerror = () => log('OEMBED jsonp FAIL');
+  document.body.appendChild(s);
+  try { const r = await fetch(`https://publish.twitter.com/oembed?url=${encodeURIComponent('https://twitter.com/i/status/' + id)}`); log('OEMBED fetch status=' + r.status); } catch (e) { log('OEMBED fetch FAIL ' + e); }
+  log('done');
+})();
+</script>
