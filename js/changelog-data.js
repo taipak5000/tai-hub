@@ -12,12 +12,13 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.18.2',
-    title: { ja: '聖なる星の日々2026の新アイテム、コーデ日記にポストからの取り込み', en: 'New Days of Feast 2026 items, import posts into the Outfit Diary' },
+    version: '2026.12.18.3',
+    title: { ja: '聖なる星の日々2026の新アイテム、真珠号、コーデ日記にポストからの取り込み', en: 'New Days of Feast 2026 items, The Pearl, import posts into the Outfit Diary' },
     date: '2026-12-18',
     items: [
       { type: 'new', ja: 'コーデ日記に「ポストから取り込む」を足しました。XのポストのURLを貼ると、本文と投稿日を読み込んで記録の入力欄に入れます。このツールの「Xでポスト」で投稿したポストなら、日付・場所・メモに分けて入れます。画像は端末に保存した写真から選ぶか、コピーした画像を貼り付けてください。着ていたアイテムは、保存した後で「着ていたアイテムを選ぶ」から選べます。記録には元のポストへのリンクが付きます。', en: 'The Outfit Diary can now import a post from X. Paste the post URL to fill in the text and date (posts made with "Post on X" are split into date, place and note). Choose the photo from your device or paste a copied image. You can pick the items you wore later with "Pick the items you wore", and each entry links back to the original post.', route: 'coord-diary' },
       { type: 'new', ja: 'アイテム所持管理に、聖なる星の日々2026の新アイテム6つ（チケット交換のアウトフィット・ケープ・ネックレスと、課金の神秘の冬編む装具のみみあて・ケープ、神秘の冬編む雪花）を足しました。絵はまだありません。「現在開催中のみ」の絞り込みにも出ます。', en: 'Added 6 new Days of Feast 2026 items to the Item Tracker (ticket-exchange outfit, cape and necklace, plus paid items). No icons yet. They also show under "Currently available only".', route: 'item' },
+      { type: 'new', ja: 'アイテム所持管理の「大きな設置物」に、遥かなる真珠の季節の課金アイテム「真珠号」（真珠の村の入江の舟から ¥1,950）を足しました。', en: 'Added The Pearl, a paid Season of Pearl item (¥1,950 from the boat in the village cove), to Large Placeables in the Item Tracker.', route: 'item' },
     ],
   },
   {

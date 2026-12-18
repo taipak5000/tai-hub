@@ -243,6 +243,7 @@ export const ITEM_COST_DATA = {
     { id: 'large_placeable_134', name: '木製の絵の具箱', nameEn: "Arles Paint Box", source: '巣づくり工房', cost: { type: 'candle', value: 8, note: "巣づくり工房の週替わりで買える時の価格です（Sky Planner）。", noteEn: "Price in the Nesting Workshop weekly rotation (Sky Planner)." }, dye: false },
     { id: 'large_placeable_135', name: '木製のロッキングチェア', nameEn: "Arles Rocking Chair", source: '巣づくり工房', cost: { type: 'candle', value: 11, note: "巣づくり工房の週替わりで買える時の価格です（Sky Planner）。", noteEn: "Price in the Nesting Workshop weekly rotation (Sky Planner)." }, dye: false },
     { id: 'large_placeable_136', name: '木製のデスク', nameEn: "Arles Desk", source: '巣づくり工房', cost: { type: 'candle', value: 12, note: "巣づくり工房の週替わりで買える時の価格です（Sky Planner）。", noteEn: "Price in the Nesting Workshop weekly rotation (Sky Planner)." }, dye: false },
+    { id: 'large_placeable_137', name: '真珠号', nameEn: "The Pearl", source: '遥かなる真珠の季節（真珠の村の入江の舟）', cost: { type: 'money', value: 1950 }, dye: false },
   ],
   outfit: [
     { id: 'outfit_001', name: 'デフォルト　服', nameEn: "Default Outfit", source: '初期装備', cost: { type: 'free', note: '初期から所持している基本アイテムのため、コストはかかりません。', noteEn: "This is a basic item owned from the start, so it costs nothing." }, dye: false },
