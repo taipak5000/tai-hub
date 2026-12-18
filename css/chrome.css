@@ -626,6 +626,10 @@
 .hub-updated-toast .inline-icon { stroke: currentColor; color: var(--hub-accent-ink); flex-shrink: 0; }
 .hub-updated-toast button { padding: 0; border: 0; background: none; font: inherit; color: var(--hub-accent-ink); font-weight: 800; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 .hub-updated-toast.out { animation: hubToastOut 0.25s ease-in forwards; }
+/* 「最新に更新」を2回試しても前の版だった時の案内（長めの文なので折り返す） */
+.hub-updated-toast.is-warn { width: min(440px, calc(100vw - 24px)); align-items: flex-start; line-height: 1.55; cursor: pointer; }
+.hub-updated-toast.is-warn .inline-icon { color: #b45a00; margin-top: 2px; }
+[data-theme="dark"] .hub-updated-toast.is-warn .inline-icon { color: #ffb35c; }
 /* 関連ツール一覧の下のバージョン欄 */
 .hub-ver-line { margin: 0 2px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; letter-spacing: 0.02em; color: var(--hub-text-2); }
 .hub-ver-line b { color: var(--hub-text); font-weight: 700; font-variant-numeric: tabular-nums; }

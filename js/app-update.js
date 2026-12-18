@@ -15,7 +15,7 @@
    ================================================================ */
 import { CHANGELOG } from './changelog-data.js';
 import { CURRENT_LANG, escapeHtml } from './i18n.js';
-import { refreshToLatest, retryRefreshIfBehind } from './refresh.js';
+import { refreshToLatest, retryRefreshIfBehind, cleanReloadParam, swEnabled, swControlled } from './refresh.js';
 
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : ja);
 /** 版番号を数字の並びとして比べる（'2026.11.10.10' が '2026.11.10.9' より新しいと分かるように。文字の大小だと逆になる） */
@@ -171,8 +171,12 @@ export function startUpdate() { const p = pendingVersions(); refreshToLatest(p[0
 /** 起動時に1回呼ぶ。更新した直後の最初の起動なら「Ver.… に更新しました」を出して true を返す */
 export function initAppUpdate() {
   let shown = false;
+  cleanReloadParam(); // 開き直す時に付けた ?_r=… を消す（js/refresh.js）
   // 「最新に更新」で目指した版にまだなっていなければ、1回だけ自動でやり直す
-  if (retryRefreshIfBehind(APP_VERSION, compareVersion)) return true;
+  const retry = retryRefreshIfBehind(APP_VERSION, compareVersion);
+  if (retry === 'retrying') return true;
+  // やり直してもまだ前の版なら、同じ帯を出し続けるだけにせず、待つか開き直す案内を出す
+  if (retry === 'failed') { showRefreshFailedToast(); shown = true; }
   try {
     const seen = localStorage.getItem(SEEN_VERSION_KEY);
     if (seen && APP_VERSION && compareVersion(seen, APP_VERSION) < 0) { showUpdatedToast(); shown = true; }
@@ -194,6 +198,25 @@ export function initAppUpdate() {
     if (e.target.closest && e.target.closest('[data-open-changelog]')) openChangelog();
   });
   return shown;
+}
+
+// 「最新に更新」を2回試してもまだ前の版だった時の案内（公開直後の配信の遅れ・Service Workerを使えないブラウザなど）
+function showRefreshFailedToast() {
+  const noSw = !swEnabled();
+  const msg = noSw
+    ? t('新しい版をまだ読み込めませんでした。このブラウザでは反映に数分かかることがあります。少しおいてからもう一度「最新に更新」を押すか、SafariやChromeで開き直してください。',
+      'Could not load the new version yet. In this browser it can take a few minutes. Try Update again later, or open the site in Safari or Chrome.')
+    : t('新しい版をまだ読み込めませんでした。公開の直後は数分かかることがあります。少しおいてからもう一度「最新に更新」を押してください。',
+      'Could not load the new version yet. Right after a release it can take a few minutes. Please tap Update again a little later.');
+  const el = document.createElement('div');
+  el.className = 'hub-updated-toast is-warn';
+  el.setAttribute('role', 'status');
+  el.dataset.sw = noSw ? 'none' : (swControlled() ? 'on' : 'off');
+  el.innerHTML = `<svg class="inline-icon" width="16" height="16" aria-hidden="true"><use href="#i-warning"/></svg><span>${escapeHtml(msg)}</span>`;
+  document.body.appendChild(el);
+  const hide = () => { el.classList.add('out'); setTimeout(() => el.remove(), 260); };
+  el.addEventListener('click', hide);
+  setTimeout(hide, 12000);
 }
 
 function showUpdatedToast() {

@@ -12,13 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.18.3',
-    title: { ja: '聖なる星の日々2026の新アイテム、真珠号、コーデ日記にポストからの取り込み', en: 'New Days of Feast 2026 items, The Pearl, import posts into the Outfit Diary' },
+    version: '2026.12.18.4',
+    title: { ja: '聖なる星の日々2026の新アイテム、真珠号、コーデ日記にポストからの取り込み、「最新に更新」の修正', en: 'New Days of Feast 2026 items, The Pearl, import posts into the Outfit Diary, "Update now" fix' },
     date: '2026-12-18',
     items: [
       { type: 'new', ja: 'コーデ日記に「ポストから取り込む」を足しました。XのポストのURLを貼ると、本文と投稿日を読み込んで記録の入力欄に入れます。このツールの「Xでポスト」で投稿したポストなら、日付・場所・メモに分けて入れます。画像は端末に保存した写真から選ぶか、コピーした画像を貼り付けてください。着ていたアイテムは、保存した後で「着ていたアイテムを選ぶ」から選べます。記録には元のポストへのリンクが付きます。', en: 'The Outfit Diary can now import a post from X. Paste the post URL to fill in the text and date (posts made with "Post on X" are split into date, place and note). Choose the photo from your device or paste a copied image. You can pick the items you wore later with "Pick the items you wore", and each entry links back to the original post.', route: 'coord-diary' },
       { type: 'new', ja: 'アイテム所持管理に、聖なる星の日々2026の新アイテム6つ（チケット交換のアウトフィット・ケープ・ネックレスと、課金の神秘の冬編む装具のみみあて・ケープ、神秘の冬編む雪花）を足しました。絵はまだありません。「現在開催中のみ」の絞り込みにも出ます。', en: 'Added 6 new Days of Feast 2026 items to the Item Tracker (ticket-exchange outfit, cape and necklace, plus paid items). No icons yet. They also show under "Currently available only".', route: 'item' },
       { type: 'new', ja: 'アイテム所持管理の大きい設置アイテムに、遥かなる真珠の季節の課金アイテム「真珠号」（真珠の村の入江の舟から ¥1,950）を足しました。', en: 'Added The Pearl, a paid Season of Pearl item (¥1,950 from the boat in the village cove), to Large Placeables in the Item Tracker.', route: 'item', sub: 'large_placeable' },
+      { type: 'fix', ja: '「最新に更新」を押しても古い版のままで、新しい版のお知らせが出続けることがあったのを直しました。ホーム画面から開いた時やアプリ内のブラウザでも新しい版を読み直します。それでも更新できなかった時は、その旨と次に試すことを画面に出します。', en: 'Fixed "Update now" sometimes leaving the old version in place so the new-version notice kept showing. It now reloads the new version when opened from the Home Screen or an in-app browser too, and if it still cannot update, it tells you what to try next.' },
     ],
   },
   {

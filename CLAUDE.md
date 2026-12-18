@@ -335,6 +335,11 @@ const landingPoint = currentY + project(v);
 - 判定は`js/app-update.js`: 同じファイルを`?fresh=…`付きで読み直し、先頭の版が新しければ画面の上端に帯（新しいバージョンがあります。［最新に更新］✕）を出す
   （`body`の先頭に差し込み`position:sticky`）。お知らせと、関連ツール一覧の下のバージョン欄にも出る。`service-worker.js`は`?fresh`付きの要求を素通しにする。
   新しい版で開いた最初の1回は「Ver.… に更新しました」のトーストを出す（`sky_hub_seen_version`）。
+- 「最新に更新」は`js/refresh.js`の`refreshToLatest(目指す版)`。呼ぶ時は**必ず目指す版を渡す**（`pendingVersions()[0].version`）。渡さないと、更新できなかった時の自動のやり直しと案内が働かない。
+  Service Workerが付いていない開き方（ホーム画面から開き直した直後・アプリ内ブラウザ・強制再読み込み）でも新しい版が読めるよう、
+  ブラウザのキャッシュも`cache:'reload'`で取り直し、`?_r=…`付きのURLへ移ってから読み直す（`_r`は起動時に`cleanReloadParam()`が消す）。準備は合わせて20秒まで。
+  やり直してもまだ古い時は「更新できませんでした」の案内（`.hub-updated-toast.is-warn`）を出す。`service-worker.js`は stale-while-revalidate のまま（キャッシュ優先にしない）。
+- 更新の仕組み（`refresh.js`・`app-update.js`・`service-worker.js`・更新履歴の先頭）を触ったら、公開前に`node tools/check-update.mjs`を通す。
 
 ## 累計消費コスト・実額の価格データ（`features/item/data/cost-data.js`）
 

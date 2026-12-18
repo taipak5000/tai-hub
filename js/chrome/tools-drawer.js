@@ -145,7 +145,9 @@ function renderNavInto(nav) {
     const btn = e.currentTarget;
     btn.disabled = true;
     btn.lastChild.textContent = ` ${t('更新中…', 'Updating…')}`;
-    refreshToLatest();
+    // 新しい版が見つかっていれば、その版を目指す（読み込み直してもまだ前の版なら1回だけやり直す）
+    const p = pendingVersions();
+    refreshToLatest(p[0] && p[0].version);
   });
   nav.querySelector('.js-hub-recheck')?.addEventListener('click', () => checkForUpdate(true));
   nav.querySelectorAll('[data-pin]').forEach(b => b.addEventListener('click', e => {
