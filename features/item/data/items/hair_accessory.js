@@ -92,4 +92,5 @@ export const ITEMS = [
   { id: 'hair_accessory_084', img: 'images/hair_accessory/hair_accessory_084.png', nameEn: "Sunflower Headband", name: 'ひまわりカチューシャ', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false }, // ロイヤリティクラブ（常時引き換え可能・10ポイント。英語名・画像は SkyGame-Data 1.4.14）
   { id: 'hair_accessory_082', img: 'https://static.wikia.nocookie.net/sky-children-of-the-light/images/8/8e/Pearl-Ultimate-Hair-Accessory-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Pearl Ultimate Hair Accessory", name: '遥かなる真珠の究極ヘアアクセサリー', event: '遥かなる真珠の季節', cost: 'premium', dye: false, noReprint: true },
   { id: 'hair_accessory_083', img: 'https://static.wikia.nocookie.net/sky-children-of-the-light/images/7/73/Old-Angler-Hair-Accessory-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Old Angler Hair Accessory", name: '老いた漁師　ヘアアクセサリー', event: '遥かなる真珠の季節', cost: 'free', dye: true, noReprint: false },
+  { id: 'hair_accessory_086', img: '', nameEn: "神秘の冬編む雪花", name: '神秘の冬編む雪花', event: '聖なる星の日々', cost: 'premium', dye: false, noReprint: false }, // 聖なる星の日々2026の新アイテム。画像・英語名は後日（Sky Planner の更新待ち）
 ];

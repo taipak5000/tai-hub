@@ -112,6 +112,7 @@ export const ITEM_YOMI = {
   outfit_109: 'あにばーさりーすーつ',
   outfit_110: 'らいふくひだつきしょうぞく',
   outfit_117: 'ひまわりどれす',
+  outfit_118: 'あうとふぃっと2026ちけっとこうかん',
 
   // ▼ shoes（シューズ）
   shoes_001: 'そっとのぞくゆうびんや くつ',
@@ -348,6 +349,7 @@ export const ITEM_YOMI = {
   necklace_059: 'ねこねこしっぽあくせさりー',
   necklace_060: 'つきあかりしっぽあくせさりー',
   necklace_062: 'ひまわりくろすたい',
+  necklace_063: 'ねっくれす2026ちけっとこうかん',
 
   // ▼ hairstyle（ヘアスタイル）
   hairstyle_004: 'せんどうするほしよみ へあすたいる',
@@ -614,6 +616,7 @@ export const ITEM_YOMI = {
   hair_accessory_078: 'もすしょっかく',
   hair_accessory_079: 'ようこうくらげぼんねっと',
   hair_accessory_084: 'ひまわりかちゅーしゃ',
+  hair_accessory_086: 'しんぴのふゆあむせっか',
 
   // ▼ head_accessory（ヘッドアクセサリー）
   head_accessory_001: 'ぽんぽんするわかもの へっどあくせさりー',
@@ -641,6 +644,7 @@ export const ITEM_YOMI = {
   head_accessory_022b: 'はなえむひまわりみみかざり',
   head_accessory_023: 'しぜんのふぃんいやー',
   head_accessory_024: 'はなびたいかいみみかざり',
+  head_accessory_026: 'しんぴのふゆあむそうぐのみみあて',
 
   // ▼ cape（ケープ）
   cape_005: 'ちょうちょつかい けーぷ',
@@ -819,6 +823,8 @@ export const ITEM_YOMI = {
   cape_180: 'かぜのたびびとけーぷ',
   cape_181: 'ちょうえつせしかぜのたびびとけーぷ',
   cape_183: 'たからさがしきんかけーぷ',
+  cape_189: 'けーぷ2026ちけっとこうかん',
+  cape_190: 'しんぴのふゆあむそうぐのけーぷ',
 
   // ▼ portable_item（持ち運べるアイテム）
   portable_item_002: 'すだちのはーぷ',

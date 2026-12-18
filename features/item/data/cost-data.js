@@ -98,6 +98,7 @@ export const ITEM_COST_DATA = {
     { id: 'necklace_060', name: '月灯りしっぽアクセサリー', nameEn: "Moonlight Tufted Tail Accessory", source: '月灯りの日々（定期開催）', cost: { type: 'candle', value: 48, note: "チケット42枚で交換できた年もあります。", noteEn: "Some years it was exchanged for 42 tickets." }, dye: false },
     { id: 'necklace_062', name: 'ひまわりクロスタイ', nameEn: "Sunflower Neck Tie", source: 'ロイヤリティクラブ（常時引き換え可能）', cost: { type: 'point', value: 50, note: 'ロイヤリティクラブ（ウェブショップ）のポイントで引き換えるアイテムです。', noteEn: 'Redeemed with Loyalty Club (web shop) points.' }, dye: true },
     { id: 'necklace_061', name: '遥かなる真珠のペンダント', nameEn: "Pearl Ultimate Pendant", source: '遥かなる真珠の季節（季節の案内人・究極の贈り物）', cost: { type: 'money', value: 1300, note: 'ハートで交換する「究極の贈り物」自体に個別価格はありませんが、実質的には季節のアドベンチャーパス（シーズンパス、¥1300相当）の購入が前提となるため、その金額を計算に含めています。', noteEn: "The \"Ultimate Gift\" itself, exchanged with Hearts, has no individual price, but it effectively requires purchasing the season's Adventure Pass (Season Pass, worth about ¥1,300), so that amount is included in the calculation here." }, dye: false },
+    { id: 'necklace_063', name: 'ネックレス2026チケット交換', nameEn: "ネックレス2026チケット交換", source: '聖なる星の日々', cost: { type: 'ticket', note: 'イベント限定の通貨「チケット」での交換アイテムです（キャンドル等の通常価格はありません）。', noteEn: "This item is exchanged with the event-limited \"Ticket\" currency (there is no regular Candle price or similar)." }, dye: false },
   ],
   large_placeable: [
     { id: 'large_placeable_001', name: '陽光マンタフロート', nameEn: "Sunlight Manta Float", source: '陽光の日々（デイズ限定・過去開催）', cost: { type: 'ticket', note: 'イベント限定の通貨「チケット」での交換アイテムです（キャンドル等の通常価格はありません）。', noteEn: "This item is exchanged with the event-limited \"Ticket\" currency (there is no regular Candle price or similar)." }, revisitCost: { type: 'candle', value: 65 }, dye: false },
@@ -363,6 +364,7 @@ export const ITEM_COST_DATA = {
     { id: 'outfit_115', name: '見せびらかしの商人　アウトフィット', nameEn: "Showy Merchant Outfit", source: '遥かなる真珠の季節（季節精霊）', cost: { type: 'candle', value: 32 }, dye: true },
     { id: 'outfit_116', name: '腕っぷし自慢の船乗り　アウトフィット', nameEn: "Wrestling Sailor Outfit", source: '遥かなる真珠の季節（アドベンチャーパス）', cost: { type: 'reward', note: 'アドベンチャーパス（ペンダント）を購入していれば、ハート等で無料交換できるアイテムのため、追加の価格は設定されていません。', noteEn: "If you've bought the Adventure Pass (Pendant), this item can be exchanged for free with Hearts, so no additional price is set." }, dye: true },
     { id: 'outfit_117', name: 'ひまわりドレス', nameEn: "Sunflower Dress", source: 'ロイヤリティクラブ（常時引き換え可能）', cost: { type: 'point', value: 150, note: 'ロイヤリティクラブ（ウェブショップ）のポイントで引き換えるアイテムです。', noteEn: 'Redeemed with Loyalty Club (web shop) points.' }, dye: true },
+    { id: 'outfit_118', name: 'アウトフィット2026チケット交換', nameEn: "アウトフィット2026チケット交換", source: '聖なる星の日々', cost: { type: 'ticket', note: 'イベント限定の通貨「チケット」での交換アイテムです（キャンドル等の通常価格はありません）。', noteEn: "This item is exchanged with the event-limited \"Ticket\" currency (there is no regular Candle price or similar)." }, dye: true },
   ],
   hairstyle: [
     { id: 'hairstyle_001', name: 'デフォルト', nameEn: "Default Hair", source: '初期装備', cost: { type: 'candle', value: 0, note: 'キャンドル等の通貨は不要の完全無料アイテムです。', noteEn: "This is a completely free item that requires no currency such as Candles." }, dye: true },
@@ -623,6 +625,7 @@ export const ITEM_COST_DATA = {
     { id: 'head_accessory_023', name: '自然のフィンイヤー', nameEn: "Charming Creature Head Accessory", source: '自然の日々', cost: { type: 'money', value: 1950, setId: 'set_shizen_outfit_headacc', note: 'アウトフィットとのセット価格です（単品の価格ではありません）。', noteEn: "This is the bundle price with the Outfit -- not the price of this item alone." }, dye: false },
     { id: 'head_accessory_024', name: '花火大会耳飾り', nameEn: "Festival Earrings", source: '花鳥花火大会', cost: { type: 'ticket', note: "通常のキャンドルではなく「チケット」15枚（イベント限定の交換通貨）での交換です。", noteEn: "Exchanged for 15 event tickets instead of regular candles." }, dye: true },
     { id: 'head_accessory_025', name: '月灯りの耳', nameEn: "Moonlight Ears", source: '月灯りの日々', cost: { type: 'ticket', note: '通常のキャンドルではなく「チケット」16枚（月灯りの日々限定の交換通貨）での交換です。', noteEn: "Exchanged with 16 \"Tickets\" (a currency limited to the Days of Moonlight event), not regular Candles." }, revisitCost: { type: 'unknown', note: '復刻時の価格は未確認です。判明次第このデータを更新してください。', noteEn: "The re-release price hasn't been confirmed yet. Please update this data once it's known." }, dye: false },
+    { id: 'head_accessory_026', name: '神秘の冬編む装具のみみあて', nameEn: "神秘の冬編む装具のみみあて", source: '聖なる星の日々', cost: { type: 'unknown', setId: 'set_seinaru2026_winter_gear', note: '「神秘の冬編む装具」のみみあてとケープのセット売りです。価格は確認中です。', noteEn: "Sold as a bundle (Ear Muffs and Cape). The price has not been confirmed yet." }, dye: false },
   ],
   hair_accessory: [
     { id: 'hair_accessory_001', name: 'くつろぐ日光浴者 ヘアアクセサリー', nameEn: "Chill Sunbather Hair Accessory", source: '楽園の季節（季節精霊・過去）', cost: { type: 'candle', value: 44 }, dye: true },
@@ -716,6 +719,7 @@ export const ITEM_COST_DATA = {
     { id: 'hair_accessory_082', name: '遥かなる真珠の究極ヘアアクセサリー', nameEn: "Pearl Ultimate Hair Accessory", source: '遥かなる真珠の季節（季節の案内人・究極の贈り物）', cost: { type: 'seasonHeart', value: 1, note: "季節の案内人のところでシーズンハート1個と交換する「究極の贈り物」です。シーズンハートは季節パスを買った人だけが集められます。", noteEn: "An Ultimate Gift exchanged for 1 Season Heart at the season guide. Only players who bought the Season Pass can collect Season Hearts." }, dye: false },
     { id: 'hair_accessory_083', name: '老いた漁師　ヘアアクセサリー', nameEn: "Old Angler Hair Accessory", source: '遥かなる真珠の季節（アドベンチャーパス）', cost: { type: 'reward', note: 'アドベンチャーパス（ペンダント）を購入していれば、ハート等で無料交換できるアイテムのため、追加の価格は設定されていません。', noteEn: "If you've bought the Adventure Pass (Pendant), this item can be exchanged for free with Hearts, so no additional price is set." }, dye: true },
     { id: 'hair_accessory_081', name: '月灯りの光背', nameEn: "Moonlight Nimbus", source: '月灯りの日々', cost: { type: 'money', value: 1300 }, dye: true },
+    { id: 'hair_accessory_086', name: '神秘の冬編む雪花', nameEn: "神秘の冬編む雪花", source: '聖なる星の日々', cost: { type: 'unknown', note: '課金アイテムです。価格は確認中です。', noteEn: "A paid item. The price has not been confirmed yet." }, dye: false },
   ],
   portable_item: [
     { id: 'portable_item_001', name: 'ハープ', nameEn: "Harp", source: '恒常精霊', cost: { type: 'heart', value: 5 }, dye: false },
@@ -1255,5 +1259,7 @@ export const ITEM_COST_DATA = {
   { id: 'cape_186', name: '転げまわる幼子　ケープ', nameEn: "Cuddly Rolling Child Cape", source: '遥かなる真珠の季節（アドベンチャーパス）', cost: { type: 'reward', note: 'アドベンチャーパス（ペンダント）を購入していれば、ハート等で無料交換できるアイテムのため、追加の価格は設定されていません。', noteEn: "If you've bought the Adventure Pass (Pendant), this item can be exchanged for free with Hearts, so no additional price is set." }, dye: true },
   { id: 'cape_187', name: '見せびらかしの商人　ケープ', nameEn: "Showy Merchant Cape", source: '遥かなる真珠の季節（アドベンチャーパス）', cost: { type: 'reward', note: 'アドベンチャーパス（ペンダント）を購入していれば、ハート等で無料交換できるアイテムのため、追加の価格は設定されていません。', noteEn: "If you've bought the Adventure Pass (Pendant), this item can be exchanged for free with Hearts, so no additional price is set." }, dye: false },
   { id: 'cape_188', name: 'お洒落ファーコート', nameEn: "Style Fluffy Coat", source: 'お洒落な日々', cost: { type: 'money', value: 1760, note: '元表記は$12.99。', noteEn: "Originally listed at $12.99." }, dye: true },
+    { id: 'cape_189', name: 'ケープ2026チケット交換', nameEn: "ケープ2026チケット交換", source: '聖なる星の日々', cost: { type: 'ticket', note: 'イベント限定の通貨「チケット」での交換アイテムです（キャンドル等の通常価格はありません）。', noteEn: "This item is exchanged with the event-limited \"Ticket\" currency (there is no regular Candle price or similar)." }, dye: true },
+    { id: 'cape_190', name: '神秘の冬編む装具のケープ', nameEn: "神秘の冬編む装具のケープ", source: '聖なる星の日々', cost: { type: 'unknown', setId: 'set_seinaru2026_winter_gear', note: '「神秘の冬編む装具」のみみあてとケープのセット売りです。価格は確認中です。', noteEn: "Sold as a bundle (Ear Muffs and Cape). The price has not been confirmed yet." }, dye: false },
   ],
 };

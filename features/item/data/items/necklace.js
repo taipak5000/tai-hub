@@ -66,4 +66,5 @@ export const ITEMS = [
   { id: 'necklace_060', img: 'https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/4b/Moonlight-Bunny-Tail-Icon.png/revision/latest/scale-to-width-down/51', nameEn: "Moonlight Tufted Tail Accessory", name: '月灯りしっぽアクセサリー', event: '月灯りの日々', cost: 'free', dye: false, noReprint: false },
   { id: 'necklace_062', img: 'images/necklace/necklace_062.png', nameEn: "Sunflower Neck Tie", name: 'ひまわりクロスタイ', event: 'ロイヤリティクラブ', cost: 'premium', dye: true, noReprint: false }, // ロイヤリティクラブ（常時引き換え可能・50ポイント。英語名・画像は SkyGame-Data 1.4.14）
   { id: 'necklace_061', img: 'https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/6e/Season-of-Pearl-icon.png/revision/latest/scale-to-width-down/51', nameEn: "Pearl Ultimate Pendant", name: '遥かなる真珠のペンダント', event: '遥かなる真珠の季節', cost: 'premium', dye: false, noReprint: true },
+  { id: 'necklace_063', img: '', nameEn: "ネックレス2026チケット交換", name: 'ネックレス2026チケット交換', event: '聖なる星の日々', cost: 'free', dye: false, noReprint: false }, // 聖なる星の日々2026の新アイテム。画像・英語名は後日（Sky Planner の更新待ち）
 ];

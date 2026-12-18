@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.18',
+    title: { ja: '聖なる星の日々2026の新アイテムを追加', en: 'New Days of Feast 2026 items' },
+    date: '2026-12-18',
+    items: [
+      { type: 'new', ja: 'アイテム所持管理に、聖なる星の日々2026の新アイテム6つ（チケット交換のアウトフィット・ケープ・ネックレスと、課金の神秘の冬編む装具のみみあて・ケープ、神秘の冬編む雪花）を足しました。絵はまだありません。「現在開催中のみ」の絞り込みにも出ます。', en: 'Added 6 new Days of Feast 2026 items to the Item Tracker (ticket-exchange outfit, cape and necklace, plus paid items). No icons yet. They also show under "Currently available only".', route: 'item' },
+    ],
+  },
+  {
     version: '2026.12.16',
     title: { ja: '次の旅の精霊は引っ込み思案な読書家', en: 'Next Traveling Spirit: Timid Bookworm' },
     date: '2026-12-16',
