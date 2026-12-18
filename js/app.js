@@ -2,6 +2,8 @@
    起動処理：テーマ初期化・アイコンスプライト注入・chromeマウント・
    router.start()。
    ================================================================ */
+// 🛡 一番最初に: データが意図せず消えないための見張り（新しい版で最初に開いた時の退避・保存が大きく減る直前の退避。js/storage-guard.js）
+import './storage-guard.js';
 import { applyThemeToDOM, resolveSkyTheme, getSkyThemeMode, pfDisplayName, ensureProfilesInit, getActiveProfileId, applyProfileTint, ACTIVE_PROFILE_KEY, SKY_THEME_KEY } from './state.js';
 import { initSiteFooter } from './site-footer.js';
 import { injectIconSprite } from './icon-sprite.js';
@@ -81,8 +83,8 @@ try {
 if (!initAppUpdate()) showRefreshedToastIfNeeded(CURRENT_LANG === 'en' ? 'Updated to the latest version' : '最新の状態にしました');
 initCollectionHistory(); // 所持チェックを変えた日ごとに達成率を記録する（js/collection-history.js）
 
-// 💾 自動バックアップ（js/auto-backup.js）: 起動を遅くしないよう、読み込みが落ち着いてから後で読み込む。
-// 24時間以上空いていれば1件とる。失敗しても何もしない
+// 💾 自動バックアップ（js/auto-backup.js）: 起動を遅くしないよう、読み込みが落ち着いてから呼ぶ。
+// 24時間以上空いていれば1件とる。失敗しても何もしない（モジュール自体は storage-guard.js が先に読み込んでいる）
 setTimeout(() => {
   import('./auto-backup.js').then(m => m.maybeAutoBackup()).catch(() => {});
 }, 4000);

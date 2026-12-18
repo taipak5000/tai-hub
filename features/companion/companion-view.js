@@ -202,7 +202,8 @@ const TRANSLATIONS = {
 
     preset_custom: '自由入力', preset_no_magic: '魔法スルー', preset_reset: 'リセット',
     reset_all_btn: '全4体を一気にリセット',
-    reset_all_confirm: '全4体のチェックと連れ歩き日数を、初期状態に戻します。よろしいですか？',
+    reset_all_confirm: '全4体のチェックと連れ歩き日数を、初期状態に戻します。アイテム所持管理などほかのツールの所持チェックはそのまま残ります。よろしいですか？',
+    preset_reset_confirm: 'この精霊のチェックと連れ歩き日数を、初期状態に戻します。アイテム所持管理などほかのツールの所持チェックはそのまま残ります。よろしいですか？',
     reset_all_do: 'リセットする', reset_all_cancel: 'やめる', reset_all_done: '全4体をリセットしました',
 
     opt_title: '交換アイテムを取る順番の計算',
@@ -348,7 +349,8 @@ const TRANSLATIONS = {
 
     preset_custom: 'Manual', preset_no_magic: 'Skip Spells', preset_reset: 'Reset',
     reset_all_btn: 'Reset all 4 at once',
-    reset_all_confirm: 'This will reset the checks and walk days of all 4 spirits. Continue?',
+    reset_all_confirm: 'This will reset the checks and walk days of all 4 spirits. Owned items in other tools such as Item Collection are kept. Continue?',
+    preset_reset_confirm: 'This will reset the checks and walk days of this spirit. Owned items in other tools such as Item Collection are kept. Continue?',
     reset_all_do: 'Reset all', reset_all_cancel: 'Cancel', reset_all_done: 'Reset all 4 spirits',
 
     opt_title: 'Exchange Optimizer (purchase order planner)',
@@ -890,7 +892,13 @@ const TEMPLATE = `
       <div class="preset-group">
         <button class="btn-sm" :class="{'btn-active': activeSpirit.currentPreset === 'custom'}" @click="activeSpirit.currentPreset = 'custom'">{{ t('preset_custom') }}</button>
         <button class="btn-sm" @click="applyPreset('no-magic')">{{ t('preset_no_magic') }}</button>
-        <button class="btn-sm" @click="applyPreset('reset')" style="color: var(--text-gray);">{{ t('preset_reset') }}</button>
+        <button v-if="!resetOneConfirming" class="btn-sm" @click="requestResetOne" style="color: var(--text-gray);">{{ t('preset_reset') }}</button>
+      </div>
+      <!-- 🔁 この精霊だけリセット（2026-12-18〜 1回目のタップで確認表示→6秒以内の2回目で実行。それまでは1回で即リセットだった） -->
+      <div v-if="resetOneConfirming" class="reset-all-row">
+        <span class="reset-all-warn" role="alert">{{ t('preset_reset_confirm') }}</span>
+        <button type="button" class="btn-sm reset-all-btn is-confirming" @click="requestResetOne">{{ t('reset_all_do') }}</button>
+        <button type="button" class="btn-sm" @click="cancelResetOne">{{ t('reset_all_cancel') }}</button>
       </div>
       <!-- 🔁 4体まとめてリセット（誤操作防止のため、1回目のタップで確認表示→2回目で実行。ポップアップ(confirm)は使わない） -->
       <div class="reset-all-row">
@@ -1607,7 +1615,33 @@ function buildSetup(Vue) {
       }
       cancelResetAll();
       spirits.value.forEach(resetSpiritProgress);
+      keepOtherToolsOwned();
       showToast(t('reset_all_done'));
+    };
+    // 🔁 この精霊だけリセット（上と同じく2回押しで実行）
+    const resetOneConfirming = ref(false);
+    let resetOneTimer = null;
+    const cancelResetOne = () => {
+      resetOneConfirming.value = false;
+      if (resetOneTimer) { clearTimeout(resetOneTimer); resetOneTimer = null; }
+    };
+    const requestResetOne = () => {
+      if (!resetOneConfirming.value) {
+        resetOneConfirming.value = true;
+        resetOneTimer = setTimeout(cancelResetOne, 6000);
+        return;
+      }
+      cancelResetOne();
+      applyPreset('reset');
+    };
+    // 🛡 まとめて外す操作（リセット・魔法スルー）で外れたチェックは、精霊ツリー管理など連動先へ「未所持」として送らない。
+    // 2026-11-24〜12-18 は送っていたため、リセットするとアイテム所持管理・精霊ツリー管理・エモートの所持まで外れていた。
+    // 1つずつ手で外したチェックはこれまでどおり連動する。付けたチェックはまとめて操作でも連動する。
+    // 下の watch は変更のあと非同期に走るので、ここで「連動先へ送った後の状態」を先に外れた側へそろえておく。
+    const keepOtherToolsOwned = () => {
+      if (!linkState || !linkSnapshot) return;
+      const now = linkedChecks();
+      Object.keys(now).forEach((id) => { if (now[id] === false) linkSnapshot[id] = false; });
     };
     const applyPreset = (type) => {
       activeSpirit.value.currentPreset = type;
@@ -1621,7 +1655,9 @@ function buildSetup(Vue) {
           Object.values(activeSpirit.value.treeData).forEach(tier => { tier.forEach(item => { if (item.requiresSeasonPass) item.checked = false; }); });
         }
       }
+      keepOtherToolsOwned();
     };
+    watch(activeIndex, cancelResetOne); // 確認中に別の精霊へ切り替えたら確認を取り消す
 
     /* ================================================================
        📅 ヘッダーのシーズン残り時間・シーズン何日目か
@@ -2028,7 +2064,7 @@ function buildSetup(Vue) {
       t, fmtNum, pad2, spiritName, translateItemName, seasonNameDisplay,
       activeIndex, spirits, activeSpirit, activePoints, totalHearts, activeTier2Total, activeTier3Total, activeTier4Total, getSpiritTier4Total, getSpiritPoints, toggleTreeItem, toggleExcluded,
       activeStatusText, activeRemainingDays,
-      incrementWalkDays, decrementWalkDays, applyPreset, resetAllConfirming, requestResetAll, cancelResetAll,
+      incrementWalkDays, decrementWalkDays, applyPreset, resetAllConfirming, requestResetAll, cancelResetAll, resetOneConfirming, requestResetOne, cancelResetOne,
       getIcon, getItemImageUrl, TYPE_IMAGES, getLevel, cleanName, getItemLabel, getItemLabelForSpirit, isPhantomItem, getTier2Slots,
       showOptimizer, sharedNotes, optSelectedId, estimatedDailyCandles, optimizerCandidates, optimizerRows, optimizerSummary, optAdd, optMove, optRemove,
       optCopyStatus, optCopyPlan, heartCopyStatus, heartCopyPlan,

@@ -312,9 +312,20 @@ const landingPoint = currentY + project(v);
 - **ダッシュボードの並び**（`sky_hub_dash_layout_v1`、端末ごと）: 欄を足す時は`event-dashboard.js`の`SECTION_DEFS`と`parts`の両方に足す。
   デイリーの欄の中身は1つずつ隠せる（同じキーの`dailyHidden`）。項目を足す時は`DAILY_DEFS`と`buildHtml()`の`dailyRows.push('<id>', …)`の両方に足す。
 - **自動バックアップ**（`js/auto-backup.js`）: 起動の4秒後、前回から24時間以上たっていれば、引継ぎの書き出しと同じ範囲（プロフィール一覧＋`SITE_CATALOG`の全キー・全プロフィール）を
-  IndexedDB`tai-hub-backups`（store`snapshots`）に1件とり、新しい順に3件残す。オン・オフも同じストアの`config`レコード（localStorageには持たない）。
+  IndexedDB`tai-hub-backups`（store`snapshots`）に1件とる。残すのは自動の世代が新しい順に7件＋それより前は7日ごとに1件ずつ3件、
+  安全のための退避（`before-restore`/`before-import`/`before-update`/`before-shrink`）が種類ごとに3件（`selectSnapshotsToKeep()`）。
+  24時間の判定は自動の世代だけで見る。オン・オフも同じストアの`config`レコード（localStorageには持たない）。オフなら退避もしない。
   戻すのは「データ引継ぎ」の「自動バックアップ」から: 直前の状態を`before-restore`として1件とり、引継ぎの取り込みと同じ書き方（プロフィール一覧はマージ・各キーは上書き）で書き戻して再読み込みする。
   `SITE_CATALOG`にキーを足せば、自動バックアップにも入る（日ごとの達成率 `collectionHistory_v1`・`spiritCatalogHistory_v1` も2026-11-22から対象）。「全データを削除」はこのDBも消す。
+  「全データを削除」は確認のあと「削除」（英語は DELETE）と入力した時だけ実行する。
+- **データが消えないための見張り**（`js/storage-guard.js`、2026-12-18〜。`js/app.js`の一番最初に読み込む）:
+  ①新しい版（changelog の先頭の version）で最初に開いた時、ツールが動く前の状態を`before-update`として退避（最後の版を`sky_hub_guard_version`に覚える）。
+  ②`SITE_CATALOG`の対象キーが1回の`setItem`/`removeItem`で空・半分未満（200文字以上減る）・削除になった時、減る前の値を`before-shrink`として退避（同じキーは10分に1回、1.5秒まとめる）。
+  ③`navigator.storage.persist()`を頼む（Firefox は確認が出るので頼まない）。書き込み自体は必ずそのまま通す。
+  まとめて書き換える処理（自動バックアップから戻す・引継ぎや書き出しファイルの取り込み）は、先に退避してから`pauseStorageGuard()`（`js/storage-guard-flag.js`）で見張りを止める。
+  **読み込みに失敗した時に空で上書き保存しない**のが前提で、見張りは最後の保険。新しいツールでも、読み込めない保存は空として扱わず触らないこと。
+- **精霊同行ツール→精霊ツリー管理の連動**: 1つずつ手で付け外ししたチェックは連動する。リセット・全4体リセット・魔法スルーのようにまとめて外したチェックは
+  連動先へ「未所持」を送らない（`keepOtherToolsOwned()`。2026-11-24〜12-18は送っていて、リセットでアイテム所持管理などの所持まで外れていた）。
 - **バックアップのリマインド**（`js/backup-reminder.js`）・**はじめての案内**（`js/onboarding.js`）: どちらもダッシュボードの先頭に出す。案内は記録が何も無いプロフィールにだけ。
 - **ピン留め**（`js/chrome/pin-bar.js`、`sky_hub_pinned_tools`、最大4つ）: 「他のツール」の一覧のピンで留め、`#app-root`の上に並べる。
 - **関連ツール一覧の並び替え**（`js/site-links.js`の`getReorderGroups()`/`setToolOrder()`、`sky_hub_tools_order_v1`＝ルート名の配列、端末ごと・データ引継ぎの対象外）:

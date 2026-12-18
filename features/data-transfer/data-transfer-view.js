@@ -44,6 +44,7 @@
 import { CURRENT_LANG, escapeHtml } from '../../js/i18n.js';
 import { pfDisplayName, loadProfiles } from '../../js/state.js';
 import * as AB from '../../js/auto-backup.js';
+import { pauseStorageGuard } from '../../js/storage-guard-flag.js';
 import { t } from './data/i18n-data-transfer.js';
 import * as S from './data-transfer-state.js';
 
@@ -115,6 +116,16 @@ function fmtBackupAt(iso) {
     return new Intl.DateTimeFormat(CURRENT_LANG === 'en' ? 'en-US' : 'ja-JP', { year: 'numeric', month: 'numeric', day: 'numeric', weekday: 'short', hour: '2-digit', minute: '2-digit' }).format(d);
   } catch (e) { return d.toLocaleString(); }
 }
+// 世代の種類の表示名（js/auto-backup.js の kind。2026-12-18〜 安全のための退避を追加）
+function backupKindLabel(kind) {
+  switch (kind) {
+    case 'before-restore': return tt('戻す直前の状態', 'Before a restore');
+    case 'before-import': return tt('取り込む直前の状態', 'Before an import');
+    case 'before-update': return tt('アプリ更新の直前', 'Before an app update');
+    case 'before-shrink': return tt('記録が大きく減る直前', 'Before records shrank');
+    default: return tt('自動', 'Auto');
+  }
+}
 async function renderAutoBackups() {
   const listEl = containerEl && containerEl.querySelector('#dtAutoBackupList');
   if (!listEl) return;
@@ -128,7 +139,7 @@ async function renderAutoBackups() {
   }
   listEl.innerHTML = offNote + `<div class="ab-list">${snaps.map((s) => {
     const p = profiles.find((x) => x.id === s.profileId);
-    const kind = s.kind === 'before-restore' ? tt('戻す直前の状態', 'Before a restore') : tt('自動', 'Auto');
+    const kind = backupKindLabel(s.kind);
     const confirming = autoBackupConfirmId === s.id;
     return `<div class="ab-row">
       <div class="ab-row-main">
@@ -270,7 +281,7 @@ function renderShell() {
 
         <p class="sec-label" id="dtAutoBackupSection">${escapeHtml(tt('自動バックアップ', 'Automatic backups'))}</p>
         <div class="card">
-          <div class="hint">${escapeHtml(tt('1日1回、アプリを開いた時に、この端末の中へ全部のツールの記録を保存しています（新しい順に3件まで）。記録がおかしくなった時は、ここから前の状態に戻せます。写真と、ほかの端末への引継ぎは対象外です。', 'Once a day when you open the app, all tool records are saved inside this device (the latest 3). If something goes wrong, restore an earlier state here. Photos are not included, and this does not move data to other devices.'))}</div>
+          <div class="hint">${escapeHtml(tt('1日1回、アプリを開いた時に、この端末の中へ全部のツールの記録を保存しています（直近7日ぶんと、それより前は週に1件ずつ約4週間前まで）。アプリが更新された時・データを取り込む時・記録が一度に大きく減った時も、その直前の状態を残します。記録がおかしくなった時は、ここから前の状態に戻せます。写真と、ほかの端末への引継ぎは対象外です。', 'Once a day when you open the app, all tool records are saved inside this device (the last 7 days, plus one per week back to about 4 weeks). The state just before an app update, an import, or a large drop in records is also kept. If something goes wrong, restore an earlier state here. Photos are not included, and this does not move data to other devices.'))}</div>
           <div id="dtAutoBackupList"></div>
           <div id="dtAutoBackupStatus" class="status-msg"></div>
         </div>
@@ -1068,6 +1079,12 @@ function confirmImport() {
       if (S.matchKeysForSiteProfile(site, dataKeys, p.id).length > 0) allowedProfileIds.add(p.id);
     });
   });
+
+  // 取り込む前の状態を自動バックアップに1件退避する（ここで同期で集め、保存は後で。2026-12-18〜）。
+  // 取り込みの書き込みは「記録が大きく減る直前」の見張り（js/storage-guard.js）の対象外にする
+  const beforeImport = AB.collectBackupData();
+  AB.takeSafetySnapshot('before-import', beforeImport).then(() => renderAutoBackups()).catch(() => {});
+  pauseStorageGuard();
 
   let count = 0;
   const failedKeys = [];

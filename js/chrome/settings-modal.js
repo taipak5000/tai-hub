@@ -19,6 +19,7 @@ import { getActiveTheme, wipeWallpapers, PRESETS, sameLook } from '../theme.js';
 import { ROUTES } from '../router-registry.js';
 import { homeIconLabel } from './home-icon.js';
 import { recordBackup } from '../backup-reminder.js';
+import { pauseStorageGuard } from '../storage-guard-flag.js';
 
 function t(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 
@@ -141,7 +142,7 @@ function renderMain() {
           <span>${t('毎日の自動バックアップ', 'Daily automatic backup')}</span>
           <input type="checkbox" id="settingsAutoBackupCheckbox" checked>
         </label>
-        <span style="font-size:11.5px;color:var(--hub-text-2);">${t('1日1回、この端末の中に記録を保存します（3件まで）。戻す時は「データ引継ぎ」の「自動バックアップ」から。', 'Saves your records inside this device once a day (up to 3). Restore from "Automatic backups" in Data Transfer.')}</span>
+        <span style="font-size:11.5px;color:var(--hub-text-2);">${t('1日1回、この端末の中に記録を保存します（直近7日ぶん＋週に1件ずつ約4週間前まで。更新・取り込み・記録が大きく減る直前の状態も残します）。戻す時は「データ引継ぎ」の「自動バックアップ」から。', 'Saves your records inside this device once a day (last 7 days plus one per week for about 4 weeks, and the state just before updates, imports, or large drops). Restore from "Automatic backups" in Data Transfer.')}</span>
       </div>
       <div class="settings-row settings-backup-row" id="settingsBackupRow" style="flex-direction:column;align-items:stretch;gap:8px;">
         <span>${t('データのバックアップ', 'Data Backup')}</span>
@@ -182,15 +183,22 @@ function renderMain() {
   });
   document.getElementById('settingsImportInput').addEventListener('change', onImportFileSelected);
   document.getElementById('settingsWipeBtn').addEventListener('click', () => {
-    if (confirm(t('すべてのデータを削除します。この操作は取り消せません。よろしいですか？', 'This will erase ALL locally stored data. This cannot be undone. Continue?'))) {
-      wipeAllData();
-      wipeWallpapers();
-      // フォト日記の写真（features/friends/friends-state.js。IndexedDB）も一緒に消す
-      try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('tai-hub-photos'); } catch (e) { /* noop */ }
-      // 自動バックアップ（js/auto-backup.js）も消す（残すと「全データを削除」にならない）
-      try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('tai-hub-backups'); } catch (e) { /* noop */ }
-      location.reload();
+    // 2026-12-18〜 誤操作で全部消えないよう、確認に加えて「削除」と打ってもらう（打たない・違う文字・キャンセルは何もしない）
+    if (!confirm(t('すべてのデータを削除します。端末の中の自動バックアップも一緒に消え、この操作は取り消せません。よろしいですか？\n（残したい場合は、先に「データを書き出す」かデータ引継ぎで保存してください）',
+      'This will erase ALL locally stored data, including the automatic backups on this device. This cannot be undone. Continue?\n(To keep anything, export your data or use Data Transfer first.)'))) return;
+    const word = t('削除', 'DELETE');
+    const typed = prompt(t(`本当に削除する場合は「${word}」と入力してください。`, `To confirm, type ${word}.`), '');
+    if (typed === null || typed.trim() !== word) {
+      document.getElementById('settingsStatus').textContent = t('削除を取りやめました。データはそのままです。', 'Cancelled. Your data was not deleted.');
+      return;
     }
+    wipeAllData();
+    wipeWallpapers();
+    // フォト日記の写真（features/friends/friends-state.js。IndexedDB）も一緒に消す
+    try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('tai-hub-photos'); } catch (e) { /* noop */ }
+    // 自動バックアップ（js/auto-backup.js）も消す（残すと「全データを削除」にならない）
+    try { if (typeof indexedDB !== 'undefined') indexedDB.deleteDatabase('tai-hub-backups'); } catch (e) { /* noop */ }
+    location.reload();
   });
   cardEl.scrollTop = 0;
 }
@@ -245,7 +253,14 @@ function onImportFileSelected(event) {
         <button type="button" class="pf-icon-btn pf-row-btn-ok" id="confirmImportBtn">${t('実行', 'Import')}</button>
         <button type="button" class="pf-icon-btn" id="cancelImportBtn">${t('取消', 'Cancel')}</button>
       </div>`;
-    document.getElementById('confirmImportBtn').addEventListener('click', () => {
+    document.getElementById('confirmImportBtn').addEventListener('click', async (ev) => {
+      ev.currentTarget.disabled = true;
+      // 取り込む前の状態を自動バックアップに1件退避する（データ引継ぎ画面の「自動バックアップ」から戻せる。2026-12-18〜）
+      try {
+        const AB = await import('../auto-backup.js');
+        await AB.takeSafetySnapshot('before-import', AB.collectBackupData());
+      } catch (e) { /* 退避できなくても取り込みは続ける */ }
+      pauseStorageGuard();
       const { okCount } = importAllData(pendingImportData);
       document.getElementById('settingsStatus').textContent = t(`${okCount}件を復元しました。再読み込みします…`, `Restored ${okCount} keys. Reloading…`);
       setTimeout(() => location.reload(), 800);
