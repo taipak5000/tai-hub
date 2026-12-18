@@ -122,12 +122,14 @@ export const INFO_I18N = {
     },
     network: {
       title: { ja: `インターネットへの通信は発生する？`, en: `Does the site communicate over the internet?` },
-      intro: { ja: `基本的にはありませんが、以下の2つの場面でだけ、外部への通信が発生します。どちらも「画像やアイテム名を表示するために取ってくる」だけの通信で、あなたの個人情報が送られることはありません。`, en: `Generally, no — but there are two situations where communication with an external source occurs. In both cases, it's purely fetching images or item names to display; none of your personal information is ever sent out.` },
+      intro: { ja: `基本的にはありませんが、以下の場面でだけ、外部への通信が発生します。どれも「画像や文章を表示・保存するために取ってくる」だけの通信で、あなたの個人情報が送られることはありません。`, en: `Generally, no — but there are a few situations where communication with an external source occurs. In each case, it's purely fetching images or text to display or save; none of your personal information is ever sent out.` },
       list: {
         ja: `<li>アイテムや精霊の画像を表示するとき、Sky Wiki（外部サイト）から画像を読み込みます</li>
-          <li>「アイテム検索」「コーデの共有リンク」などの機能で、同じ作者が作った他のツールのページから、アイテム名や画像を取ってきます</li>`,
+          <li>「アイテム検索」「コーデの共有リンク」などの機能で、同じ作者が作った他のツールのページから、アイテム名や画像を取ってきます</li>
+          <li>コーデ日記の「ポストから取り込む」を使ったとき、入力したポストのURLをX（旧Twitter）の公式の埋め込み用の窓口に送り、そのポストの本文を取ってきます</li>`,
         en: `<li>When displaying images of items or spirits, images are loaded from the Sky Wiki (an external site)</li>
-          <li>Features like "Item Search" and "Outfit Share Links" fetch item names and images from other tools' pages made by the same developer</li>`,
+          <li>Features like "Item Search" and "Outfit Share Links" fetch item names and images from other tools' pages made by the same developer</li>
+          <li>When you use "Import from a post" in the Outfit Diary, the post URL you enter is sent to X's (formerly Twitter) official embed service to fetch the post's text</li>`,
       },
     },
     transfer: {

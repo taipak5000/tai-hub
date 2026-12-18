@@ -3,13 +3,14 @@
    アイテムは、アイテム所持管理で所持にしたもの（gameItems_<cat>.ownedItems）から選ぶ。
    写真はフォト日記と同じ IndexedDB（features/friends/friends-state.js の putPhoto/getPhoto）に保存する。
 
-   coordDiary_v1: { entries: [{ id, date: 'YYYY-MM-DD', photoId?, items: [{ cat, id }], memo, place? }] }
+   coordDiary_v1: { entries: [{ id, date: 'YYYY-MM-DD', photoId?, items: [{ cat, id }], memo, place?, tweetId? }] }
 
    🪄 アイテム所持管理にあった「コーデ機能」（ランダムコーデ・マイコーデ・クローゼットコラージュ）もここから開く
    （2026-11-06に引っ越し。中身は features/item/coord/ のまま＝保存データも共通。使う時だけ読み込む）。
    コーデの共有リンク（#/item/coord=…）の受け取りは、従来どおりアイテム所持管理が担当する。
    📸 「撮影ポーズに困ったら」（photo-gacha.js）: 撮影お題ガチャを小さな折りたたみで置く（2026-11-06に試作から移した）。
    📚 「シーズンアルバム」タブ（season-album.js）: 季節ごとの記録と写真のアルバム（2026-11-06に試作から移した）。
+   🐦 「ポストから取り込む」（tweet-import.js）: XのポストのURLから本文・日付（・画像）を入力欄に入れる。元のポストは tweetId に持つ（2026-12-18）。
    ================================================================ */
 import { CURRENT_LANG, escapeHtml } from '../../js/i18n.js';
 import { nsKey } from '../../js/state.js';
@@ -22,6 +23,7 @@ import { putPhoto, getPhoto, deletePhoto, todayStr } from '../friends/friends-st
 import { albumsHtml } from './season-album.js';
 import { gachaHtml, handleGacha, ensureEmotes, resetGacha, gachaOpen } from './photo-gacha.js';
 import { HUB_BASE_URL } from '../../js/site-config.js';
+import { importTweet, fetchTweetPhoto, USE_FXTWITTER } from './tweet-import.js';
 
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : ja);
 const KEY = 'coordDiary_v1';
@@ -43,7 +45,8 @@ let owned = null; // { 'cat:id': {cat, id, name, img, key} }（所持中のア�
 let catalog = null; // { 'cat:id': {cat, id, name, img, key} }（全アイテム。名前・画像・読みがなの元）
 let catalogLoading = null;
 let month = null; // { y, m }（0始まりの月）
-let form = null; // { id?, date, items: Set<'cat:id'>, query, removePhoto }
+let form = null; // { id?, date, items: Set<'cat:id'>, query, removePhoto, tweetId?, tweetPhotos?: [url], tweetPhotoIdx? }
+let tweetPanel = null; // ポストから取り込む欄 { url, busy, error }
 let confirmId = null;
 let pendingPhoto = null, pendingUrl = null;
 const urls = new Map();
@@ -59,6 +62,7 @@ export function normalizeCoordDiary(raw) {
       items: (Array.isArray(e.items) ? e.items : []).filter(x => x && CATS.some(c => c.key === x.cat) && typeof x.id === 'string').slice(0, 30).map(x => ({ cat: x.cat, id: x.id.slice(0, 40) })),
       memo: typeof e.memo === 'string' ? e.memo.slice(0, 1000) : '',
       place: PLACE_IDS.has(e.place) ? e.place : '',
+      ...(typeof e.tweetId === 'string' && /^\d{5,25}$/.test(e.tweetId) ? { tweetId: e.tweetId } : {}),
     })),
   };
 }
@@ -135,7 +139,7 @@ export function mount(container) {
   }).catch(() => {});
   const now = new Date();
   month = { y: now.getFullYear(), m: now.getMonth() };
-  form = null; confirmId = null; albumOpen = null;
+  form = null; confirmId = null; albumOpen = null; tweetPanel = null;
   resetGacha();
   try { tab = localStorage.getItem(TAB_KEY) === 'album' ? 'album' : 'diary'; } catch (e) { tab = 'diary'; }
   container.innerHTML = '<div class="coord-diary-view fun-view"></div>';
@@ -145,6 +149,7 @@ export function mount(container) {
   r.addEventListener('change', onChange);
   r.addEventListener('input', onInput);
   r.addEventListener('submit', onSubmit);
+  r.addEventListener('paste', onPaste);
 }
 export function unmount() {
   // 開きっぱなしのコーデ機能のモーダルを閉じる（アイテム所持管理のダッシュボードと同じ後片付け）
@@ -189,7 +194,10 @@ function render() {
 
 function diaryTabHtml(inMonth) {
   return `
-    ${form ? formHtml() : `<button type="button" class="fun-add" data-act="new"><svg class="inline-icon" width="16" height="16"><use href="#i-plus"/></svg>${t('今日のコーデを残す', 'Log today’s outfit')}</button>`}
+    ${form ? formHtml() : tweetPanel ? tweetPanelHtml() : `<div class="cd-add-row">
+      <button type="button" class="fun-add" data-act="new"><svg class="inline-icon" width="16" height="16"><use href="#i-plus"/></svg>${t('今日のコーデを残す', 'Log today’s outfit')}</button>
+      <button type="button" class="fun-add cd-import-btn" data-act="tweet-open">${X_ICON}${t('ポストから取り込む', 'Import from a post')}</button>
+    </div>`}
     <section class="cd-cal">
       <div class="cd-cal-head">
         <button type="button" class="fun-icon-btn" data-act="prev" aria-label="${t('前の月', 'Previous month')}"><svg class="inline-icon" width="15" height="15"><use href="#i-chevron-left"/></svg></button>
@@ -232,7 +240,8 @@ function entryHtml(e) {
       <div class="fr-entry-date">${fmtDate(e.date)}${e.place ? `<span class="cd-place">${escapeHtml(placeName(e.place, CURRENT_LANG))}</span>` : ''}</div>
       ${items.length ? `<div class="cd-items">${items.map(it => `<span class="cd-item">${it.img ? `<img src="${escapeHtml(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${escapeHtml(it.name)}</span>`).join('')}</div>` : ''}
       ${e.memo ? `<p class="fr-entry-text">${escapeHtml(e.memo).replace(/\n/g, '<br>')}</p>` : ''}
-      <div class="cd-entry-actions"><button type="button" class="fun-btn small cd-post-btn" data-act="post" data-id="${e.id}">${X_ICON}${t('Xでポスト', 'Post on X')}</button><button type="button" class="fun-btn small" data-act="card" data-id="${e.id}"><svg class="inline-icon" width="13" height="13" aria-hidden="true"><use href="#i-image"/></svg>${t('画像カード', 'Image card')}</button>${e.photoId ? `<button type="button" class="fun-btn small" data-act="to-tai-card" data-id="${e.id}"><svg class="inline-icon" width="13" height="13" aria-hidden="true"><use href="#i-sparkle"/></svg>${t('星紡ぎカードで使う', 'Use on Star Card')}</button>` : ''}</div>
+      ${e.tweetId && !e.items.length ? `<button type="button" class="fun-btn small cd-pick-items" data-act="edit" data-id="${e.id}"><svg class="inline-icon" width="13" height="13" aria-hidden="true"><use href="#i-hanger"/></svg>${t('着ていたアイテムを選ぶ', 'Pick the items you wore')}</button>` : ''}
+      <div class="cd-entry-actions">${e.tweetId ? `<a class="fun-btn small cd-src-link" href="https://x.com/i/status/${e.tweetId}" target="_blank" rel="noopener noreferrer">${X_ICON}${t('元のポスト', 'Original post')}</a>` : ''}<button type="button" class="fun-btn small cd-post-btn" data-act="post" data-id="${e.id}">${X_ICON}${t('Xでポスト', 'Post on X')}</button><button type="button" class="fun-btn small" data-act="card" data-id="${e.id}"><svg class="inline-icon" width="13" height="13" aria-hidden="true"><use href="#i-image"/></svg>${t('画像カード', 'Image card')}</button>${e.photoId ? `<button type="button" class="fun-btn small" data-act="to-tai-card" data-id="${e.id}"><svg class="inline-icon" width="13" height="13" aria-hidden="true"><use href="#i-sparkle"/></svg>${t('星紡ぎカードで使う', 'Use on Star Card')}</button>` : ''}</div>
     </div>
     <button type="button" class="fun-icon-btn fr-entry-edit" data-act="edit" data-id="${e.id}" aria-label="${t('編集', 'Edit')}"><svg class="inline-icon" width="15" height="15"><use href="#i-edit"/></svg></button>
   </article>`;
@@ -348,6 +357,37 @@ function favoritesHtml() {
     <div class="cd-items">${top.map(k => { const [cat, id] = k.split(':'); const it = itemInfo({ cat, id }); return `<span class="cd-item">${it.img ? `<img src="${escapeHtml(it.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}${escapeHtml(it.name)}<b>${count[k]}</b></span>`; }).join('')}</div></section>`;
 }
 
+// 🐦 ポストから取り込む欄
+function tweetPanelHtml() {
+  const p = tweetPanel;
+  return `<form class="fun-form cd-tweet-form" data-form="tweet">
+    <label class="fun-field"><span class="fun-label">${t('XのポストのURL', 'X post URL')}</span>
+      <input class="fun-input" type="url" name="tweetUrl" inputmode="url" autocomplete="off" required value="${escapeHtml(p.url || '')}" placeholder="https://x.com/…/status/…"${p.busy ? ' disabled' : ''}></label>
+    <p class="fun-hint cd-tweet-note">${USE_FXTWITTER
+      ? t('本文・投稿日・画像を読み込みます。画像の場所を調べるのに、第三者のサービス「FxTwitter」を使います（ポストのURLがFxTwitterに送られます）。着ていたアイテムは、読み込んだ後に選べます（選ばずに保存しても大丈夫です）。', 'Reads the text, date and photos. To find the photos, the post URL is sent to FxTwitter, a third-party service. You can pick the items you wore afterwards (or save without them).')
+      : t('本文と投稿日を読み込みます。画像は次の画面で、端末に保存した写真から選ぶか、コピーした画像を貼り付けてください。着ていたアイテムは選ばずに保存しても大丈夫です。', 'Reads the text and date. On the next screen, choose the photo from your device or paste a copied image. You can save without picking the items you wore.')}
+      ${t('鍵アカウントや削除されたポストは読み込めません。', 'Protected or deleted posts cannot be read.')}</p>
+    ${p.error ? `<p class="cd-tweet-error" role="alert">${escapeHtml(p.error)}</p>` : ''}
+    <div class="fun-form-actions">
+      <button type="button" class="fun-btn" data-act="tweet-manual"${p.busy ? ' disabled' : ''}>${t('手で入力する', 'Enter by hand')}</button>
+      <span class="fun-spacer"></span>
+      <button type="button" class="fun-btn" data-act="tweet-cancel">${t('やめる', 'Cancel')}</button>
+      <button type="submit" class="fun-btn primary"${p.busy ? ' disabled' : ''}>${p.busy ? t('読み込み中…', 'Loading…') : t('読み込む', 'Load')}</button>
+    </div>
+  </form>`;
+}
+// 読み込んだポストの画像が複数ある時の選択と、画像が無い時の案内
+function tweetPhotoHtml(hasPhoto) {
+  if (!form.tweetId || form.id) return '';
+  const list = form.tweetPhotos || [];
+  const head = `<p class="cd-tweet-src">${X_ICON}${t('ポストから読み込みました。内容を確かめて「保存」を押してください。', 'Loaded from the post. Check the details and tap Save.')}</p>`;
+  if (list.length > 1) {
+    return `${head}<div class="cd-tweet-photos" role="group" aria-label="${t('使う画像', 'Photo to use')}">${list.map((u, i) => `<button type="button" class="cd-tweet-photo${i === form.tweetPhotoIdx ? ' on' : ''}" data-act="tweet-photo" data-idx="${i}" aria-pressed="${i === form.tweetPhotoIdx}" aria-label="${t(`${i + 1}枚目の画像`, `Photo ${i + 1}`)}"><img src="${escapeHtml(u)}?name=small" alt="" referrerpolicy="no-referrer" loading="lazy"></button>`).join('')}</div>`;
+  }
+  if (!hasPhoto) return `${head}<p class="fun-hint cd-tweet-note">${t('画像は下の枠を押して選ぶか、コピーした画像をこの画面に貼り付けてください。', 'Tap the box below to choose the photo, or paste a copied image here.')}</p>`;
+  return head;
+}
+
 function formHtml() {
   const e = form.id ? doc.entries.find(x => x.id === form.id) : null;
   const preview = pendingUrl || (e && e.photoId && !form.removePhoto ? urls.get(e.photoId) : '');
@@ -355,6 +395,7 @@ function formHtml() {
   const selectedCount = form.items.size;
   const ownedCount = Object.keys(owned).length;
   return `<form class="fun-form" data-form="coord">
+    ${tweetPhotoHtml(hasPhoto)}
     <div class="fr-photo-pick${hasPhoto ? ' has' : ''}">
       ${preview ? `<img src="${preview}" alt="">` : (hasPhoto ? `<span><svg class="inline-icon" width="26" height="26"><use href="#i-image"/></svg></span>` : `<span><svg class="inline-icon" width="26" height="26"><use href="#i-camera"/></svg>${t('コーデの写真（なくてもOK）', 'Outfit photo (optional)')}</span>`)}
       <input type="file" accept="image/*" name="photo" aria-label="${t('写真を選ぶ', 'Choose a photo')}">
@@ -455,11 +496,11 @@ async function shrink(file) {
   } finally { URL.revokeObjectURL(src); }
 }
 
-function openForm(entry, date) {
-  clearPending(); confirmId = null;
+function openForm(entry, date, extra) {
+  clearPending(); confirmId = null; tweetPanel = null;
   form = entry
-    ? { id: entry.id, date: entry.date, items: new Set(entry.items.map(x => `${x.cat}:${x.id}`)), memo: entry.memo, place: entry.place, query: '', removePhoto: false }
-    : { id: null, date: date || todayStr(), items: new Set(), memo: '', place: '', query: '', removePhoto: false };
+    ? { id: entry.id, date: entry.date, items: new Set(entry.items.map(x => `${x.cat}:${x.id}`)), memo: entry.memo, place: entry.place, query: '', removePhoto: false, tweetId: entry.tweetId || '' }
+    : { id: null, date: date || todayStr(), items: new Set(), memo: '', place: '', query: '', removePhoto: false, tweetId: '', ...(extra || {}) };
   render();
   root().querySelector('.fun-form')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
@@ -477,6 +518,10 @@ function onClick(e) {
   if (!btn || btn.disabled) return;
   const { act } = btn.dataset;
   if (act === 'new') { openForm(null); return; }
+  if (act === 'tweet-open') { tweetPanel = { url: '', busy: false, error: '' }; render(); root().querySelector('[name="tweetUrl"]')?.focus(); return; }
+  if (act === 'tweet-cancel') { tweetPanel = null; render(); return; }
+  if (act === 'tweet-manual') { openForm(null); return; }
+  if (act === 'tweet-photo') { const i = Number(btn.dataset.idx); if (form && form.tweetPhotos && form.tweetPhotos[i]) { syncForm(); useTweetPhoto(i); } return; }
   if (act === 'to-tai-card') {
     // 写真はコピーせず、photoId の参照だけを星紡ぎカードのカスタム欄の画像に入れる（tai-card-state.js）
     const entry = doc.entries.find(x => x.id === btn.dataset.id);
@@ -551,22 +596,91 @@ function onInput(e) {
 }
 async function onChange(e) {
   if (e.target.name !== 'photo' || !e.target.files || !e.target.files[0]) return;
+  setPhotoFrom(e.target.files[0]);
+}
+async function setPhotoFrom(file) {
   try {
-    const blob = await shrink(e.target.files[0]);
+    const blob = await shrink(file);
     if (!blob) throw new Error('no blob');
+    if (!form) return;
     syncForm(); clearPending();
     pendingPhoto = blob; pendingUrl = URL.createObjectURL(blob); form.removePhoto = false;
     render();
-  } catch (err) { toast(t('この写真は読み込めませんでした', 'Could not read this photo')); }
+    return true;
+  } catch (err) { toast(t('この写真は読み込めませんでした', 'Could not read this photo')); return false; }
+}
+// 入力欄を開いている間は、コピーした画像の貼り付けでも写真にできる（Xの画像を「画像をコピー」した時など）
+function onPaste(e) {
+  if (!form || !e.clipboardData) return;
+  const file = [...(e.clipboardData.files || [])].find(f => f.type.startsWith('image/'))
+    || [...(e.clipboardData.items || [])].map(it => (it.kind === 'file' && it.type.startsWith('image/') ? it.getAsFile() : null)).find(Boolean);
+  if (!file) return;
+  e.preventDefault();
+  setPhotoFrom(file).then(ok => { if (ok) toast(t('貼り付けた画像を写真にしました', 'Pasted image set as the photo')); });
+}
+// 読み込んだポストの i 枚目の画像を取ってきて、写真にする
+let tweetPhotoSeq = 0;
+async function useTweetPhoto(i) {
+  const seq = ++tweetPhotoSeq;
+  form.tweetPhotoIdx = i;
+  toast(t('画像を読み込んでいます…', 'Loading the photo…'), 8000);
+  try {
+    const blob = await fetchTweetPhoto(form.tweetPhotos[i]);
+    if (seq !== tweetPhotoSeq || !form) return;
+    toast(null);
+    await setPhotoFrom(blob);
+  } catch (err) {
+    if (seq !== tweetPhotoSeq) return;
+    toast(t('画像を読み込めませんでした。端末に保存した画像を選んでください', 'Could not load the photo. Please choose it from your device.'), 4000);
+    if (form) render();
+  }
+}
+async function loadTweet(url) {
+  tweetPanel = { url, busy: true, error: '' };
+  render();
+  try {
+    const r = await importTweet(url);
+    if (!tweetPanel) return; // 待っている間に閉じた
+    const dup = doc.entries.find(x => x.tweetId === r.id);
+    if (dup) {
+      tweetPanel = null;
+      const [y, m] = dup.date.split('-').map(Number);
+      month = { y, m: m - 1 };
+      render();
+      document.getElementById(`cd-${dup.id}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      toast(t('このポストはもう取り込んであります', 'This post is already in your diary'), 3000);
+      return;
+    }
+    const date = r.date && r.date <= todayStr() ? r.date : todayStr();
+    openForm(null, date, { memo: r.memo.slice(0, 1000), place: r.place, tweetId: r.id, tweetPhotos: r.photos, tweetPhotoIdx: 0 });
+    root().querySelector('.fun-form')?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (r.photos.length) useTweetPhoto(0);
+    else if (r.photoError) toast(t('画像は読み込めませんでした。端末に保存した画像を選んでください', 'Could not load the photos. Please choose one from your device.'), 4000);
+  } catch (err) {
+    if (!tweetPanel) return;
+    const msg = err && err.code === 'url'
+      ? t('ポストのURLとして読めませんでした。「https://x.com/名前/status/数字」の形のURLを貼り付けてください。', 'This does not look like a post URL. Paste a link like https://x.com/name/status/123….')
+      : err && err.code === 'missing'
+        ? t('このポストは読み込めませんでした。鍵アカウントのポストや、削除されたポストは読めません。「手で入力する」から記録できます。', 'Could not read this post. Protected or deleted posts cannot be read. You can use "Enter by hand" instead.')
+        : t('読み込めませんでした。通信の状態を確かめて、もう一度試すか、「手で入力する」から記録してください。', 'Could not load the post. Check your connection and try again, or use "Enter by hand".');
+    tweetPanel = { url, busy: false, error: msg };
+    render();
+  }
 }
 async function onSubmit(e) {
   e.preventDefault();
+  if (e.target.dataset.form === 'tweet') {
+    const url = e.target.elements.tweetUrl.value.trim();
+    if (url && !(tweetPanel && tweetPanel.busy)) loadTweet(url);
+    return;
+  }
   syncForm();
   const entry = form.id ? doc.entries.find(x => x.id === form.id) : { id: genId(), photoId: '' };
   entry.date = DATE_RE.test(form.date) ? form.date : todayStr();
   entry.items = [...form.items].map(k => { const [cat, id] = k.split(':'); return { cat, id }; });
   entry.memo = String(form.memo || '').slice(0, 1000);
   entry.place = PLACE_IDS.has(form.place) ? form.place : '';
+  if (form.tweetId) entry.tweetId = form.tweetId;
   const old = entry.photoId;
   if (pendingPhoto) {
     const pid = 'c_' + genId();

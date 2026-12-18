@@ -975,3 +975,22 @@
 @media (prefers-reduced-motion: reduce) { .today-view .td-ob-month-chev { transition: none; } }
 .today-view .td-omibook-title { flex-shrink: 0; white-space: nowrap; }
 .today-view .td-omibook-count { min-width: 0; line-height: 1.5; }
+/* 🐦 ポストから取り込む（features/coord-diary/tweet-import.js） */
+.coord-diary-view .cd-add-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.coord-diary-view .cd-add-row .fun-add { margin-bottom: 0; }
+@media (max-width: 420px) { .coord-diary-view .cd-add-row { grid-template-columns: 1fr; } }
+.coord-diary-view .cd-import-btn .cd-x-ic { flex: none; }
+.coord-diary-view .cd-tweet-note { margin: 0; font-size: 12.5px; line-height: 1.7; }
+.coord-diary-view .cd-tweet-error { margin: 0; padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb, #ff3b30 10%, transparent); color: var(--hub-text); font-size: 13px; line-height: 1.7; }
+.coord-diary-view .cd-tweet-src { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12.5px; font-weight: 700; color: var(--hub-text-2); }
+.coord-diary-view .cd-tweet-photos { display: flex; gap: 8px; overflow-x: auto; padding: 2px; }
+.coord-diary-view .cd-tweet-photo { flex: none; width: 72px; height: 72px; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden; background: var(--hub-bg); cursor: pointer; }
+.coord-diary-view .cd-tweet-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.coord-diary-view .cd-tweet-photo.on { border-color: var(--hub-accent); }
+.coord-diary-view .cd-tweet-photo:active { transform: scale(0.95); }
+.coord-diary-view .cd-pick-items { margin-top: 8px; gap: 5px; }
+.coord-diary-view .cd-pick-items .inline-icon { stroke: currentColor; }
+.coord-diary-view .cd-entry-actions { flex-wrap: wrap; gap: 6px; }
+.coord-diary-view .cd-src-link { gap: 5px; margin-right: auto; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .coord-diary-view .cd-tweet-photo:active { transform: none; opacity: 0.7; } }
+@media (prefers-contrast: more) { .coord-diary-view .cd-tweet-photo.on { border-color: var(--hub-accent-ink); border-width: 3px; } }

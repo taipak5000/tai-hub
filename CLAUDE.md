@@ -213,6 +213,10 @@ const landingPoint = currentY + project(v);
 - **コーデ日記**（`features/coord-diary/`）: 写真はフォト日記と同じIndexedDB。着ていたアイテムはカテゴリごとに所持アイテムのアイコンから1つ選ぶ
   （`wearRowsHtml()`。選び直しは`refreshWearRows()`でその欄だけ描き直す）。シーズンアルバム（`season-album.js`）は季節（`features/shared/season-dates.js`）と
   日々（`features/shared/event-dates.js`）ごとに並べる。新しい季節・日々が始まったら、この2つのファイルの末尾に足す。撮影お題ガチャは`photo-gacha.js`。
+  「ポストから取り込む」（`tweet-import.js`、2026-12-18）: 本文はXの公式oEmbed（`publish.twitter.com/oembed`。ブラウザから直接読める）、日付はポストのIDから計算。
+  Xの公式の窓口では画像の場所が取れない（`cdn.syndication.twimg.com`はCORSで読めない。画像本体の`pbs.twimg.com`は読める）。
+  画像の自動取り込みは第三者のFxTwitterに頼るので`USE_FXTWITTER`で切り替える（利用者の確認なしにtrueにしない。trueにしたらプライバシーポリシーの通信の欄にも書く）。
+  取り込んだ記録は`tweetId`を持ち、同じポストは二重に取り込まない。入力欄を開いている間はコピーした画像の貼り付けでも写真にできる（`onPaste`）。
 - **楽譜づくりの譜面ビュー**（`features/tai-score/tai-score-sheet.js`）: 曲の全マスを全画面で折り返して並べる（列は4の倍数＝`fitColumns()`）。空いている15か所の印は
   `.sheet-dots::before`の mask 1枚で描き、鳴る音だけを要素にする（数千マスでも軽く保つため）。大きさと「空のマスを詰める」は`taiScoreSheetPrefs_v1`。
   印刷・PDFは`printSheet()`が印刷用の譜面（`#sheetPrintRoot`）を`body`直下に作り、`body.sheet-printing`の間だけ`@media print`でほかを隠す（片付けは`afterprint`。iOSでは`print()`が先に戻るのでタイマーで消さない）。
