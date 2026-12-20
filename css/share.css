@@ -297,7 +297,7 @@
 .sv-group-head.is-pending .sv-group-dot { background: var(--text-2); }
 .sv-group-count { font-size: 12px; font-weight: 600; color: var(--text-2); font-variant-numeric: tabular-nums; }
 
-/* 要約行（既定の表示）。押すと編集が開く */
+/* 要約行（既定の表示）。押すと編集のシートが開く */
 .sv-sum { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 6px 10px 14px; cursor: pointer; }
 .sv-sum .sv-bulk-checkbox { width: 22px; height: 22px; }
 .sv-sum-thumb { width: 52px; height: 52px; flex-shrink: 0; object-fit: cover; border-radius: var(--r-sm); background: var(--input-bg); }
@@ -313,18 +313,6 @@
 .sv-sum-area .inline-icon { stroke: var(--text-2); color: var(--text-2); stroke-width: 2; vertical-align: 0; }
 .sv-sum-side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
 .sv-sum-expiry { font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums; white-space: nowrap; letter-spacing: 0.02em; }
-.sv-sum-toggle {
-  flex-shrink: 0; width: 36px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--text-2);
-  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;
-}
-.sv-sum-toggle .inline-icon { stroke: var(--text-2); color: var(--text-2); transition: transform 0.2s cubic-bezier(0.25, 1, 0.5, 1); }
-.sv-item-card.is-open .sv-sum-toggle .inline-icon { transform: rotate(180deg); }
-.sv-sum-toggle:active { background: var(--fill); }
-
-/* 編集（開いた時だけ。中身は従来の入力部品のまま） */
-.sv-edit { padding: 2px 14px 14px; border-top: 1px solid var(--sep); padding-top: 12px; animation: svEditIn 0.22s cubic-bezier(0.25, 1, 0.5, 1); }
-@keyframes svEditIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-.sv-edit-memo { margin-bottom: 10px; }
 .sv-date-label { font-size: 12px; letter-spacing: 0.02em; }
 .sv-row-flex { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .sv-row-flex input[type="text"] { flex: 1; min-width: 0; }
@@ -366,10 +354,6 @@
 
 /* ── フッター（免責文・クレジット・設定サイトへのリンク） ── */
 
-@media (prefers-reduced-motion: reduce) {
-  .sv-edit { animation: iosFade 200ms ease; }
-  .sv-sum-toggle .inline-icon { transition: none; }
-}
 @media (prefers-contrast: more) {
   .sv-item-card { border: 1px solid var(--text-2); }
   .sv-sum-meta, .sv-sum-expiry, .sv-stats-note { color: var(--text); }
@@ -483,3 +467,85 @@
 .sv-next-expiry.is-warning { background: rgba(255, 149, 0, 0.13); }
 .sv-next-expiry .inline-icon { vertical-align: 0; }
 .sv-next-expiry:active { transform: scale(0.98); }
+
+/* ── 登録・編集のシートと、カードのすぐ押せるボタン（2026-12-20） ──
+   以前はカードを開いて編集し、開いたカードを1枚ずつ閉じていた。編集はシート（共通の .modal-overlay/.modal-card）に移し、
+   よく使う「今日再設置」「保留」はカードに出したままにした。 */
+.sv-sum { padding-right: 12px; }
+.sv-quick { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; padding: 0 12px 10px 14px; margin-top: -4px; }
+.sv-quick-btn {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 34px; padding: 6px 11px; border: 0; border-radius: 999px;
+  background: var(--card); color: var(--text); font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; cursor: pointer;
+  transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1), background 0.15s ease;
+}
+.sv-quick-btn .inline-icon { stroke: var(--text-2); color: var(--text-2); vertical-align: 0; }
+.sv-quick-btn:active { transform: scale(0.95); }
+.sv-quick-btn.is-renew { background: rgba(0, 122, 255, 0.12); color: var(--blue); }
+.sv-quick-btn.is-renew .inline-icon { stroke: var(--blue); color: var(--blue); }
+.sv-quick-btn.is-unsusp { background: rgba(52, 199, 89, 0.14); color: var(--badge-green-text); }
+.sv-quick-btn.is-unsusp .inline-icon { stroke: var(--badge-green-text); color: var(--badge-green-text); }
+
+/* 登録したてのカード: 下から現れ、しばらく青い縁と印が付く */
+.sv-item-card.is-new { animation: svNewIn 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+@keyframes svNewIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: none; } }
+.sv-item-card.is-highlighted { box-shadow: 0 0 0 2px var(--blue), 0 6px 20px rgba(0, 122, 255, 0.18); }
+.sv-new-badge {
+  display: inline-block; margin-right: 6px; padding: 1px 7px; border-radius: 6px; vertical-align: 1px;
+  background: var(--blue-solid); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+}
+.sv-stat-val.is-bump { animation: svBump 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
+@keyframes svBump { 0% { transform: scale(1); } 30% { transform: scale(1.35); } 100% { transform: scale(1); } }
+
+/* シート本体（.modal-card の色をこのツールの色に合わせる） */
+.sv-sheet { background: var(--card); color: var(--text); max-width: 560px; padding-top: 22px; }
+@media (min-width: 850px) { .sv-sheet { max-width: 560px; } }
+.sv-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 14px; }
+.sv-sheet-title { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--text); }
+.sv-sheet-x {
+  flex-shrink: 0; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--fill); padding: 0; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sv-sheet-x .inline-icon { stroke: var(--text-2); color: var(--text-2); vertical-align: 0; }
+.sv-sheet-x:active { transform: scale(0.92); }
+.sv-field-label { display: block; margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--text-2); letter-spacing: 0.03em; }
+.share-view .sv-sheet input[type="text"].sv-sheet-memo { margin-bottom: 14px; font-size: 16px; padding: 11px 12px; }
+.sv-sheet-photo { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.sv-chip-btn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 7px 13px; border: 0; border-radius: 999px;
+  background: rgba(52, 199, 89, 0.14); color: var(--badge-green-text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.sv-chip-btn .inline-icon { stroke: var(--badge-green-text); color: var(--badge-green-text); vertical-align: 0; }
+.sv-chip-btn.is-quiet { background: var(--fill); color: var(--text-2); }
+.sv-chip-btn:active { transform: scale(0.96); }
+.sv-sheet .sv-genre-selector { margin-bottom: 14px; }
+.sv-sheet .sv-date-inputs { margin-bottom: 4px; }
+.sv-sheet-preview {
+  margin: 14px 0 10px; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 600; line-height: 1.5;
+  background: rgba(52, 199, 89, 0.12); color: var(--badge-green-text); font-variant-numeric: tabular-nums;
+}
+.sv-sheet-preview.is-warning { background: rgba(255, 149, 0, 0.13); color: var(--badge-yellow-text); }
+.sv-sheet-preview.is-expired { background: rgba(255, 59, 48, 0.12); color: var(--badge-red-text); }
+.sv-sheet-submit { margin-top: 6px; }
+.sv-sheet-submit .inline-icon { stroke: #fff; color: #fff; vertical-align: -2px; }
+.sv-sheet-cancel {
+  display: block; width: 100%; min-height: 44px; margin-top: 6px; border: 0; background: none; color: var(--text-2);
+  font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; border-radius: 12px;
+}
+.sv-sheet-cancel:active { background: var(--fill); }
+.sv-sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--sep); align-items: center; }
+.sv-sheet-actions .sv-action-btn { min-height: 36px; padding: 7px 12px; font-size: 13px; }
+.sv-sheet-autosave { margin: 12px 0 6px; font-size: 12px; color: var(--text-2); letter-spacing: 0.02em; text-align: center; }
+.sv-sheet-restored {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin: -4px 0 12px;
+  padding: 8px 12px; border-radius: 10px; background: var(--fill); font-size: 12.5px; color: var(--text-2);
+}
+.sv-sheet-link { border: 0; background: none; padding: 4px 0; color: var(--blue); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sv-item-card.is-new { animation: iosFade 200ms ease; }
+  .sv-stat-val.is-bump { animation: none; }
+}
+@media (prefers-contrast: more) {
+  .sv-quick-btn { border: 1px solid var(--text-2); }
+  .sv-field-label, .sv-sheet-autosave { color: var(--text); }
+}
