@@ -94,6 +94,8 @@ const ICON_TICKET = '<svg width="14" height="14" viewBox="0 0 24 24" style="stro
    ================================================================ */
 const seasonAcquireKey = () => nsKey('seasonAcquireMode_v1');
 const moneyAcquireKey = () => nsKey('moneyAcquireMode_v1');
+// ギフトでもらったアイテムの贈り主（任意）。{ [itemId]: 'プレイヤーネーム' }。無いアイテムは未指定
+const giftFromKey = () => nsKey('moneyGiftFrom_v1');
 const candleMoneyKey = () => nsKey('candleMoneyMode_v1');
 const giftHistoryKey = () => nsKey('giftHistory_v1');
 const giftDisplayModeKey = () => nsKey('giftDisplayMode_v1');
@@ -113,6 +115,11 @@ function loadMoneyAcquireMap() {
   try { return JSON.parse(localStorage.getItem(moneyAcquireKey())) || {}; } catch (_) { return {}; }
 }
 function saveMoneyAcquireMap(map) { localStorage.setItem(moneyAcquireKey(), JSON.stringify(map)); }
+
+function loadGiftFromMap() {
+  try { const v = JSON.parse(localStorage.getItem(giftFromKey())); return (v && typeof v === 'object' && !Array.isArray(v)) ? v : {}; } catch (_) { return {}; }
+}
+function saveGiftFromMap(map) { localStorage.setItem(giftFromKey(), JSON.stringify(map)); }
 
 function loadCandleMoneyMap() {
   try { return JSON.parse(localStorage.getItem(candleMoneyKey())) || {}; } catch (_) { return {}; }
@@ -232,6 +239,7 @@ function computeAllItems() {
   const acquireMap = loadSeasonAcquireMap();
   const acquireEligibleTypes = ['candle', 'starCandle', 'heart'];
   const moneyAcquireMap = loadMoneyAcquireMap();
+  const giftFromMap = loadGiftFromMap();
   const candleMoneyMap = loadCandleMoneyMap();
   const quantityMap = loadItemQuantityMap();
   all.forEach(item => {
@@ -239,6 +247,7 @@ function computeAllItems() {
     item.isTicketItem = item.cost.type === 'ticket';
     item.acquireMode = acquireMap[item.id] || (item.isTicketItem ? 'ticket' : 'revisit');
     item.moneyAcquireMode = item.cost.type === 'money' ? (moneyAcquireMap[item.id] || 'self') : null;
+    item.giftFrom = item.cost.type === 'money' && typeof giftFromMap[item.id] === 'string' ? giftFromMap[item.id] : '';
     const candleEntry = (item.cost.type === 'candle' || item.cost.type === 'starCandle') ? candleMoneyMap[item.id] : null;
     item.candleMoneyMode = candleEntry ? (candleEntry.mode || 'normal') : 'normal';
     item.candleMoneyYen = candleEntry ? (candleEntry.yen || 0) : 0;
@@ -418,7 +427,14 @@ function renderItemDetail(item) {
 
   const moneyOriginToggleHtml = (owned && item.cost.type === 'money') ? toggleGroupHtml('支払い', 'Paid by',
     acquireBtn(`${key}|self`, item.moneyAcquireMode !== 'gift', false, `window.__costViewSetMoneyAcquire('${item.id}', 'self')`, `${ICON_WALLET} ${t('自分で購入', 'Bought it myself')}`)
-    + acquireBtn(`${key}|gift`, item.moneyAcquireMode === 'gift', true, `window.__costViewSetMoneyAcquire('${item.id}', 'gift')`, `${ICON_GIFT} ${t('ギフトでもらった', 'Received as a gift')}`)) : '';
+    + acquireBtn(`${key}|gift`, item.moneyAcquireMode === 'gift', true, `window.__costViewSetMoneyAcquire('${item.id}', 'gift')`, `${ICON_GIFT} ${t('ギフトでもらった', 'Received as a gift')}`))
+    + (item.moneyAcquireMode === 'gift' ? `
+    <label class="cost-gift-from-row">
+      <span>${t('くれた人：', 'From:')}</span>
+      <input type="text" class="cost-gift-from-input" list="costGiftNames" maxlength="60" autocomplete="off" data-fk="${key}|from"
+        placeholder="${t('相手のプレイヤーネーム（任意）', "Sender's name (optional)")}" value="${escapeHtml(item.giftFrom || '')}"
+        onchange="window.__costViewSetGiftFrom('${item.id}', this.value)">
+    </label>` : '') : '';
 
   const showCandleMoneyToggle = owned && (item.cost.type === 'candle' || item.cost.type === 'starCandle');
   const isPaidCandle = item.candleMoneyMode === 'paidCandle';
@@ -677,6 +693,7 @@ function renderItems() {
       (otherOptions ? `<optgroup label="${t('その他', 'Other')}">${otherOptions}</optgroup>` : '') +
       `<optgroup label="${t('下のメニュー', 'Sections below')}">`
         + `<option value="sec:gift">${t('課金アイテムプレゼント履歴', 'Gift Purchase History')}</option>`
+        + `<option value="sec:people">${t('相手ごとのギフト', 'Gifts by person')}</option>`
         + `<option value="sec:candle">${t('キャンドル課金', 'Candle Purchases')}</option>`
         + `<option value="sec:about">${t('この集計について', 'About these costs')}</option></optgroup>`;
   }
@@ -684,6 +701,7 @@ function renderItems() {
 
   renderSummary(allItems, ob);
   renderRemainingSummary(allItems, rb);
+  renderGiftPeople(allItems);
 }
 
 let lastGroupKeys = [];
@@ -730,6 +748,7 @@ function updateFilterControls() {
 // 一覧の下にある「課金の記録」「この集計について」へ移動する。閉じていれば開いてから移る
 const SECTION_TARGETS = {
   gift: ['#costGiftCard', '#costGiftBody', () => toggleGiftCard()],
+  people: ['#costGiftPeopleCard', '#costGiftPeopleBody', () => toggleGiftPeopleCard()],
   candle: ['#costCandleCard', '#costCandleBody', () => toggleCandleCard()],
   about: ['#costAboutCard', '#costAboutBody', () => toggleAbout()],
 };
@@ -963,6 +982,7 @@ function toggleCollapse(bodySel, iconSel) {
   if (head) head.setAttribute('aria-expanded', String(!expanded));
 }
 function toggleGiftCard() { toggleCollapse('#costGiftBody', '#costGiftToggleIcon'); }
+function toggleGiftPeopleCard() { toggleCollapse('#costGiftPeopleBody', '#costGiftPeopleToggleIcon'); }
 function toggleCandleCard() { toggleCollapse('#costCandleBody', '#costCandleToggleIcon'); }
 function toggleAbout() { toggleCollapse('#costAboutBody', '#costAboutToggleIcon'); }
 
@@ -1150,7 +1170,7 @@ function renderGiftHistoryList() {
           <b>${escapeHtml(itemName)}</b>（${costTxt}）
           <div class="cost-gift-record-sub">${escapeHtml(giftCatLabel(g.catKey))}</div>
           <div class="cost-gift-edit-row">
-            <input type="text" class="cost-gift-edit-input" placeholder="${t('相手のプレイヤーネーム（任意）', "Recipient's name (optional)")}" maxlength="60" value="${escapeHtml(g.recipient || '')}"
+            <input type="text" class="cost-gift-edit-input" list="costGiftNames" autocomplete="off" placeholder="${t('相手のプレイヤーネーム（任意）', "Recipient's name (optional)")}" maxlength="60" value="${escapeHtml(g.recipient || '')}"
               onchange="window.__costViewUpdateGiftField('${g.id}','recipient',this.value.trim())">
             <input type="date" class="cost-gift-edit-input" value="${escapeHtml(g.date || '')}"
               onchange="window.__costViewUpdateGiftField('${g.id}','date',this.value)">
@@ -1163,6 +1183,146 @@ function renderGiftHistoryList() {
         <button type="button" class="cost-gift-remove-btn" onclick="window.__costViewRemoveGiftRecord('${g.id}')" aria-label="${t('削除', 'Remove')}"><svg class="inline-icon" width="16" height="16"><use href="#i-close"/></svg></button>
       </div>`;
   }).join('');
+}
+
+/* ================================================================
+   👥 相手ごとのギフト（あげた＝プレゼント履歴の相手、もらった＝「ギフトでもらった」アイテムのくれた人）。
+   名前は全角半角・大文字小文字・前後の空白の違いを同じ人として数える。表示名は最初に見つかった書き方
+   ================================================================ */
+const openGiftPeople = new Set(); // 開いている相手（この画面の中だけ）
+function giftPersonKey(name) {
+  return String(name || '').normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+// もらったギフト（所持済み・実額・「ギフトでもらった」）。セット価格はセットで1件・1回分（実額の集計と同じ数え方）
+function receivedGiftEntries(allItems) {
+  const out = [];
+  const seenSets = new Set();
+  allItems.forEach(item => {
+    if (!item.owned || item.cost.type !== 'money' || item.moneyAcquireMode !== 'gift' || typeof item.cost.value !== 'number') return;
+    if (item.cost.setId) {
+      if (seenSets.has(item.cost.setId)) return;
+      seenSets.add(item.cost.setId);
+    }
+    out.push({ item, yen: item.cost.value * (item.quantity || 1), from: item.giftFrom || '' });
+  });
+  return out;
+}
+
+function computeGiftPeople(allItems) {
+  const people = new Map();
+  const person = name => {
+    const key = giftPersonKey(name);
+    if (!people.has(key)) people.set(key, { key, name: String(name).trim(), given: [], received: [], givenYen: 0, receivedYen: 0 });
+    return people.get(key);
+  };
+  loadGiftHistory().forEach(g => {
+    if (!g || !giftPersonKey(g.recipient)) return;
+    const it = getGiftPickableItem(g.catKey, g.itemId);
+    const yen = (it && it.cost && it.cost.type === 'money' && typeof it.cost.value === 'number') ? it.cost.value : 0;
+    const p = person(g.recipient);
+    p.given.push({ g, it, yen });
+    p.givenYen += yen;
+  });
+  const unassigned = [];
+  receivedGiftEntries(allItems).forEach(e => {
+    if (!giftPersonKey(e.from)) { unassigned.push(e); return; }
+    const p = person(e.from);
+    p.received.push(e);
+    p.receivedYen += e.yen;
+  });
+  const list = [...people.values()].sort((a, b) => (b.givenYen + b.receivedYen) - (a.givenYen + a.receivedYen) || a.name.localeCompare(b.name, 'ja'));
+  return { list, unassigned };
+}
+
+function giftFromInputHtml(item) {
+  return `<input type="text" class="cost-gift-edit-input cost-gift-people-from" list="costGiftNames" maxlength="60" autocomplete="off"
+    aria-label="${t('くれた人', 'From')}" placeholder="${t('くれた人（任意）', 'From (optional)')}" value="${escapeHtml(item.giftFrom || '')}"
+    onchange="window.__costViewSetGiftFrom('${item.id}', this.value)">`;
+}
+function receivedRowHtml(e) {
+  const it = e.item;
+  return `<div class="cost-gift-people-item">
+      ${giftThumbHtml(it.catKey, it.id, 'cost-gift-record-thumb')}
+      <div class="cost-gift-people-item-info"><b>${escapeHtml(trItem(it))}</b><span class="cost-gift-people-yen">¥${e.yen.toLocaleString()}</span>
+        <div class="cost-gift-record-sub">${escapeHtml(trCat(CAT_LABEL_MAP[it.catKey] || it.catKey))}${it.cost.setId ? t('・セット', ' · set') : ''}</div>
+        ${giftFromInputHtml(it)}</div>
+    </div>`;
+}
+function givenRowHtml(x) {
+  const name = x.it ? trItem(x.it) : x.g.itemId;
+  return `<div class="cost-gift-people-item">
+      ${giftThumbHtml(x.g.catKey, x.g.itemId, 'cost-gift-record-thumb')}
+      <div class="cost-gift-people-item-info"><b>${escapeHtml(name)}</b><span class="cost-gift-people-yen">${x.it ? `¥${x.yen.toLocaleString()}` : t('データなし', 'No data')}</span>
+        <div class="cost-gift-record-sub">${escapeHtml(giftCatLabel(x.g.catKey))}${x.g.date ? `・${escapeHtml(x.g.date)}` : ''}</div></div>
+    </div>`;
+}
+
+function renderGiftPeople(allItems) {
+  if (!hostEl) return;
+  const el = hostEl.querySelector('#costGiftPeopleList');
+  if (!el) return;
+  const items = allItems || computeAllItems();
+  const { list, unassigned } = computeGiftPeople(items);
+
+  // 名前の候補（入力欄の datalist）。プレゼント履歴の相手とくれた人をまとめる
+  const dl = hostEl.querySelector('#costGiftNames');
+  if (dl) dl.innerHTML = list.map(p => `<option value="${escapeHtml(p.name)}"></option>`).join('');
+
+  // 入力中の欄があれば描き直さない（フォーカスと打ちかけの文字を守る）
+  const active = document.activeElement;
+  if (active && el.contains(active) && active.tagName === 'INPUT') {
+    if (!el.dataset.pendingRender) {
+      el.dataset.pendingRender = '1';
+      el.addEventListener('focusout', () => setTimeout(() => { delete el.dataset.pendingRender; renderGiftPeople(); }, 0), { once: true });
+    }
+    return;
+  }
+
+  let html = '';
+  if (list.length === 0) {
+    html += `<div class="cost-gift-empty">${t('まだ相手の記録がありません。プレゼント履歴に相手を入れるか、ギフトでもらったアイテムに「くれた人」を入れると、ここに並びます。', 'No one here yet. Add a recipient in the Gift Purchase History, or set "From" on an item you received as a gift.')}</div>`;
+  } else {
+    html += list.map(p => {
+      const diff = p.receivedYen - p.givenYen;
+      const open = openGiftPeople.has(p.key);
+      return `<details class="cost-gift-person" ${open ? 'open' : ''} ontoggle="window.__costViewGiftPersonToggle(${escapeHtml(JSON.stringify(p.key))}, this.open)">
+        <summary class="cost-gift-person-head">
+          <span class="cost-gift-person-name">${escapeHtml(p.name)}</span>
+          <span class="cost-gift-person-nums">
+            <span><span class="cost-gift-person-label">${t('あげた', 'Gave')}</span>¥${p.givenYen.toLocaleString()}<span class="cost-gift-person-count">${t(`${p.given.length}件`, `×${p.given.length}`)}</span></span>
+            <span><span class="cost-gift-person-label">${t('もらった', 'Got')}</span>¥${p.receivedYen.toLocaleString()}<span class="cost-gift-person-count">${t(`${p.received.length}件`, `×${p.received.length}`)}</span></span>
+          </span>
+          <span class="cost-summary-toggle-icon cost-gift-person-chevron">${ICON_CHEVRON}</span>
+        </summary>
+        <div class="cost-gift-person-body">
+          <p class="cost-gift-person-diff">${diff === 0 ? t('あげた額ともらった額は同じです。', 'You have given and received the same amount.')
+            : diff > 0 ? t(`もらった額のほうが ¥${diff.toLocaleString()} 多いです。`, `You have received ¥${diff.toLocaleString()} more than you gave.`)
+            : t(`あげた額のほうが ¥${(-diff).toLocaleString()} 多いです。`, `You have given ¥${(-diff).toLocaleString()} more than you received.`)}</p>
+          <p class="cost-gift-person-sub">${t('あげたギフト', 'Gifts you gave')}</p>
+          ${p.given.length ? p.given.map(givenRowHtml).join('') : `<div class="cost-gift-people-none">${t('なし', 'None')}</div>`}
+          <p class="cost-gift-person-sub">${t('もらったギフト', 'Gifts you received')}</p>
+          ${p.received.length ? p.received.map(receivedRowHtml).join('') : `<div class="cost-gift-people-none">${t('なし', 'None')}</div>`}
+        </div>
+      </details>`;
+    }).join('');
+  }
+  if (unassigned.length) {
+    const open = openGiftPeople.has('\u0000unassigned');
+    const sum = unassigned.reduce((a, e) => a + e.yen, 0);
+    html += `<details class="cost-gift-person is-unassigned" ${open ? 'open' : ''} ontoggle="window.__costViewGiftPersonToggle('\\u0000unassigned', this.open)">
+      <summary class="cost-gift-person-head">
+        <span class="cost-gift-person-name">${t('くれた人が未指定のギフト', 'Received gifts with no sender set')}</span>
+        <span class="cost-gift-person-nums"><span>¥${sum.toLocaleString()}<span class="cost-gift-person-count">${t(`${unassigned.length}件`, `×${unassigned.length}`)}</span></span></span>
+        <span class="cost-summary-toggle-icon cost-gift-person-chevron">${ICON_CHEVRON}</span>
+      </summary>
+      <div class="cost-gift-person-body">
+        <p class="cost-gift-person-diff">${t('名前を入れると、その人の行に移ります。空のままでもかまいません。', 'Enter a name to move the gift under that person. Leaving it blank is fine.')}</p>
+        ${unassigned.map(receivedRowHtml).join('')}
+      </div>
+    </details>`;
+  }
+  el.innerHTML = html;
 }
 
 /* ================================================================
@@ -1579,7 +1739,7 @@ function renderShell() {
               <div class="cost-gift-picker" id="costGiftPicker"></div>
               <div class="cost-gift-preview" id="costGiftPreview" style="display:none;"></div>
               <div class="cost-gift-form-row">
-                <input type="text" id="costGiftRecipient" placeholder="${t('相手のプレイヤーネーム（任意）', "Recipient's player name (optional)")}" maxlength="60">
+                <input type="text" id="costGiftRecipient" list="costGiftNames" autocomplete="off" placeholder="${t('相手のプレイヤーネーム（任意）', "Recipient's player name (optional)")}" maxlength="60">
                 <input type="date" id="costGiftDate">
               </div>
               <button type="button" class="cost-gift-add-btn" onclick="window.__costViewAddGiftRecord()">${t('追加する', 'Add')}</button>
@@ -1592,6 +1752,15 @@ function renderShell() {
             </div>
           </div>
         </div>
+
+        <div class="cost-gift-card" id="costGiftPeopleCard">
+          ${collapseHeadHtml('window.__costViewToggleGiftPeopleCard()', 'costGiftPeopleToggleIcon', `<svg class="inline-icon" width="18" height="18"><use href="#i-person"/></svg> ${t('相手ごとのギフト', 'Gifts by person')}`, 'costGiftPeopleBody')}
+          <div id="costGiftPeopleBody" style="display:none;">
+            <p class="cost-note">${t('同じ相手に、あげたギフトともらったギフトがそれぞれいくら分かを見られます。あげた分は上の「課金アイテムプレゼント履歴」の相手、もらった分はアイテムの詳細の「くれた人」から数えます（どちらも任意）。この画面の中だけの集計で、共有画像には入りません。', 'See how much you have gifted to and received from each player. Given gifts come from the recipient in the Gift Purchase History above; received gifts come from the "From" field in each item\'s details (both optional). This tally stays on this screen and is not included in shared images.')}</p>
+            <div class="cost-gift-people" id="costGiftPeopleList"></div>
+          </div>
+        </div>
+        <datalist id="costGiftNames"></datalist>
 
         <div class="cost-gift-card" id="costCandleCard">
           ${collapseHeadHtml('window.__costViewToggleCandleCard()', 'costCandleToggleIcon', `<svg class="inline-icon" width="20" height="20"><use href="#i-candle"/></svg> ${t('キャンドル課金', 'Candle Purchases')}`, 'costCandleBody')}
@@ -1647,6 +1816,9 @@ const HANDLERS = {
   __costViewOnSearch: v => onSearchInput(v),
   __costViewClearSearch: () => clearSearch(),
   __costViewToggleGiftCard: () => toggleGiftCard(),
+  __costViewToggleGiftPeopleCard: () => toggleGiftPeopleCard(),
+  __costViewSetGiftFrom: (itemId, value) => setGiftFrom(itemId, value),
+  __costViewGiftPersonToggle: (key, open) => { if (open) openGiftPeople.add(key); else openGiftPeople.delete(key); },
   __costViewToggleCandleCard: () => toggleCandleCard(),
   __costViewSetGiftDisplayMode: mode => setGiftDisplayMode(mode),
   __costViewSetCandleDisplayMode: mode => setCandleDisplayMode(mode),
@@ -1697,6 +1869,29 @@ function setMoneyAcquire(itemId, mode) {
 
   saveMoneyAcquireMap(map);
   renderItems();
+}
+
+// もらったギフトの贈り主。セット価格のアイテムは1回のギフトでセットごと受け取っているので、同じセットの他のアイテムにも入れる。
+// 入力欄はそのまま残したいので一覧は描き直さず、相手ごとの集計だけ描き直す
+function setGiftFrom(itemId, rawValue) {
+  const name = String(rawValue || '').trim().slice(0, 60);
+  const map = loadGiftFromMap();
+  const allMoneyItems = Object.values(ITEM_COST_DATA).flat();
+  const target = allMoneyItems.find(it => it.id === itemId);
+  const setId = target && target.cost && target.cost.setId;
+  const ids = setId ? allMoneyItems.filter(it => it.cost && it.cost.setId === setId).map(it => it.id) : [itemId];
+  ids.forEach(id => { if (name) map[id] = name; else delete map[id]; });
+  saveGiftFromMap(map);
+  // 開いている詳細の入力欄（同じセットの別の行を含む）にも反映しておく
+  if (hostEl) {
+    hostEl.querySelectorAll('.cost-gift-from-input').forEach(inp => {
+      const fk = inp.dataset.fk || '';
+      if (ids.some(id => fk.endsWith(`/${id}|from`))) inp.value = name;
+    });
+  }
+  itemsByKey.forEach(it => { if (ids.includes(it.id)) it.giftFrom = name; });
+  showToast(t('更新しました', 'Updated'));
+  renderGiftPeople();
 }
 
 function setCandleMoneyMode(itemId, mode) {
@@ -2010,6 +2205,28 @@ function injectStyles() {
 .item-view .cost-gift-record-sub { font-size: 11.5px; color: var(--cost-sub); margin-top: 2px; }
 .item-view .cost-gift-include-toggle { display: flex; align-items: center; gap: 5px; font-size: 11.5px; color: var(--cost-sub); white-space: nowrap; }
 .item-view .cost-gift-remove-btn { color: var(--cost-money); width: 44px; height: 44px; padding: 0; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; background: none; border: none; }
+.item-view .cost-gift-from-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 12.5px; color: var(--cost-sub); }
+.item-view .cost-gift-from-input { flex: 1; min-width: 0; max-width: 280px; min-height: 40px; background: var(--card); border: 1px solid var(--sep); border-radius: var(--r-sm); padding: 5px 10px; font-size: 16px; font-family: inherit; color: var(--text); }
+.item-view .cost-gift-people { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+.item-view .cost-gift-person { background: var(--bg); border-radius: var(--r-sm); }
+.item-view .cost-gift-person-head { list-style: none; display: flex; align-items: center; gap: 10px; padding: 10px 12px; min-height: 44px; cursor: pointer; }
+.item-view .cost-gift-person-head::-webkit-details-marker { display: none; }
+.item-view .cost-gift-person-head:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; border-radius: var(--r-sm); }
+.item-view .cost-gift-person-name { flex: 1; min-width: 0; font-size: 14px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.item-view .cost-gift-person.is-unassigned .cost-gift-person-name { font-weight: 600; color: var(--cost-sub); white-space: normal; }
+.item-view .cost-gift-person-nums { display: flex; flex-direction: column; align-items: flex-end; gap: 1px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.item-view .cost-gift-person-label { font-size: 11px; font-weight: 500; color: var(--cost-sub); margin-right: 6px; letter-spacing: 0.02em; }
+.item-view .cost-gift-person-count { font-size: 11px; font-weight: 500; color: var(--cost-sub); margin-left: 5px; }
+.item-view .cost-gift-person-chevron { color: var(--cost-sub); flex-shrink: 0; }
+.item-view .cost-gift-person[open] > .cost-gift-person-head .cost-gift-person-chevron { transform: rotate(90deg); }
+.item-view .cost-gift-person-body { padding: 0 12px 12px; display: flex; flex-direction: column; gap: 8px; }
+.item-view .cost-gift-person-diff { font-size: 12.5px; color: var(--cost-sub); margin: 0; }
+.item-view .cost-gift-person-sub { font-size: 11.5px; font-weight: 700; color: var(--cost-sub); margin: 6px 0 0; letter-spacing: 0.04em; }
+.item-view .cost-gift-people-item { display: flex; align-items: flex-start; gap: 10px; }
+.item-view .cost-gift-people-item-info { flex: 1; min-width: 0; font-size: 13px; line-height: 1.5; }
+.item-view .cost-gift-people-yen { margin-left: 8px; color: var(--cost-sub); font-variant-numeric: tabular-nums; }
+.item-view .cost-gift-people-from { display: block; width: 100%; max-width: 280px; margin-top: 5px; }
+.item-view .cost-gift-people-none { font-size: 12.5px; color: var(--cost-sub); }
 .item-view .cost-gift-empty { text-align: center; color: var(--cost-sub); font-size: 12.5px; padding: 14px 0; }
 
 .item-view .cost-candle-pack-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }

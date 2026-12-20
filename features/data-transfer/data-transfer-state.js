@@ -44,7 +44,7 @@ export const SITE_CATALOG = [
     'wish_hairstyle', 'wish_hair_accessory', 'wish_head_accessory', 'wish_cape',
     'wish_portable_item', 'wish_large_placeable', 'wish_small_placeable',
     'myCoords', 'closetCollages_v1',
-    'moneyAcquireMode_v1', 'candleMoneyMode_v1', 'itemAcquireLog_v1',
+    'moneyAcquireMode_v1', 'moneyGiftFrom_v1', 'candleMoneyMode_v1', 'itemAcquireLog_v1',
     'giftHistory_v1', 'giftDisplayMode_v1', 'candlePurchaseLog_v1', 'candleDisplayMode_v1',
     'coordShareStyle_v1', 'shareUserId_v1',
     'sky_dash_reminder_enabled', 'sky_dash_reminder_minutes', 'sky_dash_reminder_notified_v1',

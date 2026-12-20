@@ -287,6 +287,9 @@ const landingPoint = currentY + project(v);
 - **累計消費コスト・実額**（旧アイテム別コスト。`features/item/cost-view.js`、`#/item/cost`）: サマリー（残り＝塗りの面／かかった＝淡い面）→stickyなフィルターバー→季節ごとの一覧→課金の記録→「この集計について」の順。
   一覧の行は名前と価格だけで、入手経緯の切替などは行を押すと開く詳細（開いた行だけ中身を描く。`openItems`）。集計は`computeOwnedBreakdown()`／`computeRemainBreakdown()`が
   アイテムごとの寄与を記録し、季節の小計はその和（小計の和＝サマリーのアイテム分。プレゼント履歴・キャンドル課金は小計に入らない）。意味色は`--cost-*`（着せ替え中は`TOOL_MAPS`が上書き）。
+  「ギフトでもらった」アイテムのくれた人（任意）は`moneyGiftFrom_v1`（itemId→名前、セットは同じセットの全アイテムに入れる）。「相手ごとのギフト」（`renderGiftPeople()`）は
+  プレゼント履歴の相手（あげた。実額に含めない記録も数える）とくれた人（もらった。セットは1回分）を、NFKC・大文字小文字・空白をそろえた名前で突き合わせる。
+  この画面の中だけの集計で共有画像には入れない。利用者の希望で更新履歴には載せていない（2026-12-20）。
 - **精霊ツリーの達成率の記録**（`js/spirit-history.js`、`spiritCatalogHistory_v1`）: 精霊ツリー管理の`renderStats()`（`spiritCatalogStats_v1`を保存する所）から
   `scheduleSpiritHistory()`を呼び、1.5秒まとめてその日の分を1件だけ記録する（365日まで）。星紡ぎカードの「入手グラフ」の1本（`trendGraphsDefaults()`の`spiritcatalog`）。
 - **星のキャンドル計算機の複数の目標**（`features/star-candle/star-candle-goals.js`、`skyStarCandleGoals_v1`＝`{ goals:[{id,name,target,targetDate,kind?}], activeGoalId }`）: 目標ごとに持つのは目標本数と目標日だけ。
