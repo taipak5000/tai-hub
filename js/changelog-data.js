@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.20',
+    title: { ja: '聖なる星の日々2026の新アイテムに絵と価格を追加', en: 'Icons and prices for the new Days of Feast 2026 items' },
+    date: '2026-12-20',
+    items: [
+      { type: 'improve', ja: 'アイテム所持管理の聖なる星の日々2026の新アイテム6つに、絵と英語名を入れました。累計消費コスト・実額には、チケット交換の枚数（アウトフィット27枚・ケープ39枚・ネックレス12枚）と、課金の価格（神秘の冬編む装具のみみあて・ケープのセット ¥1,950、神秘の冬編む雪花 ¥1,300）を入れました。', en: 'Item Tracker: the six new Days of Feast 2026 items now have icons and English names. Total Spent now has their ticket prices (outfit 27, cape 39, necklace 12) and the paid prices (Wondrous Winter Adornment set ¥1,950, Wondrous Winter Snowflake ¥1,300).', route: 'item' },
+    ],
+  },
+  {
     version: '2026.12.18.5',
     title: { ja: '聖なる星の日々2026の新アイテム、真珠号、コーデ日記にポストからの取り込み、「最新に更新」の修正、データを守る仕組みの強化', en: 'New Days of Feast 2026 items, The Pearl, import posts into the Outfit Diary, "Update now" fix, stronger data protection' },
     date: '2026-12-18',
