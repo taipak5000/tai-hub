@@ -269,6 +269,10 @@ const landingPoint = currentY + project(v);
   ほしいもの計画の通り道は、同じ段のその行までのクエストだけ（`tree-pick.js`の`prereqGuids()`）。
 - **精霊ツリーの楽譜ノード**: `spirit-catalog-state.js`の`linkMusicNodes()`が実行時に楽譜（`gameItems_music_sheet`）へ紐づける。
   楽譜だけ旧キー`musicSheets`にしかデータが無い場合があるので、読み書きは`readMusicOwnedRaw()`を通す。
+- **創作物管理ツールの登録・編集**（`features/share/share-view.js`、2026-12-20〜）: 追加は下書き（`addDraft`、メモリ上だけ）に書き、シートの「登録する」で初めて`placedItems`へ入れる
+  （以前は押した瞬間に空のカードができて手応えが無かった）。編集はカードを押すと開く同じシートで、その場で書き換えて自動保存し、閉じた時に変化があれば取り消し付きの知らせを出す。
+  カードの開閉（`expandedIds`）はやめ、今日再設置・保留・編集はカードに常に出す。シートは共通の`.modal-overlay`/`.modal-card`をツールの中に置き、`.modal-card`要素は常に残す
+  （`sheet-engine.js`が要素を覚えるため。中身だけ`v-if`）。保存形式は変えていない。
 - **手持ちアイテムの共有リンク**（`features/item/share/closet-link.js`、`#/item/closet=<code>`）: 所持アイテムの一覧をURLの`#`以降に詰める（サーバーは使わない）。
   IDを「番号×8＋枝番」の差分にして deflate-raw で圧縮し base64url にする（全所持1,200件ほどで約250文字）。カテゴリ番号は`CAT_CODES`の位置なので**並べ替え・削除は禁止、足すのは末尾だけ**
   （作ったURLが読めなくなる）。開いた側は閲覧専用で保存データに書き込まず、選んだアイテムは既存のコーデのリンク（`shareCoordLink()`）で送り返す。

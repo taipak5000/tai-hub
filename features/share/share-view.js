@@ -1177,6 +1177,8 @@ function buildSetup(Vue, opts = {}) {
     const showSheet = (state) => {
       clearTimeout(sheetClearTimer);
       confirmDeleteId.value = null;
+      // 画面の下の知らせはシートのボタンに重なるので、シートを開いたら下げる
+      clearTimeout(snackTimer); snack.value = null; undoSnapshot = null;
       sheet.value = state;
       sheetOpen.value = true;
       if (state.mode === 'add') {
