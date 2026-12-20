@@ -781,6 +781,14 @@ function jumpToGroup(gid) {
   if (jumpSelect) jumpSelect.value = '';
 }
 
+// 右下の「上へ」: ページの先頭（サマリーと下のメニューへのボタン）へ戻る
+function scrollToTop() {
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  const title = hostEl && hostEl.querySelector('.item-large-title');
+  if (title) { title.setAttribute('tabindex', '-1'); title.focus({ preventScroll: true }); }
+}
+
 let lastOwnedCount = 0, lastTotalItemCount = 0; // 共有画像（コスト集計カード）用
 
 // 所持済みアイテムの集計（従来の renderSummary() の判定をそのまま、アイテムごとの寄与として記録する）。
@@ -1666,6 +1674,7 @@ function renderShell() {
           <button type="button" class="cost-section-chip" onclick="window.__costViewJumpToSection('about')"><svg class="inline-icon" width="15" height="15"><use href="#i-warning"/></svg><span>${t('集計について', 'About')}</span></button>
         </nav>
 
+        <div class="cost-list-area">
         <div class="cost-filter-bar" id="costFilterBar">
           <div class="cost-search">
             <svg class="inline-icon" width="16" height="16" aria-hidden="true"><use href="#i-search"/></svg>
@@ -1719,6 +1728,7 @@ function renderShell() {
           <span class="cost-legend-hint">${t('行を押すと詳細', 'Tap a row for details')}</span>
         </p>
         <div id="costItemList"></div>
+        </div>
 
         <p class="sec-label cost-more-label">${t('課金の記録', 'Purchase records')}</p>
         <div class="cost-gift-card" id="costGiftCard">
@@ -1796,6 +1806,9 @@ function renderShell() {
           </div>
         </div>
       </div>
+      <button type="button" class="cost-top-btn" id="costTopBtn" hidden aria-label="${t('ページの上へ戻る', 'Back to top')}" onclick="window.__costViewScrollTop()">
+        <svg class="inline-icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>${t('上へ', 'Top')}</span>
+      </button>
     </div>`;
 }
 
@@ -1810,6 +1823,7 @@ const HANDLERS = {
   __costViewToggleAbout: () => toggleAbout(),
   __costViewToggleRow: key => toggleRow(key),
   __costViewJumpToSection: name => jumpToSection(name),
+  __costViewScrollTop: () => scrollToTop(),
   __costViewToggleGroup: gkey => toggleGroup(gkey),
   __costViewToggleAllGroups: () => toggleAllGroups(),
   __costViewSetOwnFilter: v => setOwnFilter(v),
@@ -2043,6 +2057,26 @@ function injectStyles() {
 .item-view .cost-jump-select { max-width: 140px; min-width: 0; field-sizing: content; height: 40px; background: transparent; border: 0; padding: 0 2px; font-size: 13px; font-weight: 600; color: var(--cost-link); font-family: inherit; }
 .item-view .cost-link-btn { flex-shrink: 0; min-height: 40px; padding: 0 6px; background: none; border: 0; color: var(--cost-link); font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 
+/* 右下の「上へ」（ドックの上。左下の「カテゴリ一覧へ戻る」と同じ面） */
+.item-view .cost-top-btn {
+  position: fixed; right: 14px; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 900;
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 16px 0 12px;
+  border: 0; border-radius: 999px; background: var(--hub-card-glass, var(--card)); color: var(--hub-accent-ink, var(--blue));
+  backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow: 0 4px 18px rgba(0,0,0,0.14), 0 0 0 0.5px var(--hub-sep, var(--sep));
+  font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer;
+  animation: costTopIn 0.2s ease;
+}
+.item-view .cost-top-btn[hidden] { display: none; }
+.item-view .cost-top-btn .inline-icon { stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.item-view .cost-top-btn:active { transform: scale(0.95); }
+@keyframes costTopIn { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: none; } }
+@media (min-width: 1280px) { html.side-dash-on .item-view .cost-top-btn { right: calc(var(--side-right-w) + 14px); } }
+@media (prefers-reduced-motion: reduce) { .item-view .cost-top-btn { animation: none; } .item-view .cost-top-btn:active { transform: none; opacity: 0.7; } }
+@media (prefers-reduced-transparency: reduce) { .item-view .cost-top-btn { background: var(--card); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media (prefers-contrast: more) { .item-view .cost-top-btn { background: var(--card); border: 1px solid var(--text-2); backdrop-filter: none; -webkit-backdrop-filter: none; } }
+@media print { .item-view .cost-top-btn { display: none !important; } }
+
 .item-view .cost-group { margin-top: 10px; }
 .item-view .cost-group-head {
   position: sticky; top: calc(var(--update-bar-h, 0px) + var(--cost-bar-h, 0px)); z-index: 4;
@@ -2250,7 +2284,7 @@ function injectStyles() {
 /* ================================================================
    エクスポート
    ================================================================ */
-let barObserver = null;
+let barObserver = null, topObserver = null;
 export function mount(container) {
   hostEl = container;
   injectStyles();
@@ -2263,6 +2297,16 @@ export function mount(container) {
   if (bar && typeof ResizeObserver !== 'undefined') {
     barObserver = new ResizeObserver(() => { if (hostEl) hostEl.style.setProperty('--cost-bar-h', `${bar.offsetHeight}px`); });
     barObserver.observe(bar);
+  }
+  // 「下のメニューへ移動」のボタン列が画面より上へ流れたら、右下に「上へ」を出す（一覧が長く、下の課金の記録から戻るのが大変なため）
+  const nav = hostEl.querySelector('.cost-section-nav');
+  const topBtn = hostEl.querySelector('#costTopBtn');
+  if (nav && topBtn && typeof IntersectionObserver !== 'undefined') {
+    topObserver = new IntersectionObserver(entries => {
+      const en = entries[entries.length - 1];
+      topBtn.hidden = en.isIntersecting || en.boundingClientRect.bottom > 0;
+    });
+    topObserver.observe(nav);
   }
   appendItemFooter(hostEl, 'cost');
   exposeHandlers();
@@ -2289,6 +2333,7 @@ export function mount(container) {
 export function unmount() {
   mountToken++; // 進行中の画像読み込み待ちを無効化
   if (barObserver) { barObserver.disconnect(); barObserver = null; }
+  if (topObserver) { topObserver.disconnect(); topObserver = null; }
   clearTimeout(searchTimer);
   if (hostEl) hostEl.style.removeProperty('--cost-bar-h');
   removeHandlers();
