@@ -1007,6 +1007,8 @@ export const ITEM_YOMI = {
   small_placeable_016: 'ついぼのかにのぬいぐるみ',
   small_placeable_017: 'ついぼのまんたのぬいぐるみ',
   small_placeable_019: 'sky こうしきあーとぶっく',
+  small_placeable_138: 'sky こうしきあーとぶっく ぐらてぃちゅーど とぅ ねすてぃんぐ にかんめ だいにだん',
+  small_placeable_139: 'sky ぽっぷあっぷぶっく えほん ほん うぇあ いず まい りとる すたー',
   small_placeable_021: 'じょうきげんなちしつがくしゃ せっちあいてむ',
   small_placeable_022: 'やくそうつぼ せっちあいてむ',
   small_placeable_023: 'むーみんのきゅうきょくのぬいぐるみ',
