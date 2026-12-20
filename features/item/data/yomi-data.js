@@ -984,6 +984,10 @@ export const ITEM_YOMI = {
   large_placeable_135: 'もくせいのろっきんぐちぇあ',
   large_placeable_136: 'もくせいのですく',
   large_placeable_137: 'しんじゅごう',
+  large_placeable_138: 'こおりのしんぐるべっど',
+  large_placeable_139: 'こおりのこんそーるてーぶる',
+  large_placeable_140: 'こおりのきっちんおーぶん',
+  large_placeable_141: 'こおりのさいどそふぁー',
 
   // ▼ small_placeable（小さい設置アイテム）
   small_placeable_001: 'そたるけんじゃ せっちあいてむ',

@@ -244,6 +244,10 @@ export const ITEM_COST_DATA = {
     { id: 'large_placeable_135', name: '木製のロッキングチェア', nameEn: "Arles Rocking Chair", source: '巣づくり工房', cost: { type: 'candle', value: 11, note: "巣づくり工房の週替わりで買える時の価格です（Sky Planner）。", noteEn: "Price in the Nesting Workshop weekly rotation (Sky Planner)." }, dye: false },
     { id: 'large_placeable_136', name: '木製のデスク', nameEn: "Arles Desk", source: '巣づくり工房', cost: { type: 'candle', value: 12, note: "巣づくり工房の週替わりで買える時の価格です（Sky Planner）。", noteEn: "Price in the Nesting Workshop weekly rotation (Sky Planner)." }, dye: false },
     { id: 'large_placeable_137', name: '真珠号', nameEn: "The Pearl", source: '遥かなる真珠の季節（真珠の村の入江の舟）', cost: { type: 'money', value: 1950 }, dye: false },
+    { id: 'large_placeable_138', name: '氷のシングルベッド', nameEn: "Ice Single Bed", source: '聖なる星の日々（デイズ限定）', cost: { type: 'candle', value: 24 }, dye: false },
+    { id: 'large_placeable_139', name: '氷のコンソールテーブル', nameEn: "Ice Console Table", source: '聖なる星の日々（デイズ限定）', cost: { type: 'candle', value: 14 }, dye: false },
+    { id: 'large_placeable_140', name: '氷のキッチンオーブン', nameEn: "Ice Kitchen Oven", source: '聖なる星の日々（デイズ限定）', cost: { type: 'candle', value: 21 }, dye: false },
+    { id: 'large_placeable_141', name: '氷のサイドソファー', nameEn: "Ice Side Sofa", source: '聖なる星の日々（デイズ限定）', cost: { type: 'candle', value: 12 }, dye: false },
   ],
   outfit: [
     { id: 'outfit_001', name: 'デフォルト　服', nameEn: "Default Outfit", source: '初期装備', cost: { type: 'free', note: '初期から所持している基本アイテムのため、コストはかかりません。', noteEn: "This is a basic item owned from the start, so it costs nothing." }, dye: false },

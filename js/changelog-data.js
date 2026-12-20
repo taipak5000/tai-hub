@@ -12,12 +12,13 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.20.2',
-    title: { ja: '聖なる星の日々2026の新アイテムに絵と価格を追加、復刻アイテムの価格', en: 'Icons and prices for the new Days of Feast 2026 items, re-release prices' },
+    version: '2026.12.20.3',
+    title: { ja: '聖なる星の日々2026の新アイテムに絵と価格を追加、復刻アイテムの価格、氷の家具4つ', en: 'Icons and prices for the new Days of Feast 2026 items, re-release prices, four ice props' },
     date: '2026-12-20',
     items: [
       { type: 'improve', ja: 'アイテム所持管理の聖なる星の日々2026の新アイテム6つに、絵と英語名を入れました。累計消費コスト・実額には、チケット交換の枚数（アウトフィット27枚・ケープ39枚・ネックレス12枚）と、課金の価格（神秘の冬編む装具のみみあて・ケープのセット ¥1,950、神秘の冬編む雪花 ¥1,300）を入れました。', en: 'Item Tracker: the six new Days of Feast 2026 items now have icons and English names. Total Spent now has their ticket prices (outfit 27, cape 39, necklace 12) and the paid prices (Wondrous Winter Adornment set ¥1,950, Wondrous Winter Snowflake ¥1,300).', route: 'item' },
       { type: 'improve', ja: '累計消費コスト・実額に、今年の聖なる星の日々で復刻した聖なるふわふわショールケープ（83キャンドル）と聖なるふわふわアウトフィット（62キャンドル）の価格を入れました。所持にして入手経緯を「復刻（復刻の価格）」にすると、この価格で数えます。', en: 'Total Spent now has the re-release prices for the Fluffy Winter Pompoms Shawl Cape (83 candles) and Days of Feast Coat Outfit (62 candles) returning in this year\'s Days of Feast. Mark them owned and set "Revisit (revisit price)" to count them.', route: 'item', sub: 'cost' },
+      { type: 'new', ja: 'アイテム所持管理の大きい設置アイテムに、今年の聖なる星の日々で増えた氷の家具4つ（シングルベッド 24キャンドル・コンソールテーブル 14キャンドル・キッチンオーブン 21キャンドル・サイドソファー 12キャンドル）を足しました。累計消費コスト・実額にも価格が入ります。', en: 'Added the four new Days of Feast 2026 ice props to Large Placeables in the Item Tracker: Ice Single Bed (24 candles), Ice Console Table (14), Ice Kitchen Oven (21) and Ice Side Sofa (12). Their prices also count in Total Spent.', route: 'item', sub: 'large_placeable' },
     ],
   },
   {
