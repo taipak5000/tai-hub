@@ -382,6 +382,16 @@ function getBlessingWingBuffMap() {
   if (blessingWingBuffCache) return blessingWingBuffCache;
   const map = {};
   SPIRIT_TREE_DATA.forEach((s) => {
+    // 段のツリーに変わった恒常精霊・長老（2026-11-24 のアプデ）は、旧ツリーで翼の下にあった祝福に
+    // wingBuffSync（翼ノードのguid）を残してあるので、今までどおり翼の解放に合わせて祝福も解放扱いにする
+    if (s.isTiered) {
+      const byGuid = {};
+      s.nodes.forEach((n) => { byGuid[n.guid] = n; });
+      s.nodes.forEach((n) => {
+        (n.wingBuffSync || []).forEach((g) => { if (byGuid[g]) (map[n.guid] = map[n.guid] || []).push(byGuid[g]); });
+      });
+      return;
+    }
     const layout = computeTreeLayout(s);
     if (!layout) return;
     const { nodeMap, parentOf } = layout;

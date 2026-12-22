@@ -83,6 +83,13 @@
 //   tierLabels ＝ 段の名前。段は 2=クエストツリー・1=シーズンパスのツリー（wiki の Friendship Tree、下から順）・
 //   0=季節の間だけの品（今のツリーに無い品。所持の連動のため残す）。row は 0 が一番上。
 //   今までのノードは guid を変えずに移した（解放の記録が残る）。wiki に無いワープと、今のツリーに無いクエストは外した。
+// - 2026-12-22: 恒常精霊37人と長老6人のツリーを、アップデート 0.35.5（2026-11-24）後の段のツリーに差し替えた
+//   （出典: npm skygame-data 1.5.13 の treeRevisions（Patch）。英語版 Sky Wiki 各精霊ページの新しい Friendship Tree と
+//   43人すべて行・列・費用が一致することを確認）。isTiered:true・gridCols:3 で、段（tier）は 0 が一番下、
+//   段の中の row は 0 が一番上、col は 0=左・1=中・2=右。段の品を全部買うと次の段が開く（tiersIndependent なし）。
+//   品の顔ぶれと費用は前と同じなので、ノードの guid は変えずに置き場所だけ移した（解放の記録はそのまま残る）。
+//   nw/n/ne と rootNodeGuid は外した。旧ツリーで翼の下にあった祝福には wingBuffSync（翼ノードのguid）を残し、
+//   光の翼管理からの連動を今までどおり保つ。treeRevision に出典の版を記録。Wiki の「精霊を誘う」の枠は品ではないので入れていない。
 export const SPIRIT_TREE_DATA = [
     {
         "guid":  "os6ryCdFZ5",
@@ -486,6561 +493,6734 @@ export const SPIRIT_TREE_DATA = [
         "rootNodeGuid":  "wnVzmDgiBH"
     },
     {
-        "guid":  "ulvP8R6C6a",
-        "name":  "Butterfly Charmer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Butterfly Fields",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/5/59/Prairie-Spirit-Butterfly-Charmer.png",
-        "treeGuid":  "V0j-dhLEIw",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  12,
-        "nodes":  [
-                      {
-                          "guid":  "4uNOt6mgV6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "mCySIT_2dL",
-                          "itemName":  "Butterfly",
-                          "itemNameJa":  "蝶々",
-                          "itemType":  "Emote",
-                          "nw":  "pAnqdaM8Sm",
-                          "n":  "ZA_i29cDwE",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_008",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "ZA_i29cDwE",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "KRH68Chubv",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "UGrHACWCSu",
-                          "n":  "WTyIkMrPBD",
-                          "ne":  "fpWljtvV7Y",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "fpWljtvV7Y",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "1jZ8Qe_xa_",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "WTyIkMrPBD",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "FEH01aG-AU",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "IzqFBMy34e",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "IzqFBMy34e",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "cVsVWobkgR",
-                          "itemName":  "Butterfly",
-                          "itemNameJa":  "蝶々",
-                          "itemType":  "Emote",
-                          "nw":  "DVxfMEiGas",
-                          "n":  "VKG0YbZS0F",
-                          "ne":  "Zzv0Ek4rpz",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_008",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "Zzv0Ek4rpz",
-                          "cost":  {
-                                       "h":  4
-                                   },
-                          "itemGuid":  "1qBmwSZFkz",
-                          "itemName":  "Butterfly Charmer Outfit",
-                          "itemNameJa":  "蝶々使い　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_009"
-                      },
-                      {
-                          "guid":  "VKG0YbZS0F",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "Ijg-IuoyS6",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "DIEftMNgWY",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "DIEftMNgWY",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "9Qof4yL166",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "AlvoIsuOiW",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "AlvoIsuOiW",
-                          "cost":  {
-                                       "h":  9
-                                   },
-                          "itemGuid":  "9YJ5i3uu4Z",
-                          "itemName":  "Butterfly Charmer Cape 2",
-                          "itemNameJa":  "蝶々使い ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_014"
-                      },
-                      {
-                          "guid":  "DVxfMEiGas",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "pnigGjpTJH",
-                          "itemName":  "Butterfly",
-                          "itemNameJa":  "蝶々",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_008",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "UGrHACWCSu",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "eZMt8EziXY",
-                          "itemName":  "Butterfly Charmer Cape",
-                          "itemNameJa":  "蝶々使い ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_005"
-                      },
-                      {
-                          "guid":  "pAnqdaM8Sm",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "UerEKNAbKh",
-                          "itemName":  "Butterfly",
-                          "itemNameJa":  "蝶々",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_008",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "蝶々使い",
-        "rootNodeGuid":  "4uNOt6mgV6"
+        "guid": "ulvP8R6C6a",
+        "name": "Butterfly Charmer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Butterfly Fields",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/5/59/Prairie-Spirit-Butterfly-Charmer.png",
+        "treeGuid": "V0j-dhLEIw",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 12,
+        "nodes": [
+            {
+                "guid": "4uNOt6mgV6",
+                "cost": {},
+                "itemGuid": "mCySIT_2dL",
+                "itemName": "Butterfly",
+                "itemNameJa": "蝶々",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_008",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "pAnqdaM8Sm",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "UerEKNAbKh",
+                "itemName": "Butterfly",
+                "itemNameJa": "蝶々",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_008",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "UGrHACWCSu",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "eZMt8EziXY",
+                "itemName": "Butterfly Charmer Cape",
+                "itemNameJa": "蝶々使い ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_005",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "ZA_i29cDwE",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "KRH68Chubv",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "fpWljtvV7Y",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "1jZ8Qe_xa_",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "IzqFBMy34e",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "cVsVWobkgR",
+                "itemName": "Butterfly",
+                "itemNameJa": "蝶々",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_008",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "WTyIkMrPBD",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "FEH01aG-AU",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "DVxfMEiGas",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "pnigGjpTJH",
+                "itemName": "Butterfly",
+                "itemNameJa": "蝶々",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_008",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Zzv0Ek4rpz",
+                "cost": {
+                    "h": 4
+                },
+                "itemGuid": "1qBmwSZFkz",
+                "itemName": "Butterfly Charmer Outfit",
+                "itemNameJa": "蝶々使い　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_009",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "VKG0YbZS0F",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "Ijg-IuoyS6",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "DIEftMNgWY"
+                ],
+                "tier": 3,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "AlvoIsuOiW",
+                "cost": {
+                    "h": 9
+                },
+                "itemGuid": "9YJ5i3uu4Z",
+                "itemName": "Butterfly Charmer Cape 2",
+                "itemNameJa": "蝶々使い ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_014",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "DIEftMNgWY",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "9Qof4yL166",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "蝶々使い",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "MvSbECDWel"
+        }
     },
     {
-        "guid":  "WFjSczlPTV",
-        "name":  "Applauding Bellmaker",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Prairie Village",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/40/Prairie-Spirit-Applauding-Bellmaker.png",
-        "treeGuid":  "hQKUIRG3JQ",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "rnOFxvQ8yB",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "yU982A7Cgz",
-                          "itemName":  "Clap",
-                          "itemNameJa":  "拍手",
-                          "itemType":  "Emote",
-                          "nw":  "t1G4gGFHdi",
-                          "n":  "WMZn5UBB9x",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_009",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "WMZn5UBB9x",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "2NPXnIYbvm",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "AQ62eYtv1p",
-                          "n":  "WkkskpjCIj",
-                          "ne":  "6xWZy3lCDI",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "6xWZy3lCDI",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "AuD34CrWXr",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "WkkskpjCIj",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "vBPsXlkzd-",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "DDjTUW0891",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "DDjTUW0891",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "LoLnYkCW63",
-                          "itemName":  "Clap",
-                          "itemNameJa":  "拍手",
-                          "itemType":  "Emote",
-                          "nw":  "4Lck1JAv0m",
-                          "n":  "1jiHTw9GOG",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_009",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "1jiHTw9GOG",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "_pDOkbPeGR",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "4Lck1JAv0m",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "fhE3mbrVkd",
-                          "itemName":  "Clap",
-                          "itemNameJa":  "拍手",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_009",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "AQ62eYtv1p",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "PffQbv7Rw5",
-                          "itemName":  "Applauding Bellmaker Hair",
-                          "itemNameJa":  "賞賛する鐘の造り手 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_006"
-                      },
-                      {
-                          "guid":  "t1G4gGFHdi",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "t0pk8Z0cui",
-                          "itemName":  "Clap",
-                          "itemNameJa":  "拍手",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_009",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "賞賛する鐘の造り手",
-        "rootNodeGuid":  "rnOFxvQ8yB"
+        "guid": "WFjSczlPTV",
+        "name": "Applauding Bellmaker",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Prairie Village",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/40/Prairie-Spirit-Applauding-Bellmaker.png",
+        "treeGuid": "hQKUIRG3JQ",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "rnOFxvQ8yB",
+                "cost": {},
+                "itemGuid": "yU982A7Cgz",
+                "itemName": "Clap",
+                "itemNameJa": "拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_009",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "t1G4gGFHdi",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "t0pk8Z0cui",
+                "itemName": "Clap",
+                "itemNameJa": "拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_009",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "WMZn5UBB9x",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "2NPXnIYbvm",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "6xWZy3lCDI",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "AuD34CrWXr",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "DDjTUW0891",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "LoLnYkCW63",
+                "itemName": "Clap",
+                "itemNameJa": "拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_009",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "AQ62eYtv1p",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "PffQbv7Rw5",
+                "itemName": "Applauding Bellmaker Hair",
+                "itemNameJa": "賞賛する鐘の造り手 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_006",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "WkkskpjCIj",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "vBPsXlkzd-",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "4Lck1JAv0m",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "fhE3mbrVkd",
+                "itemName": "Clap",
+                "itemNameJa": "拍手",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_009",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "1jiHTw9GOG",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "_pDOkbPeGR",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "賞賛する鐘の造り手",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "2KgL91ciQY"
+        }
     },
     {
-        "guid":  "48jm5EQzfU",
-        "name":  "Waving Bellmaker",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Prairie Village",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/48/Prairie-Spirit-Waving-Bellmaker.png",
-        "treeGuid":  "9HHikEqkYY",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  13,
-        "nodes":  [
-                      {
-                          "guid":  "wuxyhkhW4K",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "xbObJc9i-R",
-                          "itemName":  "Wave",
-                          "itemNameJa":  "手を振る",
-                          "itemType":  "Emote",
-                          "nw":  "MUyRHh-s2b",
-                          "n":  "nviKQuBBfO",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_010",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "nviKQuBBfO",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "4Y_Zxqd4Qf",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "u0PPjJdCOF",
-                          "n":  "nyFe8ivmiB",
-                          "ne":  "VSeVmyRBLt",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "VSeVmyRBLt",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "aLhHdfg2-U",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "nyFe8ivmiB",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "VEDYfcgraX",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "dQnts3-ifF",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "dQnts3-ifF",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "Tqp9IA1cb_",
-                          "itemName":  "Wave",
-                          "itemNameJa":  "手を振る",
-                          "itemType":  "Emote",
-                          "nw":  "O581uYTh_T",
-                          "n":  "UDaegoBxDA",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_010",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "UDaegoBxDA",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "MSoLae0Z0M",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  "0xGkjL3wSv",
-                          "n":  "7DH91bAiZ8",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "7DH91bAiZ8",
-                          "cost":  {
-                                       "ac":  6
-                                   },
-                          "itemGuid":  "kU0OvflFtz",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "CujuppEzCv",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "CujuppEzCv",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "oTkurOebWq",
-                          "itemName":  "Wave",
-                          "itemNameJa":  "手を振る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "hAPHwbFmPg",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_010",
-                          "emoteLevel":  5
-                      },
-                      {
-                          "guid":  "hAPHwbFmPg",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "iISpJu1abW",
-                          "itemName":  "Wave",
-                          "itemNameJa":  "手を振る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_010",
-                          "emoteLevel":  6
-                      },
-                      {
-                          "guid":  "0xGkjL3wSv",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "UMv2RWtO9g",
-                          "itemName":  "Waving Bellmaker Mask",
-                          "itemNameJa":  "手を振る鐘の造り手　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_003"
-                      },
-                      {
-                          "guid":  "O581uYTh_T",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "VyCFJt_BeY",
-                          "itemName":  "Wave",
-                          "itemNameJa":  "手を振る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_010",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "u0PPjJdCOF",
-                          "cost":  {
-                                       "h":  2
-                                   },
-                          "itemGuid":  "-N-LV3VirV",
-                          "itemName":  "Waving Bellmaker Hair",
-                          "itemNameJa":  "手を振る鐘の造り手 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_009"
-                      },
-                      {
-                          "guid":  "MUyRHh-s2b",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "VRZyKNt7QI",
-                          "itemName":  "Wave",
-                          "itemNameJa":  "手を振る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_010",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "手を振る鐘の造り手",
-        "rootNodeGuid":  "wuxyhkhW4K"
+        "guid": "48jm5EQzfU",
+        "name": "Waving Bellmaker",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Prairie Village",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/48/Prairie-Spirit-Waving-Bellmaker.png",
+        "treeGuid": "9HHikEqkYY",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 13,
+        "nodes": [
+            {
+                "guid": "wuxyhkhW4K",
+                "cost": {},
+                "itemGuid": "xbObJc9i-R",
+                "itemName": "Wave",
+                "itemNameJa": "手を振る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_010",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "MUyRHh-s2b",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "VRZyKNt7QI",
+                "itemName": "Wave",
+                "itemNameJa": "手を振る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_010",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "nviKQuBBfO",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "4Y_Zxqd4Qf",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "VSeVmyRBLt",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "aLhHdfg2-U",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "dQnts3-ifF",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "Tqp9IA1cb_",
+                "itemName": "Wave",
+                "itemNameJa": "手を振る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_010",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "u0PPjJdCOF",
+                "cost": {
+                    "h": 2
+                },
+                "itemGuid": "-N-LV3VirV",
+                "itemName": "Waving Bellmaker Hair",
+                "itemNameJa": "手を振る鐘の造り手 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_009",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "nyFe8ivmiB",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "VEDYfcgraX",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "UDaegoBxDA",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "MSoLae0Z0M",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "7DH91bAiZ8"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "O581uYTh_T",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "VyCFJt_BeY",
+                "itemName": "Wave",
+                "itemNameJa": "手を振る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_010",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "0xGkjL3wSv",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "UMv2RWtO9g",
+                "itemName": "Waving Bellmaker Mask",
+                "itemNameJa": "手を振る鐘の造り手　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_003",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "CujuppEzCv",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "oTkurOebWq",
+                "itemName": "Wave",
+                "itemNameJa": "手を振る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_010",
+                "emoteLevel": 5,
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "hAPHwbFmPg",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "iISpJu1abW",
+                "itemName": "Wave",
+                "itemNameJa": "手を振る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_010",
+                "emoteLevel": 6,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "7DH91bAiZ8",
+                "cost": {
+                    "ac": 6
+                },
+                "itemGuid": "kU0OvflFtz",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 2
+            }
+        ],
+        "nameJa": "手を振る鐘の造り手",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "do3vr-vH1P"
+        }
     },
     {
-        "guid":  "R4ILdPamhd",
-        "name":  "Slumbering Shipwright",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Prairie Village",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/1/15/Prairie-Spirit-Slumbering-Shipwright.png",
-        "treeGuid":  "HOyyuoXAP9",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "Y25JKDR8q0",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-tpjP_IITi",
-                          "itemName":  "Yawn",
-                          "itemNameJa":  "あくび",
-                          "itemType":  "Emote",
-                          "nw":  "HRSvzK_IL-",
-                          "n":  "ir1ehWXQnk",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_012",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "ir1ehWXQnk",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "njuf0aikXa",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "JTXJKrrgI1",
-                          "n":  "0q4ReYAZs6",
-                          "ne":  "cpBrH-FySQ",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "cpBrH-FySQ",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "2Tq3S0Mp9W",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0q4ReYAZs6",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "093sl7ljOJ",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "oz2lkK6PDZ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "oz2lkK6PDZ",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "1XGQKgE4NF",
-                          "itemName":  "Yawn",
-                          "itemNameJa":  "あくび",
-                          "itemType":  "Emote",
-                          "nw":  "bWTeFDOp5K",
-                          "n":  "_1IsdA5dmk",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_012",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "_1IsdA5dmk",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "7fqEbZC--E",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "bWTeFDOp5K",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "wyhPTBmWXl",
-                          "itemName":  "Yawn",
-                          "itemNameJa":  "あくび",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_012",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "JTXJKrrgI1",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "ISKgSOaoko",
-                          "itemName":  "Slumbering Shipwright Hair",
-                          "itemNameJa":  "寝不足の造舟師 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_012"
-                      },
-                      {
-                          "guid":  "HRSvzK_IL-",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "f3IKpWrXWd",
-                          "itemName":  "Yawn",
-                          "itemNameJa":  "あくび",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_012",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "寝不足の造舟師",
-        "rootNodeGuid":  "Y25JKDR8q0"
+        "guid": "R4ILdPamhd",
+        "name": "Slumbering Shipwright",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Prairie Village",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/1/15/Prairie-Spirit-Slumbering-Shipwright.png",
+        "treeGuid": "HOyyuoXAP9",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "Y25JKDR8q0",
+                "cost": {},
+                "itemGuid": "-tpjP_IITi",
+                "itemName": "Yawn",
+                "itemNameJa": "あくび",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_012",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "HRSvzK_IL-",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "f3IKpWrXWd",
+                "itemName": "Yawn",
+                "itemNameJa": "あくび",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_012",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "ir1ehWXQnk",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "njuf0aikXa",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "cpBrH-FySQ",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "2Tq3S0Mp9W",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "oz2lkK6PDZ",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "1XGQKgE4NF",
+                "itemName": "Yawn",
+                "itemNameJa": "あくび",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_012",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "JTXJKrrgI1",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "ISKgSOaoko",
+                "itemName": "Slumbering Shipwright Hair",
+                "itemNameJa": "寝不足の造舟師 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_012",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "0q4ReYAZs6",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "093sl7ljOJ",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "bWTeFDOp5K",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "wyhPTBmWXl",
+                "itemName": "Yawn",
+                "itemNameJa": "あくび",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_012",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "_1IsdA5dmk",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "7fqEbZC--E",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "寝不足の造舟師",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "r-JzKQdoHJ"
+        }
     },
     {
-        "guid":  "K3CIxcDSjq",
-        "name":  "Laughing Light Catcher",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Prairie Village",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/d/de/Prairie-Spirit-Laughing-Light-Catcher.png",
-        "treeGuid":  "Es47LhZ5hx",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "bQCdZEnHLj",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "hpAJ_E_MaE",
-                          "itemName":  "Laugh",
-                          "itemNameJa":  "笑う",
-                          "itemType":  "Emote",
-                          "nw":  "EItymn8qgx",
-                          "n":  "-nwjGcrU68",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_011",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "-nwjGcrU68",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "E5ZVduWLBC",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "YeKvefYscp",
-                          "n":  "AGdpXxpP7M",
-                          "ne":  "0PsaZTxh9P",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0PsaZTxh9P",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "ZelHA88rWA",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "AGdpXxpP7M",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "jI_AP_ipB6",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "u2ghyDdQtY",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "u2ghyDdQtY",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "18rVAyXlim",
-                          "itemName":  "Laugh",
-                          "itemNameJa":  "笑う",
-                          "itemType":  "Emote",
-                          "nw":  "YEC27dN1VU",
-                          "n":  "65OcW-3x7c",
-                          "ne":  "YLT_OAnr11",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_011",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "YLT_OAnr11",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "XEoOJENom1",
-                          "itemName":  "Laughing Light Catcher Hair",
-                          "itemNameJa":  "笑う光採取者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_030"
-                      },
-                      {
-                          "guid":  "65OcW-3x7c",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "xUzhvncppN",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YEC27dN1VU",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "QgWjpddbV_",
-                          "itemName":  "Laugh",
-                          "itemNameJa":  "笑う",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_011",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "YeKvefYscp",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "biKOov4qJQ",
-                          "itemName":  "Harp",
-                          "itemNameJa":  "ハープ",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_001"
-                      },
-                      {
-                          "guid":  "EItymn8qgx",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "Ozy3lpnc37",
-                          "itemName":  "Laugh",
-                          "itemNameJa":  "笑う",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_011",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "笑う光採取者",
-        "rootNodeGuid":  "bQCdZEnHLj"
+        "guid": "K3CIxcDSjq",
+        "name": "Laughing Light Catcher",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Prairie Village",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/d/de/Prairie-Spirit-Laughing-Light-Catcher.png",
+        "treeGuid": "Es47LhZ5hx",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "bQCdZEnHLj",
+                "cost": {},
+                "itemGuid": "hpAJ_E_MaE",
+                "itemName": "Laugh",
+                "itemNameJa": "笑う",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_011",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "EItymn8qgx",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "Ozy3lpnc37",
+                "itemName": "Laugh",
+                "itemNameJa": "笑う",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_011",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "YeKvefYscp",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "biKOov4qJQ",
+                "itemName": "Harp",
+                "itemNameJa": "ハープ",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_001",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "-nwjGcrU68",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "E5ZVduWLBC",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "0PsaZTxh9P",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "ZelHA88rWA",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "u2ghyDdQtY",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "18rVAyXlim",
+                "itemName": "Laugh",
+                "itemNameJa": "笑う",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_011",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "AGdpXxpP7M",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "jI_AP_ipB6",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "YEC27dN1VU",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "QgWjpddbV_",
+                "itemName": "Laugh",
+                "itemNameJa": "笑う",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_011",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "YLT_OAnr11",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "XEoOJENom1",
+                "itemName": "Laughing Light Catcher Hair",
+                "itemNameJa": "笑う光採取者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_030",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "65OcW-3x7c",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "xUzhvncppN",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 3,
+                "row": 0,
+                "col": 2
+            }
+        ],
+        "nameJa": "笑う光採取者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "9mRXDS3E6M"
+        }
     },
     {
-        "guid":  "KM1xzU9v5P",
-        "name":  "Bird Whisperer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Bird Nest",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/7/75/Prairie-Spirit-Bird-Whisperer.png",
-        "treeGuid":  "anlwK70JVL",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  7,
-        "nodes":  [
-                      {
-                          "guid":  "VOhxITfbm_",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "FGr955bSRr",
-                          "itemName":  "Bird Call",
-                          "itemNameJa":  "鳥の鳴き声",
-                          "itemType":  "Call",
-                          "nw":  "EdklOvTzK2",
-                          "n":  "Gxi1ZxNEcM",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Gxi1ZxNEcM",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "4zhoIWIhMI",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "KytTHdPnRy",
-                          "n":  "H2LJoq4HlZ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "H2LJoq4HlZ",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "MiSak0huh-",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "QP2TB1lcU-",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "QP2TB1lcU-",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "2VosX6_BOp",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "4Wsd0hVTfl",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "4Wsd0hVTfl",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "0_BW6Cnzkn",
-                          "itemName":  "Bird Whisperer Hair",
-                          "itemNameJa":  "鳥の語り部 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_005"
-                      },
-                      {
-                          "guid":  "KytTHdPnRy",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "cscDfdL_rJ",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "EdklOvTzK2",
-                          "cost":  {
-                                       "h":  1
-                                   },
-                          "itemGuid":  "EhvbJDQHCw",
-                          "itemName":  "Bounding About",
-                          "itemNameJa":  "飛び回る",
-                          "itemType":  "Music",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "鳥の語り部",
-        "rootNodeGuid":  "VOhxITfbm_"
+        "guid": "KM1xzU9v5P",
+        "name": "Bird Whisperer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Bird Nest",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/7/75/Prairie-Spirit-Bird-Whisperer.png",
+        "treeGuid": "anlwK70JVL",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 7,
+        "nodes": [
+            {
+                "guid": "VOhxITfbm_",
+                "cost": {},
+                "itemGuid": "FGr955bSRr",
+                "itemName": "Bird Call",
+                "itemNameJa": "鳥の鳴き声",
+                "itemType": "Call",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "EdklOvTzK2",
+                "cost": {
+                    "h": 1
+                },
+                "itemGuid": "EhvbJDQHCw",
+                "itemName": "Bounding About",
+                "itemNameJa": "飛び回る",
+                "itemType": "Music",
+                "itemCatKey": "music_sheet",
+                "itemCostId": "1",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Gxi1ZxNEcM",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "4zhoIWIhMI",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "KytTHdPnRy",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "cscDfdL_rJ",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "4Wsd0hVTfl",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "0_BW6Cnzkn",
+                "itemName": "Bird Whisperer Hair",
+                "itemNameJa": "鳥の語り部 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_005",
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "H2LJoq4HlZ",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "MiSak0huh-",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "QP2TB1lcU-",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "2VosX6_BOp",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            }
+        ],
+        "nameJa": "鳥の語り部",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "vw0YRHIEen"
+        }
     },
     {
-        "guid":  "MyLI80npmW",
-        "name":  "Exhausted Dock Worker",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Prairie Cave",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/3c/Prairie-Spirit-Exhausted-Dock-Worker.png",
-        "treeGuid":  "ALHvJCosOd",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "RMoSSq_rSG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "gmpO51jsXq",
-                          "itemName":  "Wipe Brow",
-                          "itemNameJa":  "汗拭き",
-                          "itemType":  "Emote",
-                          "nw":  "CA6aGHfLGW",
-                          "n":  "RAQgAcpdB9",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_013",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "RAQgAcpdB9",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "8lHyqj6lEi",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "zmMKnIo-y3",
-                          "n":  "ByeOQ8xIjR",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ByeOQ8xIjR",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "kdjjfJUVo0",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "SoogSReZVO",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "SoogSReZVO",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "1K-jbnXT59",
-                          "itemName":  "Wipe Brow",
-                          "itemNameJa":  "汗拭き",
-                          "itemType":  "Emote",
-                          "nw":  "AYj1QLBUf8",
-                          "n":  "kogoV4pjhn",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_013",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "kogoV4pjhn",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "oiByEKIl0h",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "JrPSEa-otV",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "JrPSEa-otV",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "1AvXszxZaV",
-                          "itemName":  "Exhausted Dock Worker Face Accessory",
-                          "itemNameJa":  "疲弊した荷積み人　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_002"
-                      },
-                      {
-                          "guid":  "AYj1QLBUf8",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "Zlx6n-UKQ9",
-                          "itemName":  "Wipe Brow",
-                          "itemNameJa":  "汗拭き",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_013",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "zmMKnIo-y3",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "hDORoNTXyF",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "CA6aGHfLGW",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "Z2rsK4f5ny",
-                          "itemName":  "Wipe Brow",
-                          "itemNameJa":  "汗拭き",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_013",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "疲弊した荷積み人",
-        "rootNodeGuid":  "RMoSSq_rSG"
+        "guid": "MyLI80npmW",
+        "name": "Exhausted Dock Worker",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Prairie Cave",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/3c/Prairie-Spirit-Exhausted-Dock-Worker.png",
+        "treeGuid": "ALHvJCosOd",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "RMoSSq_rSG",
+                "cost": {},
+                "itemGuid": "gmpO51jsXq",
+                "itemName": "Wipe Brow",
+                "itemNameJa": "汗拭き",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_013",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "CA6aGHfLGW",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "Z2rsK4f5ny",
+                "itemName": "Wipe Brow",
+                "itemNameJa": "汗拭き",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_013",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "RAQgAcpdB9",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "8lHyqj6lEi",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "zmMKnIo-y3",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "hDORoNTXyF",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "SoogSReZVO",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "1K-jbnXT59",
+                "itemName": "Wipe Brow",
+                "itemNameJa": "汗拭き",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_013",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "ByeOQ8xIjR",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "kdjjfJUVo0",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "kogoV4pjhn",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "oiByEKIl0h",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "AYj1QLBUf8",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "Zlx6n-UKQ9",
+                "itemName": "Wipe Brow",
+                "itemNameJa": "汗拭き",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_013",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "JrPSEa-otV",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "1AvXszxZaV",
+                "itemName": "Exhausted Dock Worker Face Accessory",
+                "itemNameJa": "疲弊した荷積み人　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_002",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "疲弊した荷積み人",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "9RjYWqbwD0"
+        }
     },
     {
-        "guid":  "gtbbZnpLbt",
-        "name":  "Ceremonial Worshiper",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Prairie Heights",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/32/Prairie-Spirit-Ceremonial-Worshiper.png",
-        "treeGuid":  "NU6qrcE5Ju",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  5,
-        "nodes":  [
-                      {
-                          "guid":  "MImCpY6QaA",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "JSp5Simw5V",
-                          "itemName":  "Teamwork",
-                          "itemNameJa":  "火を掲げる",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "cijZ0soCyh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_014",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "cijZ0soCyh",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "nYnRDefjmx",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "BhBeG-RKZm",
-                          "n":  "UQ1PmDx-Pj",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "UQ1PmDx-Pj",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "cV_ktRlr7B",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "EXtjDH3dpU",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "EXtjDH3dpU",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "NzFqc9KTnM",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BhBeG-RKZm",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "w0kI8MA68k",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "式典の礼拝者",
-        "rootNodeGuid":  "MImCpY6QaA"
+        "guid": "gtbbZnpLbt",
+        "name": "Ceremonial Worshiper",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Prairie Heights",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/32/Prairie-Spirit-Ceremonial-Worshiper.png",
+        "treeGuid": "NU6qrcE5Ju",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 5,
+        "nodes": [
+            {
+                "guid": "MImCpY6QaA",
+                "cost": {},
+                "itemGuid": "JSp5Simw5V",
+                "itemName": "Teamwork",
+                "itemNameJa": "火を掲げる",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_014",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "cijZ0soCyh",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "nYnRDefjmx",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "BhBeG-RKZm",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "w0kI8MA68k",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "UQ1PmDx-Pj",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "cV_ktRlr7B",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "EXtjDH3dpU",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "NzFqc9KTnM",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "式典の礼拝者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "3UIyvzW3F9"
+        }
     },
     {
-        "guid":  "iu6tmCPpex",
-        "name":  "Prairie Elder",
-        "type":  "Elder",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Passage",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/39/Elder-Spirit-Prairie.png",
-        "treeGuid":  "eUgsBX5PrB",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  2,
-        "nodes":  [
-                      {
-                          "guid":  "6dVXKBi60V",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "x_pH3kjLjO",
-                          "itemName":  "Prairie Elder Hair",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "jetfYJJq_T",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_032"
-                      },
-                      {
-                          "guid":  "jetfYJJq_T",
-                          "cost":  {
-                                       "ac":  75
-                                   },
-                          "itemGuid":  "tM_21JOpuH",
-                          "itemName":  "Prairie Elder Ultimate Face Accessory",
-                          "itemNameJa":  null,
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_009"
-                      }
-                  ],
-        "nameJa":  "草原の長老",
-        "rootNodeGuid":  "6dVXKBi60V"
+        "guid": "iu6tmCPpex",
+        "name": "Prairie Elder",
+        "type": "Elder",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Passage",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/39/Elder-Spirit-Prairie.png",
+        "treeGuid": "eUgsBX5PrB",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 2,
+        "nodes": [
+            {
+                "guid": "6dVXKBi60V",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "x_pH3kjLjO",
+                "itemName": "Prairie Elder Hair",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_032",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "jetfYJJq_T",
+                "cost": {
+                    "ac": 75
+                },
+                "itemGuid": "tM_21JOpuH",
+                "itemName": "Prairie Elder Ultimate Face Accessory",
+                "itemNameJa": null,
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_009",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "草原の長老",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "MiB9yM1632"
+        }
     },
     {
-        "guid":  "TqswdiTmEC",
-        "name":  "Frightened Refugee",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Outer Bailey",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/49/Wasteland-Spirit-Frightened-Refugee.png",
-        "treeGuid":  "2tMrFxgXJy",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "dXj9dEGxGF",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "K06bmAYI6z",
-                          "itemName":  "Duck",
-                          "itemNameJa":  "身をかがめる",
-                          "itemType":  "Emote",
-                          "nw":  "F5eHyv-7lG",
-                          "n":  "HoR5G5K1wx",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_046",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "HoR5G5K1wx",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "vAvSXNIzGU",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "S8f4ih7Zch",
-                          "n":  "A7gOcYmtTu",
-                          "ne":  "a0TFu6c-zb",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "a0TFu6c-zb",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "rpcAA2zHTE",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "A7gOcYmtTu",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "BS37ROkjpR",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "YAifFrirgn",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YAifFrirgn",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "4AbpTT27m7",
-                          "itemName":  "Duck",
-                          "itemNameJa":  "身をかがめる",
-                          "itemType":  "Emote",
-                          "nw":  "YmBGpYCWdW",
-                          "n":  "9s2hp7O1nc",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_046",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "9s2hp7O1nc",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "AMKnOI16lX",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "nXr-VaCOXg",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "nXr-VaCOXg",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "k1JghrvRyd",
-                          "itemName":  "Contrabass",
-                          "itemNameJa":  "コントラバス",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_003"
-                      },
-                      {
-                          "guid":  "YmBGpYCWdW",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "RIlfA805ts",
-                          "itemName":  "Duck",
-                          "itemNameJa":  "身をかがめる",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_046",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "S8f4ih7Zch",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "LY0kFk4zt9",
-                          "itemName":  "Frightened Refugee Hair",
-                          "itemNameJa":  "怯える難民 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_029"
-                      },
-                      {
-                          "guid":  "F5eHyv-7lG",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "4LkrX4-CoT",
-                          "itemName":  "Duck",
-                          "itemNameJa":  "身をかがめる",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_046",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "怯える難民",
-        "rootNodeGuid":  "dXj9dEGxGF"
+        "guid": "TqswdiTmEC",
+        "name": "Frightened Refugee",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Outer Bailey",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/49/Wasteland-Spirit-Frightened-Refugee.png",
+        "treeGuid": "2tMrFxgXJy",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "dXj9dEGxGF",
+                "cost": {},
+                "itemGuid": "K06bmAYI6z",
+                "itemName": "Duck",
+                "itemNameJa": "身をかがめる",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_046",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "F5eHyv-7lG",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "4LkrX4-CoT",
+                "itemName": "Duck",
+                "itemNameJa": "身をかがめる",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_046",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "S8f4ih7Zch",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "LY0kFk4zt9",
+                "itemName": "Frightened Refugee Hair",
+                "itemNameJa": "怯える難民 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_029",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "HoR5G5K1wx",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "vAvSXNIzGU",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "a0TFu6c-zb",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "rpcAA2zHTE",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "YAifFrirgn",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "4AbpTT27m7",
+                "itemName": "Duck",
+                "itemNameJa": "身をかがめる",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_046",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "A7gOcYmtTu",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "BS37ROkjpR",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "9s2hp7O1nc",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "AMKnOI16lX",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "YmBGpYCWdW",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "RIlfA805ts",
+                "itemName": "Duck",
+                "itemNameJa": "身をかがめる",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_046",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "nXr-VaCOXg",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "k1JghrvRyd",
+                "itemName": "Contrabass",
+                "itemNameJa": "コントラバス",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_003",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "怯える難民",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "utrfu1CcqD"
+        }
     },
     {
-        "guid":  "k8nqBtLJ0R",
-        "name":  "Fainting Warrior",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Outer Bailey",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/07/Wasteland-Spirit-Fainting-Warrior.png",
-        "treeGuid":  "7peV6o1G9r",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "CdzqIK7HYf",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "-Dh2r4O_z1",
-                          "itemName":  "Faint",
-                          "itemNameJa":  "気絶",
-                          "itemType":  "Emote",
-                          "nw":  "5ikKV3ndyi",
-                          "n":  "GOF_EvqTiE",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_047",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "GOF_EvqTiE",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "YO8FQh93mG",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "JU_tvCKm4a",
-                          "n":  "YAAHB3Bufa",
-                          "ne":  "jAtEQpgga-",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "jAtEQpgga-",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "AA61MCzDqt",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YAAHB3Bufa",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "JMOpYiNp9P",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "vqZACNP55h",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "vqZACNP55h",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "8bW-ZgD3YH",
-                          "itemName":  "Faint",
-                          "itemNameJa":  "気絶",
-                          "itemType":  "Emote",
-                          "nw":  "nChYNJgFOC",
-                          "n":  "qPEV3Gitb0",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_047",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "qPEV3Gitb0",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "03vS7eTAul",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "77-Iz-PEDz",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "77-Iz-PEDz",
-                          "cost":  {
-                                       "h":  15
-                                   },
-                          "itemGuid":  "Gk83uBgUnZ",
-                          "itemName":  "Fainting Warrior Mask",
-                          "itemNameJa":  "昏倒する戦士　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_004"
-                      },
-                      {
-                          "guid":  "nChYNJgFOC",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "qCjtnFMijN",
-                          "itemName":  "Faint",
-                          "itemNameJa":  "気絶",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_047",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "JU_tvCKm4a",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "_oYTtTvbrv",
-                          "itemName":  "Fainting Warrior Hair",
-                          "itemNameJa":  "昏倒する戦士 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_021"
-                      },
-                      {
-                          "guid":  "5ikKV3ndyi",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "zKMOiu2THu",
-                          "itemName":  "Faint",
-                          "itemNameJa":  "気絶",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_047",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "昏倒する戦士",
-        "rootNodeGuid":  "CdzqIK7HYf"
+        "guid": "k8nqBtLJ0R",
+        "name": "Fainting Warrior",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Outer Bailey",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/07/Wasteland-Spirit-Fainting-Warrior.png",
+        "treeGuid": "7peV6o1G9r",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "CdzqIK7HYf",
+                "cost": {},
+                "itemGuid": "-Dh2r4O_z1",
+                "itemName": "Faint",
+                "itemNameJa": "気絶",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_047",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "5ikKV3ndyi",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "zKMOiu2THu",
+                "itemName": "Faint",
+                "itemNameJa": "気絶",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_047",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "JU_tvCKm4a",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "_oYTtTvbrv",
+                "itemName": "Fainting Warrior Hair",
+                "itemNameJa": "昏倒する戦士 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_021",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "GOF_EvqTiE",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "YO8FQh93mG",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "jAtEQpgga-",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "AA61MCzDqt",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "vqZACNP55h",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "8bW-ZgD3YH",
+                "itemName": "Faint",
+                "itemNameJa": "気絶",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_047",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "YAAHB3Bufa",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "JMOpYiNp9P",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "qPEV3Gitb0",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "03vS7eTAul",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "nChYNJgFOC",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "qCjtnFMijN",
+                "itemName": "Faint",
+                "itemNameJa": "気絶",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_047",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "77-Iz-PEDz",
+                "cost": {
+                    "h": 15
+                },
+                "itemGuid": "Gk83uBgUnZ",
+                "itemName": "Fainting Warrior Mask",
+                "itemNameJa": "昏倒する戦士　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_004",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "昏倒する戦士",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "sQDlmWxevt"
+        }
     },
     {
-        "guid":  "_4VyRWxD3V",
-        "name":  "Courageous Soldier",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Graveyard",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/6b/Wasteland-Spirit-Courageous-Soldier.png",
-        "treeGuid":  "3W0wLUVJL6",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "GZpqRE7Qt9",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "dCMS94p34P",
-                          "itemName":  "Courageous Stance",
-                          "itemNameJa":  "勇敢なポーズ",
-                          "itemType":  "Stance",
-                          "nw":  "iSuhxK5gq4",
-                          "n":  "83k5UV6qtK",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "83k5UV6qtK",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "tuTiMOIa-h",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "nuIKpueg-5",
-                          "n":  "NYmodXofjd",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "NYmodXofjd",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "lzH-No9PzQ",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "Ek6eyjy4X_",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Ek6eyjy4X_",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "r64dmcDcBa",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "3azYEgKFCg",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "3azYEgKFCg",
-                          "cost":  {
-                                       "h":  15
-                                   },
-                          "itemGuid":  "3lA6dG5lJz",
-                          "itemName":  "Courageous Soldier Cape",
-                          "itemNameJa":  "勇敢な戦士 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "m2Xq8DCicP",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_007"
-                      },
-                      {
-                          "guid":  "m2Xq8DCicP",
-                          "cost":  {
-                                       "ac":  6
-                                   },
-                          "itemGuid":  "btPY0Ht6nP",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "PfiFflwCcw",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PfiFflwCcw",
-                          "cost":  {
-                                       "h":  45
-                                   },
-                          "itemGuid":  "ggrTorky-R",
-                          "itemName":  "Courageous Soldier Cape 2",
-                          "itemNameJa":  "勇敢な戦士 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_016"
-                      },
-                      {
-                          "guid":  "nuIKpueg-5",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "rpeD6YvMwV",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "iSuhxK5gq4",
-                          "cost":  {
-                                       "h":  4
-                                   },
-                          "itemGuid":  "l1nLKz7suC",
-                          "itemName":  "Courageous Soldier Hair",
-                          "itemNameJa":  "勇敢な戦士 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_018"
-                      }
-                  ],
-        "nameJa":  "勇敢な戦士",
-        "rootNodeGuid":  "GZpqRE7Qt9"
+        "guid": "_4VyRWxD3V",
+        "name": "Courageous Soldier",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Graveyard",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/6b/Wasteland-Spirit-Courageous-Soldier.png",
+        "treeGuid": "3W0wLUVJL6",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "GZpqRE7Qt9",
+                "cost": {},
+                "itemGuid": "dCMS94p34P",
+                "itemName": "Courageous Stance",
+                "itemNameJa": "勇敢なポーズ",
+                "itemType": "Stance",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "iSuhxK5gq4",
+                "cost": {
+                    "h": 4
+                },
+                "itemGuid": "l1nLKz7suC",
+                "itemName": "Courageous Soldier Hair",
+                "itemNameJa": "勇敢な戦士 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_018",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "83k5UV6qtK",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "tuTiMOIa-h",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "nuIKpueg-5",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "rpeD6YvMwV",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "NYmodXofjd",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "lzH-No9PzQ",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Ek6eyjy4X_",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "r64dmcDcBa",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "m2Xq8DCicP"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "3azYEgKFCg",
+                "cost": {
+                    "h": 15
+                },
+                "itemGuid": "3lA6dG5lJz",
+                "itemName": "Courageous Soldier Cape",
+                "itemNameJa": "勇敢な戦士 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_007",
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "PfiFflwCcw",
+                "cost": {
+                    "h": 45
+                },
+                "itemGuid": "ggrTorky-R",
+                "itemName": "Courageous Soldier Cape 2",
+                "itemNameJa": "勇敢な戦士 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_016",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "m2Xq8DCicP",
+                "cost": {
+                    "ac": 6
+                },
+                "itemGuid": "btPY0Ht6nP",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "勇敢な戦士",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "2iMkeSRLnK"
+        }
     },
     {
-        "guid":  "trJkBr3myf",
-        "name":  "Stealthy Survivor",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Graveyard",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/37/Wasteland-Spirit-Stealthy-Survivor.png",
-        "treeGuid":  "dcgTVFAm6m",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "oyQABzBGuU",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ztAW0vBZfY",
-                          "itemName":  "Sneaky Stance",
-                          "itemNameJa":  "こっそりしたポーズ",
-                          "itemType":  "Stance",
-                          "nw":  "Xz2nPje1Jl",
-                          "n":  "ZAO5AI4fnU",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ZAO5AI4fnU",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "q2xUgGYeb-",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "Wf7a6OmkyD",
-                          "n":  "gCRw4xT8d-",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "gCRw4xT8d-",
-                          "cost":  {
-                                       "ac":  4
-                                   },
-                          "itemGuid":  "8-CbdFl8xl",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "_0BLE59p6x",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_0BLE59p6x",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "fTI4TnonST",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "GOVH34pGdE",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "GOVH34pGdE",
-                          "cost":  {
-                                       "h":  50
-                                   },
-                          "itemGuid":  "NDJlGR97m-",
-                          "itemName":  "Stealthy Survivor Cape",
-                          "itemNameJa":  "隠れ潜む生存者 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "t5CbEZT0xD",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_012"
-                      },
-                      {
-                          "guid":  "t5CbEZT0xD",
-                          "cost":  {
-                                       "ac":  12
-                                   },
-                          "itemGuid":  "Q4T-saGcNA",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "kP266fAZ2m",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "kP266fAZ2m",
-                          "cost":  {
-                                       "h":  150
-                                   },
-                          "itemGuid":  "ya7BleEI6V",
-                          "itemName":  "Stealthy Survivor Cape 2",
-                          "itemNameJa":  "隠れ潜む生存者 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_021"
-                      },
-                      {
-                          "guid":  "Wf7a6OmkyD",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "rlVToyfvFm",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Xz2nPje1Jl",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "DGzYI5od5x",
-                          "itemName":  "Stealthy Survivor Hair",
-                          "itemNameJa":  "隠れ潜む生存者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_022"
-                      }
-                  ],
-        "nameJa":  "隠れ潜む生存者",
-        "rootNodeGuid":  "oyQABzBGuU"
+        "guid": "trJkBr3myf",
+        "name": "Stealthy Survivor",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Graveyard",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/37/Wasteland-Spirit-Stealthy-Survivor.png",
+        "treeGuid": "dcgTVFAm6m",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "oyQABzBGuU",
+                "cost": {},
+                "itemGuid": "ztAW0vBZfY",
+                "itemName": "Sneaky Stance",
+                "itemNameJa": "こっそりしたポーズ",
+                "itemType": "Stance",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Xz2nPje1Jl",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "DGzYI5od5x",
+                "itemName": "Stealthy Survivor Hair",
+                "itemNameJa": "隠れ潜む生存者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_022",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "ZAO5AI4fnU",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "q2xUgGYeb-",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "Wf7a6OmkyD",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "rlVToyfvFm",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "gCRw4xT8d-",
+                "cost": {
+                    "ac": 4
+                },
+                "itemGuid": "8-CbdFl8xl",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "_0BLE59p6x",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "fTI4TnonST",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "t5CbEZT0xD"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "GOVH34pGdE",
+                "cost": {
+                    "h": 50
+                },
+                "itemGuid": "NDJlGR97m-",
+                "itemName": "Stealthy Survivor Cape",
+                "itemNameJa": "隠れ潜む生存者 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_012",
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "kP266fAZ2m",
+                "cost": {
+                    "h": 150
+                },
+                "itemGuid": "ya7BleEI6V",
+                "itemName": "Stealthy Survivor Cape 2",
+                "itemNameJa": "隠れ潜む生存者 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_021",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "t5CbEZT0xD",
+                "cost": {
+                    "ac": 12
+                },
+                "itemGuid": "Q4T-saGcNA",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "隠れ潜む生存者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "HVsIG9Vhhh"
+        }
     },
     {
-        "guid":  "6GO0ISasq7",
-        "name":  "Saluting Captain",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Crab Fields",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/8/8c/Wasteland-Spirit-Saluting-Captain.png",
-        "treeGuid":  "_WJq0WK8Ds",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "PoOWkpwfYx",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "g8qrVY5moU",
-                          "itemName":  "Salute",
-                          "itemNameJa":  "敬礼",
-                          "itemType":  "Emote",
-                          "nw":  "bmjrU_wR4A",
-                          "n":  "HffpdtFzoC",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_050",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "HffpdtFzoC",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "8FY4y-a61K",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "xnBPcQjKC9",
-                          "n":  "MZyBQ0ZD2z",
-                          "ne":  "IQSPmVZtDv",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "IQSPmVZtDv",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "6t4fJL9LTh",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "MZyBQ0ZD2z",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "VWVAuVACdC",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "TGSDhc-GEj",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "TGSDhc-GEj",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "JWB_UaI-Wf",
-                          "itemName":  "Salute",
-                          "itemNameJa":  "敬礼",
-                          "itemType":  "Emote",
-                          "nw":  "ly8KHx3QI2",
-                          "n":  "eFfuLN0aAT",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_050",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "eFfuLN0aAT",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "_8XDAcR55X",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "FopPXZvEDc",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "FopPXZvEDc",
-                          "cost":  {
-                                       "h":  20
-                                   },
-                          "itemGuid":  "0SP9P2WzZ9",
-                          "itemName":  "Fireworks Staff",
-                          "itemNameJa":  "花火の杖",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_035"
-                      },
-                      {
-                          "guid":  "ly8KHx3QI2",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "wtDnbvhyij",
-                          "itemName":  "Salute",
-                          "itemNameJa":  "敬礼",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_050",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "xnBPcQjKC9",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "S793LWvPuI",
-                          "itemName":  "Saluting Captain Hair",
-                          "itemNameJa":  "敬礼する隊長 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_010"
-                      },
-                      {
-                          "guid":  "bmjrU_wR4A",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "m9AevsoO_k",
-                          "itemName":  "Salute",
-                          "itemNameJa":  "敬礼",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_050",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "敬礼する隊長",
-        "rootNodeGuid":  "PoOWkpwfYx"
+        "guid": "6GO0ISasq7",
+        "name": "Saluting Captain",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Crab Fields",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/8/8c/Wasteland-Spirit-Saluting-Captain.png",
+        "treeGuid": "_WJq0WK8Ds",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "PoOWkpwfYx",
+                "cost": {},
+                "itemGuid": "g8qrVY5moU",
+                "itemName": "Salute",
+                "itemNameJa": "敬礼",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_050",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "bmjrU_wR4A",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "m9AevsoO_k",
+                "itemName": "Salute",
+                "itemNameJa": "敬礼",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_050",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "xnBPcQjKC9",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "S793LWvPuI",
+                "itemName": "Saluting Captain Hair",
+                "itemNameJa": "敬礼する隊長 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_010",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "HffpdtFzoC",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "8FY4y-a61K",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "IQSPmVZtDv",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "6t4fJL9LTh",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "TGSDhc-GEj",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "JWB_UaI-Wf",
+                "itemName": "Salute",
+                "itemNameJa": "敬礼",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_050",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "MZyBQ0ZD2z",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "VWVAuVACdC",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "eFfuLN0aAT",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "_8XDAcR55X",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "ly8KHx3QI2",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "wtDnbvhyij",
+                "itemName": "Salute",
+                "itemNameJa": "敬礼",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_050",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "FopPXZvEDc",
+                "cost": {
+                    "h": 20
+                },
+                "itemGuid": "0SP9P2WzZ9",
+                "itemName": "Fireworks Staff",
+                "itemNameJa": "花火の杖",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_035",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "敬礼する隊長",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "MmYG4Wa99L"
+        }
     },
     {
-        "guid":  "nwpDbbbWcw",
-        "name":  "Lookout Scout",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Wasteland Battlefield",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/09/Wasteland-Spirit-Lookout-Scout.png",
-        "treeGuid":  "oU4Uu2zMzG",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "Zc_avVFlQx",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "VY2WGYV8Vx",
-                          "itemName":  "Look Around",
-                          "itemNameJa":  "見回す",
-                          "itemType":  "Emote",
-                          "nw":  "RQ573VDk7I",
-                          "n":  "mv30bXTshX",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_049",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "mv30bXTshX",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "hKfTBq2oSn",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "gMKh7rWi3c",
-                          "n":  "v2il8tUEZD",
-                          "ne":  "MTHZAQir7m",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "MTHZAQir7m",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "3FItanGlZS",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "v2il8tUEZD",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "K9WDCyOMgB",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "hW_81merrR",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "hW_81merrR",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "GD9Ocr5cDG",
-                          "itemName":  "Look Around",
-                          "itemNameJa":  "見回す",
-                          "itemType":  "Emote",
-                          "nw":  "NHsCQioxXS",
-                          "n":  "qdTUeXWYH6",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_049",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "qdTUeXWYH6",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "NhxNQdDRM7",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "TbPKS-RDtp",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "TbPKS-RDtp",
-                          "cost":  {
-                                       "h":  10
-                                   },
-                          "itemGuid":  "Ud5Scw26Il",
-                          "itemName":  "Lookout Scout Face Accessory",
-                          "itemNameJa":  "警戒する斥候　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_006"
-                      },
-                      {
-                          "guid":  "NHsCQioxXS",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "RtxeObjJ-x",
-                          "itemName":  "Look Around",
-                          "itemNameJa":  "見回す",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_049",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "gMKh7rWi3c",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "Zu6MhpSM7W",
-                          "itemName":  "Horn",
-                          "itemNameJa":  "ホルン",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_005"
-                      },
-                      {
-                          "guid":  "RQ573VDk7I",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "dH24Ov55wg",
-                          "itemName":  "Look Around",
-                          "itemNameJa":  "見回す",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_049",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "警戒する斥候",
-        "rootNodeGuid":  "Zc_avVFlQx"
+        "guid": "nwpDbbbWcw",
+        "name": "Lookout Scout",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Wasteland Battlefield",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/09/Wasteland-Spirit-Lookout-Scout.png",
+        "treeGuid": "oU4Uu2zMzG",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "Zc_avVFlQx",
+                "cost": {},
+                "itemGuid": "VY2WGYV8Vx",
+                "itemName": "Look Around",
+                "itemNameJa": "見回す",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_049",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "RQ573VDk7I",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "dH24Ov55wg",
+                "itemName": "Look Around",
+                "itemNameJa": "見回す",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_049",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "gMKh7rWi3c",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "Zu6MhpSM7W",
+                "itemName": "Horn",
+                "itemNameJa": "ホルン",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_005",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "mv30bXTshX",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "hKfTBq2oSn",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "MTHZAQir7m",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "3FItanGlZS",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "hW_81merrR",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "GD9Ocr5cDG",
+                "itemName": "Look Around",
+                "itemNameJa": "見回す",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_049",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "v2il8tUEZD",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "K9WDCyOMgB",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "qdTUeXWYH6",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "NhxNQdDRM7",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "NHsCQioxXS",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "RtxeObjJ-x",
+                "itemName": "Look Around",
+                "itemNameJa": "見回す",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_049",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "TbPKS-RDtp",
+                "cost": {
+                    "h": 10
+                },
+                "itemGuid": "Ud5Scw26Il",
+                "itemName": "Lookout Scout Face Accessory",
+                "itemNameJa": "警戒する斥候　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_006",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "警戒する斥候",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "ha-sdT_ntE"
+        }
     },
     {
-        "guid":  "JQR4EGE6io",
-        "name":  "Wasteland Elder",
-        "type":  "Elder",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Passage",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/bc/Elder-Spirit-Wasteland.png",
-        "treeGuid":  "VMIKm__4n_",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  1,
-        "nodes":  [
-                      {
-                          "guid":  "6COu8N6od3",
-                          "cost":  {
-                                       "ac":  6
-                                   },
-                          "itemGuid":  "SSrCZW8Cf-",
-                          "itemName":  "Wasteland Elder Hair",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_036"
-                      }
-                  ],
-        "nameJa":  "捨てられた地の長老",
-        "rootNodeGuid":  "6COu8N6od3"
+        "guid": "JQR4EGE6io",
+        "name": "Wasteland Elder",
+        "type": "Elder",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Passage",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/bc/Elder-Spirit-Wasteland.png",
+        "treeGuid": "VMIKm__4n_",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 1,
+        "nodes": [
+            {
+                "guid": "6COu8N6od3",
+                "cost": {
+                    "ac": 6
+                },
+                "itemGuid": "SSrCZW8Cf-",
+                "itemName": "Wasteland Elder Hair",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_036",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "捨てられた地の長老",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "fkff3VUnbV"
+        }
     },
     {
-        "guid":  "LwcCtbnGuF",
-        "name":  "Shivering Trailblazer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Forest Courtyard",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/98/Forest-Spirit-Shivering-Trailblazer.png",
-        "treeGuid":  "qV_AsI1GHV",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "29JfYP1U6x",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "cg1HspRoFt",
-                          "itemName":  "Shiver",
-                          "itemNameJa":  "凍える",
-                          "itemType":  "Emote",
-                          "nw":  "1I_g1oTguf",
-                          "n":  "WLYD-ygmwh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_019",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "WLYD-ygmwh",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "WpdRkPONF4",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "bQj9bFjWMP",
-                          "n":  "bKuBaI4YFN",
-                          "ne":  "zO2jWtrk6k",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zO2jWtrk6k",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "KGyA9HZ8dq",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "bKuBaI4YFN",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "hMiHemXD6P",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "m0yhQ_q4yh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "m0yhQ_q4yh",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "zHkQGblG-B",
-                          "itemName":  "Shiver",
-                          "itemNameJa":  "凍える",
-                          "itemType":  "Emote",
-                          "nw":  "WMSklKbMFB",
-                          "n":  "JgiCKzK6Ag",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_019",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "JgiCKzK6Ag",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "uWSi7DgD7X",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "dN7NolZTig",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "dN7NolZTig",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "5oWTpEPXWn",
-                          "itemName":  "Shivering Trailblazer Hair",
-                          "itemNameJa":  "凍える先駆者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_017"
-                      },
-                      {
-                          "guid":  "WMSklKbMFB",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "WKFJkGzYdl",
-                          "itemName":  "Shiver",
-                          "itemNameJa":  "凍える",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_019",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "bQj9bFjWMP",
-                          "cost":  {
-                                       "h":  2
-                                   },
-                          "itemGuid":  "Y2XIZBa7Ir",
-                          "itemName":  "Shivering Trailblazer Outfit",
-                          "itemNameJa":  "凍える先駆者　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_003"
-                      },
-                      {
-                          "guid":  "1I_g1oTguf",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "CjN1GNyRo5",
-                          "itemName":  "Shiver",
-                          "itemNameJa":  "凍える",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_019",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "凍える先駆者",
-        "rootNodeGuid":  "29JfYP1U6x"
+        "guid": "LwcCtbnGuF",
+        "name": "Shivering Trailblazer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Forest Courtyard",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/98/Forest-Spirit-Shivering-Trailblazer.png",
+        "treeGuid": "qV_AsI1GHV",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "29JfYP1U6x",
+                "cost": {},
+                "itemGuid": "cg1HspRoFt",
+                "itemName": "Shiver",
+                "itemNameJa": "凍える",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_019",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "1I_g1oTguf",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "CjN1GNyRo5",
+                "itemName": "Shiver",
+                "itemNameJa": "凍える",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_019",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "bQj9bFjWMP",
+                "cost": {
+                    "h": 2
+                },
+                "itemGuid": "Y2XIZBa7Ir",
+                "itemName": "Shivering Trailblazer Outfit",
+                "itemNameJa": "凍える先駆者　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_003",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "WLYD-ygmwh",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "WpdRkPONF4",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "zO2jWtrk6k",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "KGyA9HZ8dq",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "m0yhQ_q4yh",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "zHkQGblG-B",
+                "itemName": "Shiver",
+                "itemNameJa": "凍える",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_019",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "bKuBaI4YFN",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "hMiHemXD6P",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "JgiCKzK6Ag",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "uWSi7DgD7X",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "WMSklKbMFB",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "WKFJkGzYdl",
+                "itemName": "Shiver",
+                "itemNameJa": "凍える",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_019",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "dN7NolZTig",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "5oWTpEPXWn",
+                "itemName": "Shivering Trailblazer Hair",
+                "itemNameJa": "凍える先駆者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_017",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "凍える先駆者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "XtesoSMTUW"
+        }
     },
     {
-        "guid":  "xbGBFC0rnu",
-        "name":  "Blushing Prospector",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Forest Brook",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/f/f5/Forest-Spirit-Blushing-Prospector.png",
-        "treeGuid":  "LMcXyV8-2j",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "88eWC8NaHK",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "EMWqfLlCv8",
-                          "itemName":  "Shy",
-                          "itemNameJa":  "恥じらう",
-                          "itemType":  "Emote",
-                          "nw":  "si3rDZcZNl",
-                          "n":  "eH3_w15Ede",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_022",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "eH3_w15Ede",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "Fq08gENJPx",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "aZKQYaxEXL",
-                          "n":  "Ls3RiS7Q9P",
-                          "ne":  "S9004KydCF",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "S9004KydCF",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "io5TEFueP2",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Ls3RiS7Q9P",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "KrfWibGe29",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "_XRZ3feGLR",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_XRZ3feGLR",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "msoi-2PV03",
-                          "itemName":  "Shy",
-                          "itemNameJa":  "恥じらう",
-                          "itemType":  "Emote",
-                          "nw":  "qY74NM6AV4",
-                          "n":  "l28H-KUE-0",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_022",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "l28H-KUE-0",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "pjFW21Z5XW",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "aPxdxJNzC9",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "aPxdxJNzC9",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "HGGTj_QBip",
-                          "itemName":  "Drum",
-                          "itemNameJa":  "ドラム",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_031"
-                      },
-                      {
-                          "guid":  "qY74NM6AV4",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "jHWFCcLqlj",
-                          "itemName":  "Shy",
-                          "itemNameJa":  "恥じらう",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_022",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "aZKQYaxEXL",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "aKz1gRuXma",
-                          "itemName":  "Blushing Prospector Hair",
-                          "itemNameJa":  "恥じらう探鉱者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_014"
-                      },
-                      {
-                          "guid":  "si3rDZcZNl",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "MPG42915f5",
-                          "itemName":  "Shy",
-                          "itemNameJa":  "恥じらう",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_022",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "恥じらう探鉱者",
-        "rootNodeGuid":  "88eWC8NaHK"
+        "guid": "xbGBFC0rnu",
+        "name": "Blushing Prospector",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Forest Brook",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/f/f5/Forest-Spirit-Blushing-Prospector.png",
+        "treeGuid": "LMcXyV8-2j",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "88eWC8NaHK",
+                "cost": {},
+                "itemGuid": "EMWqfLlCv8",
+                "itemName": "Shy",
+                "itemNameJa": "恥じらう",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_022",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "si3rDZcZNl",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "MPG42915f5",
+                "itemName": "Shy",
+                "itemNameJa": "恥じらう",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_022",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "eH3_w15Ede",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "Fq08gENJPx",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "S9004KydCF",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "io5TEFueP2",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "_XRZ3feGLR",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "msoi-2PV03",
+                "itemName": "Shy",
+                "itemNameJa": "恥じらう",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_022",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "aZKQYaxEXL",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "aKz1gRuXma",
+                "itemName": "Blushing Prospector Hair",
+                "itemNameJa": "恥じらう探鉱者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_014",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "Ls3RiS7Q9P",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "KrfWibGe29",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "l28H-KUE-0",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "pjFW21Z5XW",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "qY74NM6AV4",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "jHWFCcLqlj",
+                "itemName": "Shy",
+                "itemNameJa": "恥じらう",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_022",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "aPxdxJNzC9",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "HGGTj_QBip",
+                "itemName": "Drum",
+                "itemNameJa": "ドラム",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_031",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "恥じらう探鉱者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "dcQND4sUcF"
+        }
     },
     {
-        "guid":  "p-WdkJpGB5",
-        "name":  "Hide\u0027n\u0027Seek Pioneer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Forest Brook",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/4f/Forest-Spirit-Hide-n-Seek-Pioneer.png",
-        "treeGuid":  "R7ffBM1PMH",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "4Qtw5zIpON",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iGgNmgUF3h",
-                          "itemName":  "Hide and Seek",
-                          "itemNameJa":  "かくれんぼ",
-                          "itemType":  "Emote",
-                          "nw":  "qtNkM_w1l4",
-                          "n":  "9jwt3nE2BP",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_020",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "9jwt3nE2BP",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "ujMcX760lx",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "jTuXvsrf86",
-                          "n":  "BwHbyV4VF-",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BwHbyV4VF-",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "Dfl2Wu-YzY",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "skupwYNQVC",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "skupwYNQVC",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "ErF247yM89",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "8GzeaAmHYN",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8GzeaAmHYN",
-                          "cost":  {
-                                       "h":  20
-                                   },
-                          "itemGuid":  "gLeirt4C--",
-                          "itemName":  "Hide\u0027n\u0027Seek Pioneer Mask",
-                          "itemNameJa":  "かくれんぼ提唱者　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  "QmL66vjNwR",
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_002"
-                      },
-                      {
-                          "guid":  "QmL66vjNwR",
-                          "cost":  {
-                                       "ac":  6
-                                   },
-                          "itemGuid":  "EzJWXIGt7T",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "QhTuLgOY6d",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "QhTuLgOY6d",
-                          "cost":  {
-                                       "h":  15
-                                   },
-                          "itemGuid":  "bwJ7i7NrlR",
-                          "itemName":  "Hide\u0027n\u0027Seek Pioneer Outfit",
-                          "itemNameJa":  "かくれんぼ提唱者　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_002"
-                      },
-                      {
-                          "guid":  "jTuXvsrf86",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "BPGFkqpaP7",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qtNkM_w1l4",
-                          "cost":  {
-                                       "h":  2
-                                   },
-                          "itemGuid":  "LqipUD_Mmh",
-                          "itemName":  "Hide\u0027n\u0027Seek Pioneer Hair",
-                          "itemNameJa":  "かくれんぼ提唱者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_016"
-                      }
-                  ],
-        "nameJa":  "かくれんぼ提唱者",
-        "rootNodeGuid":  "4Qtw5zIpON"
+        "guid": "p-WdkJpGB5",
+        "name": "Hide'n'Seek Pioneer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Forest Brook",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/4f/Forest-Spirit-Hide-n-Seek-Pioneer.png",
+        "treeGuid": "R7ffBM1PMH",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "4Qtw5zIpON",
+                "cost": {},
+                "itemGuid": "iGgNmgUF3h",
+                "itemName": "Hide and Seek",
+                "itemNameJa": "かくれんぼ",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_020",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "qtNkM_w1l4",
+                "cost": {
+                    "h": 2
+                },
+                "itemGuid": "LqipUD_Mmh",
+                "itemName": "Hide'n'Seek Pioneer Hair",
+                "itemNameJa": "かくれんぼ提唱者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_016",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "9jwt3nE2BP",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "ujMcX760lx",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "jTuXvsrf86",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "BPGFkqpaP7",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "BwHbyV4VF-",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "Dfl2Wu-YzY",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "skupwYNQVC",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "ErF247yM89",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "QmL66vjNwR"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "8GzeaAmHYN",
+                "cost": {
+                    "h": 20
+                },
+                "itemGuid": "gLeirt4C--",
+                "itemName": "Hide'n'Seek Pioneer Mask",
+                "itemNameJa": "かくれんぼ提唱者　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_002",
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "QhTuLgOY6d",
+                "cost": {
+                    "h": 15
+                },
+                "itemGuid": "bwJ7i7NrlR",
+                "itemName": "Hide'n'Seek Pioneer Outfit",
+                "itemNameJa": "かくれんぼ提唱者　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_002",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "QmL66vjNwR",
+                "cost": {
+                    "ac": 6
+                },
+                "itemGuid": "EzJWXIGt7T",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "かくれんぼ提唱者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "SKzP-N0cGs"
+        }
     },
     {
-        "guid":  "waSFuoNQsR",
-        "name":  "Pouty Porter",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Forest Brook",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/3f/Forest-Spirit-Pouty-Porter.png",
-        "treeGuid":  "u_KTXvnqG5",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  12,
-        "nodes":  [
-                      {
-                          "guid":  "KsjglEe6SI",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tNluEK79s-",
-                          "itemName":  "Angry",
-                          "itemNameJa":  "怒る",
-                          "itemType":  "Emote",
-                          "nw":  "sPIem5HJjb",
-                          "n":  "tM4s9rsVmm",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_021",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "tM4s9rsVmm",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "3-kP196rlM",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "zFlVSqnOb1",
-                          "n":  "IT525RIZ2t",
-                          "ne":  "oTw9T7OrxI",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "oTw9T7OrxI",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "dqLly-GV_Z",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "IT525RIZ2t",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "2a7fbwYNNH",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "91OIQtv9gX",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "91OIQtv9gX",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "FnCfXeMPEq",
-                          "itemName":  "Angry",
-                          "itemNameJa":  "怒る",
-                          "itemType":  "Emote",
-                          "nw":  "Q2nSJ0lskK",
-                          "n":  "_km-B2hJqM",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_021",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "_km-B2hJqM",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "ISO8L5AHUz",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "LfRpvod0Bv",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "LfRpvod0Bv",
-                          "cost":  {
-                                       "h":  20
-                                   },
-                          "itemGuid":  "7Mh9pQzRHj",
-                          "itemName":  "Pouty Porter Cape",
-                          "itemNameJa":  "怒れる運び人 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "PUYKmrkj8C",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_008"
-                      },
-                      {
-                          "guid":  "PUYKmrkj8C",
-                          "cost":  {
-                                       "ac":  6
-                                   },
-                          "itemGuid":  "bD_9EMf-5h",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "qofPlvL4EF",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qofPlvL4EF",
-                          "cost":  {
-                                       "h":  60
-                                   },
-                          "itemGuid":  "gwRIgeL-d2",
-                          "itemName":  "Pouty Porter Cape 2",
-                          "itemNameJa":  "怒れる運び人 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_017"
-                      },
-                      {
-                          "guid":  "Q2nSJ0lskK",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "JEKMfn1NPZ",
-                          "itemName":  "Angry",
-                          "itemNameJa":  "怒る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_021",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "zFlVSqnOb1",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "UX_lsf-RuX",
-                          "itemName":  "Pouty Porter Hair",
-                          "itemNameJa":  "怒れる運び人 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_020"
-                      },
-                      {
-                          "guid":  "sPIem5HJjb",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "YkzYpoa9me",
-                          "itemName":  "Angry",
-                          "itemNameJa":  "怒る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_021",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "怒れる運び人",
-        "rootNodeGuid":  "KsjglEe6SI"
+        "guid": "waSFuoNQsR",
+        "name": "Pouty Porter",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Forest Brook",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/3f/Forest-Spirit-Pouty-Porter.png",
+        "treeGuid": "u_KTXvnqG5",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 12,
+        "nodes": [
+            {
+                "guid": "KsjglEe6SI",
+                "cost": {},
+                "itemGuid": "tNluEK79s-",
+                "itemName": "Angry",
+                "itemNameJa": "怒る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_021",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "sPIem5HJjb",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "YkzYpoa9me",
+                "itemName": "Angry",
+                "itemNameJa": "怒る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_021",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "tM4s9rsVmm",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "3-kP196rlM",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "oTw9T7OrxI",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "dqLly-GV_Z",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "91OIQtv9gX",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "FnCfXeMPEq",
+                "itemName": "Angry",
+                "itemNameJa": "怒る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_021",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "zFlVSqnOb1",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "UX_lsf-RuX",
+                "itemName": "Pouty Porter Hair",
+                "itemNameJa": "怒れる運び人 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_020",
+                "tier": 2,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "IT525RIZ2t",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "2a7fbwYNNH",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "_km-B2hJqM",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "ISO8L5AHUz",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "PUYKmrkj8C"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "Q2nSJ0lskK",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "JEKMfn1NPZ",
+                "itemName": "Angry",
+                "itemNameJa": "怒る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_021",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "LfRpvod0Bv",
+                "cost": {
+                    "h": 20
+                },
+                "itemGuid": "7Mh9pQzRHj",
+                "itemName": "Pouty Porter Cape",
+                "itemNameJa": "怒れる運び人 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_008",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "qofPlvL4EF",
+                "cost": {
+                    "h": 60
+                },
+                "itemGuid": "gwRIgeL-d2",
+                "itemName": "Pouty Porter Cape 2",
+                "itemNameJa": "怒れる運び人 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_017",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "PUYKmrkj8C",
+                "cost": {
+                    "ac": 6
+                },
+                "itemGuid": "bD_9EMf-5h",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "怒れる運び人",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "oEo4-fB1Ok"
+        }
     },
     {
-        "guid":  "L_0YoE4O8Z",
-        "name":  "Dismayed Hunter",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Boneyard",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/66/Forest-Spirit-Dismayed-Hunter.png",
-        "treeGuid":  "f34xxhWuw1",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  12,
-        "nodes":  [
-                      {
-                          "guid":  "vFmHI2l-5v",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "3sNvbNBB2y",
-                          "itemName":  "Shocked",
-                          "itemNameJa":  "ショック",
-                          "itemType":  "Emote",
-                          "nw":  "zQPzuBYkdy",
-                          "n":  "-rtgCDDkZN",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_023",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "-rtgCDDkZN",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "a6lcKDO9tF",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "yfsTIiv3VE",
-                          "n":  "rRGknPc5UD",
-                          "ne":  "ry_mDuX9vO",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ry_mDuX9vO",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "spruafydlq",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rRGknPc5UD",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "drZSoeYUnQ",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "XrFX8rf6sW",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "XrFX8rf6sW",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "yxgVQg3Amb",
-                          "itemName":  "Shocked",
-                          "itemNameJa":  "ショック",
-                          "itemType":  "Emote",
-                          "nw":  "DBzXV9zGwT",
-                          "n":  "2d7fWycKI3",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_023",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "2d7fWycKI3",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "GdWibuAPwK",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "ZpwX4fgJpu",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ZpwX4fgJpu",
-                          "cost":  {
-                                       "h":  30
-                                   },
-                          "itemGuid":  "PIu602lYaG",
-                          "itemName":  "Dismayed Hunter Cape",
-                          "itemNameJa":  "うろたえる狩人 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "zzbM07ENnR",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_010"
-                      },
-                      {
-                          "guid":  "zzbM07ENnR",
-                          "cost":  {
-                                       "ac":  9
-                                   },
-                          "itemGuid":  "czac1httCU",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "zkolC1j5nQ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zkolC1j5nQ",
-                          "cost":  {
-                                       "h":  90
-                                   },
-                          "itemGuid":  "mo8clKxyAN",
-                          "itemName":  "Dismayed Hunter Cape 2",
-                          "itemNameJa":  "うろたえる狩人 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_019"
-                      },
-                      {
-                          "guid":  "DBzXV9zGwT",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "E1IE_GD9iG",
-                          "itemName":  "Shocked",
-                          "itemNameJa":  "ショック",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_023",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "yfsTIiv3VE",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "KZh9gbVJU2",
-                          "itemName":  "Dismayed Hunter Hair",
-                          "itemNameJa":  "うろたえる狩人 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_008"
-                      },
-                      {
-                          "guid":  "zQPzuBYkdy",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "n8IVtB9J3F",
-                          "itemName":  "Shocked",
-                          "itemNameJa":  "ショック",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_023",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "うろたえる狩人",
-        "rootNodeGuid":  "vFmHI2l-5v"
+        "guid": "L_0YoE4O8Z",
+        "name": "Dismayed Hunter",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Boneyard",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/66/Forest-Spirit-Dismayed-Hunter.png",
+        "treeGuid": "f34xxhWuw1",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 12,
+        "nodes": [
+            {
+                "guid": "vFmHI2l-5v",
+                "cost": {},
+                "itemGuid": "3sNvbNBB2y",
+                "itemName": "Shocked",
+                "itemNameJa": "ショック",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_023",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "zQPzuBYkdy",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "n8IVtB9J3F",
+                "itemName": "Shocked",
+                "itemNameJa": "ショック",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_023",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "yfsTIiv3VE",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "KZh9gbVJU2",
+                "itemName": "Dismayed Hunter Hair",
+                "itemNameJa": "うろたえる狩人 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_008",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "-rtgCDDkZN",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "a6lcKDO9tF",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "ry_mDuX9vO",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "spruafydlq",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "XrFX8rf6sW",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "yxgVQg3Amb",
+                "itemName": "Shocked",
+                "itemNameJa": "ショック",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_023",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "rRGknPc5UD",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "drZSoeYUnQ",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "2d7fWycKI3",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "GdWibuAPwK",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "zzbM07ENnR"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "DBzXV9zGwT",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "E1IE_GD9iG",
+                "itemName": "Shocked",
+                "itemNameJa": "ショック",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_023",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "ZpwX4fgJpu",
+                "cost": {
+                    "h": 30
+                },
+                "itemGuid": "PIu602lYaG",
+                "itemName": "Dismayed Hunter Cape",
+                "itemNameJa": "うろたえる狩人 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_010",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "zkolC1j5nQ",
+                "cost": {
+                    "h": 90
+                },
+                "itemGuid": "mo8clKxyAN",
+                "itemName": "Dismayed Hunter Cape 2",
+                "itemNameJa": "うろたえる狩人 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_019",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "zzbM07ENnR",
+                "cost": {
+                    "ac": 9
+                },
+                "itemGuid": "czac1httCU",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "うろたえる狩人",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "f0QgmBlUEN"
+        }
     },
     {
-        "guid":  "puj9z07ew0",
-        "name":  "Apologetic Lumberjack",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Boneyard",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/2/28/Forest-Spirit-Apologetic-Lumberjack.png",
-        "treeGuid":  "8mHCSAJMJt",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "2aPjMjZxVC",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "ubqUcBPT43",
-                          "itemName":  "Apologize",
-                          "itemNameJa":  "謝る",
-                          "itemType":  "Emote",
-                          "nw":  "v8GheIjFmX",
-                          "n":  "fsdWGhH8tz",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_024",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "fsdWGhH8tz",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "wqF-XW5nbd",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "GSVLKzvD7X",
-                          "n":  "Y7doxMWXsp",
-                          "ne":  "apT4eVoD6P",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "apT4eVoD6P",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "VqqKTWMSnf",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Y7doxMWXsp",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "uMXNa6YXQk",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "Fp8VwusbKd",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Fp8VwusbKd",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "Ns5iP8sS2u",
-                          "itemName":  "Apologize",
-                          "itemNameJa":  "謝る",
-                          "itemType":  "Emote",
-                          "nw":  "ZJg_C-rzBB",
-                          "n":  "z_iXzSrwRR",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_024",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "z_iXzSrwRR",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "pVr7TjghGa",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "BiATn6zyFs",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "BiATn6zyFs",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "tOREuHRkdm",
-                          "itemName":  "Apologetic Lumberjack Face Accessory",
-                          "itemNameJa":  "反省する木こり　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_003"
-                      },
-                      {
-                          "guid":  "ZJg_C-rzBB",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "SFlHbJLINX",
-                          "itemName":  "Apologize",
-                          "itemNameJa":  "謝る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_024",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "GSVLKzvD7X",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "VizeW9_N4M",
-                          "itemName":  "Apologetic Lumberjack Hair",
-                          "itemNameJa":  "反省する木こり ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_007"
-                      },
-                      {
-                          "guid":  "v8GheIjFmX",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "2WUjYDii5w",
-                          "itemName":  "Apologize",
-                          "itemNameJa":  "謝る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_024",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "反省する木こり",
-        "rootNodeGuid":  "2aPjMjZxVC"
+        "guid": "puj9z07ew0",
+        "name": "Apologetic Lumberjack",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Boneyard",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/2/28/Forest-Spirit-Apologetic-Lumberjack.png",
+        "treeGuid": "8mHCSAJMJt",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "2aPjMjZxVC",
+                "cost": {},
+                "itemGuid": "ubqUcBPT43",
+                "itemName": "Apologize",
+                "itemNameJa": "謝る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_024",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "v8GheIjFmX",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "2WUjYDii5w",
+                "itemName": "Apologize",
+                "itemNameJa": "謝る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_024",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "GSVLKzvD7X",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "VizeW9_N4M",
+                "itemName": "Apologetic Lumberjack Hair",
+                "itemNameJa": "反省する木こり ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_007",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "fsdWGhH8tz",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "wqF-XW5nbd",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "apT4eVoD6P",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "VqqKTWMSnf",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "Fp8VwusbKd",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "Ns5iP8sS2u",
+                "itemName": "Apologize",
+                "itemNameJa": "謝る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_024",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Y7doxMWXsp",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "uMXNa6YXQk",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "z_iXzSrwRR",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "pVr7TjghGa",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "ZJg_C-rzBB",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "SFlHbJLINX",
+                "itemName": "Apologize",
+                "itemNameJa": "謝る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_024",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "BiATn6zyFs",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "tOREuHRkdm",
+                "itemName": "Apologetic Lumberjack Face Accessory",
+                "itemNameJa": "反省する木こり　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_003",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "反省する木こり",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "RGW4k0TwsW"
+        }
     },
     {
-        "guid":  "gF3qSnQNxx",
-        "name":  "Tearful Light Miner",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Boneyard",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/4a/Forest-Spirit-Tearful-Light-Miner.png",
-        "treeGuid":  "et4Q9BpF6x",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  12,
-        "nodes":  [
-                      {
-                          "guid":  "OHiyG0ecDH",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "r1Q1s66rrI",
-                          "itemName":  "Crying",
-                          "itemNameJa":  "泣く",
-                          "itemType":  "Emote",
-                          "nw":  "oySGWpXIX6",
-                          "n":  "TbkPiKZo4_",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_025",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "TbkPiKZo4_",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "Dm6zio2uNp",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "mER3wV9EJJ",
-                          "n":  "dfSZzwoSgN",
-                          "ne":  "yQOX1hmure",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "yQOX1hmure",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "DK3PP0plU_",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "dfSZzwoSgN",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "yNjUr_3id0",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "rkewOU-tX9",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rkewOU-tX9",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "dnUcxxj6St",
-                          "itemName":  "Crying",
-                          "itemNameJa":  "泣く",
-                          "itemType":  "Emote",
-                          "nw":  "gxKDvQ1Y7Y",
-                          "n":  "iTM_GSyQfc",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_025",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "iTM_GSyQfc",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "AnYIsLUUqe",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "tZFvQCrjRa",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "tZFvQCrjRa",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "T5Nr5oi-js",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "zo9tD44vxG",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zo9tD44vxG",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "HT_3LQCGNi",
-                          "itemName":  "Crying",
-                          "itemNameJa":  "泣く",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  "6YcR1IjGwv",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_025",
-                          "emoteLevel":  5
-                      },
-                      {
-                          "guid":  "6YcR1IjGwv",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "tKnWsI12Hi",
-                          "itemName":  "Crying",
-                          "itemNameJa":  "泣く",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_025",
-                          "emoteLevel":  6
-                      },
-                      {
-                          "guid":  "gxKDvQ1Y7Y",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "9AzVZZ7Too",
-                          "itemName":  "Crying",
-                          "itemNameJa":  "泣く",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_025",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "mER3wV9EJJ",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "7ypZrcAvXa",
-                          "itemName":  "Tearful Light Miner Hair",
-                          "itemNameJa":  "涙ぐむ光坑夫 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_013"
-                      },
-                      {
-                          "guid":  "oySGWpXIX6",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "SuEWxrvIA6",
-                          "itemName":  "Crying",
-                          "itemNameJa":  "泣く",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_025",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "涙ぐむ光坑夫",
-        "rootNodeGuid":  "OHiyG0ecDH"
+        "guid": "gF3qSnQNxx",
+        "name": "Tearful Light Miner",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Boneyard",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/4a/Forest-Spirit-Tearful-Light-Miner.png",
+        "treeGuid": "et4Q9BpF6x",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 12,
+        "nodes": [
+            {
+                "guid": "OHiyG0ecDH",
+                "cost": {},
+                "itemGuid": "r1Q1s66rrI",
+                "itemName": "Crying",
+                "itemNameJa": "泣く",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_025",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "oySGWpXIX6",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "SuEWxrvIA6",
+                "itemName": "Crying",
+                "itemNameJa": "泣く",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_025",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "mER3wV9EJJ",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "7ypZrcAvXa",
+                "itemName": "Tearful Light Miner Hair",
+                "itemNameJa": "涙ぐむ光坑夫 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_013",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "TbkPiKZo4_",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "Dm6zio2uNp",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "yQOX1hmure",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "DK3PP0plU_",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "rkewOU-tX9",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "dnUcxxj6St",
+                "itemName": "Crying",
+                "itemNameJa": "泣く",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_025",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "dfSZzwoSgN",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "yNjUr_3id0",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "iTM_GSyQfc",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "AnYIsLUUqe",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "tZFvQCrjRa"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "gxKDvQ1Y7Y",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "9AzVZZ7Too",
+                "itemName": "Crying",
+                "itemNameJa": "泣く",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_025",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "zo9tD44vxG",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "HT_3LQCGNi",
+                "itemName": "Crying",
+                "itemNameJa": "泣く",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_025",
+                "emoteLevel": 5,
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "6YcR1IjGwv",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "tKnWsI12Hi",
+                "itemName": "Crying",
+                "itemNameJa": "泣く",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_025",
+                "emoteLevel": 6,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "tZFvQCrjRa",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "T5Nr5oi-js",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 2
+            }
+        ],
+        "nameJa": "涙ぐむ光坑夫",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "QiqE_BUcNs"
+        }
     },
     {
-        "guid":  "R_zBE7HaWV",
-        "name":  "Whale Whisperer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Boneyard",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/3b/Forest-Spirit-Whale-Whisperer.png",
-        "treeGuid":  "Mker9XnSXM",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  6,
-        "nodes":  [
-                      {
-                          "guid":  "T8jA7xBoO6",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "70FpYsoCa7",
-                          "itemName":  "Whale Call",
-                          "itemNameJa":  "クジラの鳴き声",
-                          "itemType":  "Call",
-                          "nw":  null,
-                          "n":  "myXCfF0XVh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "myXCfF0XVh",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "w6Sae7jydQ",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "cLeuHg3orc",
-                          "n":  "n1ztbedKM8",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "n1ztbedKM8",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "3VB1YU3K41",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "aokWeO9wk-",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "aokWeO9wk-",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "7eYkFK4whN",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "oaxy0v254Z",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "oaxy0v254Z",
-                          "cost":  {
-                                       "h":  2
-                                   },
-                          "itemGuid":  "I5c5IPkoWK",
-                          "itemName":  "Boundaries",
-                          "itemNameJa":  "境界線",
-                          "itemType":  "Music",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "cLeuHg3orc",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "lEnCLpRBOe",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "鯨の語り部",
-        "rootNodeGuid":  "T8jA7xBoO6"
+        "guid": "R_zBE7HaWV",
+        "name": "Whale Whisperer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Boneyard",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/3b/Forest-Spirit-Whale-Whisperer.png",
+        "treeGuid": "Mker9XnSXM",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 6,
+        "nodes": [
+            {
+                "guid": "T8jA7xBoO6",
+                "cost": {},
+                "itemGuid": "70FpYsoCa7",
+                "itemName": "Whale Call",
+                "itemNameJa": "クジラの鳴き声",
+                "itemType": "Call",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "myXCfF0XVh",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "w6Sae7jydQ",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "cLeuHg3orc",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "lEnCLpRBOe",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "oaxy0v254Z",
+                "cost": {
+                    "h": 2
+                },
+                "itemGuid": "I5c5IPkoWK",
+                "itemName": "Boundaries",
+                "itemNameJa": "境界線",
+                "itemType": "Music",
+                "itemCatKey": "music_sheet",
+                "itemCostId": "2",
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "n1ztbedKM8",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "3VB1YU3K41",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "aokWeO9wk-",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "7eYkFK4whN",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            }
+        ],
+        "nameJa": "鯨の語り部",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "1MrX-PssZ1"
+        }
     },
     {
-        "guid":  "aj2x9H8ECy",
-        "name":  "Forest Elder",
-        "type":  "Elder",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Passage",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/0c/Elder-Spirit-Forest.png",
-        "treeGuid":  "TVSuWzpcpt",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  2,
-        "nodes":  [
-                      {
-                          "guid":  "ncEK0wS3c6",
-                          "cost":  {
-                                       "ac":  6
-                                   },
-                          "itemGuid":  "T0wsTbmzvv",
-                          "itemName":  "Forest Elder Hair",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "jqNuraptWZ",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_033"
-                      },
-                      {
-                          "guid":  "jqNuraptWZ",
-                          "cost":  {
-                                       "ac":  250
-                                   },
-                          "itemGuid":  "ay0lwFyush",
-                          "itemName":  "Forest Elder Ultimate Face Accessory",
-                          "itemNameJa":  null,
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_010"
-                      }
-                  ],
-        "nameJa":  "雨林の長老",
-        "rootNodeGuid":  "ncEK0wS3c6"
+        "guid": "aj2x9H8ECy",
+        "name": "Forest Elder",
+        "type": "Elder",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Passage",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/0c/Elder-Spirit-Forest.png",
+        "treeGuid": "TVSuWzpcpt",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 2,
+        "nodes": [
+            {
+                "guid": "ncEK0wS3c6",
+                "cost": {
+                    "ac": 6
+                },
+                "itemGuid": "T0wsTbmzvv",
+                "itemName": "Forest Elder Hair",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_033",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "jqNuraptWZ",
+                "cost": {
+                    "ac": 250
+                },
+                "itemGuid": "ay0lwFyush",
+                "itemName": "Forest Elder Ultimate Face Accessory",
+                "itemNameJa": null,
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_010",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "雨林の長老",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "tlSh1NU_yp"
+        }
     },
     {
-        "guid":  "qSs575DZ6P",
-        "name":  "Pointing Candlemaker",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Dawn Circle",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/5/54/Isle-Spirit-Pointing-Candlemaker.png",
-        "treeGuid":  "UJAYu7Uazn",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "TvTVj7KrE3",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "kvjLVjWmZ9",
-                          "itemName":  "Point",
-                          "itemNameJa":  "指さし",
-                          "itemType":  "Emote",
-                          "nw":  "5f7WrCxpBV",
-                          "n":  "iY3gPOTOnR",
-                          "ne":  "0Aq6RVbbi0",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_002",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "0Aq6RVbbi0",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "X6dudcTAFc",
-                          "itemName":  "Pointing Candlemaker Hair",
-                          "itemNameJa":  "指差すキャンドル職人 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_011"
-                      },
-                      {
-                          "guid":  "iY3gPOTOnR",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "NWIQpbYHLo",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "zd4yUax_05",
-                          "n":  "HhVhpLmBX9",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "HhVhpLmBX9",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "CddPMyDNH_",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "SBmqWHSLqe",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "SBmqWHSLqe",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "GAEC5m-uk9",
-                          "itemName":  "Point",
-                          "itemNameJa":  "指さし",
-                          "itemType":  "Emote",
-                          "nw":  "rnRb03S7QQ",
-                          "n":  "tYUfY38N9Z",
-                          "ne":  "UXd_XSAZUA",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_002",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "UXd_XSAZUA",
-                          "cost":  {
-                                       "h":  4
-                                   },
-                          "itemGuid":  "um3PQEl09a",
-                          "itemName":  "Pointing Candlemaker Outfit",
-                          "itemNameJa":  "指差すキャンドル職人　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_005"
-                      },
-                      {
-                          "guid":  "tYUfY38N9Z",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "BXigzQaKYN",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "rnRb03S7QQ",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "c9GTqnZ2-q",
-                          "itemName":  "Point",
-                          "itemNameJa":  "指さし",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_002",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "zd4yUax_05",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "didoncX18g",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5f7WrCxpBV",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "FEF2-KzQfp",
-                          "itemName":  "Point",
-                          "itemNameJa":  "指さし",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_002",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "指差すキャンドル職人",
-        "rootNodeGuid":  "TvTVj7KrE3"
+        "guid": "qSs575DZ6P",
+        "name": "Pointing Candlemaker",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Dawn Circle",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/5/54/Isle-Spirit-Pointing-Candlemaker.png",
+        "treeGuid": "UJAYu7Uazn",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "TvTVj7KrE3",
+                "cost": {},
+                "itemGuid": "kvjLVjWmZ9",
+                "itemName": "Point",
+                "itemNameJa": "指さし",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_002",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "5f7WrCxpBV",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "FEF2-KzQfp",
+                "itemName": "Point",
+                "itemNameJa": "指さし",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_002",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "0Aq6RVbbi0",
+                "cost": {},
+                "itemGuid": "X6dudcTAFc",
+                "itemName": "Pointing Candlemaker Hair",
+                "itemNameJa": "指差すキャンドル職人 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_011",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "iY3gPOTOnR",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "NWIQpbYHLo",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "zd4yUax_05",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "didoncX18g",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "SBmqWHSLqe",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "GAEC5m-uk9",
+                "itemName": "Point",
+                "itemNameJa": "指さし",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_002",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "UXd_XSAZUA",
+                "cost": {
+                    "h": 4
+                },
+                "itemGuid": "um3PQEl09a",
+                "itemName": "Pointing Candlemaker Outfit",
+                "itemNameJa": "指差すキャンドル職人　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_005",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "HhVhpLmBX9",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "CddPMyDNH_",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "rnRb03S7QQ",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "c9GTqnZ2-q",
+                "itemName": "Point",
+                "itemNameJa": "指さし",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_002",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "tYUfY38N9Z",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "BXigzQaKYN",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "指差すキャンドル職人",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "tBn9HtXcIN"
+        }
     },
     {
-        "guid":  "Tw-J4oXgie",
-        "name":  "Ushering Stargazer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Dawn Circle",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/a/a4/Isle-Spirit-Ushering-Stargazer.png",
-        "treeGuid":  "iO5Y6DGiiW",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "la5LuzVr3o",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "qbTj75q8dk",
-                          "itemName":  "Come",
-                          "itemNameJa":  "おいで",
-                          "itemType":  "Emote",
-                          "nw":  "AU-eEDYWrf",
-                          "n":  "xW4oId07rV",
-                          "ne":  "LRY_ZoQvcH",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_003",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "LRY_ZoQvcH",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "e4wyPtwoPO",
-                          "itemName":  "Ushering Stargazer Hair",
-                          "itemNameJa":  "先導する星読み ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_004"
-                      },
-                      {
-                          "guid":  "xW4oId07rV",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "1ZLo5PaJfy",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "3W0aBg2-2w",
-                          "n":  "ABCPRbgpUn",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ABCPRbgpUn",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "ARnRv7zWqf",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "E0tgmyebwC",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "E0tgmyebwC",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "C5uj1dP42Q",
-                          "itemName":  "Come",
-                          "itemNameJa":  "おいで",
-                          "itemType":  "Emote",
-                          "nw":  "_W6CCiwycv",
-                          "n":  "cxpWOsHdBb",
-                          "ne":  "Hqh9aiwPyR",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_003",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "Hqh9aiwPyR",
-                          "cost":  {
-                                       "h":  4
-                                   },
-                          "itemGuid":  "Vz2Gpg4FSQ",
-                          "itemName":  "Ushering Stargazer Outfit",
-                          "itemNameJa":  "先導する星読み　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_008"
-                      },
-                      {
-                          "guid":  "cxpWOsHdBb",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "miD4u_Gk8Q",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_W6CCiwycv",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "NFNgmugp6o",
-                          "itemName":  "Come",
-                          "itemNameJa":  "おいで",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_003",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "3W0aBg2-2w",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "lTCCMZCXIt",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "AU-eEDYWrf",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "9MxRR5To8o",
-                          "itemName":  "Come",
-                          "itemNameJa":  "おいで",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_003",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "先導する星読み",
-        "rootNodeGuid":  "la5LuzVr3o"
+        "guid": "Tw-J4oXgie",
+        "name": "Ushering Stargazer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Dawn Circle",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/a/a4/Isle-Spirit-Ushering-Stargazer.png",
+        "treeGuid": "iO5Y6DGiiW",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "la5LuzVr3o",
+                "cost": {},
+                "itemGuid": "qbTj75q8dk",
+                "itemName": "Come",
+                "itemNameJa": "おいで",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_003",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "AU-eEDYWrf",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "9MxRR5To8o",
+                "itemName": "Come",
+                "itemNameJa": "おいで",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_003",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "LRY_ZoQvcH",
+                "cost": {},
+                "itemGuid": "e4wyPtwoPO",
+                "itemName": "Ushering Stargazer Hair",
+                "itemNameJa": "先導する星読み ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_004",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "xW4oId07rV",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "1ZLo5PaJfy",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "3W0aBg2-2w",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "lTCCMZCXIt",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "E0tgmyebwC",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "C5uj1dP42Q",
+                "itemName": "Come",
+                "itemNameJa": "おいで",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_003",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Hqh9aiwPyR",
+                "cost": {
+                    "h": 4
+                },
+                "itemGuid": "Vz2Gpg4FSQ",
+                "itemName": "Ushering Stargazer Outfit",
+                "itemNameJa": "先導する星読み　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_008",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "ABCPRbgpUn",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "ARnRv7zWqf",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "_W6CCiwycv",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "NFNgmugp6o",
+                "itemName": "Come",
+                "itemNameJa": "おいで",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_003",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "cxpWOsHdBb",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "miD4u_Gk8Q",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "先導する星読み",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "vKyqZ31VDh"
+        }
     },
     {
-        "guid":  "bmYjIuJ6Qf",
-        "name":  "Rejecting Voyager",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Temple of the Isle Entrance",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/9a/Isle-Spirit-Rejecting-Voyager.png",
-        "treeGuid":  "45994RiYac",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "eUTopR_CDA",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "Dhhtyjsi1E",
-                          "itemName":  "No Thanks",
-                          "itemNameJa":  "固辞",
-                          "itemType":  "Emote",
-                          "nw":  "u1aVWXNu4t",
-                          "n":  "uBTtfXIo3R",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_004",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "uBTtfXIo3R",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "9IQCApYVrD",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "fyeV_UEQqv",
-                          "n":  "6Isyvk2UTx",
-                          "ne":  "iH03zPw5Ta",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "iH03zPw5Ta",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "e9M_zvbglZ",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "6Isyvk2UTx",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "sDTtepJoYG",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "s_GoDx3lJ0",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "s_GoDx3lJ0",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "eAWuSSOshD",
-                          "itemName":  "No Thanks",
-                          "itemNameJa":  "固辞",
-                          "itemType":  "Emote",
-                          "nw":  "lbex7lFbo2",
-                          "n":  "nxnUPYsEYd",
-                          "ne":  "9q18dSQYOe",
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_004",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "9q18dSQYOe",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "fR9CRzzD25",
-                          "itemName":  "Rejecting Voyager Face Accessory",
-                          "itemNameJa":  "固辞する航行者　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_001"
-                      },
-                      {
-                          "guid":  "nxnUPYsEYd",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "910IbnbJI5",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "lbex7lFbo2",
-                          "cost":  {
-                                       "c":  2
-                                   },
-                          "itemGuid":  "JXgUCqaMMt",
-                          "itemName":  "No Thanks",
-                          "itemNameJa":  "固辞",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_004",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "fyeV_UEQqv",
-                          "cost":  {
-                                       "h":  1
-                                   },
-                          "itemGuid":  "g95lk3pzSR",
-                          "itemName":  "Rejecting Voyager Hair",
-                          "itemNameJa":  "固辞する航行者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_019"
-                      },
-                      {
-                          "guid":  "u1aVWXNu4t",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "I101mvqSaI",
-                          "itemName":  "No Thanks",
-                          "itemNameJa":  "固辞",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_004",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "固辞する航行者",
-        "rootNodeGuid":  "eUTopR_CDA"
+        "guid": "bmYjIuJ6Qf",
+        "name": "Rejecting Voyager",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Temple of the Isle Entrance",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/9a/Isle-Spirit-Rejecting-Voyager.png",
+        "treeGuid": "45994RiYac",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "eUTopR_CDA",
+                "cost": {},
+                "itemGuid": "Dhhtyjsi1E",
+                "itemName": "No Thanks",
+                "itemNameJa": "固辞",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_004",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "u1aVWXNu4t",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "I101mvqSaI",
+                "itemName": "No Thanks",
+                "itemNameJa": "固辞",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_004",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "fyeV_UEQqv",
+                "cost": {
+                    "h": 1
+                },
+                "itemGuid": "g95lk3pzSR",
+                "itemName": "Rejecting Voyager Hair",
+                "itemNameJa": "固辞する航行者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_019",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "uBTtfXIo3R",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "9IQCApYVrD",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "iH03zPw5Ta",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "e9M_zvbglZ",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "s_GoDx3lJ0",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "eAWuSSOshD",
+                "itemName": "No Thanks",
+                "itemNameJa": "固辞",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_004",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "9q18dSQYOe",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "fR9CRzzD25",
+                "itemName": "Rejecting Voyager Face Accessory",
+                "itemNameJa": "固辞する航行者　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_001",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "6Isyvk2UTx",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "sDTtepJoYG",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "lbex7lFbo2",
+                "cost": {
+                    "c": 2
+                },
+                "itemGuid": "JXgUCqaMMt",
+                "itemName": "No Thanks",
+                "itemNameJa": "固辞",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_004",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "nxnUPYsEYd",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "910IbnbJI5",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "固辞する航行者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "9FwVILY4Yr"
+        }
     },
     {
-        "guid":  "l8tl0mHCWH",
-        "name":  "Isle Elder",
-        "type":  "Elder",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Passage",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/7/7a/Elder-Spirit-Isle.png",
-        "treeGuid":  "9_S8rQmBlX",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  2,
-        "nodes":  [
-                      {
-                          "guid":  "4eQ9GIhhcJ",
-                          "cost":  {
-                                       "ac":  4
-                                   },
-                          "itemGuid":  "7FqA0RC1D4",
-                          "itemName":  "Isle Elder Hair",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "f_N0Z_WSAi",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_031"
-                      },
-                      {
-                          "guid":  "f_N0Z_WSAi",
-                          "cost":  {
-                                       "ac":  125
-                                   },
-                          "itemGuid":  "md88nKjoJF",
-                          "itemName":  "Isle Elder Ultimate Face Accessory",
-                          "itemNameJa":  null,
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_008"
-                      }
-                  ],
-        "nameJa":  "孤島の長老",
-        "rootNodeGuid":  "4eQ9GIhhcJ"
+        "guid": "l8tl0mHCWH",
+        "name": "Isle Elder",
+        "type": "Elder",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Passage",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/7/7a/Elder-Spirit-Isle.png",
+        "treeGuid": "9_S8rQmBlX",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 2,
+        "nodes": [
+            {
+                "guid": "4eQ9GIhhcJ",
+                "cost": {
+                    "ac": 4
+                },
+                "itemGuid": "7FqA0RC1D4",
+                "itemName": "Isle Elder Hair",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_031",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "f_N0Z_WSAi",
+                "cost": {
+                    "ac": 125
+                },
+                "itemGuid": "md88nKjoJF",
+                "itemName": "Isle Elder Ultimate Face Accessory",
+                "itemNameJa": null,
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_008",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "孤島の長老",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "cXjYhBXVNl"
+        }
     },
     {
-        "guid":  "4KCKJxR56G",
-        "name":  "Confident Sightseer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Frozen Lake",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/4f/Valley-Spirit-Confident-Sightseer.png",
-        "treeGuid":  "DJhTrzv4Yb",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  7,
-        "nodes":  [
-                      {
-                          "guid":  "QXUQtHaV4V",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "HdmcYW9N-f",
-                          "itemName":  "Confident Stance",
-                          "itemNameJa":  "自信のあるポーズ",
-                          "itemType":  "Stance",
-                          "nw":  "qFmCOCrKGp",
-                          "n":  "xXqMi5LBPL",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "xXqMi5LBPL",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "vcs3OK_8Oz",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "L7PNevwfb2",
-                          "n":  "p_OMWdbdrm",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "p_OMWdbdrm",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "FiXRRuADmW",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "Q31yYUNdLE",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Q31yYUNdLE",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "ZFuuJjBIWl",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "qo2cq8yfAd",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qo2cq8yfAd",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "N9G6m1vBZh",
-                          "itemName":  "Confident Sightseer Outfit",
-                          "itemNameJa":  "自信に満ちた観光客　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_006"
-                      },
-                      {
-                          "guid":  "L7PNevwfb2",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "GsvyOgjALq",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "qFmCOCrKGp",
-                          "cost":  {
-                                       "h":  2
-                                   },
-                          "itemGuid":  "sNTC_fhMeO",
-                          "itemName":  "Confident Sightseer Hair",
-                          "itemNameJa":  "自信に満ちた観光客 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_015"
-                      }
-                  ],
-        "nameJa":  "自信に満ちた観光客",
-        "rootNodeGuid":  "QXUQtHaV4V"
+        "guid": "4KCKJxR56G",
+        "name": "Confident Sightseer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Frozen Lake",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/4/4f/Valley-Spirit-Confident-Sightseer.png",
+        "treeGuid": "DJhTrzv4Yb",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 7,
+        "nodes": [
+            {
+                "guid": "QXUQtHaV4V",
+                "cost": {},
+                "itemGuid": "HdmcYW9N-f",
+                "itemName": "Confident Stance",
+                "itemNameJa": "自信のあるポーズ",
+                "itemType": "Stance",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "qFmCOCrKGp",
+                "cost": {
+                    "h": 2
+                },
+                "itemGuid": "sNTC_fhMeO",
+                "itemName": "Confident Sightseer Hair",
+                "itemNameJa": "自信に満ちた観光客 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_015",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "xXqMi5LBPL",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "vcs3OK_8Oz",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "L7PNevwfb2",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "GsvyOgjALq",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "p_OMWdbdrm",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "FiXRRuADmW",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Q31yYUNdLE",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "ZFuuJjBIWl",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "qo2cq8yfAd",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "N9G6m1vBZh",
+                "itemName": "Confident Sightseer Outfit",
+                "itemNameJa": "自信に満ちた観光客　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_006",
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "自信に満ちた観光客",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "ipNpX3QFIl"
+        }
     },
     {
-        "guid":  "yUp189PWVS",
-        "name":  "Handstanding Thrillseeker",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Citadel",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/e/e3/Valley-Spirit-Handstanding-Thrillseeker.png",
-        "treeGuid":  "J49-S6yLbL",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  11,
-        "nodes":  [
-                      {
-                          "guid":  "c_m1Wyxrwd",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "iGODc_qPpd",
-                          "itemName":  "Handstand",
-                          "itemNameJa":  "逆立ち",
-                          "itemType":  "Emote",
-                          "nw":  "RIr1AciD9a",
-                          "n":  "nKWBdttHP9",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_032",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "nKWBdttHP9",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "qgfaAr8yDB",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "_nShwueLTL",
-                          "n":  "HuN5LCmyup",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "HuN5LCmyup",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "6Lnm6rCWUG",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "No5R3SM2Ti",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "No5R3SM2Ti",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "B5tnHt0REg",
-                          "itemName":  "Handstand",
-                          "itemNameJa":  "逆立ち",
-                          "itemType":  "Emote",
-                          "nw":  "NujCnw47u5",
-                          "n":  "XXJclypUf4",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_032",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "XXJclypUf4",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "3hSu2b92wb",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "k_T-qM2G5R",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "k_T-qM2G5R",
-                          "cost":  {
-                                       "h":  40
-                                   },
-                          "itemGuid":  "RvpMLaVQSd",
-                          "itemName":  "Handstanding Thrillseeker Cape",
-                          "itemNameJa":  "逆立ちする怖いもの知らず ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "FUFUsqfiZb",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_011"
-                      },
-                      {
-                          "guid":  "FUFUsqfiZb",
-                          "cost":  {
-                                       "ac":  9
-                                   },
-                          "itemGuid":  "7OqhuAzGBC",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "Tn-mAwsbJp",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Tn-mAwsbJp",
-                          "cost":  {
-                                       "h":  120
-                                   },
-                          "itemGuid":  "vscrkSHo4p",
-                          "itemName":  "Handstanding Thrillseeker Cape 2",
-                          "itemNameJa":  "逆立ちする怖いもの知らず ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_020"
-                      },
-                      {
-                          "guid":  "NujCnw47u5",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "4jvgh1uZDr",
-                          "itemName":  "Handstand",
-                          "itemNameJa":  "逆立ち",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_032",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "_nShwueLTL",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "TdzAMY6qRC",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "RIr1AciD9a",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "SK5gSmxvBt",
-                          "itemName":  "Handstand",
-                          "itemNameJa":  "逆立ち",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_032",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "逆立ちする怖いもの知らず",
-        "rootNodeGuid":  "c_m1Wyxrwd"
+        "guid": "yUp189PWVS",
+        "name": "Handstanding Thrillseeker",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Citadel",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/e/e3/Valley-Spirit-Handstanding-Thrillseeker.png",
+        "treeGuid": "J49-S6yLbL",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 11,
+        "nodes": [
+            {
+                "guid": "c_m1Wyxrwd",
+                "cost": {},
+                "itemGuid": "iGODc_qPpd",
+                "itemName": "Handstand",
+                "itemNameJa": "逆立ち",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_032",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "RIr1AciD9a",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "SK5gSmxvBt",
+                "itemName": "Handstand",
+                "itemNameJa": "逆立ち",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_032",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "nKWBdttHP9",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "qgfaAr8yDB",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "_nShwueLTL",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "TdzAMY6qRC",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "No5R3SM2Ti",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "B5tnHt0REg",
+                "itemName": "Handstand",
+                "itemNameJa": "逆立ち",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_032",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "HuN5LCmyup",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "6Lnm6rCWUG",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "XXJclypUf4",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "3hSu2b92wb",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "FUFUsqfiZb"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "NujCnw47u5",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "4jvgh1uZDr",
+                "itemName": "Handstand",
+                "itemNameJa": "逆立ち",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_032",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "k_T-qM2G5R",
+                "cost": {
+                    "h": 40
+                },
+                "itemGuid": "RvpMLaVQSd",
+                "itemName": "Handstanding Thrillseeker Cape",
+                "itemNameJa": "逆立ちする怖いもの知らず ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_011",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "Tn-mAwsbJp",
+                "cost": {
+                    "h": 120
+                },
+                "itemGuid": "vscrkSHo4p",
+                "itemName": "Handstanding Thrillseeker Cape 2",
+                "itemNameJa": "逆立ちする怖いもの知らず ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_020",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "FUFUsqfiZb",
+                "cost": {
+                    "ac": 9
+                },
+                "itemGuid": "7OqhuAzGBC",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "逆立ちする怖いもの知らず",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "rU-zoOG_ii"
+        }
     },
     {
-        "guid":  "CfXORyMFx4",
-        "name":  "Manta Whisperer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Citadel",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/00/Valley-Spirit-Manta-Whisperer.png",
-        "treeGuid":  "XRXDlNt2KM",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  6,
-        "nodes":  [
-                      {
-                          "guid":  "fUhhICR_SG",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "XyTNAnvs9N",
-                          "itemName":  "Manta Call",
-                          "itemNameJa":  "マンタの鳴き声",
-                          "itemType":  "Call",
-                          "nw":  null,
-                          "n":  "NB44ktOjko",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "NB44ktOjko",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "YSZMv-rKxL",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "i7YkDXbska",
-                          "n":  "8tTyxMS77Y",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8tTyxMS77Y",
-                          "cost":  {
-                                       "ac":  1
-                                   },
-                          "itemGuid":  "YYedQero8G",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "fVyQsRwE8e",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "fVyQsRwE8e",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "Z37JHFdFQY",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "_N58WgWgjx",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "_N58WgWgjx",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "-ax0YjoCqc",
-                          "itemName":  "Aperture",
-                          "itemNameJa":  "開口部",
-                          "itemType":  "Music",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "i7YkDXbska",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "LxsTTzy8DJ",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      }
-                  ],
-        "nameJa":  "マンタの語り部",
-        "rootNodeGuid":  "fUhhICR_SG"
+        "guid": "CfXORyMFx4",
+        "name": "Manta Whisperer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Citadel",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/00/Valley-Spirit-Manta-Whisperer.png",
+        "treeGuid": "XRXDlNt2KM",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 6,
+        "nodes": [
+            {
+                "guid": "fUhhICR_SG",
+                "cost": {},
+                "itemGuid": "XyTNAnvs9N",
+                "itemName": "Manta Call",
+                "itemNameJa": "マンタの鳴き声",
+                "itemType": "Call",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "NB44ktOjko",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "YSZMv-rKxL",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "i7YkDXbska",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "LxsTTzy8DJ",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "_N58WgWgjx",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "-ax0YjoCqc",
+                "itemName": "Aperture",
+                "itemNameJa": "開口部",
+                "itemType": "Music",
+                "itemCatKey": "music_sheet",
+                "itemCostId": "3",
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "8tTyxMS77Y",
+                "cost": {
+                    "ac": 1
+                },
+                "itemGuid": "YYedQero8G",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "fVyQsRwE8e",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "Z37JHFdFQY",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            }
+        ],
+        "nameJa": "マンタの語り部",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "8Z8crUMyY9"
+        }
     },
     {
-        "guid":  "H5iKZChQIK",
-        "name":  "Backflipping Champion",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Citadel",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/35/Valley-Spirit-Backflipping-Champion.png",
-        "treeGuid":  "wnFJK6iIdP",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "SiSq-1YcL1",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "S3qCWOry5Q",
-                          "itemName":  "Backflip",
-                          "itemNameJa":  "宙返り",
-                          "itemType":  "Emote",
-                          "nw":  "-1vAzgI6Bo",
-                          "n":  "nPTdUKSZmz",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_033",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "nPTdUKSZmz",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "q_UHBw0hde",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "RjKyznGG3D",
-                          "n":  "uxbCIyCisO",
-                          "ne":  "RxXnC63bsn",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "RxXnC63bsn",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "QooyrTgJZK",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "uxbCIyCisO",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "9W9dsdNrYP",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "v2SC6Q5wuu",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "v2SC6Q5wuu",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "VaWHh_2B2X",
-                          "itemName":  "Backflip",
-                          "itemNameJa":  "宙返り",
-                          "itemType":  "Emote",
-                          "nw":  "QTE7xeT9xh",
-                          "n":  "bq5WRWB6dP",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_033",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "bq5WRWB6dP",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "PhDZBeh2VK",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "L-_HIxzV3U",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "L-_HIxzV3U",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "7VBgFCqs5x",
-                          "itemName":  "Backflipping Champion Face Accessory",
-                          "itemNameJa":  "宙返りをする優勝者　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_004"
-                      },
-                      {
-                          "guid":  "QTE7xeT9xh",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "NFnTgjfTst",
-                          "itemName":  "Backflip",
-                          "itemNameJa":  "宙返り",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_033",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "RjKyznGG3D",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "NPM3TvV95I",
-                          "itemName":  "Backflipping Champion Hair",
-                          "itemNameJa":  "宙返りをする優勝者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_027"
-                      },
-                      {
-                          "guid":  "-1vAzgI6Bo",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "XDvPc5hCdm",
-                          "itemName":  "Backflip",
-                          "itemNameJa":  "宙返り",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_033",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "宙返りをする優勝者",
-        "rootNodeGuid":  "SiSq-1YcL1"
+        "guid": "H5iKZChQIK",
+        "name": "Backflipping Champion",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Citadel",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/35/Valley-Spirit-Backflipping-Champion.png",
+        "treeGuid": "wnFJK6iIdP",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "SiSq-1YcL1",
+                "cost": {},
+                "itemGuid": "S3qCWOry5Q",
+                "itemName": "Backflip",
+                "itemNameJa": "宙返り",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_033",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "-1vAzgI6Bo",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "XDvPc5hCdm",
+                "itemName": "Backflip",
+                "itemNameJa": "宙返り",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_033",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "RjKyznGG3D",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "NPM3TvV95I",
+                "itemName": "Backflipping Champion Hair",
+                "itemNameJa": "宙返りをする優勝者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_027",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "nPTdUKSZmz",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "q_UHBw0hde",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "RxXnC63bsn",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "QooyrTgJZK",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "v2SC6Q5wuu",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "VaWHh_2B2X",
+                "itemName": "Backflip",
+                "itemNameJa": "宙返り",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_033",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "uxbCIyCisO",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "9W9dsdNrYP",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "bq5WRWB6dP",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "PhDZBeh2VK",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "QTE7xeT9xh",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "NFnTgjfTst",
+                "itemName": "Backflip",
+                "itemNameJa": "宙返り",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_033",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "L-_HIxzV3U",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "7VBgFCqs5x",
+                "itemName": "Backflipping Champion Face Accessory",
+                "itemNameJa": "宙返りをする優勝者　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_004",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "宙返りをする優勝者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "pBZi-Uzixg"
+        }
     },
     {
-        "guid":  "IIt-zYJC2N",
-        "name":  "Cheerful Spectator",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Coliseum",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/bc/Valley-Spirit-Cheerful-Spectator.png",
-        "treeGuid":  "mHTyXPh-yi",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "Kak3sj4SiH",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "tL1K-hP5z-",
-                          "itemName":  "Cheer",
-                          "itemNameJa":  "応援",
-                          "itemType":  "Emote",
-                          "nw":  "5ZT3L-5z6P",
-                          "n":  "a4Jot2Cc24",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_035",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "a4Jot2Cc24",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "fJX56-5efD",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "O9WmdPbNY4",
-                          "n":  "UoRXY-q5HZ",
-                          "ne":  "1_la9OZ3T4",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "1_la9OZ3T4",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "JV9h2D6_iD",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "UoRXY-q5HZ",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "EnIrr0mkWO",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "Nhye3KrN7m",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Nhye3KrN7m",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "cAgxbrsMjj",
-                          "itemName":  "Cheer",
-                          "itemNameJa":  "応援",
-                          "itemType":  "Emote",
-                          "nw":  "5C5Os6jguA",
-                          "n":  "39u42Vtm9Y",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_035",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "39u42Vtm9Y",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "7gBIRWQMqo",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "3YD1I7Q2NY",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "3YD1I7Q2NY",
-                          "cost":  {
-                                       "h":  10
-                                   },
-                          "itemGuid":  "o8VUub-4vw",
-                          "itemName":  "Piano",
-                          "itemNameJa":  "ピアノ",
-                          "itemType":  "Held",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "portable_item",
-                          "itemCostId":  "portable_item_004"
-                      },
-                      {
-                          "guid":  "5C5Os6jguA",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "ADRONECYYY",
-                          "itemName":  "Cheer",
-                          "itemNameJa":  "応援",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_035",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "O9WmdPbNY4",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "RtX7BAaov2",
-                          "itemName":  "Cheerful Spectator Hair",
-                          "itemNameJa":  "応援する観客 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_028"
-                      },
-                      {
-                          "guid":  "5ZT3L-5z6P",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "4xvMNOz0ZB",
-                          "itemName":  "Cheer",
-                          "itemNameJa":  "応援",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_035",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "応援する観客",
-        "rootNodeGuid":  "Kak3sj4SiH"
+        "guid": "IIt-zYJC2N",
+        "name": "Cheerful Spectator",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Coliseum",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/bc/Valley-Spirit-Cheerful-Spectator.png",
+        "treeGuid": "mHTyXPh-yi",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "Kak3sj4SiH",
+                "cost": {},
+                "itemGuid": "tL1K-hP5z-",
+                "itemName": "Cheer",
+                "itemNameJa": "応援",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_035",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "5ZT3L-5z6P",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "4xvMNOz0ZB",
+                "itemName": "Cheer",
+                "itemNameJa": "応援",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_035",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "O9WmdPbNY4",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "RtX7BAaov2",
+                "itemName": "Cheerful Spectator Hair",
+                "itemNameJa": "応援する観客 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_028",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "a4Jot2Cc24",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "fJX56-5efD",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "1_la9OZ3T4",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "JV9h2D6_iD",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "Nhye3KrN7m",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "cAgxbrsMjj",
+                "itemName": "Cheer",
+                "itemNameJa": "応援",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_035",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "UoRXY-q5HZ",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "EnIrr0mkWO",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "39u42Vtm9Y",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "7gBIRWQMqo",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "5C5Os6jguA",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "ADRONECYYY",
+                "itemName": "Cheer",
+                "itemNameJa": "応援",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_035",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "3YD1I7Q2NY",
+                "cost": {
+                    "h": 10
+                },
+                "itemGuid": "o8VUub-4vw",
+                "itemName": "Piano",
+                "itemNameJa": "ピアノ",
+                "itemType": "Held",
+                "itemCatKey": "portable_item",
+                "itemCostId": "portable_item_004",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "応援する観客",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "4kiiuI4CaY"
+        }
     },
     {
-        "guid":  "fRtK3WFMm1",
-        "name":  "Bowing Medalist",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Coliseum",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/b0/Valley-Spirit-Bowing-Medalist.png",
-        "treeGuid":  "_aHaMwt5OW",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "U09Vg1Bo4G",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "SPPN_qj2ia",
-                          "itemName":  "Bow",
-                          "itemNameJa":  "お辞儀",
-                          "itemType":  "Emote",
-                          "nw":  "JVVdtMtych",
-                          "n":  "M-czyi1tI8",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_034",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "M-czyi1tI8",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "XGq2R47AQP",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "bxcXHiYYHy",
-                          "n":  "V7rMyz20_V",
-                          "ne":  "utWjSVT0mr",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "utWjSVT0mr",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "wK07Svwcme",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "V7rMyz20_V",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "eckewft_jb",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "1sDRY-EOfJ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "1sDRY-EOfJ",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "QPVqC_FiAv",
-                          "itemName":  "Bow",
-                          "itemNameJa":  "お辞儀",
-                          "itemType":  "Emote",
-                          "nw":  "pg1DLGtwSe",
-                          "n":  "y7UP-ueb3W",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_034",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "y7UP-ueb3W",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "YD8aCpubnd",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "ntIye0Ivqe",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "ntIye0Ivqe",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "HpwvctsUt0",
-                          "itemName":  "Bowing Medalist Face Accessory",
-                          "itemNameJa":  "お辞儀をするメダリスト　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_005"
-                      },
-                      {
-                          "guid":  "pg1DLGtwSe",
-                          "cost":  {
-                                       "c":  4
-                                   },
-                          "itemGuid":  "ApqdPyaCIR",
-                          "itemName":  "Bow",
-                          "itemNameJa":  "お辞儀",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_034",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "bxcXHiYYHy",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "wNv_ZY93TS",
-                          "itemName":  "Bowing Medalist Hair",
-                          "itemNameJa":  "お辞儀をするメダリスト ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_026"
-                      },
-                      {
-                          "guid":  "JVVdtMtych",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "7RooNO25P9",
-                          "itemName":  "Bow",
-                          "itemNameJa":  "お辞儀",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_034",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "お辞儀をするメダリスト",
-        "rootNodeGuid":  "U09Vg1Bo4G"
+        "guid": "fRtK3WFMm1",
+        "name": "Bowing Medalist",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Coliseum",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/b/b0/Valley-Spirit-Bowing-Medalist.png",
+        "treeGuid": "_aHaMwt5OW",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "U09Vg1Bo4G",
+                "cost": {},
+                "itemGuid": "SPPN_qj2ia",
+                "itemName": "Bow",
+                "itemNameJa": "お辞儀",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_034",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "JVVdtMtych",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "7RooNO25P9",
+                "itemName": "Bow",
+                "itemNameJa": "お辞儀",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_034",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "bxcXHiYYHy",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "wNv_ZY93TS",
+                "itemName": "Bowing Medalist Hair",
+                "itemNameJa": "お辞儀をするメダリスト ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_026",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "M-czyi1tI8",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "XGq2R47AQP",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "utWjSVT0mr",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "wK07Svwcme",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "1sDRY-EOfJ",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "QPVqC_FiAv",
+                "itemName": "Bow",
+                "itemNameJa": "お辞儀",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_034",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "V7rMyz20_V",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "eckewft_jb",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "y7UP-ueb3W",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "YD8aCpubnd",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "pg1DLGtwSe",
+                "cost": {
+                    "c": 4
+                },
+                "itemGuid": "ApqdPyaCIR",
+                "itemName": "Bow",
+                "itemNameJa": "お辞儀",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_034",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "ntIye0Ivqe",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "HpwvctsUt0",
+                "itemName": "Bowing Medalist Face Accessory",
+                "itemNameJa": "お辞儀をするメダリスト　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_005",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "お辞儀をするメダリスト",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "ePYoBsv0N8"
+        }
     },
     {
-        "guid":  "CQJO8mQ0do",
-        "name":  "Proud Victor",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Coliseum",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/06/Valley-Spirit-Proud-Victor.png",
-        "treeGuid":  "kTUUniUQiN",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "u5yiirWvsH",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "6Gz1udO5fI",
-                          "itemName":  "Proud Stance",
-                          "itemNameJa":  "誇り高いポーズ",
-                          "itemType":  "Stance",
-                          "nw":  "MbEmIIrY5m",
-                          "n":  "j7iUKGbnoi",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "j7iUKGbnoi",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "iiOkKg45h6",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "5k89do9E8E",
-                          "n":  "p6V5_Oemdh",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "p6V5_Oemdh",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "lTJvCpqk1x",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "zKsuqmndkA",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zKsuqmndkA",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "ARsOLtcDLz",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "PCxl8mSIet",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PCxl8mSIet",
-                          "cost":  {
-                                       "h":  30
-                                   },
-                          "itemGuid":  "92GkXR2RZh",
-                          "itemName":  "Proud Victor Mask",
-                          "itemNameJa":  "誇り高き勝者　マスク",
-                          "itemType":  "Mask",
-                          "nw":  null,
-                          "n":  "NTA4mGCwBj",
-                          "ne":  null,
-                          "itemCatKey":  "mask",
-                          "itemCostId":  "mask_113"
-                      },
-                      {
-                          "guid":  "NTA4mGCwBj",
-                          "cost":  {
-                                       "ac":  9
-                                   },
-                          "itemGuid":  "RnDoRx7ilh",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "z9zBHq4DTD",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "z9zBHq4DTD",
-                          "cost":  {
-                                       "h":  30
-                                   },
-                          "itemGuid":  "4iqOdYFTuk",
-                          "itemName":  "Proud Victor Cape 2",
-                          "itemNameJa":  "誇り高き勝者 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_015"
-                      },
-                      {
-                          "guid":  "5k89do9E8E",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "O--c413sH6",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "MbEmIIrY5m",
-                          "cost":  {
-                                       "h":  10
-                                   },
-                          "itemGuid":  "o104MA8jIE",
-                          "itemName":  "Proud Victor Cape",
-                          "itemNameJa":  "誇り高き勝者 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_006"
-                      }
-                  ],
-        "nameJa":  "誇り高き勝者",
-        "rootNodeGuid":  "u5yiirWvsH"
+        "guid": "CQJO8mQ0do",
+        "name": "Proud Victor",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Coliseum",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/0/06/Valley-Spirit-Proud-Victor.png",
+        "treeGuid": "kTUUniUQiN",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "u5yiirWvsH",
+                "cost": {},
+                "itemGuid": "6Gz1udO5fI",
+                "itemName": "Proud Stance",
+                "itemNameJa": "誇り高いポーズ",
+                "itemType": "Stance",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "MbEmIIrY5m",
+                "cost": {
+                    "h": 10
+                },
+                "itemGuid": "o104MA8jIE",
+                "itemName": "Proud Victor Cape",
+                "itemNameJa": "誇り高き勝者 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_006",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "j7iUKGbnoi",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "iiOkKg45h6",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "5k89do9E8E",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "O--c413sH6",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "p6V5_Oemdh",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "lTJvCpqk1x",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "PCxl8mSIet",
+                "cost": {
+                    "h": 30
+                },
+                "itemGuid": "92GkXR2RZh",
+                "itemName": "Proud Victor Mask",
+                "itemNameJa": "誇り高き勝者　マスク",
+                "itemType": "Mask",
+                "itemCatKey": "mask",
+                "itemCostId": "mask_113",
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "zKsuqmndkA",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "ARsOLtcDLz",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "NTA4mGCwBj"
+                ],
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "z9zBHq4DTD",
+                "cost": {
+                    "h": 30
+                },
+                "itemGuid": "4iqOdYFTuk",
+                "itemName": "Proud Victor Cape 2",
+                "itemNameJa": "誇り高き勝者 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_015",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "NTA4mGCwBj",
+                "cost": {
+                    "ac": 9
+                },
+                "itemGuid": "RnDoRx7ilh",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "誇り高き勝者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "TAmSW-Oj1I"
+        }
     },
     {
-        "guid":  "NgLbFXaB4z",
-        "name":  "Valley Elders",
-        "type":  "Elder",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Passage",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/9b/Elder-Spirits-Valley.png",
-        "treeGuid":  "EZP7ISiCn5",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  6,
-        "nodes":  [
-                      {
-                          "guid":  "lxz9_FA5lW",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "tnhmHAHeo4",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  "PVXjRO0TDh",
-                          "n":  "-fyqgqgPHx",
-                          "ne":  "IAXvSy1zSG",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "IAXvSy1zSG",
-                          "cost":  {
-                                       "ac":  6
-                                   },
-                          "itemGuid":  "AjiVTxnCly",
-                          "itemName":  "Valley Elder Hair 2",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "5jxMyDhBtf",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_034"
-                      },
-                      {
-                          "guid":  "5jxMyDhBtf",
-                          "cost":  {
-                                       "ac":  150
-                                   },
-                          "itemGuid":  "oOmRXIzleH",
-                          "itemName":  "Valley Ultimate Mask B",
-                          "itemNameJa":  null,
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_012"
-                      },
-                      {
-                          "guid":  "-fyqgqgPHx",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "fap0foDD3-",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "PVXjRO0TDh",
-                          "cost":  {
-                                       "ac":  5
-                                   },
-                          "itemGuid":  "YdtLj5dJE7",
-                          "itemName":  "Valley Elder Hair 1",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  "0FImNOUHCt",
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_035"
-                      },
-                      {
-                          "guid":  "0FImNOUHCt",
-                          "cost":  {
-                                       "ac":  150
-                                   },
-                          "itemGuid":  "VK3b1RyEwA",
-                          "itemName":  "Valley Ultimate Mask A",
-                          "itemNameJa":  null,
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_011"
-                      }
-                  ],
-        "nameJa":  "峡谷の長老",
-        "rootNodeGuid":  "lxz9_FA5lW"
+        "guid": "NgLbFXaB4z",
+        "name": "Valley Elders",
+        "type": "Elder",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Passage",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/9/9b/Elder-Spirits-Valley.png",
+        "treeGuid": "EZP7ISiCn5",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 6,
+        "nodes": [
+            {
+                "guid": "lxz9_FA5lW",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "tnhmHAHeo4",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "PVXjRO0TDh",
+                "cost": {
+                    "ac": 5
+                },
+                "itemGuid": "YdtLj5dJE7",
+                "itemName": "Valley Elder Hair 1",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_035",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "IAXvSy1zSG",
+                "cost": {
+                    "ac": 6
+                },
+                "itemGuid": "AjiVTxnCly",
+                "itemName": "Valley Elder Hair 2",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_034",
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "-fyqgqgPHx",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "fap0foDD3-",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "0FImNOUHCt",
+                "cost": {
+                    "ac": 150
+                },
+                "itemGuid": "VK3b1RyEwA",
+                "itemName": "Valley Ultimate Mask A",
+                "itemNameJa": null,
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_011",
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "5jxMyDhBtf",
+                "cost": {
+                    "ac": 150
+                },
+                "itemGuid": "oOmRXIzleH",
+                "itemName": "Valley Ultimate Mask B",
+                "itemNameJa": null,
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_012",
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "峡谷の長老",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "jYc-5aDGmp"
+        }
     },
     {
-        "guid":  "Im7m8syitV",
-        "name":  "Levitating Adept",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Vault Second Floor",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/8/8f/Vault-Spirit-Levitating-Adept.png",
-        "treeGuid":  "das41f_Q-7",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "7VjqIMArcP",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "vVUB_cGhZd",
-                          "itemName":  "Telekinesis",
-                          "itemNameJa":  "念動力",
-                          "itemType":  "Emote",
-                          "nw":  "m3Hteyrcof",
-                          "n":  "CPS5oF5KcY",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_058",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "CPS5oF5KcY",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "KW8r7-br2I",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "58xq6L0f9S",
-                          "n":  "X39aIbreMr",
-                          "ne":  "RXXWCBhBBY",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "RXXWCBhBBY",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "J3zEc7Reur",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "X39aIbreMr",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "9Bu1oUi8FF",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "zdltoWFOaL",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "zdltoWFOaL",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "9_H47RAVw-",
-                          "itemName":  "Telekinesis",
-                          "itemNameJa":  "念動力",
-                          "itemType":  "Emote",
-                          "nw":  "7Qnuq3tvD8",
-                          "n":  "byzlaZQ4vb",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_058",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "byzlaZQ4vb",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "svDjH2d-e5",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "8oNTPBwVFm",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "8oNTPBwVFm",
-                          "cost":  {
-                                       "h":  10
-                                   },
-                          "itemGuid":  "CKVi0baUvl",
-                          "itemName":  "Levitating Adept Face Accessory",
-                          "itemNameJa":  "念動力の使い手　フェイスアクセサリー",
-                          "itemType":  "FaceAccessory",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "face_accessory",
-                          "itemCostId":  "face_accessory_007"
-                      },
-                      {
-                          "guid":  "7Qnuq3tvD8",
-                          "cost":  {
-                                       "c":  7
-                                   },
-                          "itemGuid":  "yfJsC8H6F4",
-                          "itemName":  "Telekinesis",
-                          "itemNameJa":  "念動力",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_058",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "58xq6L0f9S",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "feolA3Sbwy",
-                          "itemName":  "Levitating Adept Hair",
-                          "itemNameJa":  "念動力の使い手 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_023"
-                      },
-                      {
-                          "guid":  "m3Hteyrcof",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "l6TWStE9Xr",
-                          "itemName":  "Telekinesis",
-                          "itemNameJa":  "念動力",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_058",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "念動力の使い手",
-        "rootNodeGuid":  "7VjqIMArcP"
+        "guid": "Im7m8syitV",
+        "name": "Levitating Adept",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Vault Second Floor",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/8/8f/Vault-Spirit-Levitating-Adept.png",
+        "treeGuid": "das41f_Q-7",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "7VjqIMArcP",
+                "cost": {},
+                "itemGuid": "vVUB_cGhZd",
+                "itemName": "Telekinesis",
+                "itemNameJa": "念動力",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_058",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "m3Hteyrcof",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "l6TWStE9Xr",
+                "itemName": "Telekinesis",
+                "itemNameJa": "念動力",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_058",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "58xq6L0f9S",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "feolA3Sbwy",
+                "itemName": "Levitating Adept Hair",
+                "itemNameJa": "念動力の使い手 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_023",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "CPS5oF5KcY",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "KW8r7-br2I",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "RXXWCBhBBY",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "J3zEc7Reur",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "zdltoWFOaL",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "9_H47RAVw-",
+                "itemName": "Telekinesis",
+                "itemNameJa": "念動力",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_058",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "X39aIbreMr",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "9Bu1oUi8FF",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "byzlaZQ4vb",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "svDjH2d-e5",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "7Qnuq3tvD8",
+                "cost": {
+                    "c": 7
+                },
+                "itemGuid": "yfJsC8H6F4",
+                "itemName": "Telekinesis",
+                "itemNameJa": "念動力",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_058",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "8oNTPBwVFm",
+                "cost": {
+                    "h": 10
+                },
+                "itemGuid": "CKVi0baUvl",
+                "itemName": "Levitating Adept Face Accessory",
+                "itemNameJa": "念動力の使い手　フェイスアクセサリー",
+                "itemType": "FaceAccessory",
+                "itemCatKey": "face_accessory",
+                "itemCostId": "face_accessory_007",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "念動力の使い手",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "006Q7eT369"
+        }
     },
     {
-        "guid":  "Gi75RcvXd0",
-        "name":  "Meditating Monastic",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Upper Vault",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/1/11/Vault-Spirit-Meditating-Monastic.png",
-        "treeGuid":  "MzxOaKTjwc",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  10,
-        "nodes":  [
-                      {
-                          "guid":  "oDypNKciuf",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "c1A0Bf98bJ",
-                          "itemName":  "Float",
-                          "itemNameJa":  "浮遊",
-                          "itemType":  "Emote",
-                          "nw":  "s9JejhTZVh",
-                          "n":  "mWYCAelmmO",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_059",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "mWYCAelmmO",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "Vbl_un6xzP",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "nJx_sgAgZh",
-                          "n":  "Ipr1-rSKrP",
-                          "ne":  "lqGE-tETvr",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "lqGE-tETvr",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "gsduxoZUwm",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "Ipr1-rSKrP",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "L5uWPBlT0O",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "e9KZg9bq0h",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "e9KZg9bq0h",
-                          "cost":  {
-                                       "c":  7
-                                   },
-                          "itemGuid":  "of7E6FbO6S",
-                          "itemName":  "Float",
-                          "itemNameJa":  "浮遊",
-                          "itemType":  "Emote",
-                          "nw":  "tP7zEEseeb",
-                          "n":  "jg8AciMyvo",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_059",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "jg8AciMyvo",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "m_mcgzu_Wk",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "DREitrZm16",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "DREitrZm16",
-                          "cost":  {
-                                       "h":  30
-                                   },
-                          "itemGuid":  "EdxE5UGZsa",
-                          "itemName":  "Meditating Monastic Table Prop",
-                          "itemNameJa":  "チャットテーブル",
-                          "itemType":  "Furniture",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "large_placeable",
-                          "itemCostId":  "large_placeable_002"
-                      },
-                      {
-                          "guid":  "tP7zEEseeb",
-                          "cost":  {
-                                       "c":  10
-                                   },
-                          "itemGuid":  "1icJGw6P2x",
-                          "itemName":  "Float",
-                          "itemNameJa":  "浮遊",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_059",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "nJx_sgAgZh",
-                          "cost":  {
-                                       "h":  10
-                                   },
-                          "itemGuid":  "tBRghYOFon",
-                          "itemName":  "Meditating Monastic Hair",
-                          "itemNameJa":  "瞑想する修道士 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_024"
-                      },
-                      {
-                          "guid":  "s9JejhTZVh",
-                          "cost":  {
-                                       "c":  10
-                                   },
-                          "itemGuid":  "hu9E5_AnJh",
-                          "itemName":  "Float",
-                          "itemNameJa":  "浮遊",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_059",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "瞑想する修道士",
-        "rootNodeGuid":  "oDypNKciuf"
+        "guid": "Gi75RcvXd0",
+        "name": "Meditating Monastic",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Upper Vault",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/1/11/Vault-Spirit-Meditating-Monastic.png",
+        "treeGuid": "MzxOaKTjwc",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 10,
+        "nodes": [
+            {
+                "guid": "oDypNKciuf",
+                "cost": {},
+                "itemGuid": "c1A0Bf98bJ",
+                "itemName": "Float",
+                "itemNameJa": "浮遊",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_059",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "s9JejhTZVh",
+                "cost": {
+                    "c": 10
+                },
+                "itemGuid": "hu9E5_AnJh",
+                "itemName": "Float",
+                "itemNameJa": "浮遊",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_059",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "nJx_sgAgZh",
+                "cost": {
+                    "h": 10
+                },
+                "itemGuid": "tBRghYOFon",
+                "itemName": "Meditating Monastic Hair",
+                "itemNameJa": "瞑想する修道士 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_024",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "mWYCAelmmO",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "Vbl_un6xzP",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "lqGE-tETvr",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "gsduxoZUwm",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "e9KZg9bq0h",
+                "cost": {
+                    "c": 7
+                },
+                "itemGuid": "of7E6FbO6S",
+                "itemName": "Float",
+                "itemNameJa": "浮遊",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_059",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "Ipr1-rSKrP",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "L5uWPBlT0O",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "jg8AciMyvo",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "m_mcgzu_Wk",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "tP7zEEseeb",
+                "cost": {
+                    "c": 10
+                },
+                "itemGuid": "1icJGw6P2x",
+                "itemName": "Float",
+                "itemNameJa": "浮遊",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_059",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "DREitrZm16",
+                "cost": {
+                    "h": 30
+                },
+                "itemGuid": "EdxE5UGZsa",
+                "itemName": "Meditating Monastic Table Prop",
+                "itemNameJa": "チャットテーブル",
+                "itemType": "Furniture",
+                "itemCatKey": "large_placeable",
+                "itemCostId": "large_placeable_002",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "瞑想する修道士",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "Si9YKIcKz1"
+        }
     },
     {
-        "guid":  "HeJISF946a",
-        "name":  "Memory Whisperer",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Upper Vault",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/34/Vault-Spirit-Memory-Whisperer.png",
-        "treeGuid":  "Vv98PNmcao",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  9,
-        "nodes":  [
-                      {
-                          "guid":  "HrhoyxoLVs",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "I1fk2fnGDK",
-                          "itemName":  "Cosmic Manta Call",
-                          "itemNameJa":  "コズミックマンタの鳴き声",
-                          "itemType":  "Call",
-                          "nw":  "iF1sgGpjVE",
-                          "n":  "GTKnGXUhTY",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "GTKnGXUhTY",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "3AsQwFFxdG",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "R6t0lBsWwM",
-                          "n":  "5k0wGiIStV",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "5k0wGiIStV",
-                          "cost":  {
-                                       "ac":  4
-                                   },
-                          "itemGuid":  "KPg6xkOZ6M",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "EVH7QMnzJg",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "EVH7QMnzJg",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "5T5eE9N4zZ",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "jIHiW6Vo4g",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "jIHiW6Vo4g",
-                          "cost":  {
-                                       "h":  50
-                                   },
-                          "itemGuid":  "ec8jU3Gerw",
-                          "itemName":  "Memory Whisperer Cape",
-                          "itemNameJa":  "記憶の語り部 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "SCM86SAi3g",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_013"
-                      },
-                      {
-                          "guid":  "SCM86SAi3g",
-                          "cost":  {
-                                       "ac":  12
-                                   },
-                          "itemGuid":  "0W2hMqYmmo",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "0oV5oVv4oZ",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "0oV5oVv4oZ",
-                          "cost":  {
-                                       "h":  150
-                                   },
-                          "itemGuid":  "fRVPpavon7",
-                          "itemName":  "Memory Whisperer Cape 2",
-                          "itemNameJa":  "記憶の語り部 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_022"
-                      },
-                      {
-                          "guid":  "R6t0lBsWwM",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "VfU1MhzBJY",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "iF1sgGpjVE",
-                          "cost":  {
-                                       "h":  3
-                                   },
-                          "itemGuid":  "wXOGyF57AN",
-                          "itemName":  "Memory Whisperer Outfit",
-                          "itemNameJa":  "記憶の語り部　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_007"
-                      }
-                  ],
-        "nameJa":  "記憶の語り部",
-        "rootNodeGuid":  "HrhoyxoLVs"
+        "guid": "HeJISF946a",
+        "name": "Memory Whisperer",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Upper Vault",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/3/34/Vault-Spirit-Memory-Whisperer.png",
+        "treeGuid": "Vv98PNmcao",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 9,
+        "nodes": [
+            {
+                "guid": "HrhoyxoLVs",
+                "cost": {},
+                "itemGuid": "I1fk2fnGDK",
+                "itemName": "Cosmic Manta Call",
+                "itemNameJa": "コズミックマンタの鳴き声",
+                "itemType": "Call",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "iF1sgGpjVE",
+                "cost": {
+                    "h": 3
+                },
+                "itemGuid": "wXOGyF57AN",
+                "itemName": "Memory Whisperer Outfit",
+                "itemNameJa": "記憶の語り部　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_007",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "GTKnGXUhTY",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "3AsQwFFxdG",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "R6t0lBsWwM",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "VfU1MhzBJY",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "5k0wGiIStV",
+                "cost": {
+                    "ac": 4
+                },
+                "itemGuid": "KPg6xkOZ6M",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "EVH7QMnzJg",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "5T5eE9N4zZ",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "SCM86SAi3g"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "jIHiW6Vo4g",
+                "cost": {
+                    "h": 50
+                },
+                "itemGuid": "ec8jU3Gerw",
+                "itemName": "Memory Whisperer Cape",
+                "itemNameJa": "記憶の語り部 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_013",
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "0oV5oVv4oZ",
+                "cost": {
+                    "h": 150
+                },
+                "itemGuid": "fRVPpavon7",
+                "itemName": "Memory Whisperer Cape 2",
+                "itemNameJa": "記憶の語り部 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_022",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "SCM86SAi3g",
+                "cost": {
+                    "ac": 12
+                },
+                "itemGuid": "0W2hMqYmmo",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "記憶の語り部",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "HJeSrftrof"
+        }
     },
     {
-        "guid":  "1OGD_H3a7X",
-        "name":  "Polite Scholar",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Lower Vault",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/61/Vault-Spirit-Polite-Scholar.png",
-        "treeGuid":  "Z1PFz0tm12",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  7,
-        "nodes":  [
-                      {
-                          "guid":  "9IwUGyaG5-",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "8QnR-XHmJg",
-                          "itemName":  "Polite Stance",
-                          "itemNameJa":  "礼儀正しいポーズ",
-                          "itemType":  "Stance",
-                          "nw":  "T0PF9rJm3Y",
-                          "n":  "-hpQUYeMjk",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "-hpQUYeMjk",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "HjG7tXdZsG",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "IWrt37XnSp",
-                          "n":  "JB0wn9XVLr",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "JB0wn9XVLr",
-                          "cost":  {
-                                       "ac":  2
-                                   },
-                          "itemGuid":  "A6BetnYLiG",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "YpejVyVx4k",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "YpejVyVx4k",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "MRn4GtOKCz",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "6d_qIn00ju",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "6d_qIn00ju",
-                          "cost":  {
-                                       "h":  15
-                                   },
-                          "itemGuid":  "DTMwTb6_mu",
-                          "itemName":  "Polite Scholar Hair",
-                          "itemNameJa":  "敬けんな賢人 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_183"
-                      },
-                      {
-                          "guid":  "IWrt37XnSp",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "u3KgRMaHiR",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "T0PF9rJm3Y",
-                          "cost":  {
-                                       "h":  2
-                                   },
-                          "itemGuid":  "3T-ZS6ZooQ",
-                          "itemName":  "Polite Scholar Outfit",
-                          "itemNameJa":  "敬けんな賢人　服",
-                          "itemType":  "Outfit",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "outfit",
-                          "itemCostId":  "outfit_004"
-                      }
-                  ],
-        "nameJa":  "敬けんな賢人",
-        "rootNodeGuid":  "9IwUGyaG5-"
+        "guid": "1OGD_H3a7X",
+        "name": "Polite Scholar",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Lower Vault",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/61/Vault-Spirit-Polite-Scholar.png",
+        "treeGuid": "Z1PFz0tm12",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 7,
+        "nodes": [
+            {
+                "guid": "9IwUGyaG5-",
+                "cost": {},
+                "itemGuid": "8QnR-XHmJg",
+                "itemName": "Polite Stance",
+                "itemNameJa": "礼儀正しいポーズ",
+                "itemType": "Stance",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "T0PF9rJm3Y",
+                "cost": {
+                    "h": 2
+                },
+                "itemGuid": "3T-ZS6ZooQ",
+                "itemName": "Polite Scholar Outfit",
+                "itemNameJa": "敬けんな賢人　服",
+                "itemType": "Outfit",
+                "itemCatKey": "outfit",
+                "itemCostId": "outfit_004",
+                "tier": 1,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "-hpQUYeMjk",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "HjG7tXdZsG",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "IWrt37XnSp",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "u3KgRMaHiR",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "JB0wn9XVLr",
+                "cost": {
+                    "ac": 2
+                },
+                "itemGuid": "A6BetnYLiG",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "YpejVyVx4k",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "MRn4GtOKCz",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "6d_qIn00ju",
+                "cost": {
+                    "h": 15
+                },
+                "itemGuid": "DTMwTb6_mu",
+                "itemName": "Polite Scholar Hair",
+                "itemNameJa": "敬けんな賢人 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_183",
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "敬けんな賢人",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "X14inP9HLE"
+        }
     },
     {
-        "guid":  "_8CvQjUnQg",
-        "name":  "Praying Acolyte",
-        "type":  "Regular",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "Vault Rest",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/8/89/Vault-Spirit-Praying-Acolyte.png",
-        "treeGuid":  "5sAVyZ3QBX",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  12,
-        "nodes":  [
-                      {
-                          "guid":  "ItpocgQi8H",
-                          "cost":  {
-
-                                   },
-                          "itemGuid":  "EN-zwdMKW0",
-                          "itemName":  "Pray",
-                          "itemNameJa":  "祈る",
-                          "itemType":  "Emote",
-                          "nw":  "ShOKs12xl8",
-                          "n":  "_Oqos-1eh6",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_060",
-                          "emoteLevel":  1
-                      },
-                      {
-                          "guid":  "_Oqos-1eh6",
-                          "cost":  {
-                                       "c":  1
-                                   },
-                          "itemGuid":  "2aDtgu-fY8",
-                          "itemName":  "Small Blessing",
-                          "itemNameJa":  "小さな祝福",
-                          "itemType":  "Special",
-                          "nw":  "ECfXI2TTxQ",
-                          "n":  "nRqRD2P7KS",
-                          "ne":  "9nXdc8aWqZ",
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "9nXdc8aWqZ",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "K91m7VZ7Tg",
-                          "itemName":  "Heart",
-                          "itemNameJa":  "ハート",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "nRqRD2P7KS",
-                          "cost":  {
-                                       "ac":  3
-                                   },
-                          "itemGuid":  "sVrq8c1PUm",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "yxfYETqem8",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "yxfYETqem8",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "47u5kXt3wr",
-                          "itemName":  "Pray",
-                          "itemNameJa":  "祈る",
-                          "itemType":  "Emote",
-                          "nw":  "tThb_YDAl1",
-                          "n":  "5X13lR92ox",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_060",
-                          "emoteLevel":  3
-                      },
-                      {
-                          "guid":  "5X13lR92ox",
-                          "cost":  {
-                                       "c":  5
-                                   },
-                          "itemGuid":  "Vv6kjY36w5",
-                          "itemName":  "Blessing",
-                          "itemNameJa":  "祝福",
-                          "itemType":  "Special",
-                          "nw":  null,
-                          "n":  "XPJFRfV5y5",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "XPJFRfV5y5",
-                          "cost":  {
-                                       "h":  25
-                                   },
-                          "itemGuid":  "WwlWwMfCen",
-                          "itemName":  "Praying Acolyte Cape",
-                          "itemNameJa":  "祈る侍者 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  "uGUw8yHc88",
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_009"
-                      },
-                      {
-                          "guid":  "uGUw8yHc88",
-                          "cost":  {
-                                       "ac":  9
-                                   },
-                          "itemGuid":  "DkdobTs2WM",
-                          "itemName":  "Wing Buff",
-                          "itemNameJa":  "羽ロック",
-                          "itemType":  "WingBuff",
-                          "nw":  null,
-                          "n":  "tZJt1qDhNU",
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null
-                      },
-                      {
-                          "guid":  "tZJt1qDhNU",
-                          "cost":  {
-                                       "h":  75
-                                   },
-                          "itemGuid":  "DyXPylwH7w",
-                          "itemName":  "Praying Acolyte Cape 2",
-                          "itemNameJa":  "祈る侍者 ケープ",
-                          "itemType":  "Cape",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "cape",
-                          "itemCostId":  "cape_018"
-                      },
-                      {
-                          "guid":  "tThb_YDAl1",
-                          "cost":  {
-                                       "c":  7
-                                   },
-                          "itemGuid":  "ZHkYvZFLjE",
-                          "itemName":  "Pray",
-                          "itemNameJa":  "祈る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_060",
-                          "emoteLevel":  4
-                      },
-                      {
-                          "guid":  "ECfXI2TTxQ",
-                          "cost":  {
-                                       "h":  5
-                                   },
-                          "itemGuid":  "exlIascN2K",
-                          "itemName":  "Praying Acolyte Hair",
-                          "itemNameJa":  "祈る侍者 ヘアスタイル",
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_025"
-                      },
-                      {
-                          "guid":  "ShOKs12xl8",
-                          "cost":  {
-                                       "c":  3
-                                   },
-                          "itemGuid":  "3kiNK4eee-",
-                          "itemName":  "Pray",
-                          "itemNameJa":  "祈る",
-                          "itemType":  "Emote",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  null,
-                          "itemCostId":  null,
-                          "emoteId":  "emote_060",
-                          "emoteLevel":  2
-                      }
-                  ],
-        "nameJa":  "祈る侍者",
-        "rootNodeGuid":  "ItpocgQi8H"
+        "guid": "_8CvQjUnQg",
+        "name": "Praying Acolyte",
+        "type": "Regular",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "Vault Rest",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/8/89/Vault-Spirit-Praying-Acolyte.png",
+        "treeGuid": "5sAVyZ3QBX",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 12,
+        "nodes": [
+            {
+                "guid": "ItpocgQi8H",
+                "cost": {},
+                "itemGuid": "EN-zwdMKW0",
+                "itemName": "Pray",
+                "itemNameJa": "祈る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_060",
+                "emoteLevel": 1,
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "ShOKs12xl8",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "3kiNK4eee-",
+                "itemName": "Pray",
+                "itemNameJa": "祈る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_060",
+                "emoteLevel": 2,
+                "tier": 1,
+                "row": 1,
+                "col": 0
+            },
+            {
+                "guid": "ECfXI2TTxQ",
+                "cost": {
+                    "h": 5
+                },
+                "itemGuid": "exlIascN2K",
+                "itemName": "Praying Acolyte Hair",
+                "itemNameJa": "祈る侍者 ヘアスタイル",
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_025",
+                "tier": 1,
+                "row": 1,
+                "col": 1
+            },
+            {
+                "guid": "_Oqos-1eh6",
+                "cost": {
+                    "c": 1
+                },
+                "itemGuid": "2aDtgu-fY8",
+                "itemName": "Small Blessing",
+                "itemNameJa": "小さな祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 1,
+                "col": 2
+            },
+            {
+                "guid": "9nXdc8aWqZ",
+                "cost": {
+                    "c": 3
+                },
+                "itemGuid": "K91m7VZ7Tg",
+                "itemName": "Heart",
+                "itemNameJa": "ハート",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 1,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "yxfYETqem8",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "47u5kXt3wr",
+                "itemName": "Pray",
+                "itemNameJa": "祈る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_060",
+                "emoteLevel": 3,
+                "tier": 2,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "nRqRD2P7KS",
+                "cost": {
+                    "ac": 3
+                },
+                "itemGuid": "sVrq8c1PUm",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 2,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "5X13lR92ox",
+                "cost": {
+                    "c": 5
+                },
+                "itemGuid": "Vv6kjY36w5",
+                "itemName": "Blessing",
+                "itemNameJa": "祝福",
+                "itemType": "Special",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "wingBuffSync": [
+                    "uGUw8yHc88"
+                ],
+                "tier": 2,
+                "row": 0,
+                "col": 2
+            },
+            {
+                "guid": "tThb_YDAl1",
+                "cost": {
+                    "c": 7
+                },
+                "itemGuid": "ZHkYvZFLjE",
+                "itemName": "Pray",
+                "itemNameJa": "祈る",
+                "itemType": "Emote",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "emoteId": "emote_060",
+                "emoteLevel": 4,
+                "tier": 3,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "XPJFRfV5y5",
+                "cost": {
+                    "h": 25
+                },
+                "itemGuid": "WwlWwMfCen",
+                "itemName": "Praying Acolyte Cape",
+                "itemNameJa": "祈る侍者 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_009",
+                "tier": 3,
+                "row": 0,
+                "col": 1
+            },
+            {
+                "guid": "tZJt1qDhNU",
+                "cost": {
+                    "h": 75
+                },
+                "itemGuid": "DyXPylwH7w",
+                "itemName": "Praying Acolyte Cape 2",
+                "itemNameJa": "祈る侍者 ケープ",
+                "itemType": "Cape",
+                "itemCatKey": "cape",
+                "itemCostId": "cape_018",
+                "tier": 4,
+                "row": 0,
+                "col": 0
+            },
+            {
+                "guid": "uGUw8yHc88",
+                "cost": {
+                    "ac": 9
+                },
+                "itemGuid": "DkdobTs2WM",
+                "itemName": "Wing Buff",
+                "itemNameJa": "羽ロック",
+                "itemType": "WingBuff",
+                "itemCatKey": null,
+                "itemCostId": null,
+                "tier": 4,
+                "row": 0,
+                "col": 1
+            }
+        ],
+        "nameJa": "祈る侍者",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "bEkb8jEipV"
+        }
     },
     {
-        "guid":  "NLbS2a-y2u",
-        "name":  "Vault Elder",
-        "type":  "Elder",
-        "season":  null,
-        "seasonOrderIndex":  null,
-        "area":  "The Passage",
-        "imageUrl":  "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/63/Elder-Spirit-Vault.png",
-        "treeGuid":  "ntRHO7rHJt",
-        "treeSource":  "original",
-        "revisitDate":  null,
-        "revisitName":  null,
-        "isTiered":  false,
-        "nodeCount":  1,
-        "nodes":  [
-                      {
-                          "guid":  "cr2m1Ibgsl",
-                          "cost":  {
-                                       "ac":  5
-                                   },
-                          "itemGuid":  "RIkdOtUAeN",
-                          "itemName":  "Vault Elder Hair",
-                          "itemNameJa":  null,
-                          "itemType":  "Hair",
-                          "nw":  null,
-                          "n":  null,
-                          "ne":  null,
-                          "itemCatKey":  "hairstyle",
-                          "itemCostId":  "hairstyle_037"
-                      }
-                  ],
-        "nameJa":  "書庫の長老",
-        "rootNodeGuid":  "cr2m1Ibgsl"
+        "guid": "NLbS2a-y2u",
+        "name": "Vault Elder",
+        "type": "Elder",
+        "season": null,
+        "seasonOrderIndex": null,
+        "area": "The Passage",
+        "imageUrl": "https://static.wikia.nocookie.net/sky-children-of-the-light/images/6/63/Elder-Spirit-Vault.png",
+        "treeGuid": "ntRHO7rHJt",
+        "treeSource": "original",
+        "revisitDate": null,
+        "revisitName": null,
+        "isTiered": true,
+        "nodeCount": 1,
+        "nodes": [
+            {
+                "guid": "cr2m1Ibgsl",
+                "cost": {
+                    "ac": 5
+                },
+                "itemGuid": "RIkdOtUAeN",
+                "itemName": "Vault Elder Hair",
+                "itemNameJa": null,
+                "itemType": "Hair",
+                "itemCatKey": "hairstyle",
+                "itemCostId": "hairstyle_037",
+                "tier": 0,
+                "row": 0,
+                "col": 0
+            }
+        ],
+        "nameJa": "書庫の長老",
+        "gridCols": 3,
+        "treeRevision": {
+            "date": "2026-11-24",
+            "patch": "0.35.5",
+            "treeGuid": "Wy1fXWJ-xK"
+        }
     },
     {
         "guid": "WFqMqmjVv9",

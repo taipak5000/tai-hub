@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.22.2',
-    title: { ja: 'データ引継ぎを設定・クレジットの下に', en: 'Data Transfer now sits under Settings & Credits' },
+    version: '2026.12.22.3',
+    title: { ja: '恒常精霊・長老の精霊ツリーをアップデート後の形に、データ引継ぎを設定・クレジットの下に', en: 'Regular Spirit and Elder trees updated to the new layout, Data Transfer now sits under Settings & Credits' },
     date: '2026-12-22',
     items: [
+      { type: 'improve', ja: '精霊ツリー管理で、恒常精霊37人と長老6人のツリーを、11月24日のアップデート後の段のツリー（段ごとに品を買いそろえると次の段が開く形）に入れ替えました。品と値段は前と同じなので、これまでの解放の記録はそのまま残ります。', en: 'Spirit Tree Tracker: the trees of all 37 Regular Spirits and 6 Elders now use the tiered layout from the November 24 update (buy everything in a tier to open the next). The items and prices are unchanged, so your unlocks are kept.', route: 'spirit-catalog' },
       { type: 'improve', ja: '関連ツール一覧で、「データ引継ぎ」を「設定・クレジット」のすぐ下に並べました。書き出し・コードから復元・自動バックアップは今まで通り使えます。', en: 'In the tools list, Data Transfer now sits right under Settings & Credits. Export, restore from a code and automatic backups work as before.', route: 'data-transfer' },
     ],
   },
