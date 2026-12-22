@@ -437,7 +437,7 @@ function cloudSettingsCardHtml() {
   if (!isCloudConfigured()) return '';
   const li = (ja, en) => `<li>${escapeHtml(tt(ja, en))}</li>`;
   return `<div class="card" id="settings-cloud" tabindex="-1">
-            <h3>${escapeHtml(tt('ログインして同期（試験中）', 'Sign in and sync (beta)'))}</h3>
+            <h3>${escapeHtml(tt('ログインして同期', 'Sign in and sync'))}</h3>
             <p>${escapeHtml(tt('関連ツール一覧の下の', 'From '))}<a href="#/login" data-hub-route="#/login">${escapeHtml(tt('ログイン', 'Sign in'))}</a>${escapeHtml(tt(
               'で、Googleアカウント（またはメールに届くリンク）でログインできます。同じアカウントでログインした端末どうしで、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
               ' below the tools list, sign in with your Google account (or a link sent to your email). Devices signed in to the same account keep all tool records in sync. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',

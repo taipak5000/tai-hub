@@ -26,9 +26,9 @@ export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-
 // 同期に使う表の名前（supabase/schema.sql と同じにする）
 export const CLOUD_TABLE = 'user_data';
 
-// 試験中の間は true: 「?cloudpreview=1」付きで一度開いた端末にだけ、ログインの欄を出して同期を動かす
-// （「?cloudpreview=0」で元に戻る）。ほかの利用者には今まで通り何も出ない。正式に公開する時は false にする
-export const CLOUD_PREVIEW_ONLY = true;
+// true にすると試験中の形: 「?cloudpreview=1」付きで一度開いた端末にだけ、ログインの欄を出して同期を動かす（「?cloudpreview=0」で元に戻る）。
+// 2026-12-22に全員へ公開したので false（全員の関連ツール一覧の下に「ログイン」が出る）
+export const CLOUD_PREVIEW_ONLY = false;
 const PREVIEW_KEY = 'taiHubCloudPreview_v1';
 
 // このファイルを最初に読んだ時に、URLの ?cloudpreview= を端末に覚えてURLから消す

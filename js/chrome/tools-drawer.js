@@ -126,7 +126,7 @@ function loginBlockHtml() {
   }
   return `<div class="hub-login">
       <a class="hub-login-btn" href="#/login" data-hub-route="#/login">${t('ログイン', 'Sign in')}</a>
-      <p class="hub-login-hint">${t('ログインすると、どの端末でも同じ記録を使えます（試験中）。', 'Sign in to use the same records on any device (beta).')}</p>
+      <p class="hub-login-hint">${t('ログインすると、どの端末でも同じ記録を使えます（同期）。', 'Sign in to use the same records on any device (sync).')}</p>
     </div>`;
 }
 

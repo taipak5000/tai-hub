@@ -5,7 +5,7 @@
      メールのリンクは送った端末の同じブラウザでしか使えない（ホーム画面のアプリ・別の端末で開くと失敗する）ので、そう案内する。
      Supabase標準のメールには数字が載らないため、数字を入れる方式（verifyEmailCode）は、独自のメール送信を設定するまで使わない。
      どの方法を出すかは js/cloud-config.js の CLOUD_AUTH_PROVIDERS。
-   ・js/cloud-config.js が使えない（未設定・試験中で ?cloudpreview=1 を開いていない）間は何も出さない。
+   ・js/cloud-config.js が使えない（未設定、または試験中の形で ?cloudpreview=1 を開いていない）間は何も出さない。
    ・ログインしたことのない端末では、ボタンを押すまで supabase-js を読まない（プライバシーポリシーの文言の前提）。
    ================================================================ */
 import { CURRENT_LANG, escapeHtml } from '../../js/i18n.js';
@@ -17,7 +17,7 @@ function tt(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 export function cloudSectionHtml() {
   if (!isCloudConfigured()) return '';
   return `
-        <p class="sec-label" id="dtCloudSection">${escapeHtml(tt('ログインして同期（試験中）', 'Sign in and sync (beta)'))}</p>
+        <p class="sec-label" id="dtCloudSection">${escapeHtml(tt('ログインして同期', 'Sign in and sync'))}</p>
         <div class="card cs-panel" id="dtCloudCard"><div class="hint" style="margin:0;">${escapeHtml(tt('読み込み中…', 'Loading…'))}</div></div>`;
 }
 export function mountCloudSection(container) {

@@ -347,8 +347,8 @@ const landingPoint = currentY + project(v);
   数字を入れる方式（`verifyEmailCode()`）は独自のメール送信（SMTP）を設定するまで使わない。
   画面はログイン画面（`#/login`、`features/login/login-view.js`）と、データ引継ぎの欄で共通の`mountCloudPanel()`（`features/data-transfer/cloud-sync-section.js`）。
   入口は関連ツール一覧（引き出し・左パネル）の下の「ログイン」（`tools-drawer.js`の`loginBlockHtml()`。ログイン中は状態のキーの`email`を出す。ここではsupabase-jsを読まない）。
-  試験中は`CLOUD_PREVIEW_ONLY = true`で、`?cloudpreview=1`付きで一度開いた端末（`taiHubCloudPreview_v1`）にだけ欄を出す（`?cloudpreview=0`で戻る）。
-  `SITE_CATALOG`にキーを足せば同期にも入る。正式に公開する時は`CLOUD_PREVIEW_ONLY`を`false`にして更新履歴に載せる。
+  2026-12-22に全員へ公開（`CLOUD_PREVIEW_ONLY = false`）。`true`に戻すと、`?cloudpreview=1`付きで一度開いた端末（`taiHubCloudPreview_v1`）にだけ欄を出す試験中の形になる。
+  `app.js`は、ログインしたことのない端末（`taiHubCloudSync_v1`の`on`が無く、URLに`?code=`も無い）では`cloud-sync.js`自体を読まない。`SITE_CATALOG`にキーを足せば同期にも入る。
 - **精霊同行ツール→精霊ツリー管理の連動**: 1つずつ手で付け外ししたチェックは連動する。リセット・全4体リセット・魔法スルーのようにまとめて外したチェックは
   連動先へ「未所持」を送らない（`keepOtherToolsOwned()`。2026-11-24〜12-18は送っていて、リセットでアイテム所持管理などの所持まで外れていた）。
 - **バックアップのリマインド**（`js/backup-reminder.js`）・**はじめての案内**（`js/onboarding.js`）: どちらもダッシュボードの先頭に出す。案内は記録が何も無いプロフィールにだけ。

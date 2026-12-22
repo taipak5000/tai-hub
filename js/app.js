@@ -95,6 +95,10 @@ setTimeout(() => {
 {
   const startCloud = () => import('./cloud-config.js').then((c) => {
     if (!c.isCloudConfigured()) return null;
+    // ログインしたことのない端末（ログインから戻った直後を除く）では、同期の仕組み自体を読まない（今まで通りの動き）
+    let on = false;
+    try { on = !!(JSON.parse(localStorage.getItem('taiHubCloudSync_v1')) || {}).on; } catch (e) { on = false; }
+    if (!on && !/[?&](code|error_description)=/.test(location.search)) return null;
     return import('./cloud-sync.js').then((m) => {
       if (m.consumeAppliedFlag()) {
         import('./refresh.js').then(r => r.showToastMessage(CURRENT_LANG === 'en' ? 'Applied records from your other device' : 'ほかの端末の記録を反映しました')).catch(() => {});
