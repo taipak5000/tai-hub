@@ -443,26 +443,11 @@ function cloudSettingsCardHtml() {
               'から、Googleアカウントでログインできます。最初の端末で「同期の合言葉」を決め、ほかの端末でも同じ合言葉を入れると、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
               ' below the tools list, sign in with your Google account. Choose a "sync passphrase" on your first device and enter the same one on your other devices, and all tool records stay in sync automatically. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',
             ))}</p>
-            ${sub('運営者に見えるもの', 'What we (the operator) can see')}
-            <ul>
-              ${li('Googleアカウントのメールアドレス・名前・プロフィール画像（ログインの時にGoogleから届く基本の情報）', 'Your Google account email, name and profile picture (the basic info Google sends at sign-in)')}
-              ${li('ログインした日時と、最後に同期した日時', 'When you signed in and when you last synced')}
-              ${li('記録の件数と、暗号化した記録の大きさ', 'How many records there are and the size of the encrypted data')}
-              ${li('Supabase（記録を置いているデータベースのサービス）が一定期間残す、ログインや通信の記録（日時・IPアドレスなど）', 'Sign-in and connection logs (times, IP addresses, etc.) that Supabase, the database service, keeps for a while')}
-            </ul>
-            ${sub('運営者に見えないもの', 'What we cannot see')}
-            <ul>
-              ${li('記録の中身（所持アイテムのチェック・コーデ・通貨の記録など）', 'The contents of your records (item checks, outfits, currency records, etc.)')}
-              ${li('同期の合言葉と、Googleのパスワード', 'Your sync passphrase and your Google password')}
-            </ul>
-            ${sub('なぜ中身が見えないのか', 'Why we cannot see the contents')}
-            <ol>
-              ${li('記録は、送る前にあなたの端末の中で、合言葉から作った鍵で暗号化します（AES-GCMという方式）。', 'Before anything is sent, your records are encrypted on your device with a key made from your passphrase (using AES-GCM).')}
-              ${li('合言葉も鍵も、端末の外へは送りません。合言葉そのものは保存せず、合言葉から作った鍵だけをその端末に置きます。', 'Neither the passphrase nor the key ever leaves your device. The passphrase itself is not stored; only the key made from it is kept on that device.')}
-              ${li('なので、クラウドに届くのは鍵が無いと読めない文字の並びだけです。', 'So what reaches the cloud is only a string of characters that cannot be read without the key.')}
-              ${li('鍵を持っていない運営者やSupabaseには、中身を戻す方法がありません。読めるのは、同じ合言葉を入れたあなたの端末だけです。', 'We and Supabase do not have the key, so there is no way for us to turn it back into your records. Only your devices with the same passphrase can read it.')}
-            </ol>
-            <p style="margin-top:6px;">${escapeHtml(tt('このサイトのプログラムはGitHubで公開しているので、この仕組みはだれでも確かめられます。', "This site's code is public on GitHub, so anyone can check how this works."))}</p>
+            ${sub('運営者に見えること・見えないこと', 'What the operator can and cannot see')}
+            <p>${escapeHtml(tt(
+              '運営者は、同期の合言葉・Googleのパスワード・記録の中身を見ることができません（記録はあなたの端末の中で暗号化してから送るためです）。技術的には、メールアドレスなどGoogleアカウントの基本情報（名前・プロフィール画像）は見られますが、同期のためだけに使い、ほかの目的に使ったり人に渡したりしません。',
+              'The operator cannot see your sync passphrase, your Google password or the contents of your records (records are encrypted on your device before being sent). Technically, the operator can see basic Google account info such as your email address (plus your name and profile picture), but uses it only for sync and never for anything else or shares it with anyone.',
+            ))}</p>
             ${sub('気をつけること', 'Things to keep in mind')}
             <ul>
               ${li('合言葉を忘れると、クラウドの記録はだれにも戻せません（運営者にも戻せません）。端末の中の記録はそのまま残るので、新しい合言葉でクラウドの記録を作り直せます。', 'If you forget the passphrase, no one can recover the cloud records, not even us. Records on your devices stay, so you can rebuild the cloud copy with a new passphrase.')}
@@ -490,7 +475,7 @@ function cloudPrivacyCardHtml() {
             </ul>
             <p style="margin-top:8px;"><b>${escapeHtml(tt('だれが見られるか', 'Who can see it'))}</b></p>
             <ul>
-              ${li('運営者は、管理画面でメールアドレス・名前・プロフィール画像・同期した日時・記録の件数と大きさ・通信の記録を見られます。記録の中身は暗号化されているので読めません。', 'We can see the email, name, profile picture, sync times, record count and size, and connection logs in the admin console. We cannot read the record contents because they are encrypted.')}
+              ${li('運営者は、管理画面でメールアドレス・名前・プロフィール画像・同期した日時・記録の件数と大きさ・通信の記録を見られます。これらは同期のためだけに使い、ほかの目的に使ったり人に渡したりしません。記録の中身は暗号化されているので読めません。', 'We can see the email, name, profile picture, sync times, record count and size, and connection logs in the admin console. We use them only for sync and never for anything else or share them with anyone. We cannot read the record contents because they are encrypted.')}
               ${li('ほかの利用者は、あなたの記録を読むことも書き換えることもできません（ログインした本人の行だけを読み書きできる設定にしています）。', 'Other users cannot read or change your records (each signed-in person can only read and write their own row).')}
               ${li('保存先はSupabase（Supabase Inc.のデータベースのサービス）で、ログインはGoogleの仕組みを使います。どちらも暗号化された通信（HTTPS）です。', 'Storage is provided by Supabase (a database service by Supabase Inc.), and sign-in uses Google. Both use encrypted connections (HTTPS).')}
             </ul>
