@@ -343,7 +343,7 @@ const landingPoint = currentY + project(v);
   使える端末では、設定・クレジットの「設定について」と「プライバシーポリシー」に説明のカードが出る（`cloudSettingsCardHtml()`・`cloudPrivacyCardHtml()`。実装を変えたら文言も合わせる）。ログインしたことのない端末では、ボタンを押すまでsupabase-jsを読まない（プライバシーポリシーの文言の前提）。受け取る時は先に自動バックアップへ`before-cloud`を1件とり、引継ぎの取り込みと同じ書き方で書き戻して再読み込みする（クラウドに無いキーは消さない）。
   この端末の記録が空の時は送らない。ログインのリダイレクトは`?code=`（PKCE）。ハッシュはルーターが使うので戻り先は`sessionStorage`に覚える。
   ログインはGoogleが主（利用者の選択、2026-12-22）。Supabase側で無効の間は、押した時に`providerEnabled()`（`/auth/v1/settings`）で調べて「準備中」と出す。
-  メールのリンクは予備（「メールでログインする」を開いた時だけ）。リンクは送った端末の同じブラウザでしか使えない（PKCE）。Supabase標準のメールは本文を変えられず数字が載らないので、
+  公開時はGoogleだけ（`CLOUD_AUTH_PROVIDERS = ['google']`、利用者の選択）。`'email'`を足すとメールのリンクが予備として出る（「メールでログインする」を開いた時だけ）。リンクは送った端末の同じブラウザでしか使えない（PKCE）。Supabase標準のメールは本文を変えられず数字が載らないので、
   数字を入れる方式（`verifyEmailCode()`）は独自のメール送信（SMTP）を設定するまで使わない。
   画面はログイン画面（`#/login`、`features/login/login-view.js`）と、データ引継ぎの欄で共通の`mountCloudPanel()`（`features/data-transfer/cloud-sync-section.js`）。
   入口は関連ツール一覧（引き出し・左パネル）の下の「ログイン」（`tools-drawer.js`の`loginBlockHtml()`。ログイン中は状態のキーの`email`を出す。ここではsupabase-jsを読まない）。
