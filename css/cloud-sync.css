@@ -11,17 +11,47 @@
 .cs-banner-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
 .cs-banner-body { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--hub-text-2); letter-spacing: 0.02em; }
 .cs-banner-actions, .cs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-:is(#dtCloudCard, #cloud-sync-banner) .cs-btn {
+:is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn {
   appearance: none; border: 0; border-radius: 10px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600;
   color: var(--hub-text); background: var(--hub-bg); cursor: pointer;
 }
-:is(#dtCloudCard, #cloud-sync-banner) .cs-btn.primary { color: #fff; background: var(--hub-accent); }
-:is(#dtCloudCard, #cloud-sync-banner) .cs-btn.quiet { background: transparent; color: var(--hub-text-2); }
-:is(#dtCloudCard, #cloud-sync-banner) .cs-btn.danger { background: transparent; color: #d70015; }
-:is(#dtCloudCard, #cloud-sync-banner) .cs-btn:active { transform: scale(0.97); }
-:is(#dtCloudCard, #cloud-sync-banner) .cs-btn:disabled { opacity: 0.5; cursor: default; }
+:is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn.primary { color: #fff; background: var(--hub-accent); }
+:is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn.quiet { background: transparent; color: var(--hub-text-2); }
+:is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn.danger { background: transparent; color: #d70015; }
+:is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn:active { transform: scale(0.97); }
+:is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn:disabled { opacity: 0.5; cursor: default; }
 @keyframes csIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes csOut { to { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* ログイン画面（features/login/login-view.js） */
+.login-view { min-height: 100%; padding: 48px 16px 32px; display: flex; flex-direction: column; align-items: center; color: var(--hub-text); }
+.login-card {
+  width: min(400px, 100%); padding: 24px 20px; border-radius: 16px; background: var(--hub-card);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07), 0 0.5px 1px rgba(0,0,0,0.04); animation: csCardIn 0.3s ease-out;
+}
+.login-title { margin: 0 0 6px; font-size: 22px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.login-foot { width: min(400px, 100%); margin: 14px 0 0; font-size: 12px; line-height: 1.7; color: var(--hub-text-2); }
+.login-foot a { color: var(--hub-accent-ink); }
+@keyframes csCardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ログイン・同期の部品（ログイン画面とデータ引継ぎの欄で共通。features/data-transfer/cloud-sync-section.js） */
+.cs-panel .cs-lead { margin: 0 0 14px; font-size: 13px; line-height: 1.7; color: var(--hub-text-2); }
+.cs-panel .cs-form { display: flex; flex-direction: column; gap: 10px; margin: 0; }
+.cs-panel .cs-input {
+  width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 10px; border: 1px solid var(--hub-sep);
+  background: var(--hub-bg); color: var(--hub-text); font: inherit; font-size: 16px;
+}
+.cs-panel .cs-code { font-size: 22px; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }
+:is(#dtCloudCard, #hubLoginCard) .cs-btn.cs-wide { width: 100%; padding: 12px 14px; font-size: 14px; }
+.cs-panel .cs-or { margin: 10px 0; text-align: center; font-size: 12px; color: var(--hub-text-2); }
+.cs-panel .cs-hint { margin: 0; font-size: 12px; line-height: 1.7; color: var(--hub-text-2); letter-spacing: 0.02em; }
+.cs-panel .cs-step-note { font-size: 13px; line-height: 1.7; font-weight: 600; overflow-wrap: anywhere; }
+.cs-panel .cs-back { display: block; margin-top: 16px; text-align: center; font-size: 13px; font-weight: 600; color: var(--hub-text-2); text-decoration: none; }
+.cs-panel .status-msg { margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.7; }
+.cs-panel .status-msg:empty { display: none; }
+.cs-panel .status-msg.ok { background: rgba(52,199,89,0.14); color: var(--hub-text); }
+.cs-panel .status-msg.err { background: rgba(255,59,48,0.12); color: var(--hub-text); }
+.cs-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: #34C759; vertical-align: 1px; }
 
 /* データ引継ぎの画面の同期の欄 */
 .cs-status { font-size: 13px; line-height: 1.7; color: var(--hub-text); }
@@ -37,15 +67,17 @@
 .cs-confirm { margin-top: 10px; }
 
 @media (prefers-reduced-motion: reduce) {
+  .login-card { animation: iosFade 200ms ease; }
   .cs-banner { animation: iosFade 200ms ease; }
   .cs-banner.out { animation: none; opacity: 0; }
-  :is(#dtCloudCard, #cloud-sync-banner) .cs-btn:active { transform: none; }
+  :is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .cs-banner { background: var(--hub-card); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
   .cs-banner { background: var(--hub-card); border: 1px solid var(--hub-text-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  :is(#dtCloudCard, #cloud-sync-banner) .cs-btn { border: 1px solid var(--hub-text-2); }
-  .cs-banner-body, .cs-status small, .cs-choice-body { color: var(--hub-text); }
+  :is(#dtCloudCard, #hubLoginCard, #cloud-sync-banner) .cs-btn { border: 1px solid var(--hub-text-2); }
+  .cs-banner-body, .cs-status small, .cs-choice-body, .cs-panel .cs-hint, .cs-panel .cs-lead { color: var(--hub-text); }
+  .login-card { border: 1px solid var(--hub-text-2); }
 }

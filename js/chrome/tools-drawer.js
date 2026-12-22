@@ -11,6 +11,7 @@ import { attachReorder } from './reorder-list.js';
 import { refreshToLatest } from '../refresh.js';
 import { pinButtonHtml, togglePin, onPinsChanged, MAX_PINS } from './pin-bar.js';
 import { APP_VERSION, pendingVersions, onUpdateChanged, updateStatus, checkForUpdate } from '../app-update.js';
+import { isCloudConfigured } from '../cloud-config.js';
 
 let siteLinksStarted = false;
 
@@ -107,6 +108,28 @@ function refreshHtml() {
     </div>`;
 }
 
+// ☁️ 一覧の下のログインの欄（js/cloud-sync.js。使える端末でだけ出す）。ログイン中かどうかは同期の状態のキーから読む
+// （ここでは supabase-js を読まない）。押すとログイン画面（#/login）へ
+function loginBlockHtml() {
+  if (!isCloudConfigured()) return '';
+  let st = {};
+  try { st = JSON.parse(localStorage.getItem('taiHubCloudSync_v1')) || {}; } catch (e) { st = {}; }
+  if (st.on) {
+    return `<div class="hub-login is-on">
+        <a class="hub-login-status" href="#/login" data-hub-route="#/login">
+          <span class="hub-login-dot" aria-hidden="true"></span>
+          <span class="hub-login-text"><b>${t('ログイン中', 'Signed in')}</b>${st.email ? `<small>${escapeHtml(st.email)}</small>` : ''}</span>
+          <svg class="inline-icon" width="14" height="14" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </a>
+        <p class="hub-login-hint">${t('記録は、ほかの端末と自動でそろいます。', 'Records sync with your other devices automatically.')}</p>
+      </div>`;
+  }
+  return `<div class="hub-login">
+      <a class="hub-login-btn" href="#/login" data-hub-route="#/login">${t('ログイン', 'Sign in')}</a>
+      <p class="hub-login-hint">${t('ログインすると、どの端末でも同じ記録を使えます（試験中）。', 'Sign in to use the same records on any device (beta).')}</p>
+    </div>`;
+}
+
 function renderNavInto(nav) {
   const links = getSiteLinks();
   if (!links) {
@@ -122,6 +145,7 @@ function renderNavInto(nav) {
         <svg class="inline-icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow-up-down"/></svg><span>${t('並び替え', 'Reorder')}</span>
       </button>
     </div>` + links.filter(s => !s.badgeTest || s.child).map(linkHtml).join('') + testGroupHtml(links.filter(s => s.badgeTest && !s.child)) + `
+    ${loginBlockHtml()}
     ${refreshHtml()}`;
   nav.querySelector('.js-test-toggle')?.addEventListener('click', () => {
     const next = !testCollapsed();

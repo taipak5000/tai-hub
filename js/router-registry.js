@@ -202,6 +202,8 @@ export const ROUTES = {
   'tai-card': lazyToolEntry(() => import('../features/tai-card/tai-card-view.js'), '星紡ぎカード', 'Self-Intro Card Maker'),
   'data-transfer': lazyToolEntry(() => import('../features/data-transfer/data-transfer-view.js'), 'データ引継ぎ', 'Data Transfer'),
   'tai-info': lazyToolEntry(() => import('../features/tai-info/tai-info-view.js'), '設定・クレジット', 'Settings & Credits'),
+  // ☁️ ログイン画面（2026-12-22〜。関連ツール一覧の下の「ログイン」から開く。一覧には載せない）
+  login: lazyToolEntry(() => import('../features/login/login-view.js'), 'ログイン', 'Sign in'),
   profile: lazyToolEntry(() => import('../features/profile/profile-view.js'), '作者プロフィール', 'Creator Profile'),
   // 🎈 ゲームの記録とは別の「楽しむための」ツール（2026-11-05追加）
   // 週替わりビンゴはデイリーチェックシートの画面の中へ移した（2026-11-06）。古いリンク用に、その画面をビンゴを広げて開く

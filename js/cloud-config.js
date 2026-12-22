@@ -34,6 +34,8 @@ const PREVIEW_KEY = 'taiHubCloudPreview_v1';
 (function applyPreviewParam() {
   try {
     const url = new URL(location.href);
+    // ログインのメールのリンクから来た時（別のブラウザで開いた時も）は、理由を画面に出せるよう試験中の欄を出す
+    if (CLOUD_PREVIEW_ONLY && (url.searchParams.has('code') || url.searchParams.has('error_description'))) localStorage.setItem(PREVIEW_KEY, '1');
     const v = url.searchParams.get('cloudpreview');
     if (v === null) return;
     if (v === '0') localStorage.removeItem(PREVIEW_KEY);

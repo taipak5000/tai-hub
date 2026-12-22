@@ -32,11 +32,23 @@ tai-hub の「データ引継ぎ」画面にある「ログインして同期」
 
 ## 4. ログイン方法を決める
 
-### メール（設定はほぼ不要）
+### メール（数字を入れる方式）
 
-「Authentication」→「Sign In / Providers」の Email は最初からオンです。届いたメールのリンクを押すとログインできます。
+サイトでは、メールに書かれた数字（コード）を画面に入れてログインします。リンクを押す方式は、送った端末の同じブラウザでしか使えないため使いません。Supabase 標準のメールには数字が載っていないので、本文を書き換えます。
 
-ただし Supabase 標準のメール送信は1時間に数通までしか送れません。利用者が多いサイトなので、メールを主に使うなら「Authentication」→「Emails」→「SMTP Settings」で自分のメール送信サービス（Resend など）をつなぐ必要があります。最初は Google ログインを主にするのがおすすめです。
+1. 「Authentication」→「Emails」（または「Email Templates」）を開く。
+2. 「Magic Link」と「Confirm signup」の2つを、それぞれ次のように書き換えて保存する（初めての人には Confirm signup、2回目からは Magic Link が届きます）。
+   - Subject（件名）: `tai-hub のログインコード`
+   - Body（本文）:
+
+```html
+<h2>tai-hub のログインコード</h2>
+<p>tai-hub のログイン画面に、次の数字を入れてください。</p>
+<p style="font-size:28px;font-weight:bold;letter-spacing:4px;">{{ .Token }}</p>
+<p>この数字は、しばらくすると使えなくなります。心当たりがない時は、このメールを無視してください。</p>
+```
+
+Supabase 標準のメール送信は1時間に数通までです。利用者が多いので、正式に公開する前に「Authentication」→「Emails」→「SMTP Settings」で自分のメール送信サービス（Resend など）をつなぐ必要があります。最初は Google ログインを主にするのもおすすめです。
 
 ### Google
 

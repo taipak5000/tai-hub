@@ -27,6 +27,8 @@ import {
 const STATE_KEY = 'taiHubCloudSync_v1';
 const RETURN_KEY = 'taiHubCloudReturn_v1'; // sessionStorage: ログインから戻った後に開くルート
 const APPLIED_FLAG = 'taiHubCloudApplied_v1'; // sessionStorage: 受け取って読み込み直した直後の知らせ
+const PENDING_KEY = 'taiHubCloudPendingEmail_v1'; // localStorage: コードを送った先と時刻（コードの欄を出し続けるため。1時間で無効）
+const PENDING_MS = 60 * 60 * 1000;
 const LOCAL_CHECK_MS = 30 * 1000; // この端末の変化を見る間隔（通信はしない）
 const REMOTE_CHECK_MS = 3 * 60 * 1000; // クラウドの変化を見る間隔（表示中だけ）
 const STARTUP_AUTO_APPLY_MS = 15 * 1000; // 起動してからこの時間内なら、クラウドの新しい記録を確かめずに反映する
@@ -80,6 +82,10 @@ function recordCount(data) {
 }
 
 /* ── 状態の通知 ── */
+// 関連ツール一覧（引き出し・左パネル）の下のログインの欄を描き直す（js/chrome/tools-drawer.js）
+function refreshNav() {
+  import('./chrome/tools-drawer.js').then(m => m.renderNav && m.renderNav()).catch(() => {});
+}
 function setStatus(patch) {
   status = { ...status, ...patch };
   listeners.forEach((fn) => { try { fn(getStatus()); } catch (e) { /* noop */ } });
@@ -116,9 +122,10 @@ export function getClient() {
       session = s || null;
       setStatus({});
       if (session && session.user && session.user.id !== prevUser) {
-        saveState({ on: true });
+        saveState({ on: true, email: session.user.email || '' });
         setTimeout(() => syncNow('signin'), 0);
       }
+      if ((session && session.user ? session.user.id : null) !== prevUser) refreshNav();
     });
     return client;
   }).catch((e) => { clientPromise = null; throw e; });
@@ -130,7 +137,7 @@ function redirectUrl() {
   return location.origin + location.pathname;
 }
 function rememberReturn() {
-  try { sessionStorage.setItem(RETURN_KEY, location.hash || '#/data-transfer'); } catch (e) { /* noop */ }
+  try { sessionStorage.setItem(RETURN_KEY, location.hash || '#/login'); } catch (e) { /* noop */ }
 }
 function cleanAuthParams() {
   try {
@@ -157,20 +164,62 @@ export async function signInWithGoogle() {
   const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: redirectUrl() } });
   if (error) throw error;
 }
+/**
+ * メールにログイン用のコード（とリンク）を送る（2026-12-22〜コード方式が主）。
+ * リンクは送った端末の同じブラウザでしか使えない（PKCE）ので、画面ではメールに書かれた数字を入れてもらう（verifyEmailCode）。
+ */
 export async function signInWithEmail(email) {
   const client = await getClient();
-  saveState({ on: true });
   rememberReturn();
   const { error } = await client.auth.signInWithOtp({ email, options: { emailRedirectTo: redirectUrl(), shouldCreateUser: true } });
   if (error) throw error;
+  try { localStorage.setItem(PENDING_KEY, JSON.stringify({ email, at: Date.now() })); } catch (e) { /* noop */ }
+}
+/** メールに書かれたコードでログインする */
+export async function verifyEmailCode(email, code) {
+  const client = await getClient();
+  const token = String(code || '').replace(/\D/g, '');
+  const { data, error } = await client.auth.verifyOtp({ email, token, type: 'email' });
+  if (error) throw error;
+  clearPendingEmail();
+  saveState({ on: true, email });
+  if (data && data.session) session = data.session;
+  refreshNav();
+  startWatchers();
+  setStatus({ justSignedIn: true, error: null, phase: 'idle' });
+  return true;
+}
+/** コードを送った先（1時間以内なら） */
+export function getPendingEmail() {
+  try {
+    const v = JSON.parse(localStorage.getItem(PENDING_KEY));
+    if (v && typeof v.email === 'string' && Date.now() - v.at < PENDING_MS) return v;
+  } catch (e) { /* noop */ }
+  return null;
+}
+export function clearPendingEmail() {
+  try { localStorage.removeItem(PENDING_KEY); } catch (e) { /* noop */ }
+}
+/** Supabase の返したエラーを、画面に出す種類に分ける */
+export function authErrorKind(e) {
+  const msg = String((e && (e.message || e.error_description)) || e || '').toLowerCase();
+  const status = e && e.status;
+  const code = String((e && e.code) || '').toLowerCase();
+  if (status === 429 || /rate limit|security purposes|too many|over_email_send_rate_limit/.test(msg + ' ' + code)) return 'rate';
+  if (/expired|invalid|otp|token/.test(msg + ' ' + code)) return 'code';
+  if (/code verifier|pkce|both auth code and code verifier/.test(msg)) return 'browser';
+  if (/redirect/.test(msg)) return 'redirect';
+  if (/fetch|network|failed to fetch/.test(msg)) return 'network';
+  return 'other';
 }
 /** ログアウト。この端末の記録はそのまま残す */
 export async function signOut() {
   const client = await getClient();
   try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* noop */ }
   session = null;
-  saveState({ on: false, userId: null, lastRemoteAt: null, lastSig: null });
-  setStatus({ phase: 'idle', choice: null, remoteNewer: null, error: null });
+  saveState({ on: false, userId: null, lastRemoteAt: null, lastSig: null, email: '' });
+  refreshNav();
+  setStatus({ phase: 'idle', choice: null, remoteNewer: null, error: null, justSignedIn: false, authError: null });
 }
 
 /* ── クラウドの行 ── */
@@ -414,9 +463,17 @@ export async function initCloudSync() {
   if (!st.on && !returning) return;
   try {
     const client = await getClient();
-    const { data } = await client.auth.getSession(); // URLの ?code= の受け取りもここで終わる
+    const urlErr = (() => { try { return new URLSearchParams(location.search).get('error_description'); } catch (e) { return null; } })();
+    const { data, error } = await client.auth.getSession(); // URLの ?code= の受け取りもここで終わる
     cleanAuthParams();
     session = data && data.session ? data.session : null;
+    if (returning && !session) {
+      // リンクを別のブラウザで開いた・期限切れなど。データ引継ぎの欄で理由を出す
+      setStatus({ authError: authErrorKind(error || urlErr || 'browser') === 'code' ? 'code' : 'browser' });
+    } else if (returning && session) {
+      clearPendingEmail();
+      setStatus({ justSignedIn: true });
+    }
     if (returning) {
       try {
         const back = sessionStorage.getItem(RETURN_KEY);
@@ -429,6 +486,6 @@ export async function initCloudSync() {
     if (session) await syncNow(returning ? 'signin' : 'startup');
   } catch (e) {
     cleanAuthParams();
-    setStatus({ phase: 'error', error: (e && e.message) || String(e) });
+    setStatus(returning ? { authError: authErrorKind(e) === 'code' ? 'code' : 'browser' } : { phase: 'error', error: (e && e.message) || String(e) });
   }
 }
