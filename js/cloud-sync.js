@@ -4,7 +4,11 @@
    ・設定は js/cloud-config.js。URLと公開用キーが空の間は、app.js がこのファイル自体を読み込まない。
    ・同期する範囲は自動バックアップ・データ引継ぎの「全部」と同じ（collectBackupData()＝プロフィール一覧＋
      SITE_CATALOG の全キー・全プロフィール）。写真（IndexedDB）は対象外。引継ぎコードはそのまま残す。
-   ・クラウドには1人1行（表 user_data。supabase/schema.sql）。中身は引継ぎコードと同じ G1:（gzip＋Base64）の文字列。
+   ・クラウドには1人1行（表 user_data。supabase/schema.sql）。中身は引継ぎコードと同じ G1:（gzip＋Base64）の文字列を、
+     利用者が決めた「同期の合言葉」から作った鍵で端末の中で暗号化した 'E1:' の文字列（js/cloud-crypto.js。2026-12-22〜）。
+     合言葉と鍵は端末の外へ出さないので、運営者（Supabaseの管理画面）にも中身は読めない。鍵が無い端末では、合言葉を
+     決める（クラウドにまだ暗号化した記録が無い時）か入れる（ある時）まで同期しない（status.needKey＝'create'|'enter'）。
+     暗号化する前の形（G1:）の行が残っていたら、合言葉を決めた後の最初の同期で暗号化した形に置き換える（state.reencrypt）。
    ・どちらが新しいかは「最後に同期した時のクラウドの updated_at」と「最後に同期した時のこの端末の中身の指紋」で決める:
        この端末だけ変わった → 送る（updated_at が前回のままの時だけ上書き。ほかの端末が先に送っていたら衝突として扱う）
        クラウドだけ変わった → 受け取って書き戻し、読み込み直す（起動直後は自動、使っている途中は帯で確かめる）
@@ -23,6 +27,7 @@ import {
   SITE_CATALOG, PROFILE_REGISTRY_KEYS, PROFILES_KEY, matchKeysForSite, applyProfileMerge, parseProfileListJson,
   encodeTransferCode, decodeTransferCode,
 } from '../features/data-transfer/data-transfer-state.js';
+import * as C from './cloud-crypto.js';
 
 const STATE_KEY = 'taiHubCloudSync_v1';
 const RETURN_KEY = 'taiHubCloudReturn_v1'; // sessionStorage: ログインから戻った後に開くルート
@@ -89,7 +94,7 @@ function refreshNav() {
 function setStatus(patch) {
   status = { ...status, ...patch };
   listeners.forEach((fn) => { try { fn(getStatus()); } catch (e) { /* noop */ } });
-  if (status.choice || status.remoteNewer) {
+  if (status.choice || status.remoteNewer || status.needKey) {
     import('./cloud-sync-banner.js').then(m => m.showBanner(getStatus())).catch(() => {});
   } else {
     import('./cloud-sync-banner.js').then(m => m.hideBanner()).catch(() => {});
@@ -229,9 +234,10 @@ export async function signOut() {
   const client = await getClient();
   try { await client.auth.signOut({ scope: 'local' }); } catch (e) { /* noop */ }
   session = null;
-  saveState({ on: false, userId: null, lastRemoteAt: null, lastSig: null, email: '' });
+  C.clearKeyRecord();
+  saveState({ on: false, userId: null, lastRemoteAt: null, lastSig: null, email: '', reencrypt: false });
   refreshNav();
-  setStatus({ phase: 'idle', choice: null, remoteNewer: null, error: null, justSignedIn: false, authError: null });
+  setStatus({ phase: 'idle', choice: null, remoteNewer: null, error: null, justSignedIn: false, authError: null, needKey: null, keyError: null });
 }
 
 /* ── クラウドの行 ── */
@@ -240,11 +246,19 @@ async function fetchMeta(client, uid) {
   if (error) throw error;
   return data || null;
 }
-async function fetchFull(client, uid) {
+async function fetchRow(client, uid) {
   const { data, error } = await client.from(CLOUD_TABLE).select('payload, updated_at, key_count').eq('user_id', uid).maybeSingle();
   if (error) throw error;
+  return data || null;
+}
+/** クラウドの記録を読んで戻す（暗号化してあれば端末の鍵で戻す。鍵が違えば code:'bad_key'） */
+async function fetchFull(client, uid) {
+  const data = await fetchRow(client, uid);
   if (!data) return null;
-  const json = JSON.parse(await decodeTransferCode(data.payload));
+  let packed = data.payload;
+  if (C.isEncryptedPayload(packed)) packed = await C.decryptString(packed, C.loadKeyRecord(uid));
+  else saveState({ reencrypt: true }); // 暗号化する前の形。次に送る時に暗号化した形へ置き換える
+  const json = JSON.parse(await decodeTransferCode(packed));
   const remote = json && typeof json === 'object' && json.data && typeof json.data === 'object' ? json.data : null;
   if (!remote) throw new Error('bad payload');
   // 文字列の値だけ使う（localStorage に書けない物は捨てる）
@@ -254,18 +268,70 @@ async function fetchFull(client, uid) {
 }
 /** 送る。expectedAt が null なら新しく作り、そうでなければ updated_at が expectedAt のままの時だけ上書き。衝突なら null */
 async function pushData(client, uid, data, expectedAt) {
-  const payload = await encodeTransferCode(JSON.stringify({ v: 1, data }));
+  const rec = C.loadKeyRecord(uid);
+  if (!rec) throw Object.assign(new Error('no key'), { code: 'no_key' }); // 鍵が無い時は、暗号化しないまま送ることはしない
+  const payload = await C.encryptString(await encodeTransferCode(JSON.stringify({ v: 1, data })), rec);
   if (payload.length > MAX_PAYLOAD_CHARS) throw new Error('too large');
   const row = { payload, key_count: recordCount(data), device_id: deviceId() };
   if (!expectedAt) {
     const { data: rows, error } = await client.from(CLOUD_TABLE).insert({ user_id: uid, ...row }).select('updated_at');
     if (error) { if (error.code === '23505') return null; throw error; }
+    if (rows && rows[0]) saveState({ reencrypt: false });
     return rows && rows[0] ? rows[0].updated_at : null;
   }
   const { data: rows, error } = await client.from(CLOUD_TABLE).update(row).eq('user_id', uid).eq('updated_at', expectedAt).select('updated_at');
   if (error) throw error;
+  if (rows && rows[0]) saveState({ reencrypt: false });
   return rows && rows[0] ? rows[0].updated_at : null;
 }
+
+/* ── 同期の合言葉 ── */
+/** 鍵が無い時、合言葉を「決める」か「入れる」かを決める（クラウドに暗号化した記録があれば入れる） */
+async function keyMode(client, uid) {
+  const row = await fetchRow(client, uid);
+  return row && C.isEncryptedPayload(row.payload) ? 'enter' : 'create';
+}
+/**
+ * 合言葉を決める（mode 'create'）／入れる（mode 'enter'）。鍵を作ってこの端末に覚え、同期を続ける。
+ * 'enter' でクラウドの記録を戻せなければ code:'bad_key' を投げる（合言葉が違う）。
+ */
+export async function setPassphrase(passphrase, mode) {
+  if (!session || !session.user) throw new Error('not signed in');
+  const pass = String(passphrase || '');
+  if (pass.length < C.MIN_PASSPHRASE) throw Object.assign(new Error('short'), { code: 'short' });
+  const uid = session.user.id;
+  const client = await getClient();
+  const row = await fetchRow(client, uid);
+  let rec;
+  if (row && C.isEncryptedPayload(row.payload)) {
+    const head = C.readHeader(row.payload);
+    if (!head) throw Object.assign(new Error('bad payload'), { code: 'bad_payload' });
+    rec = await C.deriveKeyRecord(pass, head.s, head.i);
+    await C.decryptString(row.payload, rec); // 戻せなければ bad_key
+  } else {
+    if (mode === 'enter') throw Object.assign(new Error('nothing to enter'), { code: 'no_remote' });
+    rec = await C.deriveKeyRecord(pass, C.newSalt());
+    if (row) saveState({ reencrypt: true });
+  }
+  C.saveKeyRecord(uid, rec);
+  setStatus({ needKey: null, keyError: null });
+  for (let i = 0; i < 100 && busy; i++) await new Promise(r => setTimeout(r, 100)); // 動いている同期が終わるのを待つ
+  await syncNow('signin');
+  return true;
+}
+/** 合言葉を忘れた時: クラウドの記録を消し、新しい合言葉でこの端末の記録から始め直す（ほかの端末の記録はその端末に残る） */
+export async function resetWithNewPassphrase(passphrase) {
+  if (!session || !session.user) throw new Error('not signed in');
+  if (String(passphrase || '').length < C.MIN_PASSPHRASE) throw Object.assign(new Error('short'), { code: 'short' });
+  const uid = session.user.id;
+  const client = await getClient();
+  const { error } = await client.from(CLOUD_TABLE).delete().eq('user_id', uid);
+  if (error) throw error;
+  C.clearKeyRecord();
+  saveState({ lastRemoteAt: null, lastSig: null, reencrypt: false });
+  return setPassphrase(passphrase, 'create');
+}
+export const MIN_PASSPHRASE = C.MIN_PASSPHRASE;
 
 /** 受け取った記録をこの端末に書き戻す（引継ぎの取り込みと同じ書き方） */
 async function applyRemote(remote) {
@@ -288,8 +354,23 @@ function reloadAfterApply() {
 }
 function markSynced(uid, remoteAt, sig) {
   const now = new Date().toISOString();
-  saveState({ userId: uid, lastRemoteAt: remoteAt, lastSig: sig, lastSyncAt: now });
+  const st = saveState({ userId: uid, lastRemoteAt: remoteAt, lastSig: sig, lastSyncAt: now });
   setStatus({ phase: 'ok', error: null, lastSyncAt: now });
+  // 暗号化する前の形の行が残っている: この端末とクラウドがそろった今、この端末の記録を暗号化して送り直す
+  if (st.reencrypt) setTimeout(() => reencryptNow(uid), 0);
+}
+async function reencryptNow(uid) {
+  if (busy || !session || !session.user || session.user.id !== uid) return;
+  const st = loadState();
+  if (!st.reencrypt || st.userId !== uid || !st.lastRemoteAt) return;
+  busy = true;
+  try {
+    const client = await getClient();
+    const local = collectBackupData();
+    if (recordCount(local) === 0) return;
+    const at = await pushData(client, uid, local, st.lastRemoteAt);
+    if (at) saveState({ lastRemoteAt: at, lastSig: dataSignature(local) });
+  } catch (e) { /* 次の同期でまた試す */ } finally { busy = false; }
 }
 
 /**
@@ -303,6 +384,11 @@ export async function syncNow(reason = 'manual') {
   const uid = session.user.id;
   try {
     const client = await getClient();
+    // 鍵が無い端末は、合言葉を決める・入れるまで同期しない（暗号化しないまま送らない）
+    if (!C.loadKeyRecord(uid)) {
+      setStatus({ phase: 'idle', needKey: await keyMode(client, uid) });
+      return getStatus();
+    }
     const st = loadState();
     const sameUser = st.userId === uid;
     const local = collectBackupData();
@@ -380,6 +466,12 @@ export async function syncNow(reason = 'manual') {
     setStatus({ phase: 'choice', choice: { type: 'conflict', remote: remoteInfo, local: localInfo } });
     return getStatus();
   } catch (e) {
+    if (e && e.code === 'bad_key') {
+      // ほかの端末で合言葉を決め直した・鍵が合わない。覚えていた鍵を捨てて、合言葉を入れてもらう
+      C.clearKeyRecord();
+      setStatus({ phase: 'idle', needKey: 'enter', keyError: 'changed' });
+      return getStatus();
+    }
     setStatus({ phase: 'error', error: (e && e.message) || String(e) });
     return getStatus();
   } finally {
@@ -417,6 +509,11 @@ export async function resolveChoice(which) {
     }
     return getStatus();
   } catch (e) {
+    if (e && e.code === 'bad_key') {
+      C.clearKeyRecord();
+      setStatus({ phase: 'idle', choice: null, remoteNewer: null, needKey: 'enter', keyError: 'changed' });
+      return getStatus();
+    }
     setStatus({ phase: 'error', error: (e && e.message) || String(e) });
     return getStatus();
   } finally {
@@ -430,8 +527,9 @@ export async function deleteCloudData() {
   const client = await getClient();
   const { error } = await client.from(CLOUD_TABLE).delete().eq('user_id', session.user.id);
   if (error) throw error;
-  saveState({ lastRemoteAt: null, lastSig: null, on: false });
-  setStatus({ phase: 'idle', choice: null, remoteNewer: null });
+  saveState({ lastRemoteAt: null, lastSig: null, on: false, reencrypt: false });
+  C.clearKeyRecord();
+  setStatus({ phase: 'idle', choice: null, remoteNewer: null, needKey: null });
   await signOut();
   return true;
 }
@@ -462,7 +560,7 @@ function startWatchers() {
   }, LOCAL_CHECK_MS);
   window.addEventListener('online', () => { if (session) syncNow('visible'); });
   // 帯はデータ引継ぎの画面では出さない（同じ選択が画面の中にある）。画面を移ったら出し直す
-  window.addEventListener('hashchange', () => { if (status.choice || status.remoteNewer) setStatus({}); });
+  window.addEventListener('hashchange', () => { if (status.choice || status.remoteNewer || status.needKey) setStatus({}); });
 }
 
 /**

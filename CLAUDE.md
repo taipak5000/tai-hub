@@ -338,6 +338,10 @@ const landingPoint = currentY + project(v);
 - **ログインして同期**（`js/cloud-sync.js`、Supabase、2026-12-22〜。設定は`js/cloud-config.js`、表とRLSは`supabase/schema.sql`、準備の手順は`docs/supabase-setup.md`）:
   URLと公開用キーが空の間は`app.js`が`cloud-sync.js`を読まず、データ引継ぎの画面にも欄を出さない（今の動きと完全に同じ）。設定済みでも、ログインしたことのない端末ではsupabase-jsを読まない（`taiHubCloudSync_v1`の`on`）。
   同期の範囲は自動バックアップと同じ`collectBackupData()`。クラウドは1人1行（`user_data.payload`＝引継ぎコードと同じG1:の文字列、`updated_at`はサーバーの時刻）。
+  **記録は端末で暗号化してから送る**（2026-12-22〜、`js/cloud-crypto.js`）: 本人が決める「同期の合言葉」（8文字以上）から PBKDF2-SHA256（60万回）で鍵を作り、G1:の文字列を AES-GCM で包んで`E1:`＋Base64（`{v,s,i,iv,c}`、塩と回数はpayloadの頭に入る）にする。
+  合言葉は保存せず、作った鍵だけを端末の`taiHubCloudKey_v1`（`{uid,s,i,k}`、ログアウトで消す）に置く。合言葉と鍵は端末の外へ出さない＝運営者（Supabaseの管理画面）にも中身は読めない。説明の文言（設定・クレジット／プライバシーポリシー）はこの前提で書いてあるので、**平文で送る経路を足さない**。
+  鍵が無い端末は`syncNow()`が`needKey`（`'create'`＝クラウドに暗号化した行が無い／`'enter'`＝ある）を立てて止まり、ログイン画面で合言葉を決める・入れる（`setPassphrase()`）。鍵が合わない時は`bad_key`で鍵を消して入れ直し（`keyError:'changed'`）。
+  合言葉を忘れたら`resetWithNewPassphrase()`（クラウドの行を消して作り直す）。暗号化前のG1:の行は、合言葉を決めた時に暗号化し直す（状態の`reencrypt`）。
   どちらが新しいかは「前回同期した時のクラウドの`updated_at`」と「前回同期した時のこの端末の中身の指紋」で決め、送る時は`updated_at`が前回のままの時だけ上書きする。
   両方変わった・はじめての同期・記録が半分未満に減る時は、帯（`js/cloud-sync-banner.js`）とデータ引継ぎの画面の欄で本人が選ぶ。
   使える端末では、設定・クレジットの「設定について」と「プライバシーポリシー」に説明のカードが出る（`cloudSettingsCardHtml()`・`cloudPrivacyCardHtml()`。実装を変えたら文言も合わせる）。ログインしたことのない端末では、ボタンを押すまでsupabase-jsを読まない（プライバシーポリシーの文言の前提）。受け取る時は先に自動バックアップへ`before-cloud`を1件とり、引継ぎの取り込みと同じ書き方で書き戻して再読み込みする（クラウドに無いキーは消さない）。

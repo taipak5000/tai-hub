@@ -85,3 +85,7 @@
   .cs-banner-body, .cs-status small, .cs-choice-body, .cs-panel .cs-hint, .cs-panel .cs-lead { color: var(--hub-text); }
   .login-card { border: 1px solid var(--hub-text-2); }
 }
+
+/* 同期の合言葉（features/data-transfer/cloud-sync-section.js の passphraseHtml） */
+.cs-panel .cs-pass { margin-top: 12px; }
+.cs-panel .cs-warn { color: var(--hub-text); font-weight: 600; }

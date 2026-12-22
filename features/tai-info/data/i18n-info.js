@@ -104,38 +104,40 @@ export const INFO_I18N = {
     label: { ja: `プライバシーポリシー`, en: `Privacy Policy` },
     summary: {
       title: { ja: `ひとことで言うと`, en: `In Short` },
-      body: { ja: `あなたが入力したデータ（所持アイテムのチェック、コーデ、通貨の記録など）は、今お使いのスマホ・パソコンの中だけに保存されます。インターネットのどこか（サーバーなど）に送られることはなく、運営者を含めて<b>誰にも見られません</b>。会員登録も不要です。`, en: `The data you enter (item ownership checks, outfits, currency records, etc.) is stored only on the phone or computer you're currently using. It is never sent anywhere on the internet (such as to a server), and <b>no one — including us, the operators — can see it</b>. No account registration is required.` },
+      body: { ja: `<b>ログインしなければ</b>、入力したデータ（所持アイテムのチェック、コーデ、通貨の記録など）は今お使いのスマホ・パソコンの中だけに保存され、どこにも送られません。運営者を含めて誰にも見られません。<br><b>ログインして同期を使う人だけ</b>、記録を端末の中で暗号化してからクラウドに保存します。運営者に見えるのはGoogleアカウントのメールアドレス・名前・プロフィール画像と、同期した日時などだけで、記録の中身は読めません。ログインしなくても、すべての機能を使えます。`, en: `<b>If you don't sign in</b>, the data you enter (item ownership checks, outfits, currency records, etc.) is stored only on the phone or computer you're using and is never sent anywhere. No one, including us, can see it.<br><b>Only if you use sign-in and sync</b>, your records are encrypted on your device before being saved to the cloud. We can see your Google account email, name and profile picture and things like when you last synced, but not the contents of your records. Every feature works without signing in.` },
     },
     storage: {
       title: { ja: `データはどこに保存されているの？`, en: `Where is my data stored?` },
       p1: { ja: `スマホやパソコンの「ブラウザ」（Safari・Chromeなどのアプリ）には、それぞれのブラウザだけが使える専用の保存スペースがあります（専門用語では「ローカルストレージ」と呼びます）。所持アイテムのチェックやコーデ、通貨の記録は、すべてこの中に書き込まれます。`, en: `Your phone or computer's browser (apps like Safari or Chrome) has a dedicated storage space that only that browser can use — technically called "local storage." Your item ownership checks, outfits, and currency records are all written into this space.` },
-      p2: { ja: `つまり、あなたのデータは<b>あなたの手元の端末だけ</b>にあり、私たち運営者を含め、誰かがそれを見たり集めたりすることはできません。`, en: `In other words, your data exists <b>only on the device in your hands</b>, and no one — including us, the operators — can view or collect it.` },
-      p3: { ja: `※ただし、同じ端末でも「別のブラウザ」（SafariとChromeなど）や「別のスマホ・パソコン」に切り替えると、データは引き継がれません。機種変更などでデータを移したいときは、下の「データ引継ぎ機能について」をご覧ください。`, en: `*Note that switching to a different browser on the same device (e.g. Safari vs. Chrome) or to a different phone/computer will not carry your data over. If you want to move your data when getting a new device, see "About the Data Transfer feature" below.` },
+      p2: { ja: `ログインしていない間、あなたのデータは<b>あなたの手元の端末だけ</b>にあり、私たち運営者を含め、誰かがそれを見たり集めたりすることはできません。ログインして同期を使った時に何が送られるかは、下の「ログインして同期を使う場合」に書いています。`, en: `While you're not signed in, your data exists <b>only on the device in your hands</b>, and no one, including us, can view or collect it. What is sent when you use sign-in and sync is described under "If you use sign-in and sync" below.` },
+      p3: { ja: `※同じ端末でも「別のブラウザ」（SafariとChromeなど）や「別のスマホ・パソコン」に切り替えると、データは引き継がれません。データを移したい時は、下の「データ引継ぎ機能について」の引継ぎコードか、ログインして同期を使ってください。`, en: `*Switching to a different browser on the same device (e.g. Safari vs. Chrome) or to a different phone/computer will not carry your data over. To move it, use a transfer code (see "About the Data Transfer feature" below) or sign in and sync.` },
     },
     account: {
       title: { ja: `会員登録・ログインは必要？`, en: `Do I need to sign up or log in?` },
-      body: { ja: `不要です。名前やメールアドレスの入力、パスワードの設定なども一切ありません。「プロフィール」という機能がありますが、これは同じブラウザの中で複数のセーブデータ（例: サブ垢用）を切り替えるためのものだけで、外部のアカウントとは関係ありません。`, en: `No. There's no need to enter a name or email address, set a password, or anything like that. There is a "Profile" feature, but it's only for switching between multiple save data sets within the same browser (e.g. for a sub-account) — it has nothing to do with any external account.` },
+      body: { ja: `必要ありません。ログインしなくても、すべてのツールを使えます。ログインは、複数の端末で記録をそろえたい人のための追加の機能で、Googleアカウントでだけログインできます。tai-hub専用のパスワードはなく、Googleのパスワードをtai-hubが見ることもありません。「プロフィール」という機能は、同じブラウザの中で複数のセーブデータ（例: サブ垢用）を切り替えるためのもので、ログインとは関係ありません。`, en: `No. Every tool works without signing in. Signing in is an extra feature for people who want to keep records in sync across devices, and you can only sign in with a Google account. There is no tai-hub password, and tai-hub never sees your Google password. The "Profile" feature only switches between multiple save data sets within the same browser (e.g. for a sub-account) and has nothing to do with signing in.` },
     },
     analytics: {
       title: { ja: `行動を記録・分析する仕組みは使っている？`, en: `Do you use any tracking or analytics?` },
-      body: { ja: `使っていません。「どのページが何回見られたか」のような、訪問者の行動を計測する仕組み（アクセス解析・Cookieなど）は入れていません。`, en: `No. We don't include any mechanism (such as web analytics or cookies) that measures visitor behavior, like how many times a page was viewed.` },
+      body: { ja: `使っていません。「どのページが何回見られたか」のような、訪問者の行動を計測する仕組み（アクセス解析・広告用のCookieなど）は入れていません。ログインして同期を使った場合だけ、Supabaseの仕組みとしてログインや通信の記録が残ります（下の「ログインして同期を使う場合」）。`, en: `No. We don't include any mechanism (such as web analytics or advertising cookies) that measures visitor behavior, like how many times a page was viewed. Only if you use sign-in and sync, Supabase keeps records of sign-ins and connections as part of how it works (see "If you use sign-in and sync" below).` },
     },
     network: {
       title: { ja: `インターネットへの通信は発生する？`, en: `Does the site communicate over the internet?` },
-      intro: { ja: `基本的にはありませんが、以下の場面でだけ、外部への通信が発生します。どれも「画像や文章を表示・保存するために取ってくる」だけの通信で、あなたの個人情報が送られることはありません。`, en: `Generally, no — but there are a few situations where communication with an external source occurs. In each case, it's purely fetching images or text to display or save; none of your personal information is ever sent out.` },
+      intro: { ja: `基本的にはありませんが、以下の場面でだけ、外部への通信が発生します。上の3つは「画像や文章を表示・保存するために取ってくる」だけの通信で、あなたの記録や個人情報は送りません。`, en: `Generally, no — but communication with external services happens only in the situations below. The first three only fetch images or text to display or save; none of your records or personal information is sent.` },
       list: {
         ja: `<li>アイテムや精霊の画像を表示するとき、Sky Wiki（外部サイト）から画像を読み込みます</li>
           <li>「アイテム検索」「コーデの共有リンク」などの機能で、同じ作者が作った他のツールのページから、アイテム名や画像を取ってきます</li>
-          <li>コーデ日記の「ポストから取り込む」を使ったとき、入力したポストのURLをX（旧Twitter）の公式の埋め込み用の窓口に送り、そのポストの本文を取ってきます</li>`,
+          <li>コーデ日記の「ポストから取り込む」を使ったとき、入力したポストのURLをX（旧Twitter）の公式の埋め込み用の窓口に送り、そのポストの本文を取ってきます</li>
+          <li>ログインのボタンを押した時と、ログインしている間だけ、Google（ログイン）・Supabase（暗号化した記録の保存）・cdn.jsdelivr.net（ログインの仕組みの読み込み）と通信します。ログインしない人には起きません</li>`,
         en: `<li>When displaying images of items or spirits, images are loaded from the Sky Wiki (an external site)</li>
           <li>Features like "Item Search" and "Outfit Share Links" fetch item names and images from other tools' pages made by the same developer</li>
-          <li>When you use "Import from a post" in the Outfit Diary, the post URL you enter is sent to X's (formerly Twitter) official embed service to fetch the post's text</li>`,
+          <li>When you use "Import from a post" in the Outfit Diary, the post URL you enter is sent to X's (formerly Twitter) official embed service to fetch the post's text</li>
+          <li>Only when you press a sign-in button and while you're signed in, the site talks to Google (sign-in), Supabase (storing your encrypted records) and cdn.jsdelivr.net (loading the sign-in code). This never happens if you don't sign in</li>`,
       },
     },
     transfer: {
       title: { ja: `データ引継ぎ機能について`, en: `About the Data Transfer feature` },
       p1: { ja: `機種変更などで、データを別のスマホ・パソコンに移したいときのための機能です。仕組みはシンプルで、あなたのデータを一旦「コード」という文字の羅列に変換し、それを①あなた自身がコピー&amp;ペーストで別の端末に貼り付けるか、②ファイルとしてダウンロードして別の端末で読み込むか、いずれかの方法で移します。`, en: `This feature is for when you want to move your data to a different phone or computer, such as when getting a new device. The process is simple: your data is converted into a string of characters called a "code," which you then move to the other device either by ① copying and pasting it yourself, or ② downloading it as a file and loading that file on the other device.` },
-      p2: { ja: `このコード・ファイルが自動でどこかに送られることはありません。あなたがコピー&amp;ペースト、またはファイルのダウンロード/読み込みという操作をしない限り、データが動くことは一切ありません。`, en: `This code — whether copied or saved as a file — is never automatically sent anywhere. Unless you yourself perform the copy-and-paste, or the file download/load, your data never moves at all.` },
+      p2: { ja: `この引継ぎコード・ファイルが自動でどこかに送られることはありません。あなたがコピー&amp;ペースト、またはファイルのダウンロード/読み込みという操作をしない限り、データは動きません。自動で記録をそろえたい時は、別の機能の「ログインして同期」を使います（上の欄）。`, en: `The transfer code or file is never sent anywhere automatically. Unless you copy and paste it, or download and load the file yourself, your data doesn't move. If you want records kept in sync automatically, that's the separate "Sign in and sync" feature (see above).` },
     },
     contact: {
       title: { ja: `お問い合わせ`, en: `Contact` },

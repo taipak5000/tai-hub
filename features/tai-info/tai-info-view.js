@@ -436,29 +436,68 @@ function showTab(tab, anchor) {
 function cloudSettingsCardHtml() {
   if (!isCloudConfigured()) return '';
   const li = (ja, en) => `<li>${escapeHtml(tt(ja, en))}</li>`;
+  const sub = (ja, en) => `<p style="margin-top:10px;"><b>${escapeHtml(tt(ja, en))}</b></p>`;
   return `<div class="card" id="settings-cloud" tabindex="-1">
             <h3>${escapeHtml(tt('ログインして同期', 'Sign in and sync'))}</h3>
             <p>${escapeHtml(tt('関連ツール一覧の下の', 'From '))}<a href="#/login" data-hub-route="#/login">${escapeHtml(tt('ログイン', 'Sign in'))}</a>${escapeHtml(tt(
-              'から、Googleアカウントでログインできます。同じアカウントでログインした端末どうしで、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
-              ' below the tools list, sign in with your Google account. Devices signed in to the same account keep all tool records in sync. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',
+              'から、Googleアカウントでログインできます。最初の端末で「同期の合言葉」を決め、ほかの端末でも同じ合言葉を入れると、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
+              ' below the tools list, sign in with your Google account. Choose a "sync passphrase" on your first device and enter the same one on your other devices, and all tool records stay in sync automatically. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',
             ))}</p>
-            <p style="margin-top:8px;"><b>${escapeHtml(tt('安全のために', 'Safety'))}</b></p>
+            ${sub('運営者に見えるもの', 'What we (the operator) can see')}
             <ul>
-              ${li('tai-hub用のパスワードはありません。Googleアカウントでログインするので、tai-hubがGoogleのパスワードを見たり預かったりすることはありません。', 'There is no tai-hub password. You sign in with Google, so tai-hub never sees or holds your Google password.')}
-              ${li('記録はSupabase（データベースのサービス）に、暗号化された通信（HTTPS）で送ります。保存した記録は、ログインした本人だけが読み書きできる設定にしています（サイトの管理画面を除く）。', 'Records are sent over an encrypted connection (HTTPS) to Supabase, a database service. Only the signed-in person can read or write their own records (apart from the site admin console).')}
-              ${li('保存するのは、Googleアカウントのメールアドレス・名前・プロフィール画像（Googleが渡す基本の情報）と、引継ぎコードと同じ範囲の記録です。写真は送りません。', 'Stored: your Google account email, name and profile picture (the basic info Google provides) and the same records a transfer code contains. Photos are not sent.')}
-              ${li('ほかの端末の記録を受け取る前に、この端末の状態を自動バックアップに1件残します（自動バックアップがオンの時）。', 'Before applying records from another device, the current state of this device is saved to automatic backups (when automatic backups are on).')}
+              ${li('Googleアカウントのメールアドレス・名前・プロフィール画像（ログインの時にGoogleから届く基本の情報）', 'Your Google account email, name and profile picture (the basic info Google sends at sign-in)')}
+              ${li('ログインした日時と、最後に同期した日時', 'When you signed in and when you last synced')}
+              ${li('記録の件数と、暗号化した記録の大きさ', 'How many records there are and the size of the encrypted data')}
+              ${li('Supabase（記録を置いているデータベースのサービス）が一定期間残す、ログインや通信の記録（日時・IPアドレスなど）', 'Sign-in and connection logs (times, IP addresses, etc.) that Supabase, the database service, keeps for a while')}
+            </ul>
+            ${sub('運営者に見えないもの', 'What we cannot see')}
+            <ul>
+              ${li('記録の中身（所持アイテムのチェック・コーデ・通貨の記録など）', 'The contents of your records (item checks, outfits, currency records, etc.)')}
+              ${li('同期の合言葉と、Googleのパスワード', 'Your sync passphrase and your Google password')}
+            </ul>
+            ${sub('なぜ中身が見えないのか', 'Why we cannot see the contents')}
+            <ol>
+              ${li('記録は、送る前にあなたの端末の中で、合言葉から作った鍵で暗号化します（AES-GCMという方式）。', 'Before anything is sent, your records are encrypted on your device with a key made from your passphrase (using AES-GCM).')}
+              ${li('合言葉も鍵も、端末の外へは送りません。合言葉そのものは保存せず、合言葉から作った鍵だけをその端末に置きます。', 'Neither the passphrase nor the key ever leaves your device. The passphrase itself is not stored; only the key made from it is kept on that device.')}
+              ${li('なので、クラウドに届くのは鍵が無いと読めない文字の並びだけです。', 'So what reaches the cloud is only a string of characters that cannot be read without the key.')}
+              ${li('鍵を持っていない運営者やSupabaseには、中身を戻す方法がありません。読めるのは、同じ合言葉を入れたあなたの端末だけです。', 'We and Supabase do not have the key, so there is no way for us to turn it back into your records. Only your devices with the same passphrase can read it.')}
+            </ol>
+            <p style="margin-top:6px;">${escapeHtml(tt('このサイトのプログラムはGitHubで公開しているので、この仕組みはだれでも確かめられます。', "This site's code is public on GitHub, so anyone can check how this works."))}</p>
+            ${sub('気をつけること', 'Things to keep in mind')}
+            <ul>
+              ${li('合言葉を忘れると、クラウドの記録はだれにも戻せません（運営者にも戻せません）。端末の中の記録はそのまま残るので、新しい合言葉でクラウドの記録を作り直せます。', 'If you forget the passphrase, no one can recover the cloud records, not even us. Records on your devices stay, so you can rebuild the cloud copy with a new passphrase.')}
+              ${li('合言葉は8文字以上で、ほかのサービスのパスワードとは別のものにしてください。', 'Use a passphrase of 8 or more characters that is different from your passwords for other services.')}
+              ${li('写真は送りません。ほかの端末の記録を受け取る前に、この端末の状態を自動バックアップに1件残します（自動バックアップがオンの時）。', 'Photos are not sent. Before applying records from another device, the current state of this device is saved to automatic backups (when they are on).')}
               ${li('いつでもログアウトでき、「クラウドの記録を消す」でクラウドに置いた記録を消せます。この端末の記録はそのまま残ります。', 'You can sign out any time, and "Delete cloud records" removes what is stored in the cloud. Records on this device stay.')}
             </ul>
           </div>`;
 }
 function cloudPrivacyCardHtml() {
   if (!isCloudConfigured()) return '';
+  const li = (ja, en) => `<li>${escapeHtml(tt(ja, en))}</li>`;
   return `<div class="card" id="privacy-cloud" tabindex="-1">
             <h3>${escapeHtml(tt('ログインして同期を使う場合', 'If you use sign-in and sync'))}</h3>
             <p>${escapeHtml(tt(
-              'ログインした時だけ、Googleアカウントのメールアドレス・名前・プロフィール画像と、全部のツールの記録（写真を除く）をSupabase（Supabase Inc.のデータベースのサービス）に保存します。ログインの仕組みは cdn.jsdelivr.net から読み込みます。保存した記録は本人だけが読み書きできる設定です（サイトの管理画面を除く）。ログイン画面の「クラウドの記録を消す」で消せます。アカウントごと消したい時は、作者へご連絡ください。ログインしない場合、これらの通信は起きません。',
-              'Only when you sign in, your Google account email, name and profile picture and all tool records (except photos) are stored with Supabase (a database service by Supabase Inc.). The sign-in code is loaded from cdn.jsdelivr.net. Only you can read or write your records (apart from the site admin console). Delete them with "Delete cloud records" on the sign-in screen. To delete the whole account, contact the creator. Without signing in, none of this communication happens.',
+              'ここに書くことは、ログインした人にだけ当てはまります。ログインしない人の記録は、上に書いた通り端末の中だけにあります。',
+              'This section only applies if you sign in. If you do not, your records stay only on your device as described above.',
+            ))}</p>
+            <p style="margin-top:8px;"><b>${escapeHtml(tt('保存するもの', 'What is stored'))}</b></p>
+            <ul>
+              ${li('Googleアカウントのメールアドレス・名前・プロフィール画像。ログインした人を見分けるために、Googleから受け取ります。', 'Your Google account email, name and profile picture, received from Google to tell who is signed in.')}
+              ${li('全部のツールの記録（写真を除く）。端末の中で暗号化してから送るので、保存されるのは読めない文字の並びです。あわせて、最後に同期した日時・記録の件数・端末を見分けるための番号（端末で作る乱数で、機種などの情報は含みません）を保存します。', 'All tool records (except photos). They are encrypted on your device before being sent, so what is stored cannot be read. Alongside them we store the last sync time, the number of records, and a device number (a random value made on the device, with no model or other device info).')}
+              ${li('Supabaseの仕組みとして、ログインや通信の記録（日時・IPアドレスなど）が一定期間残ります。', 'As part of how Supabase works, sign-in and connection logs (times, IP addresses, etc.) are kept for a while.')}
+              ${li('2026年12月22日に暗号化を始める前に同期した記録は、まだ暗号化されていません。次にログインして合言葉を決めた時に、暗号化し直します。', 'Records synced before encryption started on December 22, 2026 are not encrypted yet. They are re-encrypted the next time you sign in and set a passphrase.')}
+            </ul>
+            <p style="margin-top:8px;"><b>${escapeHtml(tt('だれが見られるか', 'Who can see it'))}</b></p>
+            <ul>
+              ${li('運営者は、管理画面でメールアドレス・名前・プロフィール画像・同期した日時・記録の件数と大きさ・通信の記録を見られます。記録の中身は暗号化されているので読めません。', 'We can see the email, name, profile picture, sync times, record count and size, and connection logs in the admin console. We cannot read the record contents because they are encrypted.')}
+              ${li('ほかの利用者は、あなたの記録を読むことも書き換えることもできません（ログインした本人の行だけを読み書きできる設定にしています）。', 'Other users cannot read or change your records (each signed-in person can only read and write their own row).')}
+              ${li('保存先はSupabase（Supabase Inc.のデータベースのサービス）で、ログインはGoogleの仕組みを使います。どちらも暗号化された通信（HTTPS）です。', 'Storage is provided by Supabase (a database service by Supabase Inc.), and sign-in uses Google. Both use encrypted connections (HTTPS).')}
+            </ul>
+            <p style="margin-top:8px;"><b>${escapeHtml(tt('消したい時', 'Deleting your data'))}</b></p>
+            <p>${escapeHtml(tt(
+              'ログイン画面の「クラウドの記録を消す」で、クラウドの記録を消せます。メールアドレスなどのアカウントの情報まで消したい時は、下のお問い合わせから作者へご連絡ください。',
+              'Use "Delete cloud records" on the sign-in screen to delete your cloud records. To also delete account info such as your email address, contact the creator (see Contact below).',
             ))}</p>
           </div>`;
 }

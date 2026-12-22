@@ -12,11 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.22.4',
+    version: '2026.12.22.5',
     title: { ja: 'ログインして端末間で同期、恒常精霊・長老の精霊ツリーをアップデート後の形に、データ引継ぎを設定・クレジットの下に', en: 'Sign in and sync across devices, Regular Spirit and Elder trees updated to the new layout, Data Transfer now sits under Settings & Credits' },
     date: '2026-12-22',
     items: [
-      { type: 'new', ja: 'Googleアカウントでログインすると、全部のツールの記録が、同じアカウントでログインしたほかの端末と自動でそろうようになりました。関連ツール一覧の一番下の「ログイン」から始められます。ログインしなくても、今まで通りこの端末の中だけで使えます。写真は同期しません。安全性と保存する物は、設定・クレジットに書いてあります。', en: 'Sign in with Google to keep all tool records in sync across devices signed in to the same account. Start from "Sign in" at the bottom of the tools list. Without signing in, everything works on this device as before. Photos are not synced. Safety and what is stored are explained in Settings & Credits.', route: 'login' },
+      { type: 'new', ja: 'Googleアカウントでログインすると、全部のツールの記録が、同じアカウントでログインしたほかの端末と自動でそろうようになりました。関連ツール一覧の一番下の「ログイン」から始められます。ログインしなくても、今まで通りこの端末の中だけで使えます。写真は同期しません。記録は「同期の合言葉」で端末の中で暗号化してから送るので、運営者にも中身は読めません。最初の端末で合言葉を決め、ほかの端末でも同じ合言葉を入れてください。運営者に見えるもの・見えないものは、設定・クレジットとプライバシーポリシーに書いてあります。', en: 'Sign in with Google to keep all tool records in sync across devices signed in to the same account. Start from "Sign in" at the bottom of the tools list. Without signing in, everything works on this device as before. Photos are not synced. Records are encrypted on your device with a "sync passphrase" before being sent, so even the operator cannot read them. Set the passphrase on your first device and enter the same one on the others. What the operator can and cannot see is explained in Settings & Credits and the Privacy Policy.', route: 'login' },
       { type: 'improve', ja: '精霊ツリー管理で、恒常精霊37人と長老6人のツリーを、11月24日のアップデート後の段のツリー（段ごとに品を買いそろえると次の段が開く形）に入れ替えました。品と値段は前と同じなので、これまでの解放の記録はそのまま残ります。', en: 'Spirit Tree Tracker: the trees of all 37 Regular Spirits and 6 Elders now use the tiered layout from the November 24 update (buy everything in a tier to open the next). The items and prices are unchanged, so your unlocks are kept.', route: 'spirit-catalog' },
       { type: 'improve', ja: '関連ツール一覧で、「データ引継ぎ」を「設定・クレジット」のすぐ下に並べました。書き出し・コードから復元・自動バックアップは今まで通り使えます。', en: 'In the tools list, Data Transfer now sits right under Settings & Credits. Export, restore from a code and automatic backups work as before.', route: 'data-transfer' },
     ],

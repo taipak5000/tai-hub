@@ -39,6 +39,11 @@ export function choiceText(st) {
     }
     return { title: tt('この端末とほかの端末の両方で記録が変わっています', 'Records changed on this device and another device'), body: tt('どちらか一方の記録に合わせます（選ばなかった方の変更は消えます。この端末の今の状態は自動バックアップに1件残します）。', 'One side will replace the other (changes on the other side are lost; this device\'s current state is kept in automatic backups).') + ` ${remote} ／ ${local}` };
   }
+  if (st.needKey) {
+    return st.needKey === 'create'
+      ? { title: tt('同期の合言葉を決めてください', 'Set a sync passphrase'), body: tt('記録を暗号化してから送るための合言葉です。決めるまで同期は止まっています（この端末の記録はそのままです）。', 'Used to encrypt your records before sending. Sync is paused until you set it (records on this device are kept).') }
+      : { title: tt('同期の合言葉を入れてください', 'Enter your sync passphrase'), body: tt('入れるまで同期は止まっています（この端末の記録はそのままです）。', 'Sync is paused until you enter it (records on this device are kept).') };
+  }
   if (st.remoteNewer) {
     return { title: tt('ほかの端末で保存した新しい記録があります', 'Newer records were saved on another device'), body: tt(`反映すると、ページを読み込み直します（${fmtCloudAt(st.remoteNewer.updatedAt)}の記録）。`, `Applying them reloads the page (saved ${fmtCloudAt(st.remoteNewer.updatedAt)}).`) };
   }
@@ -52,6 +57,10 @@ export function choiceButtonsHtml(st) {
       <button type="button" class="cs-btn" data-cloud-act="device">${escapeHtml(tt('この端末の記録を使う', 'Use this device'))}</button>
       <button type="button" class="cs-btn quiet" data-cloud-act="later">${escapeHtml(tt('あとで', 'Later'))}</button>`;
   }
+  if (st.needKey) {
+    return `<button type="button" class="cs-btn primary" data-cloud-act="open-login">${escapeHtml(tt('開く', 'Open'))}</button>
+      <button type="button" class="cs-btn quiet" data-cloud-act="dismiss">${escapeHtml(tt('あとで', 'Later'))}</button>`;
+  }
   if (st.remoteNewer) {
     return `<button type="button" class="cs-btn primary" data-cloud-act="cloud">${escapeHtml(tt('反映する', 'Apply'))}</button>
       <button type="button" class="cs-btn quiet" data-cloud-act="later">${escapeHtml(tt('あとで', 'Later'))}</button>`;
@@ -59,7 +68,9 @@ export function choiceButtonsHtml(st) {
   return '';
 }
 
+let dismissedNeedKey = false; // 「あとで」を押したら、このページを開いている間は合言葉の帯を出さない
 export function showBanner(st) {
+  if (st.needKey && !st.choice && !st.remoteNewer && dismissedNeedKey) { hideBanner(); return; }
   // データ引継ぎの画面では、同期の欄に同じ選択を出すので帯は出さない
   if (/^#\/(data-transfer|login)\b/.test(location.hash)) { hideBanner(); return; }
   const text = choiceText(st);
@@ -76,6 +87,8 @@ export function showBanner(st) {
       const btn = ev.target.closest('[data-cloud-act]');
       if (!btn) return;
       const act = btn.dataset.cloudAct;
+      if (act === 'open-login') { hideBanner(); location.hash = '#/login'; return; }
+      if (act === 'dismiss') { dismissedNeedKey = true; hideBanner(); return; }
       el.querySelectorAll('button').forEach((b) => { b.disabled = true; });
       import('./cloud-sync.js').then(m => m.resolveChoice(act)).catch(() => {});
     });

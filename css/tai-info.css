@@ -92,6 +92,8 @@
 .tai-info-view .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
 .tai-info-view .card p, .tai-info-view .card li { font-size: 13px; line-height: 1.8; color: var(--text); }
 .tai-info-view .card ul { padding-left: 18px; }
+.tai-info-view .card ol { padding-left: 20px; list-style: decimal; }
+.tai-info-view .card ol li + li { margin-top: 4px; }
 .tai-info-view .card a { color: var(--indigo-d); text-decoration: underline; text-underline-offset: 2px; }
 
 /* 参考文献グループ */
