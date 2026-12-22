@@ -89,6 +89,23 @@ setTimeout(() => {
   import('./auto-backup.js').then(m => m.maybeAutoBackup()).catch(() => {});
 }, 4000);
 
+// ☁️ ログインして端末間で同期（js/cloud-sync.js）: js/cloud-config.js にSupabaseのURLと公開用キーが入っている時だけ読み込む。
+// 未設定なら何も読まない（今まで通り端末内の保存だけで動く）。設定済みでも、ログインしたことのない端末ではsupabase-jsを読まない。
+// 起動の依存に入れないよう、設定ファイル（小さい）も後から読む。ログインから戻った直後（URLに ?code= がある）は待たずに始める
+{
+  const startCloud = () => import('./cloud-config.js').then((c) => {
+    if (!c.isCloudConfigured()) return null;
+    return import('./cloud-sync.js').then((m) => {
+      if (m.consumeAppliedFlag()) {
+        import('./refresh.js').then(r => r.showToastMessage(CURRENT_LANG === 'en' ? 'Applied records from your other device' : 'ほかの端末の記録を反映しました')).catch(() => {});
+      }
+      return m.initCloudSync();
+    });
+  }).catch(() => {});
+  if (/[?&](code|error_description)=/.test(location.search)) startCloud();
+  else setTimeout(startCloud, 2500);
+}
+
 // 📲 Service Worker（オフライン対応・起動の高速化。service-worker.js、stale-while-revalidate方式）。
 // 開発中に「更新したのに古い画面が出る」混乱を避けるため、localhost系では ?sw=1 を付けた時だけ登録する。
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {

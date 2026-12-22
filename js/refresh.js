@@ -201,6 +201,10 @@ function consumeRefreshedFlag() {
 /** 起動時に呼ぶ。更新ボタンで読み込み直した直後だけ「最新の状態にしました」を短く出す */
 export function showRefreshedToastIfNeeded(message) {
   if (!consumeRefreshedFlag()) return;
+  showToastMessage(message);
+}
+// 短い知らせ（読み込み直した直後など。ほかのモジュールからも使う）
+export function showToastMessage(message) {
   const el = document.createElement('div');
   el.className = 'hub-refresh-toast';
   el.setAttribute('role', 'status');

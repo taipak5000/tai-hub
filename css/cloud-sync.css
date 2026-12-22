@@ -1,0 +1,50 @@
+/* ☁️ ログインして同期（js/cloud-sync.js）の帯と、データ引継ぎの画面の同期の欄 */
+.cs-banner {
+  position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 1300;
+  width: min(520px, calc(100vw - 24px)); transform: translateX(-50%);
+  padding: 14px 16px; border-radius: 16px; color: var(--hub-text);
+  background: var(--hub-card-glass); backdrop-filter: blur(25px) saturate(180%); -webkit-backdrop-filter: blur(25px) saturate(180%);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18); animation: csIn 0.28s ease-out;
+}
+.cs-banner.out { animation: csOut 0.22s ease-in forwards; }
+.cs-banner-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
+.cs-banner-body { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--hub-text-2); letter-spacing: 0.02em; }
+.cs-banner-actions, .cs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.cs-btn {
+  appearance: none; border: 0; border-radius: 10px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600;
+  color: var(--hub-text); background: var(--hub-bg); cursor: pointer;
+}
+.cs-btn.primary { color: #fff; background: var(--hub-accent); }
+.cs-btn.quiet { background: transparent; color: var(--hub-text-2); }
+.cs-btn.danger { background: transparent; color: #d70015; }
+.cs-btn:active { transform: scale(0.97); }
+.cs-btn:disabled { opacity: 0.5; cursor: default; }
+@keyframes csIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes csOut { to { opacity: 0; transform: translate(-50%, 10px); } }
+
+/* データ引継ぎの画面の同期の欄 */
+.cs-status { font-size: 13px; line-height: 1.7; color: var(--hub-text); }
+.cs-status small { display: block; font-size: 12px; color: var(--hub-text-2); letter-spacing: 0.02em; }
+.cs-choice { margin-top: 10px; padding: 12px; border-radius: var(--hub-r-sm, 10px); background: var(--hub-accent-bg); }
+.cs-choice-title { font-size: 13px; font-weight: 700; }
+.cs-choice-body { margin-top: 4px; font-size: 12px; line-height: 1.7; color: var(--hub-text-2); }
+.cs-email-row { display: flex; gap: 8px; margin-top: 8px; }
+.cs-email-row input {
+  flex: 1; min-width: 0; padding: 9px 12px; border-radius: 10px; border: 0.5px solid var(--hub-sep);
+  background: var(--hub-bg); color: var(--hub-text); font: inherit; font-size: 14px;
+}
+.cs-confirm { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-banner { animation: iosFade 200ms ease; }
+  .cs-banner.out { animation: none; opacity: 0; }
+  .cs-btn:active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .cs-banner { background: var(--hub-card); backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  .cs-banner { background: var(--hub-card); border: 1px solid var(--hub-text-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .cs-btn { border: 1px solid var(--hub-text-2); }
+  .cs-banner-body, .cs-status small, .cs-choice-body { color: var(--hub-text); }
+}

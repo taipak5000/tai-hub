@@ -47,6 +47,7 @@ import * as AB from '../../js/auto-backup.js';
 import { pauseStorageGuard } from '../../js/storage-guard-flag.js';
 import { t } from './data/i18n-data-transfer.js';
 import * as S from './data-transfer-state.js';
+import { cloudSectionHtml, mountCloudSection, unmountCloudSection } from './cloud-sync-section.js';
 
 function tt(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 const JOINER = CURRENT_LANG === 'en' ? ', ' : '、';
@@ -93,6 +94,7 @@ export function mount(container, sub) {
   renderExportSiteList();
   renderTransferHistory();
   renderAutoBackups();
+  mountCloudSection(container); // ☁️ ログインして同期（js/cloud-config.js が未設定なら何もしない）
 
   if (sub) loadCodeFromSub(sub);
 }
@@ -100,6 +102,7 @@ export function mount(container, sub) {
 export function unmount() {
   // container に付けたリスナー（wireEvents内）は、router が画面の切り替えごとに container（#route-root）を
   // 新しい要素に取り替えるので個別removeは不要（2026-12-02〜）。document/window直付けのリスナーは持たない。
+  unmountCloudSection();
   containerEl = null;
   els = {};
 }
@@ -123,6 +126,7 @@ function backupKindLabel(kind) {
     case 'before-import': return tt('取り込む直前の状態', 'Before an import');
     case 'before-update': return tt('アプリ更新の直前', 'Before an app update');
     case 'before-shrink': return tt('記録が大きく減る直前', 'Before records shrank');
+    case 'before-cloud': return tt('クラウドの記録を受け取る直前', 'Before applying cloud records');
     default: return tt('自動', 'Auto');
   }
 }
@@ -248,6 +252,8 @@ function renderShell() {
         <header class="tool-nav-head">
           <h1><svg class="inline-icon" width="17" height="17"><use href="#i-sync"/></svg> ${escapeHtml(tt('データ引継ぎ', 'Data Transfer'))}</h1>
         </header>
+
+        ${cloudSectionHtml()}
 
         ${appGuideHtml()}
 
