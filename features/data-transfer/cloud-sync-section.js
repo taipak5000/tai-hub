@@ -34,7 +34,9 @@ export async function mountCloudSection(container) {
   if (unsubscribe) unsubscribe();
   unsubscribe = CS.onStatusChange(st => render(st, B));
   render(CS.getStatus(), B);
-  // まだ一度もログインしていない端末でも、ここを開いた時だけ supabase-js を読んでログイン状態を確かめる
+  // ログインしたことのある端末だけ、ここで supabase-js を読んでログイン状態を確かめる
+  // （ログインしていない人には、ボタンを押すまで外部との通信を起こさない。設定・クレジットのプライバシーポリシーに合わせる）
+  if (!CS.wasSignedIn()) return;
   CS.getClient().then(c => c.auth.getSession()).then(() => render(CS.getStatus(), B)).catch(() => {
     message = { kind: 'err', text: tt('同期の仕組みを読み込めませんでした。通信できる所でもう一度開いてください。', 'Could not load sync. Try again when online.') };
     render(CS.getStatus(), B);

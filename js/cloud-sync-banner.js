@@ -61,7 +61,7 @@ export function choiceButtonsHtml(st) {
 
 export function showBanner(st) {
   // データ引継ぎの画面では、同期の欄に同じ選択を出すので帯は出さない
-  if (/^#\/data-transfer\b/.test(location.hash)) { hideBanner(); return; }
+  if (/^#\/(data-transfer|tai-info\/transfer)\b/.test(location.hash)) { hideBanner(); return; }
   const text = choiceText(st);
   if (!text) { hideBanner(); return; }
   injectCloudStyles();

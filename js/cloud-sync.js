@@ -99,6 +99,8 @@ export function getStatus() {
     lastSyncAt: status.lastSyncAt || st.lastSyncAt || null,
   };
 }
+/** この端末でログインしたことがある（ログアウトしていない） */
+export function wasSignedIn() { return !!loadState().on; }
 export function onStatusChange(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
 /* ── supabase-js（使う時に初めて読む） ── */
@@ -128,7 +130,7 @@ function redirectUrl() {
   return location.origin + location.pathname;
 }
 function rememberReturn() {
-  try { sessionStorage.setItem(RETURN_KEY, location.hash || '#/data-transfer'); } catch (e) { /* noop */ }
+  try { sessionStorage.setItem(RETURN_KEY, location.hash || '#/tai-info/transfer'); } catch (e) { /* noop */ }
 }
 function cleanAuthParams() {
   try {

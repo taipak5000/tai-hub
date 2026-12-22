@@ -1,4 +1,5 @@
-/* ☁️ ログインして同期（js/cloud-sync.js）の帯と、データ引継ぎの画面の同期の欄 */
+/* ☁️ ログインして同期（js/cloud-sync.js）の帯と、データ引継ぎの画面の同期の欄
+   ボタンは設定・クレジットの中（.tai-info-view button のリセット）でも負けないよう、帯・欄のidで詳細度を上げている */
 .cs-banner {
   position: fixed; left: 50%; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 1300;
   width: min(520px, calc(100vw - 24px)); transform: translateX(-50%);
@@ -10,15 +11,15 @@
 .cs-banner-title { font-size: 14px; font-weight: 700; line-height: 1.3; }
 .cs-banner-body { margin-top: 6px; font-size: 12px; line-height: 1.7; color: var(--hub-text-2); letter-spacing: 0.02em; }
 .cs-banner-actions, .cs-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-.cs-btn {
+:is(#dtCloudCard, #cloud-sync-banner) .cs-btn {
   appearance: none; border: 0; border-radius: 10px; padding: 9px 14px; font: inherit; font-size: 13px; font-weight: 600;
   color: var(--hub-text); background: var(--hub-bg); cursor: pointer;
 }
-.cs-btn.primary { color: #fff; background: var(--hub-accent); }
-.cs-btn.quiet { background: transparent; color: var(--hub-text-2); }
-.cs-btn.danger { background: transparent; color: #d70015; }
-.cs-btn:active { transform: scale(0.97); }
-.cs-btn:disabled { opacity: 0.5; cursor: default; }
+:is(#dtCloudCard, #cloud-sync-banner) .cs-btn.primary { color: #fff; background: var(--hub-accent); }
+:is(#dtCloudCard, #cloud-sync-banner) .cs-btn.quiet { background: transparent; color: var(--hub-text-2); }
+:is(#dtCloudCard, #cloud-sync-banner) .cs-btn.danger { background: transparent; color: #d70015; }
+:is(#dtCloudCard, #cloud-sync-banner) .cs-btn:active { transform: scale(0.97); }
+:is(#dtCloudCard, #cloud-sync-banner) .cs-btn:disabled { opacity: 0.5; cursor: default; }
 @keyframes csIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes csOut { to { opacity: 0; transform: translate(-50%, 10px); } }
 
@@ -38,13 +39,13 @@
 @media (prefers-reduced-motion: reduce) {
   .cs-banner { animation: iosFade 200ms ease; }
   .cs-banner.out { animation: none; opacity: 0; }
-  .cs-btn:active { transform: none; }
+  :is(#dtCloudCard, #cloud-sync-banner) .cs-btn:active { transform: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .cs-banner { background: var(--hub-card); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
   .cs-banner { background: var(--hub-card); border: 1px solid var(--hub-text-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .cs-btn { border: 1px solid var(--hub-text-2); }
+  :is(#dtCloudCard, #cloud-sync-banner) .cs-btn { border: 1px solid var(--hub-text-2); }
   .cs-banner-body, .cs-status small, .cs-choice-body { color: var(--hub-text); }
 }

@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.22',
+    title: { ja: 'データ引継ぎを設定・クレジットの中へ', en: 'Data Transfer moved into Settings & Credits' },
+    date: '2026-12-22',
+    items: [
+      { type: 'improve', ja: '「データ引継ぎ」を、関連ツール一覧の1つから「設定・クレジット」の中のタブに移しました。書き出し・コードから復元・自動バックアップは今まで通り使えます。前のリンクや、引継ぎのリンク（コード入りのURL）を開いた時も、このタブへ移ります。', en: 'Data Transfer is now a tab inside Settings & Credits instead of a separate tool in the list. Export, restore from a code and automatic backups work as before, and old links (including transfer links with a code) open this tab.', route: 'tai-info', sub: 'transfer' },
+    ],
+  },
+  {
     version: '2026.12.20.6',
     title: { ja: '聖なる星の日々2026の新アイテムに絵と価格を追加、復刻アイテムの価格、氷の家具4つ、STARのブック2つ、創作物管理ツールの登録と編集の見直し、累計消費コストに「上へ」ボタン', en: 'Icons and prices for the new Days of Feast 2026 items, re-release prices, four ice props, two STAR books, easier registering and editing in the Creation Manager, a Top button in Total Spent' },
     date: '2026-12-20',

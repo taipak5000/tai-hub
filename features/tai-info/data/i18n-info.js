@@ -38,7 +38,7 @@ export const INFO_I18N = {
     },
     backup: {
       title: { ja: `データのバックアップ・復元・削除`, en: `Data Backup, Restore & Deletion` },
-      body: { ja: `画面下の「表示設定」の「データのバックアップ」から、このブラウザのデータ全体をファイルに書き出し・読み込みできます。「全データを削除」もここにあります。別の端末へ移すときは<a href="#/data-transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> データ引継ぎ</a>も使えます。`, en: `From "Data Backup" in "Display Settings" (bottom menu), you can export or import all of the data stored in this browser as a file. "Erase all data" is there too. To move to another device, you can also use <a href="#/data-transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> Data Transfer</a>.` },
+      body: { ja: `画面下の「表示設定」の「データのバックアップ」から、このブラウザのデータ全体をファイルに書き出し・読み込みできます。「全データを削除」もここにあります。別の端末へ移すときは<a href="#/tai-info/transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> データ引継ぎ</a>も使えます。`, en: `From "Data Backup" in "Display Settings" (bottom menu), you can export or import all of the data stored in this browser as a file. "Erase all data" is there too. To move to another device, you can also use <a href="#/tai-info/transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> Data Transfer</a>.` },
     },
     lang: {
       title: { ja: `言語切替`, en: `Language` },

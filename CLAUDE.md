@@ -333,11 +333,15 @@ const landingPoint = currentY + project(v);
   ③`navigator.storage.persist()`を頼む（Firefox は確認が出るので頼まない）。書き込み自体は必ずそのまま通す。
   まとめて書き換える処理（自動バックアップから戻す・引継ぎや書き出しファイルの取り込み）は、先に退避してから`pauseStorageGuard()`（`js/storage-guard-flag.js`）で見張りを止める。
   **読み込みに失敗した時に空で上書き保存しない**のが前提で、見張りは最後の保険。新しいツールでも、読み込めない保存は空として扱わず触らないこと。
+- **データ引継ぎは設定・クレジットのタブ**（2026-12-22〜）: `#/tai-info/transfer`。`tai-info-view.js`がタブを初めて開いた時に`features/data-transfer/data-transfer-view.js`を
+  `mount(el, code, { embedded: true })`で描く（見出しを出さず、外側の余白を詰める）。関連ツール一覧からは外した（`site-links-data.js`。「まとめてさがす」は設定・クレジットの`searchJa`で見つかる）。
+  古いリンク`#/data-transfer`と引継ぎのリンク`#/data-transfer/<コード>`は、`router-registry.js`が`#/tai-info/transfer:<コード>`へ移す（コードは%で書かれ、:を含まない）。
 - **ログインして同期**（`js/cloud-sync.js`、Supabase、2026-12-22〜。設定は`js/cloud-config.js`、表とRLSは`supabase/schema.sql`、準備の手順は`docs/supabase-setup.md`）:
   URLと公開用キーが空の間は`app.js`が`cloud-sync.js`を読まず、データ引継ぎの画面にも欄を出さない（今の動きと完全に同じ）。設定済みでも、ログインしたことのない端末ではsupabase-jsを読まない（`taiHubCloudSync_v1`の`on`）。
   同期の範囲は自動バックアップと同じ`collectBackupData()`。クラウドは1人1行（`user_data.payload`＝引継ぎコードと同じG1:の文字列、`updated_at`はサーバーの時刻）。
   どちらが新しいかは「前回同期した時のクラウドの`updated_at`」と「前回同期した時のこの端末の中身の指紋」で決め、送る時は`updated_at`が前回のままの時だけ上書きする。
-  両方変わった・はじめての同期・記録が半分未満に減る時は、帯（`js/cloud-sync-banner.js`）とデータ引継ぎの画面の欄で本人が選ぶ。受け取る時は先に自動バックアップへ`before-cloud`を1件とり、引継ぎの取り込みと同じ書き方で書き戻して再読み込みする（クラウドに無いキーは消さない）。
+  両方変わった・はじめての同期・記録が半分未満に減る時は、帯（`js/cloud-sync-banner.js`）とデータ引継ぎのタブの欄で本人が選ぶ。
+  使える端末では、設定・クレジットの「設定について」と「プライバシーポリシー」に説明のカードが出る（`cloudSettingsCardHtml()`・`cloudPrivacyCardHtml()`。実装を変えたら文言も合わせる）。ログインしたことのない端末では、ボタンを押すまでsupabase-jsを読まない（プライバシーポリシーの文言の前提）。受け取る時は先に自動バックアップへ`before-cloud`を1件とり、引継ぎの取り込みと同じ書き方で書き戻して再読み込みする（クラウドに無いキーは消さない）。
   この端末の記録が空の時は送らない。ログインのリダイレクトは`?code=`（PKCE）。ハッシュはルーターが使うので戻り先は`sessionStorage`に覚える。
   試験中は`CLOUD_PREVIEW_ONLY = true`で、`?cloudpreview=1`付きで一度開いた端末（`taiHubCloudPreview_v1`）にだけ欄を出す（`?cloudpreview=0`で戻る）。
   `SITE_CATALOG`にキーを足せば同期にも入る。正式に公開する時は`CLOUD_PREVIEW_ONLY`を`false`にして更新履歴に載せる。
