@@ -11,13 +11,13 @@
    （サイトの動きは同期機能を入れる前と完全に同じ）。
    表の作り方・権限（RLS）は supabase/schema.sql、手順は docs/supabase-setup.md。
    ================================================================ */
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://zcudxcjeuxysewtzhzeq.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_MlXt4UoLiyjxbXGOUWCA5g_jsOXjCmo';
 
 // 出すログイン方法（Supabaseの Authentication → Providers で有効にした物だけを残す）
 //  ・'google' … Googleアカウントでログイン（Google Cloud側の設定が要る）
 //  ・'email'  … メールに届くリンクでログイン（設定は要らないが、標準のメール送信は1時間に数通まで）
-export const CLOUD_AUTH_PROVIDERS = ['google', 'email'];
+export const CLOUD_AUTH_PROVIDERS = ['email']; // Googleを有効にしたら 'google' を先頭に足す
 
 // supabase-js の読み込み先（版を固定する。cdn.jsdelivr.net は service-worker.js のキャッシュ対象）
 export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';
@@ -25,7 +25,30 @@ export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-
 // 同期に使う表の名前（supabase/schema.sql と同じにする）
 export const CLOUD_TABLE = 'user_data';
 
+// 試験中の間は true: 「?cloudpreview=1」付きで一度開いた端末にだけ、ログインの欄を出して同期を動かす
+// （「?cloudpreview=0」で元に戻る）。ほかの利用者には今まで通り何も出ない。正式に公開する時は false にする
+export const CLOUD_PREVIEW_ONLY = true;
+const PREVIEW_KEY = 'taiHubCloudPreview_v1';
+
+// このファイルを最初に読んだ時に、URLの ?cloudpreview= を端末に覚えてURLから消す
+(function applyPreviewParam() {
+  try {
+    const url = new URL(location.href);
+    const v = url.searchParams.get('cloudpreview');
+    if (v === null) return;
+    if (v === '0') localStorage.removeItem(PREVIEW_KEY);
+    else localStorage.setItem(PREVIEW_KEY, '1');
+    url.searchParams.delete('cloudpreview');
+    history.replaceState(history.state, '', url.toString());
+  } catch (e) { /* noop */ }
+})();
+
+export function isCloudPreviewOn() {
+  try { return localStorage.getItem(PREVIEW_KEY) === '1'; } catch (e) { return false; }
+}
+
 export function isCloudConfigured() {
+  if (CLOUD_PREVIEW_ONLY && !isCloudPreviewOn()) return false;
   return typeof SUPABASE_URL === 'string' && /^https:\/\/[^/]+$/.test(SUPABASE_URL.trim())
     && typeof SUPABASE_ANON_KEY === 'string' && SUPABASE_ANON_KEY.trim().length > 20;
 }

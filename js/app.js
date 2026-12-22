@@ -102,7 +102,7 @@ setTimeout(() => {
       return m.initCloudSync();
     });
   }).catch(() => {});
-  if (/[?&](code|error_description)=/.test(location.search)) startCloud();
+  if (/[?&](code|error_description|cloudpreview)=/.test(location.search)) startCloud();
   else setTimeout(startCloud, 2500);
 }
 
