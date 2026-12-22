@@ -130,7 +130,7 @@ function redirectUrl() {
   return location.origin + location.pathname;
 }
 function rememberReturn() {
-  try { sessionStorage.setItem(RETURN_KEY, location.hash || '#/tai-info/transfer'); } catch (e) { /* noop */ }
+  try { sessionStorage.setItem(RETURN_KEY, location.hash || '#/data-transfer'); } catch (e) { /* noop */ }
 }
 function cleanAuthParams() {
   try {

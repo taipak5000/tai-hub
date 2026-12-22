@@ -200,15 +200,7 @@ export const ROUTES = {
   'tai-revisit': lazyToolEntry(() => import('../features/tai-revisit/tai-revisit-view.js'), '再訪精霊データベース', 'Revisit Spirit Database'),
   'tai-score': lazyToolEntry(() => import('../features/tai-score/tai-score-view.js'), '楽譜づくり', 'Sheet Music Maker'),
   'tai-card': lazyToolEntry(() => import('../features/tai-card/tai-card-view.js'), '星紡ぎカード', 'Self-Intro Card Maker'),
-  // データ引継ぎは2026-12-22から設定・クレジットのタブ（#/tai-info/transfer）。古いリンク・引継ぎのリンク（#/data-transfer/<コード>）はそちらへ移す
-  'data-transfer': {
-    mount(container, sub) {
-      container.innerHTML = LOADING_HTML;
-      location.replace('#/tai-info/transfer' + (sub ? ':' + sub : ''));
-    },
-    unmount() {},
-    title() { return CURRENT_LANG === 'en' ? 'Data Transfer - tai-hub' : 'データ引継ぎ - tai-hub'; },
-  },
+  'data-transfer': lazyToolEntry(() => import('../features/data-transfer/data-transfer-view.js'), 'データ引継ぎ', 'Data Transfer'),
   'tai-info': lazyToolEntry(() => import('../features/tai-info/tai-info-view.js'), '設定・クレジット', 'Settings & Credits'),
   profile: lazyToolEntry(() => import('../features/profile/profile-view.js'), '作者プロフィール', 'Creator Profile'),
   // 🎈 ゲームの記録とは別の「楽しむための」ツール（2026-11-05追加）

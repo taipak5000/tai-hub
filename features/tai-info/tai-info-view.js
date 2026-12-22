@@ -42,8 +42,7 @@ function tt(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 
 const STYLE_LINK_ID = 'tai-info-view-styles';
 const ICON_SPRITE_ID = 'tai-info-icon-sprite';
-// 'transfer'＝データ引継ぎ（2026-12-22に単独のツールから移した。中身は features/data-transfer をタブの中に描く）
-const TABS = ['settings', 'transfer', 'credits', 'privacy', 'references'];
+const TABS = ['settings', 'credits', 'privacy', 'references'];
 
 // 🔑 tai-hub内での全14ツールのハブ内ルート（共通ツール一覧 site-links.json の
 // id と同じ #/<id>。js/site-links.js 参照）。この表は目的別早見表・機能対応表の
@@ -68,21 +67,24 @@ const HUB_ROUTE = {
   taiRevisit: '#/tai-revisit',
   taiScore: '#/tai-score',
   taiCard: '#/tai-card',
-  dataTransfer: '#/tai-info/transfer',
+  dataTransfer: '#/data-transfer',
   taiInfo: '#/tai-info',
   profile: '#/profile',
 };
 
 let containerEl = null;
 let els = {};
-let transferMod = null; // データ引継ぎのタブを開いた時に読み込む
-let transferMounted = false;
-let transferSub = '';
 
 /* ================================================================
    公開API
    ================================================================ */
 export function mount(container, sub) {
+  // 2026-12-22に1時間ほど、データ引継ぎがこの画面のタブ（#/tai-info/transfer[:コード]）だった。そのリンクはデータ引継ぎへ移す
+  if (/^transfer(:|$)/.test(sub || '')) {
+    const code = (sub || '').slice('transfer:'.length);
+    location.replace('#/data-transfer' + (code ? '/' + code : ''));
+    return;
+  }
   injectStylesheet();
   injectLocalIconSprite();
 
@@ -94,19 +96,11 @@ export function mount(container, sub) {
 
   renderReferences();
 
-  // sub は「タブ:見出し」。データ引継ぎのタブでは、:の後ろを引継ぎのリンクのコードとして渡す（コードは%で書かれ、:を含まない）
-  const raw = sub || '';
-  const cut = raw.indexOf(':');
-  const initialTab = cut < 0 ? raw : raw.slice(0, cut);
-  const initialAnchor = cut < 0 ? '' : raw.slice(cut + 1);
-  transferMounted = false;
-  transferSub = initialTab === 'transfer' ? initialAnchor : '';
-  showTab(TABS.includes(initialTab) ? initialTab : TABS[0], initialTab === 'transfer' ? '' : initialAnchor);
+  const [initialTab, initialAnchor] = (sub || '').split(':');
+  showTab(TABS.includes(initialTab) ? initialTab : TABS[0], initialAnchor);
 }
 
 export function unmount() {
-  if (transferMounted && transferMod && typeof transferMod.unmount === 'function') transferMod.unmount();
-  transferMounted = false;
   containerEl = null;
   els = {};
 }
@@ -146,7 +140,6 @@ function renderShell() {
 
         <div class="page-tabs" id="tiPageTabs" role="tablist">
           <button class="page-tab" id="ti-tab-settings" data-tab="settings" role="tab" aria-selected="false">${escapeHtml(t('tabs.settings'))}</button>
-          <button class="page-tab" id="ti-tab-transfer" data-tab="transfer" role="tab" aria-selected="false">${escapeHtml(tt('データ引継ぎ', 'Data Transfer'))}</button>
           <button class="page-tab" id="ti-tab-credits" data-tab="credits" role="tab" aria-selected="false">${escapeHtml(t('tabs.credits'))}</button>
           <button class="page-tab" id="ti-tab-privacy" data-tab="privacy" role="tab" aria-selected="false">${escapeHtml(t('tabs.privacy'))}</button>
           <button class="page-tab" id="ti-tab-references" data-tab="references" role="tab" aria-selected="false">${escapeHtml(t('tabs.references'))}</button>
@@ -177,10 +170,6 @@ function renderShell() {
             <h3>${escapeHtml(t('settings.icon.title'))}</h3>
             <p>${t('settings.icon.body')}</p>
           </div>
-        </section>
-
-        <section data-tab="transfer" id="ti-panel-transfer" role="tabpanel" tabindex="0">
-          <div id="tiTransferRoot"><div class="rt-loading"><div class="rt-spinner"></div></div></div>
         </section>
 
         <section data-tab="credits" id="ti-panel-credits" role="tabpanel" tabindex="0">
@@ -438,27 +427,6 @@ function showTab(tab, anchor) {
   // 再マウントされる（スクロール位置・フィルタ選択状態が失われる）のを防ぐ。
   history.replaceState(null, '', '#/tai-info/' + tab + (anchor ? ':' + anchor : ''));
   if (anchor) scrollToCardAnchor(tab, anchor);
-  if (tab === 'transfer') mountTransfer();
-}
-
-// データ引継ぎのタブ: 初めて開いた時に features/data-transfer を読み込んでタブの中に描く（以後は描いたまま）
-async function mountTransfer() {
-  if (transferMounted || !containerEl) return;
-  transferMounted = true;
-  const root = containerEl.querySelector('#tiTransferRoot');
-  const myContainer = containerEl;
-  try {
-    transferMod = transferMod || await import('../data-transfer/data-transfer-view.js');
-  } catch (e) {
-    transferMounted = false;
-    if (root) root.innerHTML = `<div class="card"><p>${escapeHtml(tt('読み込めませんでした。通信状態を確かめて、もう一度お試しください。', 'Could not load. Check your connection and try again.'))}</p></div>`;
-    return;
-  }
-  if (containerEl !== myContainer || !root || !root.isConnected) return;
-  root.innerHTML = '';
-  const code = transferSub;
-  transferSub = '';
-  transferMod.mount(root, code, { embedded: true });
 }
 
 /* ================================================================
@@ -470,9 +438,9 @@ function cloudSettingsCardHtml() {
   const li = (ja, en) => `<li>${escapeHtml(tt(ja, en))}</li>`;
   return `<div class="card" id="settings-cloud" tabindex="-1">
             <h3>${escapeHtml(tt('ログインして同期（試験中）', 'Sign in and sync (beta)'))}</h3>
-            <p>${escapeHtml(tt(
-              '「データ引継ぎ」タブの「ログインして同期」で、メールアドレスに届くリンクを押すとログインできます。同じアカウントでログインした端末どうしで、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
-              'In the Data Transfer tab, use "Sign in and sync" and tap the link sent to your email. Devices signed in to the same account keep all tool records in sync. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',
+            <p><a href="#/data-transfer" data-hub-route="#/data-transfer"><svg class="inline-icon" width="14" height="14"><use href="#i-sync"/></svg> ${escapeHtml(tt('データ引継ぎ', 'Data Transfer'))}</a>${escapeHtml(tt(
+              'の「ログインして同期」で、メールアドレスに届くリンクを押すとログインできます。同じアカウントでログインした端末どうしで、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
+              ': use "Sign in and sync" and tap the link sent to your email. Devices signed in to the same account keep all tool records in sync. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',
             ))}</p>
             <p style="margin-top:8px;"><b>${escapeHtml(tt('安全のために', 'Safety'))}</b></p>
             <ul>
@@ -489,8 +457,8 @@ function cloudPrivacyCardHtml() {
   return `<div class="card" id="privacy-cloud" tabindex="-1">
             <h3>${escapeHtml(tt('ログインして同期を使う場合', 'If you use sign-in and sync'))}</h3>
             <p>${escapeHtml(tt(
-              'ログインした時だけ、メールアドレスと全部のツールの記録（写真を除く）をSupabase（Supabase Inc.のデータベースのサービス）に保存します。ログインの仕組みは cdn.jsdelivr.net から読み込みます。保存した記録は本人だけが読み書きできる設定です（サイトの管理画面を除く）。「データ引継ぎ」タブの「クラウドの記録を消す」で消せます。アカウントごと消したい時は、作者へご連絡ください。ログインしない場合、これらの通信は起きません。',
-              'Only when you sign in, your email address and all tool records (except photos) are stored with Supabase (a database service by Supabase Inc.). The sign-in code is loaded from cdn.jsdelivr.net. Only you can read or write your records (apart from the site admin console). Delete them with "Delete cloud records" in the Data Transfer tab. To delete the whole account, contact the creator. Without signing in, none of this communication happens.',
+              'ログインした時だけ、メールアドレスと全部のツールの記録（写真を除く）をSupabase（Supabase Inc.のデータベースのサービス）に保存します。ログインの仕組みは cdn.jsdelivr.net から読み込みます。保存した記録は本人だけが読み書きできる設定です（サイトの管理画面を除く）。「データ引継ぎ」の「クラウドの記録を消す」で消せます。アカウントごと消したい時は、作者へご連絡ください。ログインしない場合、これらの通信は起きません。',
+              'Only when you sign in, your email address and all tool records (except photos) are stored with Supabase (a database service by Supabase Inc.). The sign-in code is loaded from cdn.jsdelivr.net. Only you can read or write your records (apart from the site admin console). Delete them with "Delete cloud records" in Data Transfer. To delete the whole account, contact the creator. Without signing in, none of this communication happens.',
             ))}</p>
           </div>`;
 }

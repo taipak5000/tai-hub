@@ -57,7 +57,6 @@ const ICON_SPRITE_ID = 'data-transfer-icon-sprite';
 
 let containerEl = null;
 let els = {};
-let embeddedMode = false; // 設定・クレジットの「データ引継ぎ」タブの中に描く時（2026-12-22〜）
 
 // エクスポート側の状態
 let transferHistoryOpen = false;
@@ -81,9 +80,7 @@ let importProfileFilters = {};
 /* ================================================================
    公開API
    ================================================================ */
-// opts.embedded: 設定・クレジット（features/tai-info）のタブの中に描く。見出しを出さず、外側の余白を詰める
-export function mount(container, sub, opts = {}) {
-  embeddedMode = !!opts.embedded;
+export function mount(container, sub) {
   injectStylesheet();
   injectLocalIconSprite();
   resetModuleState();
@@ -250,11 +247,11 @@ function appGuideHtml() {
    ================================================================ */
 function renderShell() {
   return `
-    <div class="data-transfer-view${embeddedMode ? ' dt-embedded' : ''}">
+    <div class="data-transfer-view">
       <div class="dt-wrap">
-        ${embeddedMode ? '' : `<header class="tool-nav-head">
+        <header class="tool-nav-head">
           <h1><svg class="inline-icon" width="17" height="17"><use href="#i-sync"/></svg> ${escapeHtml(tt('データ引継ぎ', 'Data Transfer'))}</h1>
-        </header>`}
+        </header>
 
         ${cloudSectionHtml()}
 
@@ -710,7 +707,7 @@ async function loadCodeFromSub(sub) {
   if (!code) return;
   // 🔒 読み取ったら、URLバー・ブラウザ履歴にコードが残り続けないよう、
   // 同一ページ内でサブルートだけ即座に取り除く（hashchangeは発火しないreplaceState）。
-  try { history.replaceState(null, '', `${location.pathname}${location.search}${embeddedMode ? '#/tai-info/transfer' : '#/data-transfer'}`); } catch (e) { /* noop */ }
+  try { history.replaceState(null, '', `${location.pathname}${location.search}#/data-transfer`); } catch (e) { /* noop */ }
   if (els.importCodeInput) els.importCodeInput.value = code;
   if (els.importSection && els.importSection.scrollIntoView) els.importSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
   await processImportCode(code);

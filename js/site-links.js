@@ -25,6 +25,8 @@ const HUB_ONLY_TOOLS = [
   // child: true＝親（afterIdのツール）の兄弟機能として、親のすぐ下に少し字下げして並べる（testの印があっても最後へ回さない）
   { id: 'coord-diary', afterId: 'item', icon: 'i-hanger', ja: 'コーデ日記', en: 'Outfit Diary', child: true },
   { id: 'wish-plan', afterId: 'coord-diary', icon: 'i-cart', ja: 'ほしいもの計画', en: 'Wishlist Plan', child: true },
+  // データ引継ぎ（2026-12-22〜）: 設定・クレジットの兄弟機能として、その下に並べる（それまでは一覧の独立した1行。site-links-data.js からは外した）
+  { id: 'data-transfer', afterId: 'tai-info', icon: 'i-sync', ja: 'データ引継ぎ', en: 'Data Transfer', child: true, searchJa: '引き継ぎ バックアップ 同期 ログイン' },
 ];
 
 let tools = null;

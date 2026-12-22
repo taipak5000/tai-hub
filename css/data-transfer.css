@@ -45,8 +45,6 @@
   min-height: 100%;
   padding: 16px 16px 24px;
 }
-/* 設定・クレジットのタブの中に描く時は、外側（.ti-layout）の余白だけを使う */
-.data-transfer-view.dt-embedded { min-height: 0; padding: 0; }
 [data-theme="dark"] .data-transfer-view {
   --bg:        #000000;
   --card:      #1C1C1E;

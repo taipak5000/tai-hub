@@ -12,11 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.22',
-    title: { ja: 'データ引継ぎを設定・クレジットの中へ', en: 'Data Transfer moved into Settings & Credits' },
+    version: '2026.12.22.2',
+    title: { ja: 'データ引継ぎを設定・クレジットの下に', en: 'Data Transfer now sits under Settings & Credits' },
     date: '2026-12-22',
     items: [
-      { type: 'improve', ja: '「データ引継ぎ」を、関連ツール一覧の1つから「設定・クレジット」の中のタブに移しました。書き出し・コードから復元・自動バックアップは今まで通り使えます。前のリンクや、引継ぎのリンク（コード入りのURL）を開いた時も、このタブへ移ります。', en: 'Data Transfer is now a tab inside Settings & Credits instead of a separate tool in the list. Export, restore from a code and automatic backups work as before, and old links (including transfer links with a code) open this tab.', route: 'tai-info', sub: 'transfer' },
+      { type: 'improve', ja: '関連ツール一覧で、「データ引継ぎ」を「設定・クレジット」のすぐ下に並べました。書き出し・コードから復元・自動バックアップは今まで通り使えます。', en: 'In the tools list, Data Transfer now sits right under Settings & Credits. Export, restore from a code and automatic backups work as before.', route: 'data-transfer' },
     ],
   },
   {
