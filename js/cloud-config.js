@@ -17,7 +17,8 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_MlXt4UoLiyjxbXGOUWCA5g_jsOXjCmo
 // 出すログイン方法（Supabaseの Authentication → Providers で有効にした物だけを残す）
 //  ・'google' … Googleアカウントでログイン（Google Cloud側の設定が要る）
 //  ・'email'  … メールに届くリンクでログイン（設定は要らないが、標準のメール送信は1時間に数通まで）
-export const CLOUD_AUTH_PROVIDERS = ['email']; // Googleを有効にしたら 'google' を先頭に足す
+// Googleが主（2026-12-22〜）。Supabase側でまだ有効にしていない時は、ボタンを押した時に「準備中」と出す（js/cloud-sync.js の providerEnabled）
+export const CLOUD_AUTH_PROVIDERS = ['google', 'email'];
 
 // supabase-js の読み込み先（版を固定する。cdn.jsdelivr.net は service-worker.js のキャッシュ対象）
 export const SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/+esm';

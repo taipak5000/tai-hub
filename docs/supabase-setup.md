@@ -32,33 +32,35 @@ tai-hub の「データ引継ぎ」画面にある「ログインして同期」
 
 ## 4. ログイン方法を決める
 
-### メール（数字を入れる方式）
+### Google（主なログイン方法）
 
-サイトでは、メールに書かれた数字（コード）を画面に入れてログインします。リンクを押す方式は、送った端末の同じブラウザでしか使えないため使いません。Supabase 標準のメールには数字が載っていないので、本文を書き換えます。
+Google Cloud 側（https://console.cloud.google.com）:
 
-1. 「Authentication」→「Emails」（または「Email Templates」）を開く。
-2. 「Magic Link」と「Confirm signup」の2つを、それぞれ次のように書き換えて保存する（初めての人には Confirm signup、2回目からは Magic Link が届きます）。
-   - Subject（件名）: `tai-hub のログインコード`
-   - Body（本文）:
-
-```html
-<h2>tai-hub のログインコード</h2>
-<p>tai-hub のログイン画面に、次の数字を入れてください。</p>
-<p style="font-size:28px;font-weight:bold;letter-spacing:4px;">{{ .Token }}</p>
-<p>この数字は、しばらくすると使えなくなります。心当たりがない時は、このメールを無視してください。</p>
-```
-
-Supabase 標準のメール送信は1時間に数通までです。利用者が多いので、正式に公開する前に「Authentication」→「Emails」→「SMTP Settings」で自分のメール送信サービス（Resend など）をつなぐ必要があります。最初は Google ログインを主にするのもおすすめです。
-
-### Google
-
-1. https://console.cloud.google.com でプロジェクトを作る。
-2. 「APIとサービス」→「OAuth 同意画面」で、ユーザーの種類「外部」、アプリ名（例: tai-hub）、サポート用メールを入れて作成する。
-3. 「認証情報」→「認証情報を作成」→「OAuth クライアント ID」→ 種類「ウェブ アプリケーション」。
+1. 画面上のプロジェクト名のところ →「新しいプロジェクト」→ 名前を `tai-hub` にして「作成」。作ったプロジェクトを選んでおく。
+2. 左のメニュー「APIとサービス」→「OAuth 同意画面」（「Google Auth Platform」と出たら「開始」）。
+   アプリ名 `tai-hub`、ユーザー サポートメール（自分のアドレス）、対象「外部」、連絡先メールを入れて作成する。
+3. 「対象」（Audience）で、公開ステータスの「アプリを公開」を押して「本番環境」にする。テストのままだと、テストユーザーに登録した人しかログインできない。
+4. 「クライアント」→「クライアントを作成」→ アプリケーションの種類「ウェブ アプリケーション」、名前 `tai-hub`。
    - 承認済みの JavaScript 生成元: `https://taipak5000.github.io`
-   - 承認済みのリダイレクト URI: Supabase の「Authentication」→「Sign In / Providers」→「Google」を開くと出る **Callback URL**（`https://〇〇〇.supabase.co/auth/v1/callback`）
-4. 出てきた **クライアント ID** と **クライアント シークレット** を、Supabase の Google の画面に貼って有効にし、保存する。
-5. OAuth 同意画面を「本番環境に公開」にする。テスト中のままだと、テストユーザーに登録した人しかログインできません。
+   - 承認済みのリダイレクト URI: `https://zcudxcjeuxysewtzhzeq.supabase.co/auth/v1/callback`
+   「作成」を押すと、クライアント ID とクライアント シークレットが出る。
+
+Supabase 側:
+
+5. 「Authentication」→「Sign In / Providers」→「Google」を開き、「Enable Sign in with Google」をオンにする。
+6. 「Client IDs」にクライアント ID、「Client Secret (for OAuth)」にクライアント シークレットを貼って「Save」。
+   同じ画面の「Callback URL (for OAuth)」が、4のリダイレクト URI と同じか確かめる。
+7. 「Authentication」→「URL Configuration」の Site URL と Redirect URLs に `https://taipak5000.github.io/tai-hub/` が入っているか確かめる。
+
+クライアント ID とシークレットは Supabase に貼るだけで、サイトのファイルに入れる必要はありません。シークレットはだれにも送らないでください。
+
+Supabase 側でまだ Google を有効にしていない間は、サイトの「Googleでログイン」を押すと「まだ準備中」と出ます。
+
+### メール（予備）
+
+「Authentication」→「Sign In / Providers」の Email は最初からオンです。サイトでは「メールでログインする」を開くと使えます。届いたメールのリンクを、ログインを始めたのと同じブラウザで開くとログインできます（ホーム画面のアプリ・別の端末で開くと失敗します）。
+
+Supabase 標準のメール送信は1時間に数通までで、メールの本文も変えられません。本文を変えたり上限を増やしたりするには、「Authentication」→「Emails」→「SMTP Settings」で自分のメール送信サービスをつなぎます。つないだら、Magic link or OTP と Confirm sign up の本文に `{{ .Token }}`（数字）を入れれば、サイト側で数字を入れる方式（`verifyEmailCode()`）にも切り替えられます。
 
 使わないログイン方法は、`js/cloud-config.js` の `CLOUD_AUTH_PROVIDERS` から消すとボタンが出なくなります。
 

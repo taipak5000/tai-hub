@@ -157,16 +157,27 @@ function hasAuthParams() {
 }
 
 /* ── ログイン・ログアウト ── */
+/** Supabase 側でその方法のログインが有効になっているか（Authentication → Sign In / Providers）。分からない時は true */
+async function providerEnabled(provider) {
+  try {
+    const res = await fetch(SUPABASE_URL.trim() + '/auth/v1/settings', { headers: { apikey: SUPABASE_ANON_KEY.trim() } });
+    if (!res.ok) return true;
+    const j = await res.json();
+    return !(j && j.external && j.external[provider] === false);
+  } catch (e) { return true; }
+}
+/** Googleでログイン（Googleの画面へ移り、終わるとこのサイトに戻る。戻った後は initCloudSync が受け取る） */
 export async function signInWithGoogle() {
   const client = await getClient();
-  saveState({ on: true });
+  if (!(await providerEnabled('google'))) { const e = new Error('provider disabled'); e.code = 'provider_disabled'; throw e; }
   rememberReturn();
   const { error } = await client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: redirectUrl() } });
   if (error) throw error;
 }
 /**
- * メールにログイン用のコード（とリンク）を送る（2026-12-22〜コード方式が主）。
- * リンクは送った端末の同じブラウザでしか使えない（PKCE）ので、画面ではメールに書かれた数字を入れてもらう（verifyEmailCode）。
+ * メールにログイン用のリンクを送る（Googleログインの予備）。
+ * リンクは送った端末の同じブラウザでしか使えない（PKCE）。Supabase標準のメールにはリンクしか載らないため。
+ * 独自のメール送信（SMTP）を設定してメールの本文に {{ .Token }} を入れれば、verifyEmailCode() で数字でもログインできる。
  */
 export async function signInWithEmail(email) {
   const client = await getClient();
@@ -206,6 +217,7 @@ export function authErrorKind(e) {
   const status = e && e.status;
   const code = String((e && e.code) || '').toLowerCase();
   if (status === 429 || /rate limit|security purposes|too many|over_email_send_rate_limit/.test(msg + ' ' + code)) return 'rate';
+  if (/provider_disabled|provider is not enabled|unsupported provider/.test(msg + ' ' + code)) return 'provider';
   if (/expired|invalid|otp|token/.test(msg + ' ' + code)) return 'code';
   if (/code verifier|pkce|both auth code and code verifier/.test(msg)) return 'browser';
   if (/redirect/.test(msg)) return 'redirect';
@@ -476,9 +488,10 @@ export async function initCloudSync() {
     }
     if (returning) {
       try {
-        const back = sessionStorage.getItem(RETURN_KEY);
+        // 戻る画面が分からない時（メールのリンクを別のタブ・ブラウザで開いた時）は、結果が見えるようログイン画面へ
+        const back = sessionStorage.getItem(RETURN_KEY) || '#/login';
         sessionStorage.removeItem(RETURN_KEY);
-        if (back && back.charAt(0) === '#' && location.hash !== back) location.hash = back;
+        if (back.charAt(0) === '#' && location.hash !== back) location.hash = back;
       } catch (e) { /* noop */ }
     }
     setStatus({});

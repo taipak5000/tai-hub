@@ -342,8 +342,9 @@ const landingPoint = currentY + project(v);
   両方変わった・はじめての同期・記録が半分未満に減る時は、帯（`js/cloud-sync-banner.js`）とデータ引継ぎの画面の欄で本人が選ぶ。
   使える端末では、設定・クレジットの「設定について」と「プライバシーポリシー」に説明のカードが出る（`cloudSettingsCardHtml()`・`cloudPrivacyCardHtml()`。実装を変えたら文言も合わせる）。ログインしたことのない端末では、ボタンを押すまでsupabase-jsを読まない（プライバシーポリシーの文言の前提）。受け取る時は先に自動バックアップへ`before-cloud`を1件とり、引継ぎの取り込みと同じ書き方で書き戻して再読み込みする（クラウドに無いキーは消さない）。
   この端末の記録が空の時は送らない。ログインのリダイレクトは`?code=`（PKCE）。ハッシュはルーターが使うので戻り先は`sessionStorage`に覚える。
-  ログインは「メールに届いた数字を入れる」方式（`verifyEmailCode()`＝`verifyOtp`）。リンクは送った端末の同じブラウザでしか使えず（PKCE）、ホーム画面のアプリ・別の端末では失敗したため（2026-12-22）。
-  Supabaseのメールの本文に`{{ .Token }}`を入れる（`docs/supabase-setup.md`）。Googleは`CLOUD_AUTH_PROVIDERS`に`'google'`を足した時だけボタンを出す。
+  ログインはGoogleが主（利用者の選択、2026-12-22）。Supabase側で無効の間は、押した時に`providerEnabled()`（`/auth/v1/settings`）で調べて「準備中」と出す。
+  メールのリンクは予備（「メールでログインする」を開いた時だけ）。リンクは送った端末の同じブラウザでしか使えない（PKCE）。Supabase標準のメールは本文を変えられず数字が載らないので、
+  数字を入れる方式（`verifyEmailCode()`）は独自のメール送信（SMTP）を設定するまで使わない。
   画面はログイン画面（`#/login`、`features/login/login-view.js`）と、データ引継ぎの欄で共通の`mountCloudPanel()`（`features/data-transfer/cloud-sync-section.js`）。
   入口は関連ツール一覧（引き出し・左パネル）の下の「ログイン」（`tools-drawer.js`の`loginBlockHtml()`。ログイン中は状態のキーの`email`を出す。ここではsupabase-jsを読まない）。
   試験中は`CLOUD_PREVIEW_ONLY = true`で、`?cloudpreview=1`付きで一度開いた端末（`taiHubCloudPreview_v1`）にだけ欄を出す（`?cloudpreview=0`で戻る）。

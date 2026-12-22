@@ -1,9 +1,10 @@
 /* ================================================================
    ☁️ ログインと同期の画面部品（js/cloud-sync.js の画面側）
    ・ログイン画面（#/login、features/login/login-view.js）と、データ引継ぎの画面の「ログインして同期」の欄で共通。
-   ・ログインは「メールに届いた数字（コード）を入れる」方式が主（2026-12-22〜）。メールのリンクは送った端末の
-     同じブラウザでしか使えず、ホーム画面のアプリや別の端末でメールを開くと失敗していたため。
-     Googleは js/cloud-config.js の CLOUD_AUTH_PROVIDERS に 'google' がある時だけボタンを出す。
+   ・ログインは Google が主（2026-12-22〜）。メールのリンクは予備で、「メールでログインする」を開いた時だけ出す。
+     メールのリンクは送った端末の同じブラウザでしか使えない（ホーム画面のアプリ・別の端末で開くと失敗する）ので、そう案内する。
+     Supabase標準のメールには数字が載らないため、数字を入れる方式（verifyEmailCode）は、独自のメール送信を設定するまで使わない。
+     どの方法を出すかは js/cloud-config.js の CLOUD_AUTH_PROVIDERS。
    ・js/cloud-config.js が使えない（未設定・試験中で ?cloudpreview=1 を開いていない）間は何も出さない。
    ・ログインしたことのない端末では、ボタンを押すまで supabase-js を読まない（プライバシーポリシーの文言の前提）。
    ================================================================ */
@@ -40,7 +41,6 @@ export function mountCloudPanel(root, { place = 'section' } = {}) {
     if (!root.isConnected) { stop(); return; }
     const st = CS ? CS.getStatus() : { signedIn: false };
     root.innerHTML = st.signedIn ? signedInHtml(st, ui, B, place) : signedOutHtml(st, ui, place);
-    if (!st.signedIn && ui.step === 'code') root.querySelector('input[name="code"]')?.focus({ preventScroll: true });
   };
   const load = async () => {
     if (!CS) [CS, B] = await Promise.all([import('../../js/cloud-sync.js'), import('../../js/cloud-sync-banner.js')]);
@@ -64,9 +64,14 @@ export function mountCloudPanel(root, { place = 'section' } = {}) {
     ui.message = null;
     const act = btn.dataset.cs;
     try {
-      if (act === 'google') { ui.busy = true; render(); await (await load()).signInWithGoogle(); return; }
+      if (act === 'google') {
+        ui.busy = true; render();
+        await (await load()).signInWithGoogle(); // 成功するとGoogleの画面へ移る。移らなかった時のため、少したったらボタンを戻す
+        setTimeout(() => { ui.busy = false; render(); }, 8000);
+        return;
+      }
       if (act === 'change-email') { ui.step = 'email'; (await load()).clearPendingEmail(); }
-      if (act === 'resend') { ui.busy = true; render(); await sendCode(ui.email); ui.message = { kind: 'ok', text: tt('もう一度送りました。新しいメールの数字を入れてください。', 'Sent again. Enter the number from the newest email.') }; }
+      if (act === 'resend') { ui.busy = true; render(); await sendCode(ui.email); ui.message = { kind: 'ok', text: tt('もう一度送りました。新しいメールのリンクを開いてください。', 'Sent again. Open the link in the newest email.') }; }
       if (act === 'sync') await (await load()).syncNow('manual');
       if (act === 'signout') { await (await load()).signOut(); ui.step = 'email'; ui.message = { kind: 'ok', text: tt('ログアウトしました。この端末の記録はそのまま残っています。', 'Signed out. Records on this device are kept.') }; }
       if (act === 'delete-ask') ui.deleteConfirming = true;
@@ -114,7 +119,7 @@ export function mountCloudPanel(root, { place = 'section' } = {}) {
     if (!b || ui.busy) return;
     const left = Math.max(0, Math.ceil((ui.resendAt - Date.now()) / 1000));
     b.disabled = left > 0;
-    b.textContent = left > 0 ? tt(`送り直す（${left}秒後）`, `Resend (${left}s)`) : tt('コードを送り直す', 'Resend code');
+    b.textContent = left > 0 ? tt(`送り直す（${left}秒後）`, `Resend (${left}s)`) : tt('メールを送り直す', 'Resend email');
   }, 1000);
 
   render();
@@ -139,7 +144,8 @@ function errorText(kind) {
   switch (kind) {
     case 'rate': return tt('短い間に何度も送ったため、少し待つ必要があります。1分ほどたってから、それでもだめなら1時間ほどたってから、もう一度お試しください。', 'Too many requests. Wait a minute (or up to an hour) and try again.');
     case 'code': return tt('数字が違うか、期限が切れています。メールの数字をもう一度確かめるか、「コードを送り直す」を押してください。', 'The code is wrong or expired. Check the number in the email, or tap "Resend code".');
-    case 'browser': return tt('メールのリンクを、別のブラウザ（またはアプリ）で開いたためログインできませんでした。ログインを始めた画面で、メールに書かれた数字を入れてください。', 'The email link was opened in a different browser or app. Enter the number from the email on the screen where you started.');
+    case 'browser': return tt('ログインできませんでした。メールのリンクを、ログインを始めたのとは別のブラウザ（またはアプリ）で開いたか、リンクの期限が切れています。ログインを始めたブラウザでもう一度送って開くか、Googleでログインしてください。', 'Could not sign in. The email link was opened in a different browser or app, or it expired. Send it again and open it in the browser where you started, or sign in with Google.');
+    case 'provider': return tt('Googleでのログインは、まだ準備中です。今はメールでログインしてください。', 'Sign-in with Google is not ready yet. Please sign in with email for now.');
     case 'redirect': return tt('ログインの戻り先が設定されていません。サイトの作者にお知らせください。', 'The sign-in return address is not set up. Please let the site creator know.');
     case 'network': return tt('通信できませんでした。電波のよい所で、もう一度お試しください。', 'Could not connect. Please try again with a better connection.');
     default: return tt('うまくいきませんでした。少し待ってからもう一度お試しください。', 'Something went wrong. Please try again in a moment.');
@@ -150,30 +156,32 @@ function signedOutHtml(st, ui, place) {
   const msg = ui.message ? `<div class="status-msg ${ui.message.kind}">${escapeHtml(ui.message.text)}</div>` : '';
   const authErr = st.authError && !ui.message ? `<div class="status-msg err">${escapeHtml(errorText(st.authError))}</div>` : '';
   const lead = place === 'page'
-    ? tt('ログインすると、どの端末でも同じ記録を使えます。ログインしなくても、今まで通りこの端末だけで使えます。', 'Sign in to use the same records on any device. Without signing in, everything keeps working on this device.')
+    ? tt('Googleアカウントでログインすると、どの端末でも同じ記録を使えます。ログインしなくても、今まで通りこの端末だけで使えます。', 'Sign in with your Google account to use the same records on any device. Without signing in, everything keeps working on this device.')
     : tt('ログインすると、全部のツールの記録をクラウドに保存し、同じアカウントのほかの端末と自動でそろえます。写真は同期しません。', 'Sign in to save all tool records to the cloud and keep your other devices in sync. Photos are not synced.');
   const hasGoogle = CLOUD_AUTH_PROVIDERS.includes('google');
   const google = hasGoogle && ui.step === 'email'
     ? `<button type="button" class="cs-btn primary cs-wide" data-cs="google" ${ui.busy ? 'disabled' : ''}>${escapeHtml(tt('Googleでログイン', 'Sign in with Google'))}</button>
-       <div class="cs-or">${escapeHtml(tt('または', 'or'))}</div>` : '';
+` : '';
   let email = '';
   if (CLOUD_AUTH_PROVIDERS.includes('email')) {
-    email = ui.step === 'code'
-      ? `<form data-cs-form="code" class="cs-form">
-          <div class="cs-step-note">${escapeHtml(tt(`${ui.email} にメールを送りました。メールに書かれた数字を入れてください。`, `We emailed ${ui.email}. Enter the number from the email.`))}</div>
-          <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required placeholder="${escapeHtml(tt('メールの数字', 'Code from the email'))}" class="cs-input cs-code">
-          <button type="submit" class="cs-btn primary cs-wide" ${ui.busy ? 'disabled' : ''}>${escapeHtml(ui.busy ? tt('確かめています…', 'Checking…') : tt('ログイン', 'Sign in'))}</button>
-          <div class="cs-hint">${escapeHtml(tt('届くまで1分ほどかかることがあります。見つからない時は、迷惑メールのフォルダも見てください。', 'It can take about a minute. Check your spam folder if you cannot find it.'))}</div>
+    const form = ui.step === 'code'
+      ? `<div class="cs-form">
+          <div class="cs-step-note">${escapeHtml(tt(`${ui.email} に、ログイン用のメールを送りました。`, `We sent a sign-in email to ${ui.email}.`))}</div>
+          <div class="cs-hint">${escapeHtml(tt('メールの「Log In」のリンクを、この画面を開いているのと同じブラウザで開くとログインできます。届くまで1分ほどかかることがあります。見つからない時は、迷惑メールのフォルダも見てください。', 'Open the "Log In" link in the email in this same browser to sign in. It can take about a minute; check your spam folder too.'))}</div>
           <div class="cs-actions">
-            <button type="button" class="cs-btn quiet" data-cs="resend" ${Date.now() < ui.resendAt ? 'disabled' : ''}>${escapeHtml(tt('コードを送り直す', 'Resend code'))}</button>
+            <button type="button" class="cs-btn quiet" data-cs="resend" ${Date.now() < ui.resendAt ? 'disabled' : ''}>${escapeHtml(tt('メールを送り直す', 'Resend email'))}</button>
             <button type="button" class="cs-btn quiet" data-cs="change-email">${escapeHtml(tt('アドレスを変える', 'Use another address'))}</button>
           </div>
-        </form>`
+        </div>`
       : `<form data-cs-form="email" class="cs-form">
           <input type="email" name="email" autocomplete="email" required placeholder="${escapeHtml(tt('メールアドレス', 'Email address'))}" class="cs-input" value="${escapeHtml(ui.email)}">
-          <button type="submit" class="cs-btn ${hasGoogle ? '' : 'primary '}cs-wide" ${ui.busy ? 'disabled' : ''}>${escapeHtml(ui.busy ? tt('送っています…', 'Sending…') : tt('メールでログイン', 'Sign in with email'))}</button>
-          <div class="cs-hint">${escapeHtml(tt('メールに届く数字を、この画面に入れてログインします。パスワードは使いません。', 'You will enter the number sent to your email on this screen. No password needed.'))}</div>
+          <button type="submit" class="cs-btn ${hasGoogle ? '' : 'primary '}cs-wide" ${ui.busy ? 'disabled' : ''}>${escapeHtml(ui.busy ? tt('送っています…', 'Sending…') : tt('ログイン用のメールを送る', 'Send sign-in email'))}</button>
+          <div class="cs-hint">${escapeHtml(tt('届いたメールのリンクを、この画面と同じブラウザで開くとログインできます。ホーム画面に追加したアプリで使っている時は、Googleでログインしてください。パスワードは使いません。', 'Open the link in the email in this same browser to sign in. If you use the home-screen app, sign in with Google instead. No password needed.'))}</div>
         </form>`;
+    // Googleがある時は、メールは「メールでログインする」を開いた時だけ出す（迷わないよう、最初に見えるボタンは1つ）
+    email = hasGoogle
+      ? `<details class="cs-more"${ui.step === 'code' || ui.email || ui.message ? ' open' : ''}><summary>${escapeHtml(tt('メールでログインする', 'Sign in with email'))}</summary>${form}</details>`
+      : form;
   }
   const back = place === 'page' ? `<a class="cs-back" href="#/">${escapeHtml(tt('← ログインせずに使う', '← Continue without signing in'))}</a>` : '';
   return `<p class="cs-lead">${escapeHtml(lead)}</p>${authErr}${google}${email}${msg}${back}`;

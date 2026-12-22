@@ -439,14 +439,14 @@ function cloudSettingsCardHtml() {
   return `<div class="card" id="settings-cloud" tabindex="-1">
             <h3>${escapeHtml(tt('ログインして同期（試験中）', 'Sign in and sync (beta)'))}</h3>
             <p>${escapeHtml(tt('関連ツール一覧の下の', 'From '))}<a href="#/login" data-hub-route="#/login">${escapeHtml(tt('ログイン', 'Sign in'))}</a>${escapeHtml(tt(
-              'で、メールアドレスを入れ、届いたメールに書かれた数字を入れるとログインできます。同じアカウントでログインした端末どうしで、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
-              ' below the tools list, enter your email address and then the number sent to you. Devices signed in to the same account keep all tool records in sync. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',
+              'で、Googleアカウント（またはメールに届くリンク）でログインできます。同じアカウントでログインした端末どうしで、全部のツールの記録が自動でそろいます。両方の端末で記録が変わっていた時は、どちらを使うか選ぶ画面が出ます。ログインしなくても、今まで通りこの端末の中だけで使えます。',
+              ' below the tools list, sign in with your Google account (or a link sent to your email). Devices signed in to the same account keep all tool records in sync. If records changed on both devices, you choose which to keep. Without signing in, everything keeps working on this device as before.',
             ))}</p>
             <p style="margin-top:8px;"><b>${escapeHtml(tt('安全のために', 'Safety'))}</b></p>
             <ul>
-              ${li('パスワードは使いません。メールに届く数字でログインするので、tai-hubがパスワードを預かることはありません。', 'No password is used. You sign in with a number sent to your email, so tai-hub never holds a password.')}
+              ${li('tai-hub用のパスワードはありません。Googleアカウントかメールのリンクでログインするので、tai-hubがパスワードを預かることはありません。', 'There is no tai-hub password. You sign in with Google or an email link, so tai-hub never holds a password.')}
               ${li('記録はSupabase（データベースのサービス）に、暗号化された通信（HTTPS）で送ります。保存した記録は、ログインした本人だけが読み書きできる設定にしています（サイトの管理画面を除く）。', 'Records are sent over an encrypted connection (HTTPS) to Supabase, a database service. Only the signed-in person can read or write their own records (apart from the site admin console).')}
-              ${li('保存するのは、メールアドレスと、引継ぎコードと同じ範囲の記録です。写真は送りません。', 'Only your email address and the same records a transfer code contains are stored. Photos are not sent.')}
+              ${li('保存するのは、メールアドレスと、引継ぎコードと同じ範囲の記録です（Googleでログインした時は、Googleが渡す名前とプロフィール画像も記録されます）。写真は送りません。', 'Stored: your email address and the same records a transfer code contains (with Google, the name and profile picture Google provides are recorded too). Photos are not sent.')}
               ${li('ほかの端末の記録を受け取る前に、この端末の状態を自動バックアップに1件残します（自動バックアップがオンの時）。', 'Before applying records from another device, the current state of this device is saved to automatic backups (when automatic backups are on).')}
               ${li('いつでもログアウトでき、「クラウドの記録を消す」でクラウドに置いた記録を消せます。この端末の記録はそのまま残ります。', 'You can sign out any time, and "Delete cloud records" removes what is stored in the cloud. Records on this device stay.')}
             </ul>
@@ -457,8 +457,8 @@ function cloudPrivacyCardHtml() {
   return `<div class="card" id="privacy-cloud" tabindex="-1">
             <h3>${escapeHtml(tt('ログインして同期を使う場合', 'If you use sign-in and sync'))}</h3>
             <p>${escapeHtml(tt(
-              'ログインした時だけ、メールアドレスと全部のツールの記録（写真を除く）をSupabase（Supabase Inc.のデータベースのサービス）に保存します。ログインの仕組みは cdn.jsdelivr.net から読み込みます。保存した記録は本人だけが読み書きできる設定です（サイトの管理画面を除く）。ログイン画面の「クラウドの記録を消す」で消せます。アカウントごと消したい時は、作者へご連絡ください。ログインしない場合、これらの通信は起きません。',
-              'Only when you sign in, your email address and all tool records (except photos) are stored with Supabase (a database service by Supabase Inc.). The sign-in code is loaded from cdn.jsdelivr.net. Only you can read or write your records (apart from the site admin console). Delete them with "Delete cloud records" on the sign-in screen. To delete the whole account, contact the creator. Without signing in, none of this communication happens.',
+              'ログインした時だけ、メールアドレスと全部のツールの記録（写真を除く）をSupabase（Supabase Inc.のデータベースのサービス）に保存します。Googleでログインした時は、Googleが渡す名前とプロフィール画像も記録されます。ログインの仕組みは cdn.jsdelivr.net から読み込みます。保存した記録は本人だけが読み書きできる設定です（サイトの管理画面を除く）。ログイン画面の「クラウドの記録を消す」で消せます。アカウントごと消したい時は、作者へご連絡ください。ログインしない場合、これらの通信は起きません。',
+              'Only when you sign in, your email address and all tool records (except photos) are stored with Supabase (a database service by Supabase Inc.). With Google, the name and profile picture Google provides are recorded too. The sign-in code is loaded from cdn.jsdelivr.net. Only you can read or write your records (apart from the site admin console). Delete them with "Delete cloud records" on the sign-in screen. To delete the whole account, contact the creator. Without signing in, none of this communication happens.',
             ))}</p>
           </div>`;
 }

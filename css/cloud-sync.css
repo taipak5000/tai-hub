@@ -43,6 +43,10 @@
 }
 .cs-panel .cs-code { font-size: 22px; letter-spacing: 0.3em; text-align: center; font-variant-numeric: tabular-nums; }
 :is(#dtCloudCard, #hubLoginCard) .cs-btn.cs-wide { width: 100%; padding: 12px 14px; font-size: 14px; }
+.cs-panel .cs-more { margin-top: 14px; }
+.cs-panel .cs-more > summary { cursor: pointer; font-size: 13px; font-weight: 600; color: var(--hub-text-2); text-align: center; list-style: none; padding: 6px 0; }
+.cs-panel .cs-more > summary::-webkit-details-marker { display: none; }
+.cs-panel .cs-more[open] > summary { margin-bottom: 10px; }
 .cs-panel .cs-or { margin: 10px 0; text-align: center; font-size: 12px; color: var(--hub-text-2); }
 .cs-panel .cs-hint { margin: 0; font-size: 12px; line-height: 1.7; color: var(--hub-text-2); letter-spacing: 0.02em; }
 .cs-panel .cs-step-note { font-size: 13px; line-height: 1.7; font-weight: 600; overflow-wrap: anywhere; }
