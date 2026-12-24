@@ -91,7 +91,7 @@ export const NESTING_ROTATIONS = [
   ],
   [
     { cat: 'large_placeable', id: 'large_placeable_077', c: 40 }, // Stone Kitchen Cabinet
-    { cat: 'large_placeable', id: 'large_placeable_078', c: 9 }, // Stone Wide Cube
+    { cat: 'large_placeable', id: 'large_placeable_142', c: 9 }, // Stone Wide Cube（12週目の物。常設の large_placeable_078 とは別アイテム）
     { cat: 'small_placeable', id: 'small_placeable_080', ac: 6 }, // Stone Candle Holder
     { cat: 'small_placeable', id: 'small_placeable_091', c: 80 }, // Large Solid Rug
   ],

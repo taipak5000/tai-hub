@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.24',
+    title: { ja: '巣づくり工房の12週目のキューブを常設のキューブと別のアイテムに', en: 'The week-12 Nesting Workshop cube is now separate from the permanent cube' },
+    date: '2026-12-24',
+    items: [
+      { type: 'fix', ja: 'アイテム所持管理で、巣づくり工房の常設の「石造りキューブ（太）」と、12週目に並ぶキューブを別々のアイテムにしました。名前とアイコンは同じですが、ゲーム内では別のアイテムです。12週目のほうは「石造りキューブ（太）（横長）」（9キャンドル）として大きい設置アイテムに足し、所持も別に付けられます。これまでの「石造りキューブ（太）」の所持の記録は常設のほうに残しています。12週目のキューブを持っている人は、新しい「（横長）」にも所持を付けてください。', en: 'Item Tracker: the permanent Stone Wide Cube and the cube sold in week 12 of the Nesting Workshop are now separate items. They share a name and icon but are different items in the game. The week-12 one is added to Large Placeables as "Stone Wide Cube (Horizontal)" (9 candles) and can be marked owned on its own. Existing Stone Wide Cube records stay on the permanent one; if you have the week-12 cube, mark the new "(Horizontal)" item as owned too.', route: 'item', sub: 'large_placeable' },
+    ],
+  },
+  {
     version: '2026.12.22.5',
     title: { ja: 'ログインして端末間で同期、恒常精霊・長老の精霊ツリーをアップデート後の形に、データ引継ぎを設定・クレジットの下に', en: 'Sign in and sync across devices, Regular Spirit and Elder trees updated to the new layout, Data Transfer now sits under Settings & Credits' },
     date: '2026-12-22',

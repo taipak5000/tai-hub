@@ -278,6 +278,7 @@ const landingPoint = currentY + project(v);
   （作ったURLが読めなくなる）。開いた側は閲覧専用で保存データに書き込まず、選んだアイテムは既存のコーデのリンク（`shareCoordLink()`）で送り返す。
 - **巣づくり工房の週替わり**（`features/item/nesting-view.js`、`#/item/nesting`）: 週替わりの表は`data/nesting-rotation.js`（出典 Sky Planner。13週で一巡し、`NESTING_ANCHOR_PT`＝第1週の始まりの太平洋時間の日付）。
   今が第何週かは`nesting-week.js`の`nestingWeekAt()`（トップとカテゴリ画面の入口も使う）。運営が順番を変えたら表を直す。どの週にも無い工房の品（`event: '巣づくり工房'`）は「今の週替わりに無い品」に出る。
+  常設の石造りキューブ（太）`large_placeable_078`と12週目のキューブ`large_placeable_142`（名前に「（横長）」）は、名前・アイコンが同じでもゲーム内では別アイテム（Sky Plannerは同じguidで載せている）。まとめ直さない。
 - **課金・無課金の絞り込みの内訳**（`features/item/cost-currency-filter.js`）: 検索・全アイテム・カテゴリ一覧の3か所で共通。値は`all`／`free`／`premium`／`free:<cost.type>`。
   通貨は`cost-data.js`の`cost.type`から引く（大きいので内訳を選んだ時に初めて読み、読み終えたら各画面の描き直しを1回呼ぶ）。内訳の並びは`FREE_CURRENCIES`。
 - **アイテム所持管理の検索欄・絞り込みの共通部品**（`features/item/filter-kit.js`、2026-12-12〜）: カテゴリ一覧・全アイテム・横断検索の3か所で共通。
