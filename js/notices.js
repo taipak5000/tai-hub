@@ -136,7 +136,7 @@ export function collectNotices(nowDate = new Date()) {
       const body = [
         t('今週のうちに済ませておきたいことの確認です。', 'A quick check of this week’s weekly tasks.'),
         t(`・原罪の転生（星のキャンドル）… ${fmtDate(sun)}にリセット`, `• Eye of Eden rebirth (ascended candles): resets ${fmtDate(sun)}`),
-        t(`・染料交換所の黒・白の染料 … ${fmtDate(sun)}にリセット`, `• Black & white dyes at the Dye Exchange: resets ${fmtDate(sun)}`),
+        t(`・染料交換所の黒・白の染料 … ${fmtDate(fri)}にリセット`, `• Black & white dyes at the Dye Exchange: resets ${fmtDate(fri)}`),
         t(`・巣づくり工房の週替わり … ${fmtDate(fri)}に入れ替わり`, `• Nesting Workshop weekly rotation: changes ${fmtDate(fri)}`),
       ].join('\n');
       out.push({
