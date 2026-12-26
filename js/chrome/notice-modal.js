@@ -2,10 +2,12 @@
    🔔 お知らせシート（ドックの「お知らせ」ボタンから開く）。中身は js/notices.js が集める。
    開いた時点で並んでいるお知らせを既読にする（ドックのバッジが消える）。
    未読だったものには小さな点を付けて、今回新しく届いたものが分かるようにする。
+   ウィークリー確認には「やった」「やらない」のボタンを付け、選んだらその場で結果の一言に差し替える（js/weekly-check.js）。
    ================================================================ */
 import { CURRENT_LANG, escapeHtml } from '../i18n.js';
 import { navigate } from '../router.js';
-import { collectNotices, markSeen, isSeen } from '../notices.js';
+import { collectNotices, markSeen, isSeen, notifyChanged } from '../notices.js';
+import { answerWeeklyCheck } from '../weekly-check.js';
 import { openChangelog } from '../app-update.js';
 
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : ja);
@@ -31,6 +33,8 @@ export function open() {
   document.body.appendChild(overlayEl);
   overlayEl.querySelector('#noticeCloseBtn').addEventListener('click', close);
   overlayEl.addEventListener('click', e => {
+    const ans = e.target.closest('[data-weekly-answer]');
+    if (ans) { onWeeklyAnswer(ans); return; }
     const btn = e.target.closest('[data-notice-route]');
     if (!btn) return;
     close();
@@ -56,8 +60,31 @@ function itemHtml(n, isNew) {
       <div class="notice-body">${lines}</div>
       ${n.wishItems && n.wishItems.length ? `<div class="notice-wish" data-wish='${escapeHtml(JSON.stringify(n.wishItems))}'></div>` : ''}
       ${n.route ? `<button type="button" class="notice-go" data-notice-route="${escapeHtml(n.route)}"${n.sub ? ` data-notice-sub="${escapeHtml(n.sub)}"` : ''}>${escapeHtml(n.routeLabel || t('開く', 'Open'))}<svg class="inline-icon" width="13" height="13"><use href="#i-chevron-right"/></svg></button>` : ''}
+      ${n.weekly ? weeklyActionsHtml(n.weekly) : ''}
     </div>
   </li>`;
+}
+
+function weeklyActionsHtml(key) {
+  return `<div class="notice-weekly" data-weekly-key="${escapeHtml(key)}">
+    <div class="notice-weekly-btns" role="group" aria-label="${t('今週のウィークリー', 'This week’s weeklies')}">
+      <button type="button" class="notice-answer is-primary" data-weekly-answer="done"><svg class="inline-icon" width="14" height="14"><use href="#i-check"/></svg>${t('やった', 'Done')}</button>
+      <button type="button" class="notice-answer" data-weekly-answer="skip">${t('やらない', 'Not for me')}</button>
+    </div>
+    <p class="notice-weekly-hint">${t('「やらない」を選ぶと、次からはお知らせしません（表示設定でまた出せます）。', 'Choosing "Not for me" stops this notice (turn it back on in Display Settings).')}</p>
+  </div>`;
+}
+
+function onWeeklyAnswer(btn) {
+  const box = btn.closest('.notice-weekly');
+  if (!box) return;
+  const choice = btn.dataset.weeklyAnswer;
+  answerWeeklyCheck(choice, box.dataset.weeklyKey);
+  box.innerHTML = `<p class="notice-weekly-result" role="status">${choice === 'done'
+    ? t('おつかれさまでした。来週の水曜にまたお知らせします。', 'Nice work. See you again next Wednesday.')
+    : t('次からはお知らせしません。表示設定の「毎週水曜のウィークリー確認」でまた出せます。', 'This notice is off now. Turn it back on with "Weekly check on Wednesdays" in Display Settings.')}</p>`;
+  box.closest('.notice-item')?.classList.add('is-answered');
+  notifyChanged();
 }
 
 // 欲しいものリストのアイテム名は、該当カテゴリのデータを開いた時だけ読み込む（起動を重くしない）

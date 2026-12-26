@@ -12,8 +12,11 @@
      - 新しく獲得した称号（前に称号一覧を開いた時より増えていたら。js/titles.js）
      - 年末年始の「一年のふりかえり」
      - 新しいバージョンの公開（js/app-update.js が確かめた時だけ。これだけは通信の結果を使う）
+     - 毎週水曜のウィークリー確認（js/weekly-check.js。「やった」「やらない」の答えをお知らせの中で選ぶ）
    既読はプロフィールごと（nsKey('noticesSeen_v1')＝お知らせのidの配列）。お知らせのidは
    「何の・いつの回か」まで含むので、次の来訪・翌年の記念日はまた未読として出る。
+   ウィークリー確認（id が weekly: で始まる）だけは既読を端末に残さない。答えるまでは、ハブを開くたび
+   （読み直した時と、30分以上ほかのアプリにいて戻った時）にまた未読として数える。
    ================================================================ */
 import { CURRENT_LANG } from './i18n.js';
 import { nsKey, getWishIds, isItemOwned } from './state.js';
@@ -24,6 +27,7 @@ import { hasBingoData, loadBingo, weekKeyAt } from '../features/bingo/bingo-stat
 import { titleTotals, titlesSeenCount } from './titles.js';
 import { pendingVersions } from './app-update.js';
 import { expiringSoonCreations } from '../features/share/share-deadlines.js';
+import { weeklyCheckPending, nextPtWeekday } from './weekly-check.js';
 
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : ja);
 const DAY = 86400000;
@@ -46,13 +50,24 @@ export function toggleWaiting(nameEn) {
 }
 
 /* ── 既読 ── */
+// 答えるまで毎回知らせるお知らせ（ウィークリー確認）。既読はこの画面を開いている間だけ覚える
+const isSticky = id => typeof id === 'string' && id.startsWith('weekly:');
+const sessionSeen = new Set();
+let hiddenAt = 0;
+if (typeof document !== 'undefined') {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (hiddenAt && Date.now() - hiddenAt >= 30 * 60 * 1000 && sessionSeen.size) { sessionSeen.clear(); notifyChanged(); }
+    hiddenAt = 0;
+  });
+}
 function seenSet() {
   try { const v = JSON.parse(localStorage.getItem(nsKey(SEEN_KEY))); return new Set(Array.isArray(v) ? v : []); }
   catch (e) { return new Set(); }
 }
 export function markSeen(ids) {
   const set = seenSet();
-  ids.forEach(id => set.add(id));
+  ids.forEach(id => { if (isSticky(id)) sessionSeen.add(id); else set.add(id); });
   try { localStorage.setItem(nsKey(SEEN_KEY), JSON.stringify([...set].slice(-300))); } catch (e) { /* noop */ }
   notifyChanged();
 }
@@ -109,6 +124,27 @@ export function collectNotices(nowDate = new Date()) {
     const firstNew = pending.flatMap(v => v.items || [])[0];
     out.push({ id: `appupdate:${pending[0].version}`, icon: 'i-sparkle', tone: 'accent', priority: 0, sortAt: now, title: t(`新しいバージョン（Ver.${pending[0].version}）があります`, `Ver.${pending[0].version} is available`), body: firstNew ? t(firstNew.ja, firstNew.en || firstNew.ja) : '', route: 'changelog', routeLabel: t('更新内容と更新', 'What’s new') });
   }
+
+  // 毎週水曜のウィークリー確認（「やらない」を選んだ人には出さない。「やった」を選んだ週は出さない）
+  try {
+    const w = weeklyCheckPending(now.getTime());
+    if (w) {
+      const sun = nextPtWeekday(0, now.getTime());
+      const fri = nextPtWeekday(5, now.getTime());
+      const body = [
+        t('今週のうちに済ませておきたいことの確認です。', 'A quick check of this week’s weekly tasks.'),
+        t(`・原罪の転生（星のキャンドル）… ${fmtDate(sun)}にリセット`, `• Eye of Eden rebirth (ascended candles): resets ${fmtDate(sun)}`),
+        t(`・染料交換所の黒・白の染料 … ${fmtDate(sun)}にリセット`, `• Black & white dyes at the Dye Exchange: resets ${fmtDate(sun)}`),
+        t(`・巣づくり工房の週替わり … ${fmtDate(fri)}に入れ替わり`, `• Nesting Workshop weekly rotation: changes ${fmtDate(fri)}`),
+      ].join('\n');
+      out.push({
+        id: `weekly:${w.key}`, icon: 'i-check', tone: 'accent', priority: 1, sortAt: w.end,
+        title: t('今週のウィークリーは済みましたか？', 'Done your weeklies this week?'),
+        body, weekly: w.key,
+        route: 'item', sub: 'nesting', routeLabel: t('巣づくり工房の週替わり', 'Nesting Workshop rotation'),
+      });
+    }
+  } catch (e) { /* 読めなくてもほかのお知らせは出す */ }
 
   // 旅の精霊・再訪
   REVISIT_SPIRIT_SCHEDULES.forEach((s, si) => {
@@ -239,6 +275,6 @@ export function collectNotices(nowDate = new Date()) {
 
 export function unseenCount(now = new Date()) {
   const seen = seenSet();
-  return collectNotices(now).filter(n => !seen.has(n.id)).length;
+  return collectNotices(now).filter(n => (isSticky(n.id) ? !sessionSeen.has(n.id) : !seen.has(n.id))).length;
 }
-export function isSeen(id) { return seenSet().has(id); }
+export function isSeen(id) { return isSticky(id) ? sessionSeen.has(id) : seenSet().has(id); }

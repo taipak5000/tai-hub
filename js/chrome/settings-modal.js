@@ -20,6 +20,8 @@ import { ROUTES } from '../router-registry.js';
 import { homeIconLabel } from './home-icon.js';
 import { recordBackup } from '../backup-reminder.js';
 import { pauseStorageGuard } from '../storage-guard-flag.js';
+import { weeklyCheckEnabled, setWeeklyCheckEnabled } from '../weekly-check.js';
+import { notifyChanged as notifyNoticesChanged } from '../notices.js';
 
 function t(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 
@@ -139,6 +141,13 @@ function renderMain() {
       </div>
       <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:2px;">
         <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">
+          <span>${t('毎週水曜のウィークリー確認', 'Weekly check on Wednesdays')}</span>
+          <input type="checkbox" id="settingsWeeklyCheckCheckbox"${weeklyCheckEnabled() ? ' checked' : ''}>
+        </label>
+        <span style="font-size:11.5px;color:var(--hub-text-2);">${t('原罪の転生・染料交換所・巣づくり工房の週替わりを済ませたか、毎週水曜の17:00（夏時間は16:00）からお知らせで確かめます。', 'Every Wednesday from the daily reset, Notices asks whether you’ve done your Eye of Eden rebirth, Dye Exchange and Nesting Workshop rotation.')}</span>
+      </div>
+      <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:2px;">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">
           <span>${t('毎日の自動バックアップ', 'Daily automatic backup')}</span>
           <input type="checkbox" id="settingsAutoBackupCheckbox" checked>
         </label>
@@ -169,6 +178,7 @@ function renderMain() {
   document.getElementById('settingsSideToolsCheckbox').addEventListener('change', e => { setSidePanelEnabled('tools', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsSideDashCheckbox').addEventListener('change', e => { setSidePanelEnabled('dash', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsShowTitlesCheckbox').addEventListener('change', e => setShowTitlesEnabled(e.target.checked));
+  document.getElementById('settingsWeeklyCheckCheckbox').addEventListener('change', e => { setWeeklyCheckEnabled(e.target.checked); notifyNoticesChanged(); });
   // 自動バックアップのオン・オフはIndexedDB側に持つ（js/auto-backup.js。使える環境でなければ行ごと隠す）
   const abBox = document.getElementById('settingsAutoBackupCheckbox');
   import('../auto-backup.js').then(async (AB) => {

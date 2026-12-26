@@ -742,3 +742,24 @@
   .back-float { background: var(--hub-card); border: 1px solid var(--hub-text-2); backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
 @media print { .back-float { display: none !important; } }
+
+/* ── 🗓 お知らせのウィークリー確認（js/chrome/notice-modal.js・js/weekly-check.js） ── */
+.notice-weekly { margin-top: 10px; }
+.notice-weekly-btns { display: flex; gap: 8px; }
+.notice-answer {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 40px; padding: 8px 12px;
+  border: 0.5px solid var(--hub-sep); border-radius: 12px; background: var(--hub-card); color: var(--hub-text);
+  font: inherit; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; cursor: pointer;
+}
+.notice-answer.is-primary { border-color: transparent; background: var(--hub-accent); color: #fff; }
+.notice-answer:active { transform: scale(0.97); }
+.notice-weekly-hint { margin: 7px 0 0; font-size: 11.5px; line-height: 1.6; letter-spacing: 0.02em; color: var(--hub-text-2); }
+.notice-weekly-result { margin: 0; padding: 9px 12px; border-radius: 12px; background: var(--hub-accent-bg); color: var(--hub-accent-ink); font-size: 13px; font-weight: 600; line-height: 1.6; animation: noticeAnswerIn 0.28s ease both; }
+@keyframes noticeAnswerIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .notice-weekly-result { animation: iosFade 200ms ease; }
+}
+@media (prefers-contrast: more) {
+  .notice-answer { border-color: var(--hub-text-2); }
+  .notice-weekly-hint { color: var(--hub-text); }
+}

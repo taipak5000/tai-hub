@@ -12,10 +12,11 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.26',
-    title: { ja: '次の旅の精霊の予想', en: 'Next Traveling Spirit prediction' },
+    version: '2026.12.26.2',
+    title: { ja: '毎週水曜のウィークリー確認、次の旅の精霊の予想', en: 'Weekly check on Wednesdays, next Traveling Spirit prediction' },
     date: '2026-12-26',
     items: [
+      { type: 'new', ja: '毎週水曜（日本時間の17:00、夏時間は16:00）から、画面下部の「お知らせ」で、原罪の転生・染料交換所の黒と白の染料・巣づくり工房の週替わりを済ませたか確かめるようにしました。「やった」を選ぶと翌週の水曜にまたお知らせし、「やらない」を選ぶと次からはお知らせしません。どちらも選んでいない間は、開くたびにお知らせに印が付きます。オン・オフは画面下部の「表示設定」の「毎週水曜のウィークリー確認」で切り替えられます。', en: 'Every Wednesday from the daily reset, Notices (bottom menu) asks whether you have done your Eye of Eden rebirth, the black and white dyes at the Dye Exchange and the Nesting Workshop rotation. Choose "Done" to be asked again next Wednesday, or "Not for me" to stop. Until you choose, Notices shows a badge each time you open the site. Turn it on or off with "Weekly check on Wednesdays" in Display Settings.' },
       { type: 'improve', ja: '再訪精霊データベースの「進行中・次回の特別来訪」に、次の旅の精霊の最有力候補として「祝祭の旋舞家」（12/31〜1/4の予想）を載せました。12/30の公式発表で確定する予定です。', en: 'The Revisit Database now shows Festival Spin Dancer as the most likely next Traveling Spirit (predicted for Dec 31-Jan 4), to be confirmed by the official announcement on Dec 30.', route: 'tai-revisit' },
     ],
   },
