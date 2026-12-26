@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.26',
+    title: { ja: '次の旅の精霊の予想', en: 'Next Traveling Spirit prediction' },
+    date: '2026-12-26',
+    items: [
+      { type: 'improve', ja: '再訪精霊データベースの「進行中・次回の特別来訪」に、次の旅の精霊の最有力候補として「祝祭の旋舞家」（12/31〜1/4の予想）を載せました。12/30の公式発表で確定する予定です。', en: 'The Revisit Database now shows Festival Spin Dancer as the most likely next Traveling Spirit (predicted for Dec 31-Jan 4), to be confirmed by the official announcement on Dec 30.', route: 'tai-revisit' },
+    ],
+  },
+  {
     version: '2026.12.24.2',
     title: { ja: '巣づくり工房の12週目のキューブを常設のキューブと別のアイテムに', en: 'The week-12 Nesting Workshop cube is now separate from the permanent cube' },
     date: '2026-12-24',
