@@ -21,7 +21,7 @@ import { homeIconLabel } from './home-icon.js';
 import { recordBackup } from '../backup-reminder.js';
 import { pauseStorageGuard } from '../storage-guard-flag.js';
 import { weeklyCheckEnabled, setWeeklyCheckEnabled } from '../weekly-check.js';
-import { notifyChanged as notifyNoticesChanged } from '../notices.js';
+import { notifyChanged as notifyNoticesChanged, forgetStickySeen } from '../notices.js';
 
 function t(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 
@@ -178,7 +178,7 @@ function renderMain() {
   document.getElementById('settingsSideToolsCheckbox').addEventListener('change', e => { setSidePanelEnabled('tools', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsSideDashCheckbox').addEventListener('change', e => { setSidePanelEnabled('dash', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsShowTitlesCheckbox').addEventListener('change', e => setShowTitlesEnabled(e.target.checked));
-  document.getElementById('settingsWeeklyCheckCheckbox').addEventListener('change', e => { setWeeklyCheckEnabled(e.target.checked); notifyNoticesChanged(); });
+  document.getElementById('settingsWeeklyCheckCheckbox').addEventListener('change', e => { setWeeklyCheckEnabled(e.target.checked); if (e.target.checked) forgetStickySeen(); else notifyNoticesChanged(); });
   // 自動バックアップのオン・オフはIndexedDB側に持つ（js/auto-backup.js。使える環境でなければ行ごと隠す）
   const abBox = document.getElementById('settingsAutoBackupCheckbox');
   import('../auto-backup.js').then(async (AB) => {

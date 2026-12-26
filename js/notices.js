@@ -61,6 +61,8 @@ if (typeof document !== 'undefined') {
     hiddenAt = 0;
   });
 }
+// 表示設定でウィークリー確認を入れ直した時は、すぐ印が付くようにこの画面での既読も忘れる
+export function forgetStickySeen() { sessionSeen.clear(); notifyChanged(); }
 function seenSet() {
   try { const v = JSON.parse(localStorage.getItem(nsKey(SEEN_KEY))); return new Set(Array.isArray(v) ? v : []); }
   catch (e) { return new Set(); }

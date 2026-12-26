@@ -12,7 +12,7 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.26.2',
+    version: '2026.12.26.3',
     title: { ja: '毎週水曜のウィークリー確認、次の旅の精霊の予想', en: 'Weekly check on Wednesdays, next Traveling Spirit prediction' },
     date: '2026-12-26',
     items: [
