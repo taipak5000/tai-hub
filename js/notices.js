@@ -131,13 +131,13 @@ export function collectNotices(nowDate = new Date()) {
   try {
     const w = weeklyCheckPending(now.getTime());
     if (w) {
-      const sun = nextPtWeekday(0, now.getTime());
-      const fri = nextPtWeekday(5, now.getTime());
+      const nextWed = nextPtWeekday(3, now.getTime());
       const body = [
-        t('今週のうちに済ませておきたいことの確認です。', 'A quick check of this week’s weekly tasks.'),
-        t(`・原罪の転生（星のキャンドル）… ${fmtDate(sun)}にリセット`, `• Eye of Eden rebirth (ascended candles): resets ${fmtDate(sun)}`),
-        t(`・染料交換所の黒・白の染料 … ${fmtDate(fri)}にリセット`, `• Black & white dyes at the Dye Exchange: resets ${fmtDate(fri)}`),
-        t(`・巣づくり工房の週替わり … ${fmtDate(fri)}に入れ替わり`, `• Nesting Workshop weekly rotation: changes ${fmtDate(fri)}`),
+        t('今週のウィークリーを済ませたか確認しましょう。', 'Check that you’ve done this week’s weeklies.'),
+        t('・原罪の転生（星のキャンドル）', '• Eye of Eden rebirth (ascended candles)'),
+        t('・染料交換所の黒・白の染料', '• Black & white dyes at the Dye Exchange'),
+        t('・巣づくり工房の週替わり', '• Nesting Workshop weekly rotation'),
+        t(`次の確認は${fmtDate(nextWed)}からです。`, `Next check: from ${fmtDate(nextWed)}.`),
       ].join('\n');
       out.push({
         id: `weekly:${w.key}`, icon: 'i-check', tone: 'accent', priority: 1, sortAt: w.end,
