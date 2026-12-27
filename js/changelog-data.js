@@ -12,11 +12,12 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.27',
-    title: { ja: '今週のビンゴのお知らせを出さないようにできるように', en: 'You can now turn off the weekly bingo notice' },
+    version: '2026.12.27.2',
+    title: { ja: '今週のビンゴのお知らせを出さないようにできるように、季節終了のお知らせのボタンを修正', en: 'You can now turn off the weekly bingo notice; fixed the season-end notice button' },
     date: '2026-12-27',
     items: [
       { type: 'improve', ja: '画面下部の「お知らせ」に出る「今週のビンゴが始まりました」に「表示しない」ボタンを付けました。押すと次からはお知らせしません。また出したい時は、画面下部の「表示設定」の「今週のビンゴのお知らせ」で入れ直せます。', en: 'The "A new weekly bingo has started" notice (Notices, bottom menu) now has a "Don’t show" button. Press it to stop the notice; turn it back on with "Weekly bingo notice" in Display Settings.' },
+      { type: 'fix', ja: '「お知らせ」の「季節がまもなく終わります」に、季節と関係のない「星のキャンドル計算機」へのボタンが付いていたので、季節のキャンドルや残りのアイテムを確かめられる「精霊ツリー管理」へのボタンに替えました。', en: 'The "season ends soon" notice linked to the Star Candle Calculator, which has nothing to do with seasons. It now opens Spirit Trees, where you can check season candles and remaining items.', route: 'spirit-catalog' },
     ],
   },
   {

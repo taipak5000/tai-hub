@@ -214,7 +214,7 @@ export function collectNotices(nowDate = new Date()) {
     if (start && now < start && start - now <= 7 * DAY) {
       out.push({ id: `season-start:${CURRENT_SEASON.name}`, icon: 'i-sparkle', tone: 'warm', priority: 1, sortAt: start, title: t(`「${CURRENT_SEASON.name}」がもうすぐ始まります`, `${CURRENT_SEASON.name} starts soon`), body: t(`${fmtDate(start)}から`, `From ${fmtDate(start)}`), route: 'spirit-catalog', routeLabel: t('精霊ツリー管理', 'Spirit trees') });
     } else if ((!start || now >= start) && now < end && end - now <= 7 * DAY) {
-      out.push({ id: `season-end:${CURRENT_SEASON.name}`, icon: 'i-warning', tone: 'warm', priority: 1, sortAt: end, title: t(`「${CURRENT_SEASON.name}」がまもなく終わります`, `${CURRENT_SEASON.name} ends soon`), body: t(`終了まで${daysLeftText(end - now)}（${fmtDate(end)}まで）。季節のキャンドルや残りのアイテムを確かめておきましょう`, `Ends in ${daysLeftText(end - now)}. Check your season candles and remaining items.`), route: 'star-candle', routeLabel: t('星のキャンドル計算機', 'Star candle calculator') });
+      out.push({ id: `season-end:${CURRENT_SEASON.name}`, icon: 'i-warning', tone: 'warm', priority: 1, sortAt: end, title: t(`「${CURRENT_SEASON.name}」がまもなく終わります`, `${CURRENT_SEASON.name} ends soon`), body: t(`終了まで${daysLeftText(end - now)}（${fmtDate(end)}まで）。季節のキャンドルや残りのアイテムを確かめておきましょう`, `Ends in ${daysLeftText(end - now)}. Check your season candles and remaining items.`), route: 'spirit-catalog', routeLabel: t('精霊ツリー管理', 'Spirit trees') });
     }
   }
 
