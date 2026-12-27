@@ -12,12 +12,13 @@
    ================================================================ */
 export const CHANGELOG = [
   {
-    version: '2026.12.27.2',
-    title: { ja: '今週のビンゴのお知らせを出さないようにできるように、季節終了のお知らせのボタンを修正', en: 'You can now turn off the weekly bingo notice; fixed the season-end notice button' },
+    version: '2026.12.27.3',
+    title: { ja: '今週のビンゴのお知らせを出さないようにできるように、季節キャンドルと星のキャンドルの取り違えを修正', en: 'You can now turn off the weekly bingo notice; fixed mix-ups between Season Candles and Ascended Candles' },
     date: '2026-12-27',
     items: [
       { type: 'improve', ja: '画面下部の「お知らせ」に出る「今週のビンゴが始まりました」に「表示しない」ボタンを付けました。押すと次からはお知らせしません。また出したい時は、画面下部の「表示設定」の「今週のビンゴのお知らせ」で入れ直せます。', en: 'The "A new weekly bingo has started" notice (Notices, bottom menu) now has a "Don’t show" button. Press it to stop the notice; turn it back on with "Weekly bingo notice" in Display Settings.' },
       { type: 'fix', ja: '「お知らせ」の「季節がまもなく終わります」に、季節と関係のない「星のキャンドル計算機」へのボタンが付いていたので、季節のキャンドルや残りのアイテムを確かめられる「精霊ツリー管理」へのボタンに替えました。', en: 'The "season ends soon" notice linked to the Star Candle Calculator, which has nothing to do with seasons. It now opens Spirit Trees, where you can check season candles and remaining items.', route: 'spirit-catalog' },
+      { type: 'fix', ja: '英語表示で、星のキャンドルが「Season Candles」（季節キャンドル）と出ていたのを「Ascended Candles」に直しました。ウィッシュリスト・必要コスト計算の所持数と合計、累計消費コストのシェア画像、累計消費コストの「この集計について」と各アイテムの価格の注記です。検索エンジン向けの星のキャンドル計算機の紹介ページも、季節キャンドルではなく星のキャンドルの説明に直しました。', en: 'In English, Ascended Candles were labeled "Season Candles" in the Wishlist cost calculator (owned and total), the Total Spent share image, the Total Spent "About these costs" note and item price notes. They now say Ascended Candles. The Star Candle Calculator intro page for search engines now describes Ascended Candles too.', route: 'item', sub: 'cost' },
     ],
   },
   {

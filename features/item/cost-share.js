@@ -91,7 +91,7 @@ export function shareCostSummary(vals, giftMoney) {
     </div>
     <div class="ish-exp-cat-grid cst-grid-2">
       ${cell(ICON_CANDLE, vals.candle, t('キャンドル', 'Candles'))}
-      ${cell(ICON_STAR, vals.starCandle, t('星のキャンドル', 'Season Candles'))}
+      ${cell(ICON_STAR, vals.starCandle, t('星のキャンドル', 'Ascended Candles'))}
       ${cell(ICON_HEART, vals.heart, t('ハート', 'Hearts'))}
       ${cell(ICON_COIN, vals.money, t('実額', 'Real Money'))}
     </div>
