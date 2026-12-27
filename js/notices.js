@@ -13,6 +13,9 @@
      - 年末年始の「一年のふりかえり」
      - 新しいバージョンの公開（js/app-update.js が確かめた時だけ。これだけは通信の結果を使う）
      - 毎週水曜のウィークリー確認（js/weekly-check.js。「やった」「やらない」の答えをお知らせの中で選ぶ）
+   種類ごとに出さないようにできるもの（今は週替わりビンゴだけ）は、お知らせに hideKind を持たせる。
+   お知らせの中の「表示しない」で nsKey('noticePrefs_v1') = { off: ['bingo', …] } に入り、表示設定のチェックで戻す
+   （プロフィールごと。データ引継ぎ・同期の対象＝SITE_CATALOG の notices）。
    既読はプロフィールごと（nsKey('noticesSeen_v1')＝お知らせのidの配列）。お知らせのidは
    「何の・いつの回か」まで含むので、次の来訪・翌年の記念日はまた未読として出る。
    ウィークリー確認（id が weekly: で始まる）だけは既読を端末に残さない。答えるまでは、ハブを開くたび
@@ -32,6 +35,7 @@ import { weeklyCheckPending, nextPtWeekday } from './weekly-check.js';
 const t = (ja, en) => (CURRENT_LANG === 'en' ? en : ja);
 const DAY = 86400000;
 const SEEN_KEY = 'noticesSeen_v1';
+export const NOTICE_PREFS_KEY = 'noticePrefs_v1'; // { off?: ['bingo', …] } 「表示しない」を選んだお知らせの種類
 export const WAITLIST_KEY = 'revisitWaitlist_v1'; // 再訪精霊データベースの「待っている」精霊（英語名の配列）
 
 /* ── 再訪の「待っている」精霊 ── */
@@ -47,6 +51,27 @@ export function toggleWaiting(nameEn) {
   try { localStorage.setItem(nsKey(WAITLIST_KEY), JSON.stringify(list)); } catch (e) { /* noop */ }
   notifyChanged();
   return i === -1;
+}
+
+/* ── 種類ごとの「表示しない」 ── */
+function loadPrefs() {
+  try {
+    const v = JSON.parse(localStorage.getItem(nsKey(NOTICE_PREFS_KEY)));
+    return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+  } catch (e) { return {}; }
+}
+const offList = o => (Array.isArray(o.off) ? o.off.filter(x => typeof x === 'string') : []);
+export function isNoticeKindOn(kind) { return !offList(loadPrefs()).includes(kind); }
+export function setNoticeKindOn(kind, on) {
+  const o = loadPrefs();
+  const list = offList(o).filter(k => k !== kind);
+  if (!on) list.push(kind);
+  if (list.length) o.off = list; else delete o.off;
+  try {
+    if (Object.keys(o).length) localStorage.setItem(nsKey(NOTICE_PREFS_KEY), JSON.stringify(o));
+    else localStorage.removeItem(nsKey(NOTICE_PREFS_KEY));
+  } catch (e) { /* noop */ }
+  notifyChanged();
 }
 
 /* ── 既読 ── */
@@ -113,7 +138,7 @@ function dateKey(d) { return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate
 
 /**
  * お知らせの一覧（重要なもの→近いものの順）。
- * 各要素: { id, icon, tone: 'accent'|'warm'|'pink'|'plain', title, body, route?, routeLabel?, wishItems?: [{catKey,id}] }
+ * 各要素: { id, icon, tone: 'accent'|'warm'|'pink'|'plain', title, body, route?, routeLabel?, wishItems?: [{catKey,id}], hideKind?: 'bingo' }
  */
 export function collectNotices(nowDate = new Date()) {
   const now = nowDate;
@@ -240,12 +265,12 @@ export function collectNotices(nowDate = new Date()) {
     }
   } catch (e) { /* 読めなくてもほかのお知らせは出す */ }
 
-  // 週替わりビンゴ
-  if (hasBingoData()) {
+  // 週替わりビンゴ（お知らせの「表示しない」で出さなくできる）
+  if (hasBingoData() && isNoticeKindOn('bingo')) {
     const key = weekKeyAt(now.getTime());
     const b = loadBingo();
     if (!b.week || b.week.key !== key) {
-      out.push({ id: `bingo:${key}`, icon: 'i-grid', tone: 'plain', priority: 3, sortAt: now, title: t('今週のビンゴが始まりました', 'A new weekly bingo has started'), body: t('新しいお題がそろっています', 'New prompts are ready'), route: 'daily-check', sub: 'bingo', routeLabel: t('週替わりビンゴ', 'Weekly bingo') });
+      out.push({ id: `bingo:${key}`, icon: 'i-grid', tone: 'plain', priority: 3, sortAt: now, title: t('今週のビンゴが始まりました', 'A new weekly bingo has started'), body: t('新しいお題がそろっています', 'New prompts are ready'), route: 'daily-check', sub: 'bingo', routeLabel: t('週替わりビンゴ', 'Weekly bingo'), hideKind: 'bingo' });
     }
   }
 

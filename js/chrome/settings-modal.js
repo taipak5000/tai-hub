@@ -21,7 +21,7 @@ import { homeIconLabel } from './home-icon.js';
 import { recordBackup } from '../backup-reminder.js';
 import { pauseStorageGuard } from '../storage-guard-flag.js';
 import { weeklyCheckEnabled, setWeeklyCheckEnabled } from '../weekly-check.js';
-import { notifyChanged as notifyNoticesChanged, forgetStickySeen } from '../notices.js';
+import { notifyChanged as notifyNoticesChanged, forgetStickySeen, isNoticeKindOn, setNoticeKindOn } from '../notices.js';
 
 function t(ja, en) { return CURRENT_LANG === 'en' ? en : ja; }
 
@@ -148,6 +148,13 @@ function renderMain() {
       </div>
       <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:2px;">
         <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">
+          <span>${t('今週のビンゴのお知らせ', 'Weekly bingo notice')}</span>
+          <input type="checkbox" id="settingsBingoNoticeCheckbox"${isNoticeKindOn('bingo') ? ' checked' : ''}>
+        </label>
+        <span style="font-size:11.5px;color:var(--hub-text-2);">${t('週替わりビンゴの新しい週が始まった時に、画面下部の「お知らせ」でお知らせします（ビンゴを使ったことがある場合だけ）。', 'Notices (bottom menu) tells you when a new week of Weekly Bingo starts (only if you have used the bingo).')}</span>
+      </div>
+      <div class="settings-row" style="flex-direction:column;align-items:stretch;gap:2px;">
+        <label style="display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;">
           <span>${t('毎日の自動バックアップ', 'Daily automatic backup')}</span>
           <input type="checkbox" id="settingsAutoBackupCheckbox" checked>
         </label>
@@ -178,6 +185,7 @@ function renderMain() {
   document.getElementById('settingsSideToolsCheckbox').addEventListener('change', e => { setSidePanelEnabled('tools', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsSideDashCheckbox').addEventListener('change', e => { setSidePanelEnabled('dash', e.target.checked); sidePanels.sync(); });
   document.getElementById('settingsShowTitlesCheckbox').addEventListener('change', e => setShowTitlesEnabled(e.target.checked));
+  document.getElementById('settingsBingoNoticeCheckbox').addEventListener('change', e => setNoticeKindOn('bingo', e.target.checked));
   document.getElementById('settingsWeeklyCheckCheckbox').addEventListener('change', e => { setWeeklyCheckEnabled(e.target.checked); if (e.target.checked) forgetStickySeen(); else notifyNoticesChanged(); });
   // 自動バックアップのオン・オフはIndexedDB側に持つ（js/auto-backup.js。使える環境でなければ行ごと隠す）
   const abBox = document.getElementById('settingsAutoBackupCheckbox');

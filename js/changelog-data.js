@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.27',
+    title: { ja: '今週のビンゴのお知らせを出さないようにできるように', en: 'You can now turn off the weekly bingo notice' },
+    date: '2026-12-27',
+    items: [
+      { type: 'improve', ja: '画面下部の「お知らせ」に出る「今週のビンゴが始まりました」に「表示しない」ボタンを付けました。押すと次からはお知らせしません。また出したい時は、画面下部の「表示設定」の「今週のビンゴのお知らせ」で入れ直せます。', en: 'The "A new weekly bingo has started" notice (Notices, bottom menu) now has a "Don’t show" button. Press it to stop the notice; turn it back on with "Weekly bingo notice" in Display Settings.' },
+    ],
+  },
+  {
     version: '2026.12.26.5',
     title: { ja: '毎週水曜のウィークリー確認、次の旅の精霊の予想', en: 'Weekly check on Wednesdays, next Traveling Spirit prediction' },
     date: '2026-12-26',

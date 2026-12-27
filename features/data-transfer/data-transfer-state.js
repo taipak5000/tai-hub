@@ -112,7 +112,7 @@ export const SITE_CATALOG = [
   // 称号一覧（js/titles.js）: お知らせ用に、前に開いた時の獲得数だけを持つ（称号そのものは各ツールのキー）
   { id: 'titles', label: '称号一覧', labelEn: 'Titles', namespaced: true, hidden: true, keys: ['titlesSeen_v1'] },
   // お知らせ（js/notices.js）: 再訪精霊データベースの「待っている」精霊と、既読にしたお知らせ
-  { id: 'notices', label: 'お知らせ・待っている精霊', labelEn: 'Notices & Waitlist', namespaced: true, hidden: true, keys: ['revisitWaitlist_v1', 'noticesSeen_v1', 'weeklyCheck_v1'] },
+  { id: 'notices', label: 'お知らせ・待っている精霊', labelEn: 'Notices & Waitlist', namespaced: true, hidden: true, keys: ['revisitWaitlist_v1', 'noticesSeen_v1', 'weeklyCheck_v1', 'noticePrefs_v1'] },
   { id: 'daily-check', label: 'デイリーチェックシート', labelEn: 'Daily Checklist', namespaced: true, keys: [
     'dailyCheckSheets_v1', 'dailyCheckState_v1', 'dailyCheckLog_v1',
   ] },

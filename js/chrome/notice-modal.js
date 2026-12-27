@@ -3,10 +3,11 @@
    開いた時点で並んでいるお知らせを既読にする（ドックのバッジが消える）。
    未読だったものには小さな点を付けて、今回新しく届いたものが分かるようにする。
    ウィークリー確認には「やった」「やらない」のボタンを付け、選んだらその場で結果の一言に差し替える（js/weekly-check.js）。
+   hideKind のあるお知らせ（今週のビンゴ）には「表示しない」を付け、押すと次からその種類を出さない（表示設定で戻せる）。
    ================================================================ */
 import { CURRENT_LANG, escapeHtml } from '../i18n.js';
 import { navigate } from '../router.js';
-import { collectNotices, markSeen, isSeen, notifyChanged } from '../notices.js';
+import { collectNotices, markSeen, isSeen, notifyChanged, setNoticeKindOn } from '../notices.js';
 import { answerWeeklyCheck } from '../weekly-check.js';
 import { openChangelog } from '../app-update.js';
 
@@ -35,6 +36,8 @@ export function open() {
   overlayEl.addEventListener('click', e => {
     const ans = e.target.closest('[data-weekly-answer]');
     if (ans) { onWeeklyAnswer(ans); return; }
+    const hide = e.target.closest('[data-notice-hide]');
+    if (hide) { onHideKind(hide); return; }
     const btn = e.target.closest('[data-notice-route]');
     if (!btn) return;
     close();
@@ -59,7 +62,7 @@ function itemHtml(n, isNew) {
       <div class="notice-title">${isNew ? `<span class="notice-dot" aria-label="${t('新着', 'New')}"></span>` : ''}${escapeHtml(n.title)}</div>
       <div class="notice-body">${lines}</div>
       ${n.wishItems && n.wishItems.length ? `<div class="notice-wish" data-wish='${escapeHtml(JSON.stringify(n.wishItems))}'></div>` : ''}
-      ${n.route ? `<button type="button" class="notice-go" data-notice-route="${escapeHtml(n.route)}"${n.sub ? ` data-notice-sub="${escapeHtml(n.sub)}"` : ''}>${escapeHtml(n.routeLabel || t('開く', 'Open'))}<svg class="inline-icon" width="13" height="13"><use href="#i-chevron-right"/></svg></button>` : ''}
+      ${n.route || n.hideKind ? `<div class="notice-actions">${n.route ? `<button type="button" class="notice-go" data-notice-route="${escapeHtml(n.route)}"${n.sub ? ` data-notice-sub="${escapeHtml(n.sub)}"` : ''}>${escapeHtml(n.routeLabel || t('開く', 'Open'))}<svg class="inline-icon" width="13" height="13"><use href="#i-chevron-right"/></svg></button>` : ''}${n.hideKind ? `<button type="button" class="notice-hide" data-notice-hide="${escapeHtml(n.hideKind)}">${t('表示しない', 'Don’t show')}</button>` : ''}</div>` : ''}
       ${n.weekly ? weeklyActionsHtml(n.weekly) : ''}
     </div>
   </li>`;
@@ -85,6 +88,24 @@ function onWeeklyAnswer(btn) {
     : t('次からはお知らせしません。表示設定の「毎週水曜のウィークリー確認」でまた出せます。', 'This notice is off now. Turn it back on with "Weekly check on Wednesdays" in Display Settings.')}</p>`;
   box.closest('.notice-item')?.classList.add('is-answered');
   notifyChanged();
+}
+
+// 「表示しない」: その種類のお知らせを次から出さない。ボタンは結果の一言に差し替える
+const HIDE_LABELS = { bingo: () => t('今週のビンゴのお知らせ', 'Weekly bingo notice') };
+function onHideKind(btn) {
+  const kind = btn.dataset.noticeHide;
+  setNoticeKindOn(kind, false);
+  const label = HIDE_LABELS[kind] ? HIDE_LABELS[kind]() : '';
+  const msg = document.createElement('p');
+  msg.className = 'notice-weekly-result notice-hide-result';
+  msg.setAttribute('role', 'status');
+  msg.textContent = label
+    ? t(`次からはお知らせしません。表示設定の「${label}」でまた出せます。`, `This notice is off now. Turn it back on with "${label}" in Display Settings.`)
+    : t('次からはお知らせしません。表示設定でまた出せます。', 'This notice is off now. Turn it back on in Display Settings.');
+  const actions = btn.closest('.notice-actions');
+  btn.remove();
+  actions?.after(msg);
+  actions?.closest('.notice-item')?.classList.add('is-answered');
 }
 
 // 欲しいものリストのアイテム名は、該当カテゴリのデータを開いた時だけ読み込む（起動を重くしない）
