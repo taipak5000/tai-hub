@@ -12,6 +12,14 @@
    ================================================================ */
 export const CHANGELOG = [
   {
+    version: '2026.12.28',
+    title: { ja: 'アイテム所持管理のアイテムの並び順を修正', en: 'Item Tracker: fixed the order of some items' },
+    date: '2026-12-28',
+    items: [
+      { type: 'fix', ja: 'アイテム所持管理で、アウトフィット・シューズ・マスク・ネックレス・ヘッドアクセサリー・ケープ・大きい設置アイテム・小さい設置アイテムの一部のアイテムの並び順を直しました。所持の記録はそのままです。', en: 'Item Tracker: some Outfits, Shoes, Masks, Necklaces, Head Accessories, Capes and Large and Small Placeables are now in a corrected order. Your owned records are unchanged.', route: 'item' },
+    ],
+  },
+  {
     version: '2026.12.27.4',
     title: { ja: '今週のビンゴのお知らせを出さないようにできるように、季節キャンドルと星のキャンドルの取り違えを修正', en: 'You can now turn off the weekly bingo notice; fixed mix-ups between Season Candles and Star Candles' },
     date: '2026-12-27',
